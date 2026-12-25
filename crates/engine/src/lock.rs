@@ -33,6 +33,14 @@ impl Drop for Held {
     }
 }
 
+fn readable_once(homes: &Path, name: &str) -> Vec<PathBuf> {
+    let homes = std::fs::read_dir(homes).into_iter().flatten().flatten().map(|entry| entry.path().join(name));
+    let mut found: Vec<PathBuf> = homes.filter(|path| File::open(path).is_ok()).filter_map(|path| path.canonicalize().ok()).collect();
+    found.sort();
+    found.dedup();
+    found
+}
+
 impl Locks {
     pub fn of_this_computer() -> Self {
         static KNOWN: OnceLock<Locks> = OnceLock::new();
@@ -58,8 +66,7 @@ impl Locks {
         let already_held = std::env::var_os(outside("family_tools.owner_variable")).is_some_and(|owner| !owner.is_empty());
         let mut others = Vec::new();
         if !already_held {
-            let homes = std::fs::read_dir("/home").into_iter().flatten().flatten().map(|entry| entry.path());
-            others.extend(homes.map(|home| home.join(outside("family_tools.lock_file"))).filter(|path| File::open(path).is_ok()));
+            others = readable_once(Path::new("/home"), outside("family_tools.lock_file"));
         }
         Self { shared: std::env::temp_dir().join(format!("{OWN_NAME}.lock")), others }
     }
@@ -177,6 +184,20 @@ mod tests {
         assert_eq!((places[0].first(), places[1].first(), places[2].first()), (Some(&1), Some(&2), Some(&3)));
         assert!(places[2].windows(2).all(|pair| pair[1] < pair[0]) && places[2].last() == Some(&1), "{places:?}");
         std::fs::remove_dir_all(folder).expect("removed");
+    }
+
+    #[test]
+    fn a_home_with_two_names_is_locked_once() {
+        let homes = std::env::temp_dir().join(format!("slicer-homes-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&homes);
+        std::fs::create_dir_all(homes.join("one")).expect("a home");
+        std::fs::write(homes.join("one/heavy.lock"), "").expect("a lock");
+        std::os::unix::fs::symlink("one", homes.join("other")).expect("a link");
+        let others = readable_once(&homes, "heavy.lock");
+        assert_eq!(others.len(), 1);
+        let locks = Locks { shared: homes.join("own.lock"), others };
+        assert!(locks.take_now().is_some());
+        std::fs::remove_dir_all(&homes).expect("cleaned");
     }
 
     #[test]
