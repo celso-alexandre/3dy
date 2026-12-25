@@ -2,7 +2,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use slicer_package::PackageError;
 
-pub const MODEL_TEXT: u64 = 512 << 20;
+pub const MODEL_TEXT: u64 = 1536 << 20;
 pub const SETTINGS_TEXT: u64 = 16 << 20;
 pub const PROJECT_TEXT: u64 = 64 << 20;
 const MEMORY: u64 = 768 << 20;

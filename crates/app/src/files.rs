@@ -11,6 +11,7 @@ pub fn open_message(error: &OpenError, path: &Path) -> String {
     let name = path.file_name().unwrap_or_default().to_string_lossy();
     let key = match error {
         OpenError::Damaged(_) => "error.open_damaged",
+        OpenError::TooLarge(_) => "error.open_too_large",
         OpenError::Empty => "error.open_empty",
         OpenError::NotAProject => "error.open_other",
         _ => "error.open",

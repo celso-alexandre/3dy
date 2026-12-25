@@ -33,6 +33,7 @@ fn open_refused(error: &OpenError, path: &Path) -> Answer {
         OpenError::Cancelled => fail!("cancelled"),
         OpenError::Internal => fail!("internal_error"),
         OpenError::Unreadable => fail!("cannot_open", file = file).with("reason", "the file cannot be read"),
+        OpenError::TooLarge(reason) => fail!("cannot_open", file = file).with("reason", format!("too large for 3dy, not damaged: {}", inspect::short(reason))),
         OpenError::Damaged(reason) => fail!("cannot_open", file = file).with("reason", inspect::short(reason)),
     }
 }

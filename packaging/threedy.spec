@@ -103,6 +103,9 @@ cargo test --release --locked --offline -p slicer-package -p slicer-model -p sli
 %{_metainfodir}/io.github.celso_alexandre.threedy.metainfo.xml
 
 %changelog
+* Fri Dec 25 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.3-1
+- Open models of up to 1.5 GB unpacked, and tell a large file from a damaged one
+
 * Fri Dec 25 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.2-1
 - Slice also where one home folder has two names
 

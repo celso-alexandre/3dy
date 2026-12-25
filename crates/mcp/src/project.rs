@@ -41,6 +41,7 @@ pub enum OpenError {
     NotAProject,
     NotAllowed,
     Damaged(String),
+    TooLarge(String),
     Empty,
     Cancelled,
     Internal,
@@ -50,6 +51,7 @@ impl From<PackageError> for OpenError {
     fn from(error: PackageError) -> Self {
         match error {
             PackageError::Io(_) => Self::Unreadable,
+            PackageError::LimitExceeded { .. } => Self::TooLarge(error.to_string()),
             other => Self::Damaged(other.to_string()),
         }
     }

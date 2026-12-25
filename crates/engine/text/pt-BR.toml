@@ -20,7 +20,7 @@ advice = "Peça para calcular a purga desta mesa."
 cause = "Esta mesa usa {colors} cores e a impressora só tem {places}."
 advice = "Junte cores parecidas ou use a impressora com mais cores."
 [problem.broken_mesh]
-cause = "A peça {piece} está com a malha estragada."
+cause = "A peça {piece} está com a malha corrompida."
 advice = "Conserte a peça ou importe o modelo de novo."
 [problem.outside_plate]
 cause = "Estas peças estão fora da mesa ou são grandes demais: {pieces}."
