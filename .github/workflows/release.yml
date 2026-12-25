@@ -128,8 +128,28 @@ jobs:
           done
           rpm -V threedy
 
+  appimage:
+    needs: flatpak
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: "{flatpak,sources}"
+          path: dist
+      - run: tar -xzf dist/sources/sources.tar.gz THIRD-PARTY-NOTICES.txt
+      - run: appimage/build.sh dist/flatpak/build/files/libexec/3dy out
+      - run: out/3dy-*.AppImage --version
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: appimage
+          path: out/*.AppImage
+          compression-level: 0
+
   site:
-    needs: [test, start]
+    needs: [test, start, appimage]
     if: github.ref_type == 'tag'
     runs-on: ubuntu-24.04
     container: registry.fedoraproject.org/fedora:45
@@ -173,7 +193,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: "{flatpak,signed-rpm}"
+          pattern: "{flatpak,signed-rpm,appimage}"
           merge-multiple: true
       - name: GitHub release
         env:
@@ -182,5 +202,5 @@ jobs:
         run: |
           gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "3dy $VERSION" --prerelease \
             --notes "On trial: no real print was made from 3dy's files yet. Compare with the official slicer before printing. Install through the dnf repository or the Flatpak remote (see README) to get updates." \
-            *.rpm 3dy.flatpak
+            *.rpm *.AppImage 3dy.flatpak
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

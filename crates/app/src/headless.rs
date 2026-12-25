@@ -85,7 +85,7 @@ pub fn take_what_was_left(desk: &mut Desk) {
 pub fn connect(arguments: &[OsString]) -> Result<(), Box<dyn Error>> {
     let is_headless = arguments.iter().any(|argument| argument == "--headless");
     let arguments = if is_headless { vec!["serve".into(), UNTIL_IDLE.into()] } else { Vec::new() };
-    let starter = Starter { program: std::env::current_exe()?, arguments };
+    let starter = Starter { program: slicer_guard::installed_program()?, arguments };
     let bridge = Bridge { address: Address::standard()?, starter: Some(starter) };
     Ok(bridge.run(std::io::stdin(), std::io::stdout(), Waiting::default())?)
 }

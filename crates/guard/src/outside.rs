@@ -52,8 +52,14 @@ pub struct Notified {
     pub body: String,
 }
 
-fn installed_program() -> io::Result<PathBuf> {
-    Ok(without_mark(std::env::current_exe()?))
+pub fn installed_program() -> io::Result<PathBuf> {
+    let program = std::env::current_exe()?;
+    let place = |name: &str| std::env::var_os(name).map(PathBuf::from).filter(|path| path.is_absolute());
+    Ok(own_image(&program, place("APPDIR"), place("APPIMAGE")).unwrap_or_else(|| without_mark(program)))
+}
+
+fn own_image(program: &Path, mounted: Option<PathBuf>, image: Option<PathBuf>) -> Option<PathBuf> {
+    image.filter(|image| mounted.is_some_and(|mounted| program.starts_with(mounted)) && image.is_file())
 }
 
 fn without_mark(program: PathBuf) -> PathBuf {
@@ -390,6 +396,16 @@ pub fn reopen(files: &[PathBuf], links: &[String]) -> io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_app_image_starts_from_its_own_file() {
+        let program = Path::new("/tmp/.mount_3dy/usr/bin/3dy");
+        let image = Some(PathBuf::from("/etc/passwd"));
+        assert_eq!(own_image(program, Some("/tmp/.mount_3dy".into()), image.clone()), image);
+        assert_eq!(own_image(program, Some("/tmp/.mount_other".into()), image), None);
+        assert_eq!(own_image(program, Some("/tmp/.mount_3dy".into()), Some("/no/such/file".into())), None);
+        assert_eq!(own_image(program, Some("/tmp/.mount_3dy".into()), None), None);
+    }
 
     #[test]
     fn an_updated_flatpak_is_found_at_its_current_place() {

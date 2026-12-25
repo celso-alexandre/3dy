@@ -30,9 +30,11 @@ flatpak remote-add --if-not-exists 3dy https://celso-alexandre.github.io/3dy/3dy
 flatpak install 3dy io.github.celso_alexandre.threedy
 ```
 
-Updates arrive with the system's own updates. Packages and package lists are signed; the key is also in this repository, `packaging/KEY.asc`, fingerprint `AB1217B97EC4E47FCA521DA158E2EE9D2A9101EC`.
+AppImage: download it from the [releases](https://github.com/celso-alexandre/3dy/releases) and make it executable. It does not update by itself, and opening MakerWorld links does not work in it.
 
-**The Flatpak does not confine 3dy.** 3dy must start the two slicers, which Flatpak only allows together with starting anything. So in both forms 3dy runs directly on your system and confines itself: the window has no network and cannot start programs or read your files on its own. See "Sandbox and helper" in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+With the dnf repository and the Flatpak, updates arrive with the system's own updates. Packages and package lists are signed; the key is also in this repository, `packaging/KEY.asc`, fingerprint `AB1217B97EC4E47FCA521DA158E2EE9D2A9101EC`.
+
+**The Flatpak does not confine 3dy.** 3dy must start the two slicers, which Flatpak only allows together with starting anything. So in every form 3dy runs directly on your system and confines itself: the window has no network and cannot start programs or read your files on its own. See "Sandbox and helper" in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Claude
 
