@@ -832,6 +832,6 @@ mod tests {
     fn times_and_weights_read_naturally() {
         assert!(duration(27_600).contains('7') && duration(27_600).contains("40"));
         assert!(duration(59).contains('1') && !duration(59).contains('0'));
-        assert!(weight(3.14).contains("3,1") && weight(124.4).contains("124"));
+        assert!(weight(3.12).contains("3,1") && weight(124.4).contains("124"));
     }
 }

@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     container: registry.fedoraproject.org/fedora:45
     steps:
-      - run: dnf install -y git-core cargo rust clippy gcc desktop-file-utils libappstream-glib
+      - run: for try in 1 2 3 4; do dnf install -y git-core cargo rust clippy gcc desktop-file-utils libappstream-glib && exit 0; dnf clean metadata; sleep 30; done; exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-24.04
     container: registry.fedoraproject.org/fedora:45
     steps:
-      - run: dnf install -y git-core rpm-build cargo rust gcc desktop-file-utils libappstream-glib
+      - run: for try in 1 2 3 4; do dnf install -y git-core rpm-build cargo rust gcc desktop-file-utils libappstream-glib && exit 0; dnf clean metadata; sleep 30; done; exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -43,7 +43,22 @@ jobs:
           path: dist/*.rpm
           if-no-files-found: error
 
+  sources:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: flatpak/prepare.sh
+      - run: tar -czf sources.tar.gz vendor THIRD-PARTY-NOTICES.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sources
+          path: sources.tar.gz
+          compression-level: 0
+
   flatpak:
+    needs: sources
     runs-on: ubuntu-24.04
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-25.08
@@ -52,6 +67,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sources
       - name: Import signing key
         if: github.ref_type == 'tag'
         env:
@@ -66,8 +84,7 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           flatpak install --user -y --noninteractive flathub org.freedesktop.Sdk//25.08 org.freedesktop.Platform//25.08 org.freedesktop.Sdk.Extension.rust-stable//25.08
-          flatpak run --user --share=network --filesystem="$PWD" --command=bash org.freedesktop.Sdk//25.08 -c \
-            'export PATH=$PATH:/usr/lib/sdk/rust-stable/bin CARGO_HOME=/tmp/cargo; cd "$0" && flatpak/prepare.sh' "$PWD"
+          tar -xzf sources.tar.gz
           flatpak-builder --user --force-clean --disable-rofiles-fuse \
             --default-branch=stable --repo=repo $GPG_ARGS build flatpak/io.github.celso_alexandre.threedy.yml
           flatpak build-bundle repo 3dy.flatpak io.github.celso_alexandre.threedy stable \
@@ -117,7 +134,7 @@ jobs:
     runs-on: ubuntu-24.04
     container: registry.fedoraproject.org/fedora:45
     steps:
-      - run: dnf install -y gnupg2 rpm-sign createrepo_c
+      - run: for try in 1 2 3 4; do dnf install -y gnupg2 rpm-sign createrepo_c && exit 0; dnf clean metadata; sleep 30; done; exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false

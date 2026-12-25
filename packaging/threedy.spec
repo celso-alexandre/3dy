@@ -83,7 +83,9 @@ cp -p %{SOURCE4} .
 %{?rust_folder:export PATH=%{rust_folder}/bin:$PATH}
 desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/io.github.celso_alexandre.threedy.metainfo.xml
-if grep -aq -e "$PWD" -e '/registry/src/' -e "$(dirname "$(command -v cargo)")" %{buildroot}%{_bindir}/3dy %{buildroot}%{_bindir}/3dy-printer; then echo "a build path is in the program" >&2; exit 1; fi
+tools=$(dirname "$(command -v cargo)")
+if [ "$tools" = /usr/bin ]; then tools=$PWD; fi
+if grep -aq -e "$PWD" -e '/registry/src/' -e "$tools" %{buildroot}%{_bindir}/3dy %{buildroot}%{_bindir}/3dy-printer; then echo "a build path is in the program" >&2; exit 1; fi
 %{buildroot}%{_bindir}/3dy --version | grep -F '%{program_version}'
 %if 0%{!?skip_tests:1}
 export CARGO_HOME=$PWD/.cargo-home CARGO_INCREMENTAL=0 CARGO_PROFILE_RELEASE_DEBUG=0
