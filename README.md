@@ -1,0 +1,56 @@
+# 3dy
+
+A 3D printing slicer for Linux, in Rust, for the Anycubic Kobra X (4 colors, and 7 with ACE 2 Pro) and the Bambu Lab A1 mini.
+
+**State: new, on trial.** It was tested on many files on a computer, but no real print was made from its files yet. Compare its result with the official slicer before you print.
+
+- Normal `.3mf` files that still open in Bambu Studio and Anycubic Slicer Next.
+- Many plates per file, each with its own name, printer, colors and settings.
+- Linked copies and units, with the real cost per unit.
+- Each printer's official engine does the slicing: 3dy starts the installed Bambu Studio or Anycubic Slicer Next. It opens the finished file there, and you press print.
+- Claude can work in the same open window, over a private local socket.
+
+The screen is in Brazilian Portuguese. Not affiliated with Anycubic or Bambu Lab.
+
+## Install
+
+You need `com.anycubic.AnycubicSlicer` or `com.bambulab.BambuStudio` as Flatpaks, a systemd user session and a recent kernel (Landlock 9, as in Fedora 45).
+
+Fedora 45 (recommended):
+
+```sh
+sudo curl -fsSLo /etc/yum.repos.d/3dy.repo https://celso-alexandre.github.io/3dy/3dy.repo
+sudo dnf install threedy
+```
+
+Flatpak:
+
+```sh
+flatpak remote-add --if-not-exists 3dy https://celso-alexandre.github.io/3dy/3dy.flatpakrepo
+flatpak install 3dy io.github.celso_alexandre.threedy
+```
+
+Updates arrive with the system's own updates. Packages and package lists are signed; the key is also in this repository, `packaging/KEY.asc`, fingerprint `AB1217B97EC4E47FCA521DA158E2EE9D2A9101EC`.
+
+**The Flatpak does not confine 3dy.** 3dy must start the two slicers, which Flatpak only allows together with starting anything. So in both forms 3dy runs directly on your system and confines itself: the window has no network and cannot start programs or read your files on its own. See "Sandbox and helper" in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Claude
+
+```sh
+claude mcp add --scope user 3dy -- 3dy mcp
+```
+
+With the Flatpak, `flatpak run io.github.celso_alexandre.threedy` takes the place of `3dy`.
+
+## Build
+
+```sh
+cargo build --release -p slicer-app -p slicer-printers
+cargo test --workspace
+```
+
+The name in code is `threedy` where a name cannot start with a digit.
+
+## License
+
+AGPL-3.0-only, see [LICENSE](LICENSE). The purge calculation in `crates/threemf/src/purge.rs` follows `FlushVolCalc.cpp` of [Bambu Studio](https://github.com/bambulab/BambuStudio) (AGPL-3.0), and other parts were written with its source and that of [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer) (AGPL-3.0) at hand. The font is Inter (OFL-1.1). The licenses of the libraries are in `THIRD-PARTY-NOTICES.txt` of each release.

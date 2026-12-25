@@ -1,0 +1,24 @@
+[package]
+name = "slicer-mcp"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+slicer-model.workspace = true
+slicer-package.workspace = true
+slicer-threemf.workspace = true
+slicer-project.workspace = true
+slicer-editor.workspace = true
+slicer-profiles.workspace = true
+slicer-layout.workspace = true
+slicer-paint.workspace = true
+slicer-guard.workspace = true
+slicer-import.workspace = true
+slicer-strength.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rustix = { version = "1", features = ["fs", "net", "process"] }
+
+[dev-dependencies]
+png.workspace = true

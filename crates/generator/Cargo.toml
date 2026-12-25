@@ -1,0 +1,16 @@
+[package]
+name = "slicer-generator"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+slicer-engine.workspace = true
+slicer-guard.workspace = true
+slicer-mcp.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rustix = { version = "1", features = ["fs", "process"] }
+
+[dev-dependencies]
+slicer-editor.workspace = true

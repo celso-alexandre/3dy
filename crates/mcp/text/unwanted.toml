@@ -1,0 +1,9 @@
+[unwanted]
+close = "feche"
+to_close = "fechar"
+save = "salve "
+to_save = "salvar o "
+reopen = "reabr"
+open = "abra "
+open_once = "abrir uma vez"
+restart = "reinici"

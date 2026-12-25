@@ -1,0 +1,6 @@
+[Flatpak Repo]
+Title=3dy
+Url=https://celso-alexandre.github.io/3dy/repo/
+Homepage=https://github.com/celso-alexandre/3dy
+Comment=3D printing slicer for the Kobra X and the A1 mini
+GPGKey=@GPGKEY@

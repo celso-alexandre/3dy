@@ -1,0 +1,68 @@
+[menu]
+open_links = "Abrir links do MakerWorld no 3dy"
+explain = "Quando você clicar em \"Abrir no Bambu Studio\" no site, o modelo abre aqui. Desligando, volta para o programa de antes."
+
+[download]
+title = "Baixando {name}"
+from = "de {host}"
+cancel = "Cancelar"
+done = "Baixado: {name}"
+
+[refusal]
+not_a_link = "Este link não é do MakerWorld."
+other_site = "O link não vem do MakerWorld. O 3dy só baixa de lá."
+not_secure = "O link não é seguro. Abra o modelo de novo no site."
+not_a_project = "O link não é de um arquivo 3mf."
+too_many = "Já há muitos downloads. Espere um terminar."
+
+[failure]
+no_connection = "Não consegui falar com o MakerWorld. Veja a internet ou o firewall e tente de novo."
+not_trusted = "O site não provou que é o MakerWorld. Nada foi baixado."
+sent_elsewhere = "O MakerWorld mandou para outro site. Nada foi baixado."
+expired = "O link venceu. Clique de novo em \"Abrir no Bambu Studio\" no site."
+refused = "O MakerWorld não entregou o arquivo. Tente de novo mais tarde."
+too_large = "O arquivo é grande demais."
+too_slow = "O download demorou demais ou parou no meio. Tente de novo."
+cut_off = "O arquivo veio incompleto. Tente de novo."
+not_a_project = "O que veio não é um arquivo 3mf. Nada foi guardado."
+disk_full = "Não há espaço no disco para este arquivo."
+disk = "Não consegui guardar na pasta de downloads."
+cancelled = "Download cancelado."
+
+[handler]
+not_installed = "O 3dy ainda não está instalado neste computador."
+disk = "Não consegui mudar o programa que abre os links."
+overruled = "O sistema continua abrindo os links em outro programa ({name})."
+
+[credit]
+question = "Pode vender?"
+author = "Modelo de {author}"
+unknown_author = "Autor não informado"
+license = "Licença: {license}"
+no_license = "Licença não informada"
+original = "Feito a partir de um modelo de {author}"
+find_page = "Procurar a página no MakerWorld"
+
+[selling.yes]
+answer = "Pode vender"
+reason = "O autor liberou para qualquer uso. Personagem ou marca conhecida ainda precisa de autorização do dono."
+
+[selling.with_credit]
+answer = "Pode vender, dando crédito ao autor"
+reason = "Diga o nome do autor e a licença na venda. Personagem ou marca conhecida ainda precisa de autorização do dono."
+
+[selling.check_license]
+answer = "Confira a licença"
+reason = "Ela não deixa mudar o modelo. Veja na página se a venda é permitida."
+
+[selling.needs_author]
+answer = "Não pode, sem licença comercial do autor"
+reason = "É para uso pessoal. Alguns autores vendem uma licença comercial: veja na página do modelo."
+
+[selling.no]
+answer = "Não pode vender"
+reason = "A licença proíbe uso comercial."
+
+[selling.unknown]
+answer = "Confira na página antes de vender"
+reason = "O arquivo não diz a licença, ou ela não é conhecida."

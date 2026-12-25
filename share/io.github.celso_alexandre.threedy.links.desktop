@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=3dy
+Comment=Open MakerWorld links in 3dy
+Comment[pt_BR]=Abrir links do MakerWorld no 3dy
+Exec=3dy %u
+Icon=io.github.celso_alexandre.threedy
+Terminal=false
+NoDisplay=true
+StartupNotify=true

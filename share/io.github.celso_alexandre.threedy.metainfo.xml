@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.celso_alexandre.threedy</id>
+  <launchable type="desktop-id">io.github.celso_alexandre.threedy.desktop</launchable>
+  <name>3dy</name>
+  <summary>Prepare, slice and cost 3D prints</summary>
+  <summary xml:lang="pt_BR">Prepare, fatie e calcule o custo das impressões 3D</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-only</project_license>
+  <developer id="io.github.celso_alexandre"><name>Celso Alexandre</name></developer>
+  <description>
+    <p>Many plates in one normal 3mf file, each with its own printer, colors and settings. Slices with the official engine of each printer.</p>
+    <p xml:lang="pt_BR">Várias mesas em um arquivo 3mf comum, cada uma com sua impressora, cores e ajustes. Fatia com o motor oficial de cada impressora.</p>
+  </description>
+  <url type="homepage">https://github.com/celso-alexandre/3dy</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.2.0" date="2026-12-25"/>
+  </releases>
+</component>

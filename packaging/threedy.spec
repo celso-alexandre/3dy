@@ -1,0 +1,106 @@
+%global debug_package %{nil}
+%undefine _annotated_build
+%global _buildhost reproducible
+%global source_date_epoch_from_changelog 0
+%global use_source_date_epoch_as_buildtime 1
+%global clamp_mtime_to_source_date_epoch 1
+
+Name:           threedy
+Version:        %{pkg_version}
+Release:        %{pkg_release}%{?dist}
+URL:            https://github.com/celso-alexandre/3dy
+Summary:        3D printing slicer with a printer, colors and settings per plate
+
+License:        AGPL-3.0-only AND %{dependency_licenses}
+Source0:        threedy-%{version}.tar.gz
+Source1:        threedy-%{version}-vendor.tar.gz
+Source2:        io.github.celso_alexandre.threedy.desktop
+Source3:        io.github.celso_alexandre.threedy.metainfo.xml
+Source4:        THIRD-PARTY-NOTICES.txt
+Source5:        io.github.celso_alexandre.threedy.links.desktop
+
+ExclusiveArch:  x86_64
+Provides:       3dy = %{version}-%{release}
+
+%if 0%{!?rust_folder:1}
+BuildRequires:  cargo
+BuildRequires:  rust
+%endif
+BuildRequires:  gcc
+BuildRequires:  desktop-file-utils
+BuildRequires:  libappstream-glib
+
+Requires:       flatpak
+Requires:       util-linux-core
+Requires:       systemd
+Requires:       vulkan-loader%{?_isa}
+Requires:       libwayland-client%{?_isa}
+Requires:       libxkbcommon%{?_isa}
+Requires:       hicolor-icon-theme
+Requires:       (kdialog or zenity)
+Recommends:     mesa-vulkan-drivers%{?_isa}
+Recommends:     libX11%{?_isa}
+Recommends:     libX11-xcb%{?_isa}
+Recommends:     libXcursor%{?_isa}
+Recommends:     libXi%{?_isa}
+Recommends:     libxkbcommon-x11%{?_isa}
+Recommends:     glib2
+
+%description
+3dy opens normal 3mf files with many plates, each with its own printer, colors
+and settings, and slices each plate with that printer's official engine, which
+it starts from the installed Bambu Studio and Anycubic Slicer Next flatpaks.
+"3dy mcp" connects Claude to the open window.
+
+%prep
+%setup -q
+%setup -q -T -D -a 1
+mkdir -p .cargo
+cat > .cargo/config.toml <<'EOF'
+[source.crates-io]
+replace-with = "vendored-sources"
+[source.vendored-sources]
+directory = "vendor"
+EOF
+
+%build
+%{?rust_folder:export PATH=%{rust_folder}/bin:$PATH}
+export CARGO_HOME=$PWD/.cargo-home CARGO_INCREMENTAL=0 CARGO_PROFILE_RELEASE_DEBUG=0 CARGO_PROFILE_RELEASE_STRIP=symbols
+export RUSTFLAGS="--remap-path-prefix=$PWD=/threedy -Clink-arg=-Wl,-z,relro,-z,now -Clink-arg=-Wl,--build-id=sha1"
+export CFLAGS="$CFLAGS -ffile-prefix-map=$PWD=/threedy"
+cargo build --release --locked --offline -p slicer-app -p slicer-printers --bin slicer-app --bin 3dy-printer %{?app_features:--features slicer-app/%{app_features}}
+
+%install
+install -D -m 0755 target/release/slicer-app %{buildroot}%{_bindir}/3dy
+install -D -m 0755 target/release/3dy-printer %{buildroot}%{_bindir}/3dy-printer
+install -D -m 0644 assets/icon.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/io.github.celso_alexandre.threedy.svg
+install -D -m 0644 crates/app/assets/icon-128.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/io.github.celso_alexandre.threedy.png
+install -D -m 0644 %{SOURCE3} %{buildroot}%{_metainfodir}/io.github.celso_alexandre.threedy.metainfo.xml
+desktop-file-install --dir=%{buildroot}%{_datadir}/applications %{SOURCE2} %{SOURCE5}
+cp -p %{SOURCE4} .
+
+%check
+%{?rust_folder:export PATH=%{rust_folder}/bin:$PATH}
+desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
+appstream-util validate-relax --nonet %{buildroot}%{_metainfodir}/io.github.celso_alexandre.threedy.metainfo.xml
+if grep -aq -e "$PWD" -e '/registry/src/' -e "$(dirname "$(command -v cargo)")" %{buildroot}%{_bindir}/3dy %{buildroot}%{_bindir}/3dy-printer; then echo "a build path is in the program" >&2; exit 1; fi
+%{buildroot}%{_bindir}/3dy --version | grep -F '%{program_version}'
+%if 0%{!?skip_tests:1}
+export CARGO_HOME=$PWD/.cargo-home CARGO_INCREMENTAL=0 CARGO_PROFILE_RELEASE_DEBUG=0
+cargo test --release --locked --offline -p slicer-package -p slicer-model -p slicer-threemf -p slicer-project -p slicer-editor
+%endif
+
+%files
+%license LICENSE THIRD-PARTY-NOTICES.txt
+%{_bindir}/3dy
+%{_bindir}/3dy-printer
+%{_datadir}/applications/io.github.celso_alexandre.threedy.desktop
+%{_datadir}/applications/io.github.celso_alexandre.threedy.links.desktop
+%{_datadir}/icons/hicolor/scalable/apps/io.github.celso_alexandre.threedy.svg
+%{_datadir}/icons/hicolor/128x128/apps/io.github.celso_alexandre.threedy.png
+%{_metainfodir}/io.github.celso_alexandre.threedy.metainfo.xml
+
+%changelog
+* Fri Dec 25 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.0-1
+- First version installed, on trial
+

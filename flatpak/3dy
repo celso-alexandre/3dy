@@ -1,0 +1,6 @@
+#!/bin/sh
+place=$(sed -n 's/^app-path=//p' /.flatpak-info)
+exec flatpak-spawn --host \
+    ${XDG_ACTIVATION_TOKEN:+"--env=XDG_ACTIVATION_TOKEN=$XDG_ACTIVATION_TOKEN"} \
+    ${DESKTOP_STARTUP_ID:+"--env=DESKTOP_STARTUP_ID=$DESKTOP_STARTUP_ID"} \
+    systemd-run --user --scope --quiet --collect --slice=app.slice -- "$place/libexec/3dy/3dy" "$@"

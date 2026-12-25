@@ -1,0 +1,169 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container: registry.fedoraproject.org/fedora:45
+    steps:
+      - run: dnf install -y git-core cargo rust clippy gcc desktop-file-utils libappstream-glib
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag is the version
+        if: github.ref_type == 'tag'
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+      - run: desktop-file-validate share/*.desktop
+      - run: appstream-util validate-relax --nonet share/*.metainfo.xml
+      - run: cargo clippy --locked --workspace --all-targets
+      # The sandbox and window tests need a newer kernel and a desktop: they run before each tag, on a PC
+      - run: cargo test --locked -p slicer-package -p slicer-model -p slicer-threemf -p slicer-project -p slicer-editor -p slicer-import -p slicer-layout
+
+  rpm:
+    runs-on: ubuntu-24.04
+    container: registry.fedoraproject.org/fedora:45
+    steps:
+      - run: dnf install -y git-core rpm-build cargo rust gcc desktop-file-utils libappstream-glib
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: SKIP_TESTS=1 packaging/build-rpm.sh HEAD 1 dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rpm-fc45
+          path: dist/*.rpm
+          if-no-files-found: error
+
+  flatpak:
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:freedesktop-25.08
+      options: --privileged
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Import signing key
+        if: github.ref_type == 'tag'
+        env:
+          GPG_KEY: ${{ secrets.PKG_GPG_PRIVATE_KEY }}
+          KEY_ID: ${{ secrets.PKG_GPG_KEY_ID }}
+        run: |
+          [ -n "$GPG_KEY" ] || { echo "::error::PKG_GPG_PRIVATE_KEY is not set"; exit 1; }
+          echo "$GPG_KEY" | gpg --batch --import
+          echo "GPG_ARGS=--gpg-sign=$KEY_ID" >> "$GITHUB_ENV"
+      - name: Build
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive flathub org.freedesktop.Sdk//25.08 org.freedesktop.Platform//25.08 org.freedesktop.Sdk.Extension.rust-stable//25.08
+          flatpak run --user --share=network --filesystem="$PWD" --command=bash org.freedesktop.Sdk//25.08 -c \
+            'export PATH=$PATH:/usr/lib/sdk/rust-stable/bin CARGO_HOME=/tmp/cargo; cd "$0" && flatpak/prepare.sh' "$PWD"
+          flatpak-builder --user --force-clean --disable-rofiles-fuse \
+            --default-branch=stable --repo=repo $GPG_ARGS build flatpak/io.github.celso_alexandre.threedy.yml
+          flatpak build-bundle repo 3dy.flatpak io.github.celso_alexandre.threedy stable \
+            --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: flatpak
+          path: |
+            3dy.flatpak
+            build/files/libexec/3dy/
+          compression-level: 0
+      - name: Assemble Pages site
+        if: github.ref_type == 'tag'
+        run: |
+          flatpak build-update-repo --generate-static-deltas --prune $GPG_ARGS repo
+          mkdir site
+          mv repo site/repo
+          sed "s|@GPGKEY@|$(base64 -w0 flatpak/3dy.gpg)|" flatpak/3dy.flatpakrepo.in > site/3dy.flatpakrepo
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref_type == 'tag'
+        with:
+          name: flatpak-site
+          path: site
+          include-hidden-files: true
+
+  start:
+    needs: [rpm, flatpak]
+    runs-on: ubuntu-24.04
+    container: registry.fedoraproject.org/fedora:45
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: "{rpm-fc45,flatpak}"
+          path: dist
+      - run: dnf install -y dist/rpm-fc45/*.rpm
+      - run: |
+          for place in /usr/bin dist/flatpak/build/files/libexec/3dy; do
+            chmod 755 "$place"/3dy "$place"/3dy-printer
+            ! ldd "$place"/3dy "$place"/3dy-printer | grep 'not found'
+            "$place"/3dy --version
+          done
+          rpm -V threedy
+
+  site:
+    needs: [test, start]
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    container: registry.fedoraproject.org/fedora:45
+    steps:
+      - run: dnf install -y gnupg2 rpm-sign createrepo_c
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: rpm-fc45
+          path: dist/rpm-fc45
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: flatpak-site
+          path: site
+      - env:
+          GPG_KEY: ${{ secrets.PKG_GPG_PRIVATE_KEY }}
+          KEY_ID: ${{ secrets.PKG_GPG_KEY_ID }}
+        run: |
+          echo "$GPG_KEY" | gpg --batch --import
+          packaging/site.sh dist "$GITHUB_REF_NAME" "$KEY_ID" site
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signed-rpm
+          path: dist/rpm-fc45/*.rpm
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  publish:
+    needs: site
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: "{flatpak,signed-rpm}"
+          merge-multiple: true
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "3dy $VERSION" --prerelease \
+            --notes "On trial: no real print was made from 3dy's files yet. Compare with the official slicer before printing. Install through the dnf repository or the Flatpak remote (see README) to get updates." \
+            *.rpm 3dy.flatpak
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

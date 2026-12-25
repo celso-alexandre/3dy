@@ -1,0 +1,47 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["prototypes"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+publish = false
+license = "AGPL-3.0-only"
+
+[workspace.dependencies]
+slicer-model = { path = "crates/model" }
+slicer-package = { path = "crates/package" }
+slicer-threemf = { path = "crates/threemf" }
+slicer-project = { path = "crates/project" }
+slicer-editor = { path = "crates/editor" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+quick-xml = "0.43"
+zip = { version = "9.10", default-features = false, features = ["deflate"] }
+sha2 = "0.11"
+slicer-mcp = { path = "crates/mcp" }
+eframe = { version = "0.37", default-features = false, features = ["wayland", "x11", "default_fonts", "wgpu"] }
+glam = { version = "0.30", default-features = false, features = ["std"] }
+wayland-client = { version = "0.31", features = ["system"] }
+bytemuck = { version = "1", features = ["derive"] }
+png = "0.18"
+zune-jpeg = { version = "0.5", default-features = false, features = ["std"] }
+slicer-view = { path = "crates/view" }
+slicer-profiles = { path = "crates/profiles" }
+slicer-layout = { path = "crates/layout" }
+slicer-engine = { path = "crates/engine" }
+slicer-import = { path = "crates/import" }
+slicer-links = { path = "crates/links" }
+slicer-paint = { path = "crates/paint" }
+slicer-guard = { path = "crates/guard" }
+slicer-printers = { path = "crates/printers" }
+slicer-strength = { path = "crates/strength" }
+slicer-generator = { path = "crates/generator" }
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+incremental = false
+[profile.release]
+debug = 1

@@ -1,0 +1,36 @@
+id: io.github.celso_alexandre.threedy
+runtime: org.freedesktop.Platform
+runtime-version: "25.08"
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: 3dy
+finish-args:
+  - --talk-name=org.freedesktop.Flatpak
+  - --filesystem=host
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+  no-debuginfo: true
+  env:
+    CARGO_INCREMENTAL: "0"
+    CARGO_NET_OFFLINE: "true"
+    CARGO_PROFILE_RELEASE_DEBUG: "0"
+    CARGO_PROFILE_RELEASE_STRIP: symbols
+modules:
+  - name: 3dy
+    buildsystem: simple
+    build-commands:
+      - mkdir -p .cargo && cp flatpak/vendored.toml .cargo/config.toml
+      - CARGO_HOME=$PWD/.cargo-home RUSTFLAGS="--remap-path-prefix=$PWD=/threedy -Clink-arg=-Wl,-z,relro,-z,now" cargo build --release --locked --offline -p slicer-app -p slicer-printers --bin slicer-app --bin 3dy-printer
+      - install -Dm755 target/release/slicer-app /app/libexec/3dy/3dy
+      - install -Dm755 target/release/3dy-printer /app/libexec/3dy/3dy-printer
+      - install -Dm755 flatpak/3dy /app/bin/3dy
+      - install -Dm644 -t /app/share/applications share/io.github.celso_alexandre.threedy.desktop share/io.github.celso_alexandre.threedy.links.desktop
+      - install -Dm644 -t /app/share/metainfo share/io.github.celso_alexandre.threedy.metainfo.xml
+      - install -Dm644 assets/icon.svg /app/share/icons/hicolor/scalable/apps/io.github.celso_alexandre.threedy.svg
+      - install -Dm644 crates/app/assets/icon-128.png /app/share/icons/hicolor/128x128/apps/io.github.celso_alexandre.threedy.png
+      - install -Dm644 -t /app/share/licenses/io.github.celso_alexandre.threedy LICENSE THIRD-PARTY-NOTICES.txt
+    sources:
+      - type: dir
+        path: ..
+        skip: [target, .git, build, repo, .flatpak-builder]

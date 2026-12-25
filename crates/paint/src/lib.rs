@@ -1,0 +1,21 @@
+mod along;
+mod belongs;
+pub mod canvas;
+mod cleanup;
+mod inside;
+mod keep;
+mod parts;
+mod sticker;
+mod stroke;
+mod surface;
+mod vector;
+
+pub use along::{Along, Rims, along};
+pub use cleanup::{Cleaned, Cleanup, Found, Patch, clean, clean_with, main_shade, repair};
+pub use belongs::sits_on;
+pub use inside::{Inside, inside};
+pub use keep::{details, finish, finish_changes, finished, open_to, painted};
+pub use parts::{Parts, Patches, Reaching, Stop, Weights};
+pub use sticker::{Eye, LEAST_DETAIL, Layer, Outline, Pair, Replaced, Spot, Symmetry};
+pub use stroke::{Pull, Shades, Stroke, spread};
+pub use surface::{Link, Surface};

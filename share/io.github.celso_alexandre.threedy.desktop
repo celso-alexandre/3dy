@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=3dy
+GenericName=3D Printing Slicer
+GenericName[pt_BR]=Fatiador para impressão 3D
+Comment=Prepare, slice and cost 3D prints
+Comment[pt_BR]=Prepare, fatie e calcule o custo das impressões 3D
+Exec=3dy %F
+Icon=io.github.celso_alexandre.threedy
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.github.celso_alexandre.threedy
+Categories=Graphics;3DGraphics;Engineering;
+Keywords=3mf;slicer;print;Kobra;Bambu;
+Keywords[pt_BR]=3mf;fatiador;impressão;imprimir;Kobra;Bambu;
+MimeType=model/3mf;application/vnd.ms-3mfdocument;
+InitialPreference=1

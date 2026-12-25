@@ -1,0 +1,19 @@
+[package]
+name = "slicer-view"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+slicer-model.workspace = true
+slicer-package.workspace = true
+slicer-editor.workspace = true
+slicer-mcp.workspace = true
+slicer-paint.workspace = true
+slicer-project.workspace = true
+glam.workspace = true
+png.workspace = true
+
+[dev-dependencies]
+slicer-threemf.workspace = true
+serde_json.workspace = true

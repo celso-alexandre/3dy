@@ -1,0 +1,41 @@
+[package]
+name = "slicer-app"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+commands = []
+
+[[test]]
+name = "takeover"
+required-features = ["commands"]
+
+[dependencies]
+slicer-model.workspace = true
+slicer-package.workspace = true
+slicer-threemf.workspace = true
+slicer-project.workspace = true
+slicer-editor.workspace = true
+slicer-mcp.workspace = true
+slicer-view.workspace = true
+slicer-profiles.workspace = true
+slicer-layout.workspace = true
+slicer-engine.workspace = true
+slicer-guard.workspace = true
+slicer-links.workspace = true
+slicer-printers.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+slicer-paint.workspace = true
+slicer-import.workspace = true
+eframe.workspace = true
+glam.workspace = true
+bytemuck.workspace = true
+wayland-client.workspace = true
+x11rb = { version = "0.13", default-features = false }
+png.workspace = true
+
+[dev-dependencies]
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "ring", "pem"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }

@@ -1,0 +1,16 @@
+[package]
+name = "slicer-links"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+slicer-package.workspace = true
+quick-xml.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[dev-dependencies]
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "ring", "pem"] }

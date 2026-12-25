@@ -1,0 +1,10 @@
+[places]
+folders = ".local/share/3dy-generator:/usr/lib/3dy-generator:trellis:/mnt/data/sheshy"
+programs = "trellis-cli:trellis.cpp/build/trellis-cli"
+models = "models/q8:models"
+
+[graphics]
+programs = "trellis-cli -i:ComfyUI:comfyui/app"
+
+[games]
+marks = "SteamLaunch AppId=:/steamapps/common/"

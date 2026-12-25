@@ -1,0 +1,15 @@
+[package]
+name = "slicer-guard"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+libc = "0.2"
+rustix = { version = "1", features = ["event", "fs", "net", "process"] }
+serde.workspace = true
+serde_json.workspace = true
+
+[[test]]
+name = "sandbox"
+harness = false

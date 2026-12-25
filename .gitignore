@@ -1,0 +1,9 @@
+/target/
+/vendor/
+/THIRD-PARTY-NOTICES.txt
+/build/
+/repo/
+/.flatpak-builder/
+*.3mf
+*.gcode
+*.flatpak
