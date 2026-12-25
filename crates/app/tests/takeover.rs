@@ -936,3 +936,34 @@ fn a_tower_through_a_piece_blocks_the_print_and_is_marked() {
     }
     assert!(!names.iter().any(|name| name.starts_with("control print|") || name.starts_with("control pass issue")), "{names:?}");
 }
+
+#[test]
+#[ignore = "opens the real window on a private virtual screen; needs Xvfb, xdotool and the printer programs"]
+fn slicing_without_a_printer_asks_for_one_beside_the_button_and_then_slices() {
+    let mut desktop = Desktop::private_x11();
+    desktop.variables.push(("SLICER_FAKE_ENGINE", "1".into()));
+    let path = desktop.file("a.3mf");
+    let mut foreign = document(1, block([60.0, 40.0, 30.0]));
+    foreign.plates[0].settings.printer.changes.insert("printer_model".into(), common::one("Bambu Lab X1 Carbon"));
+    write(&foreign, &path);
+    let mut window = desktop.window(&[&path]);
+    assert!(window.state().contains("machine=None"));
+    window.click(&desktop, "slice");
+    window.wait("the printers beside the button", |state| state.contains("popup=which_printer") && state.contains("slicing=None"));
+    let picture = |window: &mut Window, name: &str| {
+        if let Some(folder) = std::env::var_os("SHOTS").map(PathBuf::from) {
+            std::thread::sleep(Duration::from_millis(600));
+            let own = desktop.folder.files().join("cache/3dy/shot.ppm");
+            window.ask(&format!("shot {}", own.display()), "shot");
+            std::fs::copy(own, folder.join(name)).expect("the picture");
+        }
+    };
+    picture(&mut window, "which.ppm");
+    let [x, y] = window.place("slice on printer 1");
+    let [button_x, button_y] = window.place("slice");
+    assert!((x - button_x).abs() < 200 && y < button_y, "the choice is above the button: {x},{y} and {button_x},{button_y}");
+    window.click(&desktop, "slice on printer 1");
+    let done = window.wait("the slice", |state| !state.contains("sliced=0") && state.contains("slicing=None"));
+    assert!(done.contains("popup=none"), "{done}");
+    picture(&mut window, "sliced.ppm");
+}

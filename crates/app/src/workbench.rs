@@ -26,6 +26,7 @@ pub enum Popup {
     FileMenu { at: Pos2 },
     FillOthers { unit: UnitId, others: String },
     PrinterMenu { at: Pos2, id: String },
+    WhichPrinter { button: Rect },
     TidyOver { plate: PlateId, units: usize, fit: usize },
     PickPlate { tab: String, plate: PlateId, other: std::sync::Arc<slicer_model::Document>, plates: Vec<(PlateId, String)> },
     PickPart { swap: Box<crate::replacing::Swap>, parts: Vec<(slicer_model::PartId, String)> },
@@ -156,6 +157,7 @@ impl State {
             Some(Popup::FillOthers { .. }) => "fill_others",
             Some(Popup::PickModel { .. }) => "pick-model",
             Some(Popup::PrinterMenu { .. }) => "printer",
+            Some(Popup::WhichPrinter { .. }) => "which_printer",
             Some(Popup::TidyOver { .. }) => "tidy-over",
             Some(Popup::PickPlate { .. }) => "pick-plate",
             Some(Popup::PickPart { .. }) => "pick-part",
@@ -861,6 +863,39 @@ impl App {
         if !self.direct.own.is_empty() && self.button(ui, Rect::from_min_size(pos2(rect.min.x + 10.0, y), vec2(rect.width() - 20.0, 34.0)), "add a printer", text("direct.add"), false) {
             self.show_adding(None);
         }
+    }
+
+    fn which_printer(&mut self, ctx: &egui::Context, screen: Rect, button: Rect) -> bool {
+        const ROW: f32 = 54.0;
+        let size = vec2(button.width().max(280.0), 44.0 + ROW * self.machines.len() as f32 + 6.0);
+        let mut chosen = None;
+        self.popup_frame(ctx, screen, pos2(button.max.x - size.x, button.min.y - size.y - 8.0), size, |app, ui, rect| {
+            let theme = app.theme;
+            theme.text(ui.painter(), rect.min + vec2(14.0, 13.0), Align2::LEFT_TOP, text("machine.where"), semibold(16.0), theme.text, size.x - 28.0);
+            for index in 0..app.machines.len() {
+                let row = Rect::from_min_size(rect.min + vec2(6.0, 44.0 + ROW * index as f32), vec2(size.x - 12.0, ROW - 4.0));
+                let fit = app.tabs[app.active].view().fit(&app.machines[index]);
+                let (words, is_usable) = match fit {
+                    Fit::Yes => (text("machine.use_and_slice").to_owned(), true),
+                    Fit::MissingPlaces(missing) => (count("machine.missing", missing), true),
+                    Fit::TooBig(over) => (fill("machine.too_big", &[("size", &millimeters(over.ceil()))]), false),
+                };
+                let response = app.control(ui, row, format!("slice on printer {}", index + 1), is_usable, CursorIcon::PointingHand);
+                let is_hovered = is_usable && response.hovered();
+                ui.painter().rect(row, 6.0, if is_hovered { theme.hover } else { theme.raised }, Stroke::new(1.0, theme.line), StrokeKind::Inside);
+                let ink = if is_usable { theme.text } else { theme.muted };
+                theme.text(ui.painter(), row.min + vec2(12.0, 8.0), Align2::LEFT_TOP, &app.machines[index].name, semibold(15.0), ink, row.width() - 24.0);
+                let tone = if fit == Fit::Yes { theme.accent } else { theme.muted };
+                theme.text(ui.painter(), row.min + vec2(12.0, 29.0), Align2::LEFT_TOP, &words, regular(13.0), tone, row.width() - 24.0);
+                if is_usable && response.clicked() {
+                    chosen = Some(index);
+                }
+            }
+        });
+        if let Some(index) = chosen {
+            self.choose_printer(index);
+        }
+        chosen.is_none()
     }
 
     fn printer_state(&mut self, ui: &mut Ui, card: Rect, left: f32, index: usize, words: &str, share: Option<f32>) {
@@ -1632,10 +1667,13 @@ impl App {
         } else if !is_ready {
             let is_empty = !is_whole && self.tabs[self.active].view().pieces.is_empty();
             let label = if is_whole { fill("totals.slice_plates", &[("count", &plates.to_string())]) } else { text("totals.slice").to_owned() };
-            if self.button(ui, button, "slice", &label, has_machine && !is_empty) && !is_empty {
-                if has_machine {
+            if self.button(ui, button, "slice", &label, has_machine && !is_empty) {
+                if is_empty {
+                    self.ui.notice = Some(text("totals.empty").to_owned());
+                } else if has_machine {
                     self.slice_plates();
                 } else {
+                    self.show_popup(Popup::WhichPrinter { button });
                     self.ui.wants_slice = true;
                 }
             }
@@ -2137,6 +2175,7 @@ impl App {
                 }
             }
             Popup::PrinterMenu { at, id } => keep = self.printer_menu(ctx, screen, *at, id),
+            Popup::WhichPrinter { button } => keep = self.which_printer(ctx, screen, *button),
             Popup::PickPlate { tab, plate, other, plates } => keep = self.pick_plate_popup(ctx, screen, (tab, plate), other, plates),
             Popup::PickPart { swap, parts } => keep = self.pick_part_popup(ctx, screen, swap, parts),
             Popup::PickModel { swap, models } => keep = self.pick_model_popup(ctx, screen, swap, models),

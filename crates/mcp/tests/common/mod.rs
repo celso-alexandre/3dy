@@ -57,7 +57,7 @@ impl Drop for Folder {
     }
 }
 
-fn one(value: &str) -> SettingValue {
+pub fn one(value: &str) -> SettingValue {
     SettingValue::One(value.into())
 }
 
