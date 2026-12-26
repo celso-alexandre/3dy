@@ -45,14 +45,7 @@ pub fn tidy_plate(document: &Document, machines: &[Machine], plate: &PlateId) ->
         found.filter(|commands| keeps_every_piece(&own.placements, commands))
     };
     if let Some(commands) = arranged(wider) {
-        let is_there = commands.iter().all(|command| match command {
-            Command::SetTransforms { transforms } => transforms.iter().all(|(piece, wanted)| {
-                let known = own.placements.iter().find(|placement| *piece == placement.id.clone().into());
-                known.is_some_and(|known| known.transform.0.iter().zip(&wanted.0).all(|(now, wanted)| (now - wanted).abs() < 0.01))
-            }),
-            _ => false,
-        });
-        return Ok(if is_there { Vec::new() } else { commands });
+        return Ok(if is_there(&own.placements, &commands) { Vec::new() } else { commands });
     }
     let bed = reader.bed(machines).ok_or(TidyProblem::NotPossible)?;
     let is_outside = || own.placements.iter().any(|placement| {
@@ -83,6 +76,47 @@ pub fn tidy_plate(document: &Document, machines: &[Machine], plate: &PlateId) ->
         }
     }
     Err(crowded(document, machines, plate, unit, units, Full::TIGHT))
+}
+
+const WIDEST: u32 = 250;
+
+fn is_there(plate: &[Placement], commands: &[Command]) -> bool {
+    commands.iter().all(|command| match command {
+        Command::SetTransforms { transforms } => transforms.iter().all(|(piece, wanted)| {
+            let known = plate.iter().find(|placement| *piece == placement.id.clone().into());
+            known.is_some_and(|known| known.transform.0.iter().zip(&wanted.0).all(|(now, wanted)| (now - wanted).abs() < 0.01))
+        }),
+        _ => false,
+    })
+}
+
+/// Arranges the pieces of a plate with the widest even gap that still holds all of them.
+pub fn spread_plate(document: &Document, machines: &[Machine], plate: &PlateId) -> Option<Vec<Command>> {
+    let own = document.plates.iter().find(|own| own.id == *plate).filter(|own| !own.placements.is_empty())?;
+    let reader = Reader { document, plate: own };
+    let arranged = |full: Full| {
+        let found = together(&reader, machines, &[], full).ok().flatten().map(|(commands, _)| commands);
+        found.filter(|commands| keeps_every_piece(&own.placements, commands))
+    };
+    let roomy = |extra_gap_tenths: u32| arranged(Full { extra_gap_tenths, is_tight: false });
+    let Some(mut best) = roomy(0) else {
+        return [30, 15, 2, 1, 0].into_iter().find_map(|extra_gap_tenths| arranged(Full { extra_gap_tenths, is_tight: true }));
+    };
+    let (mut low, mut high) = (0, WIDEST / 5 + 1);
+    while high - low > 1 {
+        let middle = u32::midpoint(low, high);
+        match roomy(middle * 5) {
+            Some(found) => (low, best) = (middle, found),
+            None => high = middle,
+        }
+    }
+    Some(best)
+}
+
+/// Whether the pieces stand exactly where `spread_plate` puts them, so no person moved them since.
+pub fn is_spread(document: &Document, machines: &[Machine], plate: &PlateId) -> bool {
+    let own = document.plates.iter().find(|own| own.id == *plate);
+    own.is_some_and(|own| spread_plate(document, machines, plate).is_some_and(|commands| is_there(&own.placements, &commands)))
 }
 
 fn crowded(document: &Document, machines: &[Machine], plate: &PlateId, unit: Option<&Unit>, units: Option<u32>, full: Full) -> TidyProblem {
@@ -190,5 +224,34 @@ mod tests {
             }
         }
         assert!(moved > 30, "{moved} {refused}");
+    }
+
+    #[test]
+    fn each_piece_taken_from_a_full_plate_widens_the_gap() {
+        let slanted = |mesh: Mesh| Mesh { vertices: mesh.vertices.iter().map(|[x, y, z]| [x + y * 0.5, *y, *z]).collect(), ..mesh };
+        for size in [[30.0, 30.0, 20.0], [44.0, 23.0, 20.0], [37.0, 52.0, 20.0]] {
+            let mut document = plate_with(vec![(vec![slanted(block(size, [0.0; 3]))], [100.0, 100.0])]);
+            document.plates[0].settings.printer.changes.insert("printable_area".to_owned(), SettingValue::One("0x0,260x0,260x260,0x260".to_owned()));
+            let (plate, unit) = (document.plates[0].id.clone(), document.units.keys().next().expect("a unit").clone());
+            let filling = crate::plate::fullest(&document, &[], Outlines, &unit, &[], None, Effort::Best).expect("fills");
+            let mut document = after(&document, filling.commands(&document, Some(filling.full)));
+            let nearest = |document: &Document| crate::plate::spacing(document, &[], Outlines, &document.plates[0]).expect("spacing").nearest;
+            let (full, mut last) = (nearest(&document), nearest(&document));
+            while document.plates[0].placements.len() > 2 {
+                let newest = document.plates[0].placements.last().expect("a piece").id.clone();
+                document = after(&document, vec![Command::RemovePieces { pieces: vec![newest.into()] }]);
+                let commands = spread_plate(&document, &[], &plate).expect("still fits");
+                document = after(&document, commands);
+                let (count, now) = (document.plates[0].placements.len(), nearest(&document));
+                assert!(overlapping(&document, &plate).is_empty());
+                assert!(now >= last - 0.6, "{size:?} {count}: {last} then {now}");
+                last = now;
+            }
+            assert!(last > full + 10.0, "{size:?} {full} {last}");
+            let mut moved = document.plates[0].placements[0].clone();
+            moved.transform.0[9] += 1.0;
+            document.plates[0].placements[0] = moved;
+            assert!(!is_spread(&document, &[], &plate), "a piece moved by hand is noticed");
+        }
     }
 }

@@ -90,6 +90,14 @@ impl Preferences {
         self.set("slice_ahead", if is_on { "on" } else { "off" });
     }
 
+    pub fn organizes(&self) -> bool {
+        self.values.get("organize").is_none_or(|value| value != "off")
+    }
+
+    pub fn set_organizes(&mut self, is_on: bool) {
+        self.set("organize", if is_on { "on" } else { "off" });
+    }
+
     pub fn was_system_dark(&self) -> bool {
         self.values.get("system_dark").is_some_and(|value| value == "yes")
     }

@@ -110,7 +110,12 @@ pub(crate) fn run_step(workspace: &mut Workspace, tab: &str, batch: Batch) -> St
             Box::new(move |workspace: &mut Workspace| {
                 let is_same = workspace.tabs.iter().any(|open| open.id == tab && open.editor.revision() == base);
                 let result = if is_same {
-                    workspace.tabs.iter_mut().find(|open| open.id == tab).map(|open| open.editor.run(ready))
+                    let (before, gesture) = (workspace.before_removal(&tab, &batch), batch.gesture.map(|gesture| gesture.0));
+                    let result = workspace.tabs.iter_mut().find(|open| open.id == tab).map(|open| open.editor.run(ready));
+                    if let (Some(before), Some(Ok(_))) = (before, &result) {
+                        workspace.note_removal(&tab, &before, gesture);
+                    }
+                    result
                 } else {
                     workspace.run(&tab, batch)
                 };
@@ -144,10 +149,15 @@ pub(crate) fn count_step(workspace: &mut Workspace, tab: &str, (unit, plate): (&
 
 impl Workspace {
     pub fn run(&mut self, tab: &str, batch: Batch) -> Option<Result<Outcome, EditError>> {
+        let (before, gesture) = (self.before_removal(tab, &batch), batch.gesture.map(|gesture| gesture.0));
         let Self { tabs, machines, .. } = self;
         let editor = &mut tabs.iter_mut().find(|open| open.id == tab)?.editor;
         let batch = refilled(editor, machines, Outlines, batch);
-        Some(editor.run(batch))
+        let result = editor.run(batch);
+        if let (Some(before), Ok(_)) = (before, &result) {
+            self.note_removal(tab, &before, gesture);
+        }
+        Some(result)
     }
 
     pub fn filling(&mut self, tab: &str, unit: &UnitId, plate: &PlateId, changes: &[Command]) -> Result<(Document, Filling), Problem> {

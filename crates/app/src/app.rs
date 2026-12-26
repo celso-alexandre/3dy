@@ -401,11 +401,12 @@ pub struct App {
 }
 
 impl App {
-    pub fn new(creation: &eframe::CreationContext, desk: Desk, machines: Vec<Machine>, painter: Arc<Painter>, slicing: Arc<OwnSlicing>, launches: crate::Launches, listen: bool) -> Option<Self> {
+    pub fn new(creation: &eframe::CreationContext, mut desk: Desk, machines: Vec<Machine>, painter: Arc<Painter>, slicing: Arc<OwnSlicing>, launches: crate::Launches, listen: bool) -> Option<Self> {
         let first_shown = desk.workspace().active().map(|file| file.id.clone());
         let renderer = Renderer::new(creation.wgpu_render_state.clone()?);
         eprintln!("renderer {}", renderer.describe());
         let preferences = Preferences::standard();
+        desk.workspace_mut().set_organizes(preferences.organizes());
         let theme = if preferences.theme() == ThemeChoice::Dark { theme::DARK } else { theme::LIGHT };
         theme::install_fonts(&creation.egui_ctx);
         theme.apply(&creation.egui_ctx);
@@ -754,6 +755,7 @@ impl App {
         self.follow_layers();
         self.follow_live(ctx);
         self.follow_denser(ctx);
+        self.follow_organizer(ctx);
         self.tell_unprotected();
         self.follow_ahead();
         self.tell_purge();
@@ -1061,9 +1063,14 @@ impl App {
             return false;
         }
         let Some(id) = self.tabs.get(self.active).map(|tab| tab.id.clone()) else { return false };
+        let takes_pieces = commands.iter().any(|command| matches!(command, Command::SetUnitCount { .. } | Command::SetPlateUnitCount { .. } | Command::RemovePieces { .. }));
         let batch = Batch::new(Origin::Person, step, commands);
         let batch = match gesture {
             Some(gesture) => batch.in_gesture(GestureId(gesture)),
+            None if takes_pieces && self.painting.is_none() => {
+                self.gesture += 1;
+                batch.in_gesture(GestureId(self.gesture))
+            }
             None => batch,
         };
         if gesture.is_none() && self.has_heavy_full_plate() {

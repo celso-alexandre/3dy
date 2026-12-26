@@ -22,6 +22,7 @@ mod link;
 mod making;
 mod messages;
 mod nicknames;
+mod organize;
 mod outside;
 mod plates;
 mod prices;

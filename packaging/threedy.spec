@@ -108,6 +108,11 @@ cargo test --release --locked --offline -p slicer-package -p slicer-model -p sli
 %{_metainfodir}/io.github.celso_alexandre.threedy.metainfo.xml
 
 %changelog
+* Sat Dec 26 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.10-1
+- Taking units off a full plate gives the others wider gaps, two seconds after the last change
+- A switch in the file menu turns this off, and "Organizar peças" in the plate menu does it at any time
+- Pieces placed by hand stay where they are, and one undo takes back the gaps together with the last change
+
 * Sat Dec 26 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.9-1
 - After a model is made from a photo, doubtful spots are listed: thin places, specks and a base that may not hold
 - One click looks at the spot from close by, one click fixes it, and it is measured again

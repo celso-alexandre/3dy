@@ -2302,7 +2302,7 @@ impl App {
             }
             Popup::PlateMenu { at, plate } => {
                 let single = self.tabs[self.active].plates.len() == 1;
-                let mut rows = vec![("join", text("join.open")), ("replace", text("replace.plate")), ("copy", text("plate.copy"))];
+                let mut rows = vec![("organize", text("plate.organize")), ("join", text("join.open")), ("replace", text("replace.plate")), ("copy", text("plate.copy"))];
                 if self.can_split(*plate) {
                     rows.push(("split", text("plate.split")));
                 }
@@ -2311,6 +2311,9 @@ impl App {
                 }
                 if let Some(chosen) = self.menu(ctx, screen, *at, &rows) {
                     keep = false;
+                    if chosen == "organize" {
+                        return self.organize_plate(*plate);
+                    }
                     if chosen == "join" {
                         return self.choose_file_to_join(*plate);
                     }
@@ -2460,7 +2463,7 @@ impl App {
         let page = credit.as_ref().and_then(slicer_links::Credit::search_page);
         let lines: Vec<_> = credit.iter().flat_map(Self::credit_lines).map(|(words, font, is_strong)| (lay(words, font), is_strong)).collect();
         let credited = if lines.is_empty() { 0.0 } else { lines.iter().map(|(line, _)| line.size().y + 5.0).sum::<f32>() + if page.is_some() { 42.0 } else { 18.0 } };
-        let size = vec2(WIDTH, 138.0 + 32.0 * added + below + noted + credited);
+        let size = vec2(WIDTH, 170.0 + 32.0 * added + below + noted + credited);
         let is_on = reason.is_none() && self.preferences.slices_ahead();
         let mut keep = true;
         self.popup_frame(ctx, screen, at + vec2(170.0 - size.x, 4.0), size, |app, ui, rect| {
@@ -2511,6 +2514,18 @@ impl App {
                 app.ahead.allow(!is_on);
             }
             let row = line(3.0 + added).translate(vec2(0.0, below));
+            let organizes = app.preferences.organizes();
+            let response = app.click(ui, row, "organize switch");
+            if response.hovered() {
+                ui.painter().rect_filled(row, 4.0, theme.hover);
+            }
+            theme.text(ui.painter(), row.left_center() + vec2(10.0, 0.0), Align2::LEFT_CENTER, text("organize.switch"), regular(13.0), theme.text, 262.0);
+            theme.switch(ui.painter(), pos2(row.max.x - 26.0, row.center().y), organizes, true);
+            if response.clicked() {
+                app.preferences.set_organizes(!organizes);
+                app.desk.workspace_mut().set_organizes(!organizes);
+            }
+            let row = line(4.0 + added).translate(vec2(0.0, below));
             let response = app.click(ui, row, "open links").on_hover_text(slicer_links::text::text("menu.explain"));
             if response.hovered() {
                 ui.painter().rect_filled(row, 4.0, theme.hover);

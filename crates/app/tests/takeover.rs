@@ -967,3 +967,95 @@ fn slicing_without_a_printer_asks_for_one_beside_the_button_and_then_slices() {
     assert!(done.contains("popup=none"), "{done}");
     picture(&mut window, "sliced.ppm");
 }
+
+#[test]
+#[ignore = "opens the real window on a private virtual screen; needs Xvfb and xdotool"]
+fn fewer_units_get_wider_gaps_after_the_person_stops_clicking() {
+    let desktop = Desktop::private_x11();
+    let first = desktop.file("first.3mf");
+    write(&document(1, block([60.0, 40.0, 3.0])), &first);
+    let mut window = desktop.window(&[&first]);
+    let mut claude = desktop.claude();
+    let revision = claude.ok("inspect", json!({}))["rev"].clone();
+    claude.ok("edit", json!({"label": "x", "doc": "d1", "base_rev": revision, "ops": [{"op": "leave_unit", "piece": "o2"}, {"op": "remove", "pieces": ["o2"]}, {"op": "plate", "plate": "p1", "machine": "kobra_x"}]}));
+    claude.ok("fill_plate", json!({}));
+    let mut saves = 0;
+    let mut look = |claude: &mut Client| {
+        saves += 1;
+        let saved = claude.ok("save_document", json!({"doc": "d1", "path": format!("look {saves}")}));
+        let project = slicer_mcp::open_project(Path::new(saved["saved"].as_str().expect("path"))).expect("opens");
+        let document = project.editor.document();
+        let plate = &document.plates[0];
+        let gap = slicer_layout::spacing(document, &slicer_mcp::default_machines(), slicer_layout::Outlines, plate).expect("spacing").nearest;
+        (plate.placements.iter().map(|own| (own.transform.0[9], own.transform.0[10])).collect::<Vec<_>>(), gap)
+    };
+    let shot = |name: &str| {
+        if let Some(folder) = std::env::var_os("THREEDY_SHOTS") {
+            std::thread::sleep(Duration::from_millis(300));
+            let _ = Desktop::clean("import", &desktop.variables).args(["-window", "root"]).arg(Path::new(&folder).join(name)).status();
+        }
+    };
+    let (full, full_gap) = look(&mut claude);
+    let hovers = |window: &mut Window, x: i32, y: i32| {
+        desktop.mouse(&["mousemove", &x.to_string(), &y.to_string()]);
+        std::thread::sleep(Duration::from_millis(250));
+        window.state().contains("hover=Some")
+    };
+    let spots = (3..9).flat_map(|row| (4..12).map(move |column| (column * 100, row * 90)));
+    spots.into_iter().find(|(x, y)| hovers(&mut window, *x, *y)).expect("a piece under the mouse");
+    desktop.mouse(&["click", "1"]);
+    std::thread::sleep(Duration::from_millis(600));
+    shot("1-full.png");
+
+    let [x, y] = window.place("fewer");
+    desktop.mouse(&["mousemove", &x.to_string(), &y.to_string()]);
+    for _ in 0..7 {
+        desktop.mouse(&["click", "1"]);
+        std::thread::sleep(Duration::from_millis(500));
+    }
+    let (clicking, _) = look(&mut claude);
+    assert_eq!(clicking.len(), full.len() - 7);
+    assert!(clicking.iter().all(|place| full.contains(place)), "nothing moves between clicks, though they took more than two seconds");
+    shot("2-clicking.png");
+    std::thread::sleep(Duration::from_secs(4));
+    let (spread, gap) = look(&mut claude);
+    shot("3-organized.png");
+    assert_eq!(spread.len(), clicking.len());
+    assert!(gap > full_gap + 1.0, "{full_gap} {gap}");
+
+    window.click(&desktop, "undo");
+    std::thread::sleep(Duration::from_secs(3));
+    let (undone, _) = look(&mut claude);
+    assert_eq!(undone.len(), full.len() - 6, "one undo takes back the last click and the wider gaps");
+    assert!(undone.iter().all(|place| full.contains(place)));
+
+    window.click(&desktop, "redo");
+    let (redone, redone_gap) = look(&mut claude);
+    assert_eq!((redone.len(), redone_gap), (full.len() - 7, gap), "redo brings both back");
+    for left in (0..7).rev() {
+        window.click(&desktop, "undo");
+        let (now, _) = look(&mut claude);
+        assert_eq!(now.len(), full.len() - left, "each undo brings back one unit");
+        assert!(now.iter().all(|place| full.contains(place)));
+    }
+    for _ in 0..6 {
+        window.click(&desktop, "redo");
+    }
+
+    window.click(&desktop, "file menu");
+    shot("4-switch.png");
+    window.click(&desktop, "organize switch");
+    desktop.mouse(&["key", "Escape"]);
+    std::thread::sleep(Duration::from_millis(400));
+    window.click(&desktop, "fewer");
+    std::thread::sleep(Duration::from_secs(4));
+    let (off, _) = look(&mut claude);
+    assert_eq!(off.len(), full.len() - 7);
+    assert!(off.iter().all(|place| full.contains(place)), "the switch is off");
+    let menu = window.control("plate menu");
+    window.click(&desktop, &menu);
+    shot("5-menu.png");
+    window.click(&desktop, "menu organize");
+    std::thread::sleep(Duration::from_secs(1));
+    assert!(look(&mut claude).1 > full_gap + 1.0, "asked for by hand");
+}

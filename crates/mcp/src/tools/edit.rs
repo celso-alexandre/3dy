@@ -51,9 +51,12 @@ impl Ready {
         slicer_editor::Batch::new(Origin::Claude, self.label.clone(), self.commands.clone()).based_on(self.base)
     }
 
-    fn settled(&self, editor: &slicer_editor::Editor, machines: &[slicer_model::Machine]) -> slicer_editor::Batch {
+    fn settled(&self, editor: &slicer_editor::Editor, machines: &[slicer_model::Machine], organizer: &crate::organize::Organizer) -> slicer_editor::Batch {
         let batch = self.batch();
-        if self.is_placed { crate::tower::kept_clear(editor, machines, batch) } else { crate::full::refilled(editor, machines, slicer_layout::Outlines, batch) }
+        if self.is_placed {
+            return crate::tower::kept_clear(editor, machines, batch);
+        }
+        organizer.widened(editor, machines, crate::full::refilled(editor, machines, slicer_layout::Outlines, batch))
     }
 }
 
@@ -454,10 +457,10 @@ fn report(
 }
 
 fn keep(workspace: &mut Workspace, position: usize, ready: Ready) -> Answer {
-    let Workspace { tabs, machines, .. } = &mut *workspace;
+    let Workspace { tabs, machines, organizer, .. } = &mut *workspace;
     let tab = &mut tabs[position];
     let mut ready = ready;
-    ready.commands = ready.settled(&tab.editor, machines).commands;
+    ready.commands = ready.settled(&tab.editor, machines, organizer).commands;
     let draft = match tab.editor.dry_run(&ready.batch()) {
         Ok(draft) => draft,
         Err(error) => return edit_error(&error, None, &mut tab.aliases),
@@ -479,10 +482,10 @@ fn keep(workspace: &mut Workspace, position: usize, ready: Ready) -> Answer {
 }
 
 pub fn commit(workspace: &mut Workspace, position: usize, ready: Ready) -> Step {
-    let Workspace { tabs, machines, .. } = &mut *workspace;
+    let Workspace { tabs, machines, organizer, .. } = &mut *workspace;
     let tab = &mut tabs[position];
     let before = tab.editor.document().clone();
-    let batch = ready.settled(&tab.editor, machines);
+    let batch = ready.settled(&tab.editor, machines, organizer);
     let commands = batch.commands.clone();
     let outcome = match tab.editor.run(batch) {
         Ok(outcome) => outcome,

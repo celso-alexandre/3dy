@@ -5,7 +5,8 @@ use std::num::NonZeroU32;
 use common::*;
 use serde_json::{Value, json};
 use slicer_layout::{make_room, plates_of};
-use slicer_mcp::{Outside, default_machines};
+use slicer_editor::{Batch, Command, GestureId, Origin};
+use slicer_mcp::{Outside, Workspace, default_machines};
 use slicer_model::{Document, MachineId, ObjectId, Unit, UnitId, UnitMember};
 
 fn single(size: [f32; 3]) -> Document {
@@ -126,4 +127,58 @@ fn naming_a_plate_with_one_kind_of_piece_is_enough() {
     let filled = claude.ok("fill_plate", json!({"plate": last}));
     let after = numbers(&app.document());
     assert!(after[..after.len() - 1] == before[..before.len() - 1] && after.last() > before.last(), "{filled} {before:?} {after:?}");
+}
+
+#[test]
+fn fewer_units_on_a_full_plate_stand_farther_apart_and_moved_pieces_stay() {
+    let (_folder, app, mut claude, opened) = open(&single([60.0, 40.0, 5.0]));
+    let filled = claude.ok("fill_plate", json!({}));
+    let full = filled["count"].as_u64().expect("count");
+    let nearest = |document: &Document| slicer_layout::spacing(document, &default_machines(), slicer_layout::Outlines, &document.plates[0]).expect("spacing").nearest;
+    let (start, before) = (nearest(&app.document()), app.document());
+    let mut revision = filled["rev"].clone();
+    for count in (full - 6..full).rev() {
+        revision = claude.edit(&revision, json!([{"op": "unit", "of": ["o1"], "count": count}]))["rev"].clone();
+        assert_eq!(numbers(&app.document()), [count as usize]);
+    }
+    assert!(nearest(&app.document()) > start + 1.0, "{start} {}", nearest(&app.document()));
+    for _ in 0..6 {
+        claude.ok("history", json!({"do": "undo"}));
+    }
+    assert_eq!(app.document().plates, before.plates, "each step is undone whole");
+    app.with(|workspace| {
+        let tab = workspace.active().expect("tab").id.clone();
+        let placed = |workspace: &Workspace| workspace.active().expect("tab").editor.document().plates[0].placements.clone();
+        let run = |workspace: &mut Workspace, command| workspace.run(&tab, Batch::new(Origin::Person, "x", vec![command]).in_gesture(GestureId(7))).expect("tab").expect("done");
+        let take_one = |workspace: &mut Workspace| {
+            let newest = placed(workspace).last().expect("piece").id.clone();
+            run(workspace, Command::RemovePieces { pieces: vec![newest.into()] });
+        };
+        let all = placed(workspace);
+        for left in [1, 2, 3] {
+            take_one(workspace);
+            assert_eq!(placed(workspace)[..], all[..all.len() - left], "nothing moves while the person is still clicking");
+            assert!(workspace.waiting_to_organize().is_some(), "{left}");
+        }
+        let waiting = workspace.take_waiting().expect("due");
+        assert_eq!((waiting.gesture, workspace.waiting_to_organize().is_none()), (Some(7), true));
+        let mut transform = all[0].transform.clone();
+        transform.0[9] += 0.7;
+        take_one(workspace);
+        run(workspace, Command::SetTransforms { transforms: vec![(all[0].id.clone().into(), transform)] });
+        assert!(workspace.take_waiting().is_none(), "a piece was moved by hand meanwhile");
+        take_one(workspace);
+        assert!(workspace.waiting_to_organize().is_none(), "pieces moved by a person stay");
+    });
+    assert_ne!(opened["rev"], revision);
+}
+
+#[test]
+fn nothing_is_organized_when_the_switch_is_off() {
+    let (_folder, app, mut claude, _) = open(&single([60.0, 40.0, 5.0]));
+    let filled = claude.ok("fill_plate", json!({}));
+    app.with(|workspace| workspace.set_organizes(false));
+    let before = app.document().plates[0].placements.clone();
+    claude.edit(&filled["rev"], json!([{"op": "unit", "of": ["o1"], "count": before.len() - 3}]));
+    assert_eq!(app.document().plates[0].placements[..], before[..before.len() - 3]);
 }

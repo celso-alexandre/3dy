@@ -240,6 +240,7 @@ numbered = "Mesa {number}"
 new = "Nova mesa"
 empty = "Mesa vazia"
 copy = "Copiar mesa"
+organize = "Organizar peças"
 copy_label = "{label} cópia"
 delete = "Apagar mesa"
 full.one = "A mesa está cheia: cabe {count} unidade"
@@ -408,6 +409,9 @@ finishing = "Terminando"
 cancel = "Cancelar"
 no_profiles = "Não encontrei o programa da impressora neste computador. Instale o Anycubic Slicer ou o Bambu Studio e tente de novo."
 
+[organize]
+switch = "Afastar as peças quando eu tirar alguma"
+
 [ahead]
 switch = "Deixar a mesa fatiada antes de eu pedir"
 unsupported = "Este computador não consegue fazer isso sem atrapalhar."
@@ -521,6 +525,7 @@ long = "Texto longo"
 of_printer = "Impressora"
 
 [step]
+organize = "Organizar peças"
 replace_project = "Trocar por outro arquivo"
 replace = "Trocar modelo"
 apart = "Separar as peças"

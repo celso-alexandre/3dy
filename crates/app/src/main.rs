@@ -27,6 +27,7 @@ mod loose;
 mod making;
 mod navigation;
 mod notices;
+mod organize;
 mod oversize;
 mod painting;
 mod preferences;
