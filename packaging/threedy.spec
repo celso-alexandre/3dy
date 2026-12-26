@@ -104,6 +104,11 @@ cargo test --release --locked --offline -p slicer-package -p slicer-model -p sli
 %{_metainfodir}/io.github.celso_alexandre.threedy.metainfo.xml
 
 %changelog
+* Sat Dec 26 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.6-1
+- A photo opened, dropped or pasted becomes a 3D model in a project of its own
+- The start screen says which quality this computer can make
+- Text and pictures copied in other programs can be pasted
+
 * Fri Dec 25 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.5-1
 - A model made from a picture is seen on the plate while it forms
 

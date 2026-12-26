@@ -31,6 +31,7 @@ serde.workspace = true
 slicer-paint.workspace = true
 slicer-import.workspace = true
 eframe.workspace = true
+egui-winit = { version = "0.37", default-features = false, features = ["arboard"] }
 glam.workspace = true
 bytemuck.workspace = true
 wayland-client.workspace = true
