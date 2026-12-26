@@ -185,6 +185,50 @@ fn claude_makes_a_piece_from_a_photo_and_follows_it() {
 }
 
 #[test]
+fn a_photo_opened_alone_gets_a_project_of_its_own() {
+    let (folder, app, mut claude, steps, _) = started();
+    let keychain = app.document();
+    let running = claude.ok("open_document", json!({"path": "fox.png", "size_mm": 80}));
+    assert_eq!(running["status"], "running");
+    until("it runs", || app.with(|workspace| workspace.makings().iter().any(|making| making.look().stage == MakingStage::Finding)));
+    let shown = |app: &App| app.with(|workspace| workspace.active().map(|tab| (tab.id.clone(), tab.file_name(), tab.is_unsaved())));
+    assert_eq!(shown(&app), Some(("d2".to_owned(), Some("fox.3mf".to_owned()), false)));
+    assert_eq!((pieces(&app), app.document().plates.len()), (0, 1));
+    let center = app.with(|workspace| workspace.makings()[0].center);
+    assert!(center.iter().all(|side| (120.0..=140.0).contains(side)), "{center:?}");
+    assert_eq!(app.document().plates[0].machine, keychain.plates[0].machine);
+    let again = claude.ok("open_document", json!({"path": "fox.png"}));
+    assert_eq!((again["was_open"].clone(), app.with(|workspace| (workspace.tabs().len(), workspace.makings().len()))), (json!(true), (2, 1)));
+    steps.allow(3);
+    until("the piece is there", || pieces(&app) == 1);
+    let made = app.document();
+    let place = made.plates[0].placements[0].transform.0;
+    assert_eq!([place[9], place[10]], center);
+    let palette: Vec<[u8; 3]> = made.plates[0].settings.palette.iter().map(|slot| [slot.color.red, slot.color.green, slot.color.blue]).collect();
+    assert_eq!(palette, [[255, 0, 0]]);
+    assert_eq!(app.with(|workspace| workspace.tabs()[0].editor.document().clone()), keychain);
+    claude.ok("save_document", json!({"doc": "d2"}));
+    assert!(folder.files().join("fox.3mf").is_file());
+    let path = folder.files().join("fox.png");
+    app.desk(move |desk| desk.open(path));
+    until("the person's own", || app.with(|workspace| workspace.tabs().len()) == 3);
+    assert_ne!(shown(&app).and_then(|shown| shown.1), Some("fox.3mf".to_owned()));
+}
+
+#[test]
+fn a_photo_that_cannot_be_made_leaves_no_tab() {
+    let (folder, app, mut claude, steps, _) = started();
+    std::fs::write(folder.files().join("text.png"), "no picture").expect("written");
+    assert_eq!(claude.error("open_document", json!({"path": "text.png"}))["error"], "making");
+    assert_eq!(claude.error("open_document", json!({"path": "fox.png", "size_mm": 900}))["error"], "making");
+    *steps.refusal.lock().expect("whole") = Some(Refusal::Failed { code: "computer_busy".into(), message: "Há um jogo aberto.".into() });
+    let path = folder.files().join("fox.png");
+    app.desk(move |desk| desk.open(path));
+    until("the person is told", || app.with(|workspace| workspace.take_never_begun()) == ["Há um jogo aberto."]);
+    assert_eq!(app.with(|workspace| (workspace.tabs().len(), workspace.makings().len())), (1, 0));
+}
+
+#[test]
 fn a_stopped_model_leaves_nothing_behind() {
     let (_folder, app, mut claude, steps, revision) = started();
     let before = app.document();

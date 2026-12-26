@@ -9,13 +9,14 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use slicer_engine::{Cancel, Locks, Problem, Progress};
 use slicer_guard::Link;
-use slicer_mcp::{Control, Generator, MakingNews, MakingStage, Refusal};
+use slicer_mcp::{Advice, Control, Generator, MakingNews, MakingStage, Refusal};
 
 use crate::computer::{Computer, Detail, FINE, PLAIN};
 use crate::text::fill;
 use crate::trellis::{Heard, Trellis};
 use crate::trouble::Trouble;
 
+pub const ADVICE: &str = "advice";
 const TICK: Duration = Duration::from_millis(50);
 const LOOK_AGAIN: Duration = Duration::from_secs(2);
 const LONGEST_WAIT: Duration = Duration::from_secs(2 * 3600);
@@ -54,6 +55,11 @@ impl GeneratorWork {
     pub fn can_make(&self) -> Value {
         let seconds = best(self.trellis.as_ref(), self.finest).map(|(_, detail)| detail.seconds.iter().sum::<u64>());
         serde_json::to_value(seconds).unwrap_or_default()
+    }
+
+    pub fn advice(&self) -> Value {
+        let able = Computer::now().able().map(|detail| (self.trellis.is_some(), detail == FINE, detail.seconds.iter().sum::<u64>()));
+        serde_json::to_value(able).unwrap_or_default()
     }
 
     pub fn make(&self, folder: &Path, link: &Link) {
@@ -172,6 +178,15 @@ impl PhotoModels {
 }
 
 impl Generator for PhotoModels {
+    fn advice(&self) -> Result<Advice, Refusal> {
+        let answer = match &self.place {
+            Place::Helper => slicer_guard::helper().ok_or(Trouble::Missing)?.can_make(ADVICE.into()).map_err(lost)?,
+            Place::Here { trellis, finest, .. } => GeneratorWork::with(trellis.clone(), *finest).advice(),
+        };
+        let (is_installed, is_fine, seconds) = serde_json::from_value::<Result<(bool, bool, u64), Trouble>>(answer).map_err(|_| Trouble::Missing)??;
+        Ok(Advice { is_installed, is_fine, time: Duration::from_secs(seconds) })
+    }
+
     fn ready(&self) -> Result<Duration, Refusal> {
         match self.seconds() {
             Err(trouble) if trouble.passes().is_none() => Err(trouble.into()),

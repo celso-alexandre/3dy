@@ -64,6 +64,8 @@ pub struct Start {
     seen: HashSet<(String, PathBuf)>,
     pictures: HashMap<PathBuf, Option<TextureHandle>>,
     helper: Option<Helper>,
+    advice: Option<Result<slicer_mcp::Advice, String>>,
+    has_asked: bool,
 }
 
 fn seconds(time: SystemTime) -> u64 {
@@ -99,6 +101,12 @@ fn usual_folders(home: &Path, own: &str) -> Vec<PathBuf> {
         Some(value.strip_prefix("$HOME/").map_or_else(|| PathBuf::from(value), |rest| home.join(rest)))
     };
     USUAL_FOLDERS.iter().map(|(key, usual)| named(key).unwrap_or_else(|| home.join(usual))).filter(|folder| folder != home && folder.is_dir()).collect()
+}
+
+pub fn own_folder() -> PathBuf {
+    let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
+    let own = std::env::var_os("XDG_CONFIG_HOME").map_or_else(|| home.join(".config"), PathBuf::from).join("user-dirs.dirs");
+    usual_folders(&home, &std::fs::read_to_string(own).unwrap_or_default()).into_iter().next().unwrap_or(home)
 }
 
 fn find_files() -> Vec<Entry> {
@@ -256,7 +264,7 @@ impl Start {
     fn load(list: Option<PathBuf>) -> Self {
         let mut recent = read_list(&list.as_ref().and_then(|path| std::fs::read_to_string(path).ok()).unwrap_or_default());
         sort(&mut recent);
-        Self { list, recent, found: Vec::new(), seen: HashSet::new(), pictures: HashMap::new(), helper: None }
+        Self { list, recent, found: Vec::new(), seen: HashSet::new(), pictures: HashMap::new(), helper: None, advice: None, has_asked: false }
     }
 
     fn save(&self) {
@@ -402,10 +410,11 @@ impl App {
                     self.show_popup(crate::workbench::Popup::Recover { is_all: true });
                 }
             }
-            let from = place(ui, recent.len() + 1);
+            let from = place(ui, recent.len() + 2);
             self.open_card(ui, card(from, 0));
+            self.photo_card(ui, card(from, 1));
             for (at, entry) in recent.iter().enumerate() {
-                self.file_card(ui, card(from, at + 1), entry, "recent", at);
+                self.file_card(ui, card(from, at + 2), entry, "recent", at);
             }
             if !found.is_empty() {
                 ui.add_space(12.0);
@@ -422,9 +431,50 @@ impl App {
     }
 
     fn open_card(&mut self, ui: &mut Ui, card: Rect) {
-        let theme = self.theme;
         let is_target = self.is_dragging_file();
-        let response = self.click(ui, card, "open file");
+        let label = if is_target { text("start.drop") } else { text("app.open_file") };
+        if self.start_card(ui, card, "open file", label, None, is_target) {
+            self.choose_file(ui.ctx().clone());
+        }
+    }
+
+    fn photo_card(&mut self, ui: &mut Ui, card: Rect) {
+        self.ask_for_advice();
+        let tip = match &self.start.advice {
+            Some(Ok(advice)) if advice.is_installed => {
+                let key = if advice.is_fine { "start.photo_fine" } else { "start.photo_plain" };
+                crate::text::fill(key, &[("minutes", &advice.time.as_secs().div_ceil(60).to_string())])
+            }
+            Some(Ok(_)) => text("start.photo_missing").to_owned(),
+            Some(Err(_)) => text("start.photo_weak").to_owned(),
+            None => text("start.photo_tip").to_owned(),
+        };
+        if self.start_card(ui, card, "make from photo", text("start.photo"), Some(&tip), false) {
+            if let Some(Err(reason)) = &self.start.advice {
+                self.ui.notice = Some(reason.clone());
+                return;
+            }
+            self.choose_picture(ui.ctx().clone());
+        }
+    }
+
+    fn ask_for_advice(&mut self) {
+        if std::mem::replace(&mut self.start.has_asked, true) {
+            return;
+        }
+        let generator = self.desk.workspace().generator();
+        self.later(move || generator.advice(), |app, advice| {
+            app.start.advice = match advice {
+                Some(Err(slicer_mcp::Refusal::Failed { code, message })) if code == "computer_too_weak" => Some(Err(message)),
+                Some(Ok(advice)) => Some(Ok(advice)),
+                _ => None,
+            };
+        });
+    }
+
+    fn start_card(&mut self, ui: &mut Ui, card: Rect, name: &str, label: &str, tip: Option<&str>, is_target: bool) -> bool {
+        let theme = self.theme;
+        let response = self.click(ui, card, name);
         let fill = if is_target { theme.accent.gamma_multiply(0.16) } else if response.is_pointer_button_down_on() { theme.pressed } else if response.hovered() { theme.hover } else { theme.panel };
         let ink = if is_target || response.hovered() { theme.accent } else { theme.muted };
         ui.painter().rect_filled(card, 8.0, fill);
@@ -434,11 +484,11 @@ impl App {
         let center = card.center() - vec2(0.0, 18.0);
         ui.painter().circle_filled(center, 24.0, theme.accent);
         theme.icon(ui.painter(), center, Icon::Plus, theme.on_accent);
-        let label = if is_target { text("start.drop") } else { text("app.open_file") };
         theme.text(ui.painter(), center + vec2(0.0, 48.0), Align2::CENTER_CENTER, label, semibold(15.0), theme.text, card.width() - 20.0);
-        if response.clicked() {
-            self.choose_file(ui.ctx().clone());
+        if let Some(tip) = tip {
+            theme.text(ui.painter(), center + vec2(0.0, 70.0), Align2::CENTER_CENTER, tip, regular(12.5), theme.muted, card.width() - 20.0);
         }
+        response.clicked()
     }
 
     fn file_card(&mut self, ui: &mut Ui, card: Rect, entry: &Entry, group: &str, at: usize) {

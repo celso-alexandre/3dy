@@ -155,6 +155,28 @@ fn import(path: PathBuf, stamp: Option<Stamp>, machine: Option<&MachineId>, unit
     })
 }
 
+pub(crate) fn empty_project(path: PathBuf, machine: Option<&MachineId>) -> Option<Opened> {
+    let (target, machines) = printer_for(machine)?;
+    let editor = Editor::new(slicer_import::empty(&slicer_import::Options::new(target, &machines)).ok()?);
+    let saved = SavedState::of(&editor);
+    Some(Opened {
+        path,
+        editor,
+        source: None,
+        imported: None,
+        carried: Carried::default(),
+        notices: Vec::new(),
+        warnings: Vec::new(),
+        has_project: true,
+        saved,
+        purge_raised: Vec::new(),
+        towers: Towers::default(),
+        linked: 0,
+        file_filaments: Vec::new(),
+        stamp: None,
+    })
+}
+
 fn read(path: &Path, machine: Option<&MachineId>) -> Result<Opened, OpenError> {
     let path = path.canonicalize().map_err(|_| OpenError::Unreadable)?;
     let stamp = Stamp::of(&path);

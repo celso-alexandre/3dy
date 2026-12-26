@@ -2,19 +2,21 @@ use std::path::{Path, PathBuf};
 use std::time::SystemTime;
 
 use serde_json::{Value, json};
-use slicer_editor::Item;
+use slicer_editor::{Item, Origin};
+use slicer_import::Photo;
 use slicer_model::{Document, MachineId, Placement, Plate, PlateId};
 use slicer_project::{Importance, Notice};
 use slicer_threemf::{SaveError, Warning};
 
 use super::compile::Compiler;
 use super::settings::machine_named;
-use super::{inspect, is_on, text, whole};
+use super::{inspect, is_on, number, text, whole};
 use crate::aliases::Aliases;
 use crate::answer::{Answer, fields};
-use crate::folders::{Folders, is_openable, is_project, shown};
+use crate::folders::{Folders, is_openable, is_picture, is_project, shown};
 use crate::happening::Happening;
 use crate::knowledge::Knowledge;
+use crate::making::{USUAL_SIZE, begin_project};
 use crate::nicknames::Nicknames;
 use crate::outside::{Control, Question};
 use crate::project::{DoubtfulSize, OpenError, Opened, SaveFailure, Stamp, free_name, open_project_for};
@@ -282,6 +284,13 @@ pub fn open(workspace: &mut Workspace, arguments: &Value) -> Step {
         );
     }
     let name = text(arguments, "path").unwrap_or_default().to_owned();
+    if is_picture(&name) {
+        let size = number(arguments, "size_mm").unwrap_or(USUAL_SIZE);
+        return match workspace.folders.picture(&name) {
+            Ok(path) => begin_project(workspace, path, None, machine, size, Origin::Claude),
+            Err(answer) => Step::Answer(answer),
+        };
+    }
     let folders = workspace.folders.clone();
     let opening = Opening { machine, by_person: false };
     Step::Work {
@@ -314,6 +323,20 @@ pub fn open_by_person(path: PathBuf) -> Step {
             }) as Finish
         }),
     }
+}
+
+pub fn open_picture_by_person(workspace: &mut Workspace, path: PathBuf) -> Step {
+    let path = path.canonicalize().unwrap_or(path);
+    if let Some(folder) = path.parent() {
+        workspace.folders.allow_real(folder.to_path_buf());
+    }
+    begin_project(workspace, path, None, None, USUAL_SIZE, Origin::Person)
+}
+
+pub fn paste_by_person(workspace: &mut Workspace, photo: Photo, folder: &Path) -> Step {
+    workspace.folders.allow(folder);
+    let path = folder.join(format!("{}.png", say!("making.pasted")));
+    begin_project(workspace, path, Some(photo), None, USUAL_SIZE, Origin::Person)
 }
 
 fn set_machine(workspace: &mut Workspace, position: usize, machine: Option<&MachineId>) -> (Value, Vec<Value>) {

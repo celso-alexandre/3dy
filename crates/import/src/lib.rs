@@ -23,7 +23,7 @@ mod vector;
 use std::fmt;
 use std::path::{Component, Path};
 
-pub use build::{Imported, Options, Report, made, normal, open, sketch};
+pub use build::{Imported, Options, Report, empty, made, normal, open, sketch};
 pub use cut::{Cut, CutProblem, CutReport, Cutting, Lay, Pins, Plane, above, cut};
 pub use flat::{as_it_came, best_side, lay_flat, lay_on};
 pub use photo::Photo;

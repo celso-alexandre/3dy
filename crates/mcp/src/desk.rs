@@ -25,7 +25,7 @@ use crate::project::open_project;
 use crate::server::{Event, Inbox};
 use crate::text::{fail, say};
 use crate::tools::edit::write_prices;
-use crate::tools::files::{open_by_person, save_by_person};
+use crate::tools::files::{open_by_person, open_picture_by_person, paste_by_person, save_by_person};
 use crate::tools::outside::slice_by_person;
 use crate::workspace::{Finish, Launch, Step, WindowEvent, Workspace};
 
@@ -596,6 +596,10 @@ impl Desk {
     }
 
     pub fn open(&mut self, path: PathBuf) {
+        if crate::folders::is_picture(&path.to_string_lossy()) {
+            let step = guarded(|| open_picture_by_person(&mut self.workspace, path));
+            return self.settle(Self::own_call(None, MAKE), step, None, Control::default(), Instant::now(), None);
+        }
         self.queue.push_back(Self::own_call(Some(Own::Open(path)), "open_document"));
     }
 
@@ -667,6 +671,11 @@ impl Desk {
     pub fn slice_quietly(&mut self, tab: &str, plate: &PlateId, control: Control) {
         let step = guarded(|| slice_by_person(&mut self.workspace, tab, plate, true));
         self.settle(Self::own_call(None, "slice"), step, None, control, Instant::now(), None);
+    }
+
+    pub fn open_pasted(&mut self, photo: slicer_import::Photo, folder: &Path) {
+        let step = guarded(|| paste_by_person(&mut self.workspace, photo, folder));
+        self.settle(Self::own_call(None, MAKE), step, None, Control::default(), Instant::now(), None);
     }
 
     pub fn make_model(&mut self, wish: ModelWish, picture: &Path) {

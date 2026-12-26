@@ -158,6 +158,8 @@ finding = "Achando o volume"
 smoothing = "Alisando a forma"
 coloring = "Pondo as cores"
 adding = "Colocando na mesa"
+step = "Modelo da foto {name}"
+pasted = "Foto colada"
 
 [file]
 copy_name = "{name}_editado"

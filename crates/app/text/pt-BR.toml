@@ -123,7 +123,6 @@ waiting_for = "Na fila: {what}"
 cancel = "Cancelar"
 close = "Fechar"
 again = "Tentar de novo"
-needs_project = "Para fazer um modelo 3D de uma foto, abra um projeto e solte a foto na mesa"
 
 [size]
 question = "Qual é o tamanho certo?"
@@ -131,6 +130,12 @@ turned = "Virei a peça para imprimir melhor"
 as_it_came = "Voltar como veio"
 
 [start]
+photo = "Criar 3D de uma foto"
+photo_tip = "Melhor de corpo inteiro e fundo liso"
+photo_fine = "Qualidade alta, uns {minutes} min"
+photo_plain = "Qualidade normal, uns {minutes} min"
+photo_missing = "Falta instalar o gerador"
+photo_weak = "Este computador não consegue"
 unsaved.one = "{count} trabalho não salvo"
 unsaved.many = "{count} trabalhos não salvos"
 found = "Nas suas pastas"

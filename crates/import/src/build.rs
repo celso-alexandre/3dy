@@ -277,7 +277,7 @@ fn document(name: &str, mesh: Mesh, paint: PartPaint, colors: &[Rgb], options: &
         used.insert(1);
         used.into_iter().filter(|state| usize::from(*state) <= colors.len()).collect()
     };
-    let id = number(&mesh);
+    let mut document = bare(number(&mesh), used.iter().map(|state| colors[usize::from(*state) - 1]));
     let bed = options.target.machine.bed;
     let object = Object {
         id: ObjectId("o1".to_owned()),
@@ -307,9 +307,18 @@ fn document(name: &str, mesh: Mesh, paint: PartPaint, colors: &[Rgb], options: &
         printable: true,
         color_map: used.iter().zip(0..).map(|(state, slot)| (ColorId(*state), SlotIndex(slot))).collect(),
     };
+    document.plates[0].placements.push(placement);
+    document.objects.insert(object.id.clone(), object);
+    normal(document, options.target, options.machines)
+}
+
+pub fn empty(options: &Options) -> Result<Document, ImportError> {
+    normal(bare(String::new(), [PLAIN]), options.target, options.machines)
+}
+
+fn bare(id: String, colors: impl IntoIterator<Item = Rgb>) -> Document {
     let plain = |kind| ProfileUse { profile: blank(kind).0, changes: Settings::new() };
-    let palette = used.iter().map(|state| {
-        let [red, green, blue] = colors[usize::from(*state) - 1];
+    let palette = colors.into_iter().map(|[red, green, blue]| {
         let color = Color { red, green, blue, alpha: 255 };
         PaletteSlot { color, name: String::new(), feeder_place: None, filament: plain(ProfileKind::Filament) }
     });
@@ -328,19 +337,18 @@ fn document(name: &str, mesh: Mesh, paint: PartPaint, colors: &[Rgb], options: &
         reserved_slots: BTreeSet::new(),
         copied_from: Vec::new(),
         accepted: Vec::new(),
-        placements: vec![placement],
+        placements: Vec::new(),
     };
-    let document = Document {
+    Document {
         id: DocumentId(id),
-        objects: BTreeMap::from([(object.id.clone(), object)]),
+        objects: BTreeMap::new(),
         profiles: [ProfileKind::Printer, ProfileKind::Process, ProfileKind::Filament].map(blank).into(),
         plates: vec![plate],
         unplaced: Vec::new(),
         detached: Vec::new(),
         shelf: Vec::new(),
         units: BTreeMap::new(),
-    };
-    normal(document, options.target, options.machines)
+    }
 }
 
 pub fn normal(document: Document, target: &Target, machines: &[Machine]) -> Result<Document, ImportError> {

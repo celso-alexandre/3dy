@@ -410,7 +410,18 @@ pub enum MakingNews {
     Shape(Vec<u8>),
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Advice {
+    pub is_installed: bool,
+    pub is_fine: bool,
+    pub time: Duration,
+}
+
 pub trait Generator: Send + Sync {
+    fn advice(&self) -> Result<Advice, Refusal> {
+        Err(Refusal::NotAvailable(Feature::Making))
+    }
+
     fn is_available(&self) -> bool {
         true
     }

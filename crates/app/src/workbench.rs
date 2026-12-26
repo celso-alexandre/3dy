@@ -1191,7 +1191,9 @@ impl App {
 
     fn over_canvas(&mut self, ui: &mut Ui, rect: Rect) {
         if self.tabs[self.active].view().pieces.is_empty() {
-            self.empty_plate(ui, rect);
+            if !self.is_making_here() {
+                self.empty_plate(ui, rect);
+            }
         } else if self.work.layers.is_none() {
             self.measure(ui, rect);
         }

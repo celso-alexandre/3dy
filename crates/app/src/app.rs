@@ -251,6 +251,8 @@ fn drop_moved_clicks(later: &mut Vec<egui::Event>, held_on: Vec<Option<String>>,
     });
 }
 
+const PASTED_SIDE: usize = 2048;
+const MOST_PASTED: usize = 10;
 const LONGEST_CLICK: f64 = 30.0;
 
 fn one_button_at_a_time(later: &mut Vec<egui::Event>, input: &mut egui::RawInput) -> bool {
@@ -581,9 +583,17 @@ impl App {
     }
 
     pub fn choose_file(&self, ctx: egui::Context) {
+        self.choose_with(ctx, dialogs::choose_open);
+    }
+
+    pub fn choose_picture(&self, ctx: egui::Context) {
+        self.choose_with(ctx, dialogs::choose_picture);
+    }
+
+    fn choose_with(&self, ctx: egui::Context, choose: fn(&std::path::Path) -> Answer) {
         let (sender, folder) = (self.sender.clone(), self.folder());
         std::thread::spawn(move || {
-            let message = match dialogs::choose_open(&folder) {
+            let message = match choose(&folder) {
                 Answer::File(path) => Message::Choose(path),
                 Answer::Unavailable => Message::NoDialog(None),
                 Answer::Cancelled => return,
@@ -1700,6 +1710,9 @@ impl App {
             input.events.iter().filter_map(command).collect()
         });
         let typing = ui.ctx().text_edit_focused();
+        if !typing {
+            self.take_pasted(ui);
+        }
         for (key, modifiers) in pressed {
             match key {
                 egui::Key::Z if !typing => self.undo(!modifiers.shift),
@@ -1708,6 +1721,25 @@ impl App {
                 egui::Key::S => self.save(ui.ctx()),
                 egui::Key::O => self.choose_file(ui.ctx().clone()),
                 egui::Key::W => self.ask_to_close(self.active),
+                _ => {}
+            }
+        }
+    }
+
+    fn take_pasted(&mut self, ui: &egui::Ui) {
+        let events = ui.input(|input| input.events.iter().filter(|event| matches!(event, egui::Event::Paste(_) | egui::Event::PasteImage(_))).cloned().collect::<Vec<_>>());
+        for event in events {
+            match event {
+                egui::Event::PasteImage(image) => {
+                    let pixels = image.pixels.iter().map(|pixel| pixel.to_srgba_unmultiplied()).collect();
+                    let photo = slicer_import::Photo { width: image.size[0], height: image.size[1], pixels };
+                    self.desk.open_pasted(photo.within(PASTED_SIDE), &crate::start::own_folder());
+                }
+                egui::Event::Paste(words) => {
+                    let files = words.lines().map(dialogs::typed_path).filter(|path| path.is_absolute() && crate::dropping::is_ours(path) && path.is_file()).take(MOST_PASTED);
+                    let files: Vec<PathBuf> = files.collect();
+                    files.into_iter().for_each(|path| self.open(path, ui.ctx()));
+                }
                 _ => {}
             }
         }

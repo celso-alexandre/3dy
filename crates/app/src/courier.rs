@@ -95,8 +95,9 @@ impl Work for OutsideWork {
         EngineWork.slice(details, folder, link);
     }
 
-    fn can_make(&self, _: Value) -> Value {
-        GeneratorWork::installed().can_make()
+    fn can_make(&self, details: Value) -> Value {
+        let work = GeneratorWork::installed();
+        if details == slicer_generator::ADVICE { work.advice() } else { work.can_make() }
     }
 
     fn make(&self, _: Value, folder: &Path, link: &slicer_guard::Link) {

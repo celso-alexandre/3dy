@@ -132,10 +132,8 @@ impl App {
         }
         let unknown = Pos2::new(LEFT, TABS + 1.0);
         let target = self.drop_target(at.unwrap_or(unknown));
-        let (pictures, ours): (Vec<PathBuf>, Vec<PathBuf>) = ours.into_iter().partition(|path| is_picture(path));
-        if !pictures.is_empty() && target == Target::Tab {
-            self.ui.notice = Some(text("making.needs_project").to_owned());
-        } else if !pictures.is_empty() {
+        let (pictures, ours): (Vec<PathBuf>, Vec<PathBuf>) = ours.into_iter().partition(|path| target == Target::Plate && is_picture(path));
+        if !pictures.is_empty() {
             let (tab, plate) = self.place();
             pictures.into_iter().for_each(|path| self.make_from_picture(tab.clone(), plate.clone(), path));
         }

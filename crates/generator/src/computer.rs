@@ -120,14 +120,20 @@ impl Computer {
         Self { graphics, memory: memory(), slices: slicer_engine::Room::now().slices.unwrap_or(0), is_card_used: is_card_used(graphics), has_game }
     }
 
-    pub fn best(&self, finest: Detail) -> Result<Detail, Trouble> {
-        let Self { graphics, memory, slices, is_card_used, has_game } = *self;
+    pub fn able(&self) -> Result<Detail, Trouble> {
+        let Self { graphics, memory, .. } = *self;
         if graphics.total < PLAIN.graphics {
             return Err(Trouble::WeakGraphics { needed: PLAIN.graphics, found: graphics.total });
         }
         if memory.total < LEAST_MEMORY {
             return Err(Trouble::WeakMemory { needed: LEAST_MEMORY, found: memory.total });
         }
+        Ok(if graphics.total >= FINE.graphics { FINE } else { PLAIN })
+    }
+
+    pub fn best(&self, finest: Detail) -> Result<Detail, Trouble> {
+        let Self { graphics, memory, slices, is_card_used, has_game } = *self;
+        self.able()?;
         if has_game {
             return Err(Trouble::Game);
         }
@@ -148,6 +154,20 @@ impl Computer {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_advice_follows_the_whole_computer_and_not_what_is_free_now() {
+        let computer = |graphics: u64, memory: u64| Computer {
+            graphics: Room { total: graphics * GIGABYTE, free: 0 },
+            memory: Room { total: memory * GIGABYTE, free: 0 },
+            has_game: true,
+            ..Computer::default()
+        };
+        assert_eq!(computer(12, 16).able().map(|detail| detail.resolution), Ok(1024));
+        assert_eq!(computer(8, 16).able().map(|detail| detail.resolution), Ok(512));
+        assert!(matches!(computer(4, 16).able(), Err(Trouble::WeakGraphics { .. })));
+        assert!(matches!(computer(12, 8).able(), Err(Trouble::WeakMemory { .. })));
+    }
 
     #[test]
     fn a_weak_or_busy_computer_is_told_apart() {

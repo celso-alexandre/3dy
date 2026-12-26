@@ -20,6 +20,7 @@ const PACE: Duration = Duration::from_millis(100);
 const CLAY: f32 = 0.66;
 const CARD: egui::Vec2 = egui::Vec2 { x: 308.0, y: 74.0 };
 const GAP: f32 = 12.0;
+const PICTURE_ROOM: f32 = 76.0;
 
 struct Formed {
     id: String,
@@ -162,6 +163,10 @@ impl App {
         makings.map(|making| Shown { id: making.id.clone(), name: making.wish.name.clone(), center: making.center, size: making.wish.longest_side, look: making.look() }).collect()
     }
 
+    pub fn is_making_here(&self) -> bool {
+        !self.makings_here().is_empty()
+    }
+
     pub fn add_makings(&self, view: &mut View, first_mesh: usize) {
         if self.work.layers.is_some() || self.makings.formed.is_empty() {
             return;
@@ -221,8 +226,9 @@ impl App {
             let Some([top, _]) = self.ends_on_screen(rect, &shown) else { continue };
             let room = rect.shrink(GAP);
             let low = pos2(room.min.x, room.min.y + self.space_for_claude());
-            let mut card = Rect::from_min_size(pos2(top.x - CARD.x / 2.0, top.y - CARD.y - GAP), CARD);
-            let into = |card: Rect| Rect::from_min_size(pos2(card.min.x.min(room.max.x - CARD.x).max(low.x), card.min.y.min(room.max.y - CARD.y).max(low.y)), CARD);
+            let size = self.card_size(ui, &shown);
+            let mut card = Rect::from_min_size(pos2(top.x - size.x / 2.0, top.y - size.y - GAP), size);
+            let into = |card: Rect| Rect::from_min_size(pos2(card.min.x.min(room.max.x - size.x).max(low.x), card.min.y.min(room.max.y - size.y).max(low.y)), size);
             card = into(card);
             while let Some(other) = taken.iter().find(|other| other.intersects(card)) {
                 card = card.translate(vec2(0.0, other.max.y + 6.0 - card.min.y));
@@ -230,6 +236,15 @@ impl App {
             taken.push(card);
             self.making_card(ui, card, &shown);
         }
+    }
+
+    fn failure_words(&self, ui: &Ui, failure: &str) -> Arc<egui::Galley> {
+        ui.painter().layout(failure.to_owned(), regular(12.0), self.theme.warning, CARD.x - PICTURE_ROOM - 10.0)
+    }
+
+    fn card_size(&self, ui: &Ui, shown: &Shown) -> egui::Vec2 {
+        let words = shown.look.failure.as_ref().map_or(0.0, |failure| self.failure_words(ui, failure).size().y);
+        vec2(CARD.x, CARD.y.max(33.0 + words + 10.0))
     }
 
     fn photo_standing(&self, ui: &Ui, rect: Rect, shown: &Shown, top: Pos2, foot: Pos2) {
@@ -263,7 +278,7 @@ impl App {
         theme.text(ui.painter(), pos2(left, card.min.y + 19.0), Align2::LEFT_CENTER, &shown.name, semibold(14.0), theme.text, width);
         let close = pos2(card.max.x - 20.0, card.min.y + 20.0);
         if let Some(failure) = &shown.look.failure {
-            let words = ui.painter().layout(failure.clone(), regular(12.0), theme.warning, card.max.x - left - 10.0);
+            let words = self.failure_words(ui, failure);
             ui.painter().with_clip_rect(card.shrink(4.0)).galley(pos2(left, card.min.y + 33.0), words, theme.warning);
             let again = self.icon_button(ui, close - vec2(28.0, 0.0), 13.0, "make again", Icon::Undo, true);
             if again.on_hover_text(text("making.again")).clicked() {

@@ -57,7 +57,7 @@ pub use plates::{PlateRefusal, different_pieces, own_purge_left, readable_name, 
 pub use making::{Look, Made, Making, ModelWish, USUAL_SIZE};
 pub use nicknames::{Nickname, Nicknames};
 pub use outside::{
-    Details, Generator, MakingNews, MakingStage,
+    Advice, Details, Generator, MakingNews, MakingStage,
     Area, BrushAction, BrushNote, BrushProblem, EyeColors, Partner, SeenPart, Sticker, BrushRequest, Brushed, CompareRequest, Control, Feature, FilamentUse, FoundWarning, Outside,
     PictureRequest, Pictures, PrintRequest, Printing, Question, Refusal, SeenProblem, SeenSpot, SliceRequest,
     SliceResult, Sliced, Slicing, Subject, View, WasteCause,

@@ -1,4 +1,4 @@
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
@@ -8,16 +8,18 @@ use slicer_editor::{Batch, Command, ErrorKind, MissingPlacements, Origin};
 use slicer_import::{ImportError, Imported, Photo};
 use slicer_layout::{RoomProblem, make_room};
 use slicer_model::{
-    ColorId, Document, Mesh, Object, ObjectId, Part, PartId, PartKind, Placement, PlacementId, PlateId, Settings, SlotIndex, Transform,
+    ColorId, Document, MachineId, Mesh, Object, ObjectId, Part, PartId, PartKind, Placement, PlacementId, PlateId, Settings, SlotIndex, Transform,
 };
 
 use crate::answer::Answer;
-use crate::outside::{Control, MakingNews, MakingStage, Refusal};
+use crate::folders::shown;
+use crate::outside::{Control, Generator, MakingNews, MakingStage, Refusal};
 use crate::text::{fail, say};
-use crate::tools::compile::Compiler;
+use crate::project::empty_project;
+use crate::tools::compile::{Compiler, plate_target};
 use crate::tools::edit::{Ready, commit, fill_purge};
 use crate::tools::{number, space, text};
-use crate::workspace::{Finish, Step, Workspace};
+use crate::workspace::{Finish, Step, WindowEvent, Workspace};
 
 pub const USUAL_SIZE: f64 = 60.0;
 const SMALLEST_SIZE: f64 = 5.0;
@@ -70,6 +72,8 @@ pub struct Making {
     pub center: [f64; 2],
     width: Option<[f64; 2]>,
     picture: Arc<Vec<u8>>,
+    source: PathBuf,
+    is_own_project: bool,
     look: Arc<Mutex<Look>>,
     stop: Arc<Mutex<Option<Control>>>,
     is_stopped: Arc<AtomicBool>,
@@ -122,7 +126,10 @@ struct Picture {
 fn picture(path: &Path) -> Result<Picture, Answer> {
     let is_small = std::fs::metadata(path).is_ok_and(|details| details.is_file() && details.len() <= LARGEST_PICTURE);
     let bytes = slicer_package::door::read(path).ok().filter(|_| is_small).ok_or_else(|| fail!("not_found.file"))?;
-    let photo = Photo::read(&bytes).ok_or_else(|| fail!("making.not_a_picture"))?;
+    prepared(Photo::read(&bytes).ok_or_else(|| fail!("making.not_a_picture"))?)
+}
+
+fn prepared(photo: Photo) -> Result<Picture, Answer> {
     let bytes = photo.to_png().ok_or_else(|| fail!("making.not_a_picture"))?;
     Ok(Picture { photo: Arc::new(photo.within(SHOWN_SIDE)), bytes: Arc::new(bytes) })
 }
@@ -177,6 +184,75 @@ pub(crate) fn begin(workspace: &mut Workspace, wish: ModelWish, path: &Path) -> 
     })
 }
 
+pub(crate) fn begin_project(workspace: &mut Workspace, path: PathBuf, pasted: Option<Photo>, machine: Option<MachineId>, longest_side: f64, origin: Origin) -> Step {
+    let generator = workspace.outside.generator.clone();
+    if !generator.is_available() {
+        return Step::Answer(Refusal::NotAvailable(crate::outside::Feature::Making).into());
+    }
+    let machine = machine.or_else(|| workspace.active()?.editor.document().plates.first()?.machine.clone());
+    let busy = workspace.begin_open(&path);
+    Step::Work {
+        blocks: true,
+        run: Box::new(move |control| {
+            control.report(say!("stage.opening", file = shown(&path)), None);
+            let is_pasted = pasted.is_some();
+            let found = pasted.map_or_else(|| picture(&path), prepared).and_then(|picture| {
+                let expected = generator.ready().map_err(Answer::from)?;
+                let target = unused(&path, |_| false);
+                let project = empty_project(target, machine.as_ref()).ok_or_else(|| fail!("making.failed"))?;
+                Ok((picture, expected, project))
+            });
+            let found = if control.is_cancelled() { Err(fail!("cancelled")) } else { found };
+            Box::new(move |workspace: &mut Workspace| {
+                drop(busy);
+                let (picture, expected, mut project) = match found {
+                    Ok(found) => found,
+                    Err(answer) => return Step::Answer(answer),
+                };
+                let is_going = |making: &&Making| !is_pasted && making.is_own_project && making.source == path && making.look().failure.is_none();
+                if let Some(tab) = workspace.makings.iter().find(is_going).map(|making| making.wish.tab.clone()) {
+                    return Step::Answer(shown_again(workspace, &tab, path, origin));
+                }
+                project.path = unused(&path, |target| workspace.tabs.iter().any(|tab| tab.path.as_deref() == Some(target)));
+                let target = project.path.clone();
+                let name = path.file_stem().unwrap_or_default().to_string_lossy().into_owned();
+                let position = workspace.add_opened(project);
+                let tab = workspace.tabs[position].id.clone();
+                let plate = workspace.tabs[position].editor.document().plates[0].id.clone();
+                let label = say!("making.step", name = name);
+                let wish = ModelWish { tab: tab.clone(), plate, name, longest_side, origin, label };
+                match place(workspace, wish, picture, expected) {
+                    Ok(step) => {
+                        workspace.makings.iter_mut().filter(|making| making.wish.tab == tab).for_each(|making| {
+                            (making.is_own_project, making.source) = (true, path.clone());
+                        });
+                        workspace.tell(WindowEvent::Opened { tab, path: target, was_open: false, by_person: origin == Origin::Person });
+                        step
+                    }
+                    Err(answer) => {
+                        drop(workspace.close(&tab));
+                        Step::Answer(answer)
+                    }
+                }
+            }) as Finish
+        }),
+    }
+}
+
+fn unused(picture: &Path, is_taken: impl Fn(&Path) -> bool) -> PathBuf {
+    let stem = picture.file_stem().unwrap_or_default().to_string_lossy();
+    let numbered = (2_u64..).map(|number| picture.with_file_name(format!("{stem} {number}.3mf")));
+    let mut names = std::iter::once(picture.with_file_name(format!("{stem}.3mf"))).chain(numbered);
+    names.find(|name| !name.exists() && !is_taken(name)).unwrap_or_else(|| picture.with_extension("3mf"))
+}
+
+fn shown_again(workspace: &mut Workspace, tab: &str, path: PathBuf, origin: Origin) -> Answer {
+    workspace.show(tab);
+    workspace.tell(WindowEvent::Opened { tab: tab.to_owned(), path, was_open: true, by_person: origin == Origin::Person });
+    let position = workspace.tabs.iter().position(|own| own.id == tab).unwrap_or_default();
+    Answer::new(crate::tools::inspect::summary(workspace, position)).with("was_open", true).with("next", "its model is still being made: follow it with job")
+}
+
 fn room(workspace: &Workspace, wish: &ModelWish, own: Option<(&str, [f64; 2])>) -> Result<[f64; 2], Answer> {
     let tab = workspace.tabs.iter().find(|tab| tab.id == wish.tab).ok_or_else(|| fail!("not_found.tab"))?;
     let going = |making: &&Making| making.look().failure.is_none();
@@ -195,7 +271,11 @@ fn room(workspace: &Workspace, wish: &ModelWish, own: Option<(&str, [f64; 2])>) 
     if bed.is_some_and(|bed| size > bed.into_iter().fold(0.0, f64::max)) {
         return Err(no_room());
     }
-    for (index, other) in others.enumerate() {
+    let others: Vec<&Making> = others.collect();
+    if let Some(bed) = bed.filter(|_| others.is_empty() && document.plates[plate].placements.is_empty()) {
+        return Ok([bed[0] / 2.0, bed[1] / 2.0]);
+    }
+    for (index, other) in others.into_iter().enumerate() {
         let id = ObjectId(format!("a piece being made {index}"));
         document.objects.insert(id.clone(), stand_in(&id, other.wish.longest_side, other.width));
         document.plates[plate].placements.push(standing(&id, other.center));
@@ -253,6 +333,8 @@ fn place(workspace: &mut Workspace, wish: ModelWish, picture: Picture, expected:
         center,
         width: None,
         picture: picture.bytes,
+        source: PathBuf::new(),
+        is_own_project: false,
         look: Arc::new(Mutex::new(look)),
         stop: Arc::default(),
         is_stopped: Arc::default(),
@@ -343,6 +425,9 @@ fn landing(workspace: &mut Workspace, position: usize, wish: &ModelWish, center:
         compiler.tab.aliases.plate(&known.id)
     };
     compiler.import(&json!({"plate": plate}), document)?;
+    if before.objects.is_empty() && !is_on_new_plate {
+        compiler.push(Command::RemoveUnusedColors { plate: plate_target(&known.id) });
+    }
     fill_purge(&mut compiler)?;
     let plain = compiler.commands.clone();
     if is_same_plate && !plain.iter().any(|command| matches!(command, Command::SetTransforms { .. })) {
@@ -426,6 +511,10 @@ fn land_later(id: String, imported: Arc<Imported>, since: Instant) -> Step {
 }
 
 impl Workspace {
+    pub fn generator(&self) -> Arc<dyn Generator> {
+        self.outside.generator.clone()
+    }
+
     pub fn makings(&self) -> &[Making] {
         &self.makings
     }
