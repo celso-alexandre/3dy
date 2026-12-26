@@ -229,6 +229,36 @@ fn a_photo_that_cannot_be_made_leaves_no_tab() {
 }
 
 #[test]
+fn claude_shows_accepts_and_the_person_fixes_a_doubt() {
+    let (folder, app, mut claude, _steps, _) = started();
+    write(&document(1, block([4.0, 4.0, 80.0])), &folder.files().join("pole.3mf"));
+    let opened = claude.ok("open_document", json!({"path": "pole", "machine": "kobra_x"}));
+    assert_eq!(app.with(|workspace| workspace.checks("d2").len()), 0);
+    app.with(|workspace| workspace.check_pieces("d2"));
+    let found = app.with(|workspace| workspace.checks("d2"));
+    let falls = found.iter().find(|open| open.check.key() == "model_falls").expect("a pole falls").clone();
+    assert!(!falls.is_accepted);
+    assert_eq!(claude.error("tabs", json!({"do": "show", "doc": "d2", "check": "k999"}))["error"], "not_found");
+    claude.ok("tabs", json!({"do": "show", "doc": "d2", "check": falls.id}));
+    let plate = opened["plates"][0]["id"].clone();
+    let accept = |revision: &Value, name: &str| json!({"doc": "d2", "label": "Conferido", "base_rev": revision, "ops": [{"op": "plate", "plate": plate, "accept_warning": name}]});
+    let revision = claude.ok("inspect", json!({"doc": "d2"}))["rev"].clone();
+    assert!(claude.error("edit", accept(&revision, "k999"))["error"].is_string());
+    claude.ok("edit", accept(&revision, &falls.id));
+    let is_open = |app: &App| app.with(|workspace| workspace.checks("d2").iter().any(|open| open.check.key() == "model_falls" && !open.is_accepted));
+    assert!(!is_open(&app));
+    claude.ok("history", json!({"doc": "d2", "do": "undo"}));
+    assert!(is_open(&app));
+    let own = falls.clone();
+    let commands = app.with(move |workspace| workspace.fix_of("d2", &own)).expect("a brim");
+    app.with(move |workspace| {
+        let batch = slicer_editor::Batch::new(Origin::Person, "Aba", commands);
+        workspace.tab_mut("d2").expect("a tab").editor.run(batch).expect("runs");
+    });
+    assert!(!is_open(&app));
+}
+
+#[test]
 fn a_stopped_model_leaves_nothing_behind() {
     let (_folder, app, mut claude, steps, revision) = started();
     let before = app.document();

@@ -84,6 +84,11 @@ impl App {
                 let (one, path) = rest.split_once(' ').unwrap_or(("", rest));
                 self.replace_project_from(tab, (one == "plate").then_some(plate), path.into());
             }
+            "check-pieces" => {
+                let (tab, _) = self.place();
+                self.desk.workspace_mut().check_pieces(&tab);
+                self.open_check();
+            }
             "slice" => self.slice_plates(),
             "measure" if self.painting.is_some() => println!("measure {}", self.measure_painting()),
             "measure" => println!("measure {}", self.measure_frames()),

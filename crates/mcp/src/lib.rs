@@ -5,6 +5,7 @@ mod bounds;
 mod bridge;
 mod catalog;
 mod changed;
+pub mod checks;
 mod check;
 mod control;
 mod copies;
@@ -54,7 +55,7 @@ pub use folders::Folders;
 pub use instance::{Claim, Handed, Owner, claim, hand_over};
 pub use knowledge::{Knowledge, KnownSetting, Owner as SettingOwner, plain};
 pub use plates::{PlateRefusal, different_pieces, own_purge_left, readable_name, separated_from};
-pub use making::{Look, Made, Making, ModelWish, USUAL_SIZE, Weak};
+pub use making::{Look, Made, Making, ModelWish, USUAL_SIZE};
 pub use nicknames::{Nickname, Nicknames};
 pub use outside::{
     Advice, Details, Generator, MakingNews, MakingStage,

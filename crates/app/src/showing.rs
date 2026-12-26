@@ -350,6 +350,10 @@ impl App {
         self.showing.marked = Some(Marked { plate, is_person: target.is_person, before: target.settings, spot, color, piece, since: Instant::now() });
     }
 
+    pub fn zoom_to(&mut self, spot: &Spot) {
+        self.look_at_spot(spot, false);
+    }
+
     fn look_at_spot(&mut self, spot: &Spot, is_change: bool) {
         const LEAST: f64 = 9.0;
         let tab = &mut self.tabs[self.active];

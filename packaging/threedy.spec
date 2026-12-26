@@ -108,6 +108,12 @@ cargo test --release --locked --offline -p slicer-package -p slicer-model -p sli
 %{_metainfodir}/io.github.celso_alexandre.threedy.metainfo.xml
 
 %changelog
+* Sat Dec 26 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.9-1
+- After a model is made from a photo, doubtful spots are listed: thin places, specks and a base that may not hold
+- One click looks at the spot from close by, one click fixes it, and it is measured again
+- Claude gets the same list and can show a spot, fix it or accept it
+- No more rough ridge where two shapes meet
+
 * Sat Dec 26 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.8-1
 - A model made from a photo is solid: the generator only makes a thin shell
 - Loose crumbs are taken off, the surface is smoothed and the base is flat

@@ -19,6 +19,10 @@ const LOOK: f64 = 6.0;
 const SMOOTH: [f64; 2] = [0.5, -0.53];
 const ROUNDS: usize = 2;
 const LAST_ROUNDS: usize = 6;
+const LOOSE_RINGS: usize = 1;
+const STRETCHES: usize = 12;
+const FARTHEST_STEP: f64 = 1.8;
+const SAME_SIDE: f64 = 0.7;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Filled {
@@ -212,6 +216,25 @@ impl Near {
         &self.points[self.starts[point] as usize..self.starts[point + 1] as usize]
     }
 
+    fn grown(&self, mut is_chosen: Vec<bool>, rings: usize) -> Vec<bool> {
+        for _ in 0..rings {
+            is_chosen = (0..is_chosen.len()).map(|at| is_chosen[at] || self.around(at).iter().any(|near| is_chosen[*near as usize])).collect();
+        }
+        is_chosen
+    }
+
+    fn stretched(&self, points: &mut Vec<Point>, is_loose: &[bool], rounds: usize) {
+        for _ in 0..rounds {
+            *points = parallel(points.len(), |at| {
+                let near = self.around(at);
+                if !is_loose[at] || near.is_empty() {
+                    return points[at];
+                }
+                scale(near.iter().fold([0.0; 3], |sum, near| add(sum, points[*near as usize])), 1.0 / near.len() as f64)
+            });
+        }
+    }
+
     fn smooth(&self, points: &mut Vec<Point>, rounds: usize) {
         for by in (0..rounds).flat_map(|_| SMOOTH) {
             *points = points.iter().enumerate().map(|(at, point)| {
@@ -320,17 +343,22 @@ pub fn fill(raw: &mut Raw) -> Option<Filled> {
     let normals = normals(&points, &triangles, &near);
     let reach = (SEAL + 1) as f64 * grid.cell;
     let far = grid.cell * CELLS_ACROSS;
-    let moved: Vec<(Point, crate::raw::Rgb)> = parallel(points.len(), |at| {
+    let moved: Vec<(Option<f64>, crate::raw::Rgb)> = parallel(points.len(), |at| {
         let (point, normal) = (points[at], normals[at]);
         if let Some(hit) = nearest.find(point, Some(normal), reach) {
             let corners = raw.corners(seen[hit.triangle]);
             let place: Point = std::array::from_fn(|axis| (0..3).map(|corner| corners[corner][axis] * f64::from(hit.shares[corner])).sum());
-            return (add(point, scale(normal, dot(subtract(place, point), normal))), raw.color(seen[hit.triangle], hit.shares));
+            let way = dot(subtract(place, point), normal);
+            let is_real = way.abs() <= FARTHEST_STEP * grid.cell && unit(area_vector(corners)).is_some_and(|own| dot(own, normal) > SAME_SIDE);
+            return (is_real.then_some(way), raw.color(seen[hit.triangle], hit.shares));
         }
         let hit = nearest.find(point, None, far);
-        (point, hit.map_or([255; 3], |hit| raw.color(seen[hit.triangle], hit.shares)))
+        (None, hit.map_or([255; 3], |hit| raw.color(seen[hit.triangle], hit.shares)))
     });
-    let (mut points, shades): (Vec<Point>, Vec<crate::raw::Rgb>) = moved.into_iter().unzip();
+    let (ways, shades): (Vec<Option<f64>>, Vec<crate::raw::Rgb>) = moved.into_iter().unzip();
+    points.iter_mut().zip(&normals).zip(&ways).for_each(|((point, normal), way)| *point = add(*point, scale(*normal, way.unwrap_or_default())));
+    let is_loose = near.grown(ways.iter().map(Option::is_none).collect(), LOOSE_RINGS);
+    near.stretched(&mut points, &is_loose, STRETCHES);
     near.smooth(&mut points, LAST_ROUNDS);
     let floor = points.iter().map(|point| point[2]).fold(f64::INFINITY, f64::min) + FLAT;
     points.iter_mut().for_each(|point| point[2] = point[2].max(floor));

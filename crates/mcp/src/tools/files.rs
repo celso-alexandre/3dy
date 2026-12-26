@@ -644,10 +644,14 @@ pub fn tabs(workspace: &mut Workspace, arguments: &Value) -> Step {
     let tab = &workspace.tabs[position];
     let id = tab.id.clone();
     if kind == "show" {
-        let place = match place(tab, arguments) {
+        let mut place = match place(tab, arguments) {
             Ok(place) => place,
             Err(answer) => return Step::Answer(answer),
         };
+        if let Some(name) = text(arguments, "check") {
+            let Some(open) = workspace.checks(&id).into_iter().find(|open| open.id == name) else { return Step::Answer(fail!("not_found.item", item = inspect::short(name))) };
+            place = Happening { plate: Some(open.plate), pieces: vec![open.piece], spot: Some(open.spot), ..place };
+        }
         workspace.show(&id);
         workspace.tell(WindowEvent::Shown { tab: id, plate: place.plate.clone() });
         if place != Happening::default() {

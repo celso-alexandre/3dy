@@ -350,12 +350,14 @@ impl Compiler<'_> {
             self.push(Command::RenamePlate { plate: plate_target(&id), label: label.to_owned() });
         }
         if let Some(name) = text(operation, "accept_warning") {
-            if !super::is_on(operation, "person_said_yes") {
+            let is_own = self.checks.iter().any(|open| open.id == name);
+            if !is_own && !super::is_on(operation, "person_said_yes") {
                 return Err(super::files::needs_yes(fail!("needs_yes.warning")).with("op", self.operation));
             }
-            let found = self.warnings.get(&id).and_then(|known| crate::outside::named_warning(known, name)).cloned();
+            let own = self.checks.iter().find(|open| open.id == name).map(|open| (open.check.key().to_owned(), open.check.content()));
+            let found = own.or_else(|| self.warnings.get(&id).and_then(|known| crate::outside::named_warning(known, name)).map(|found| (found.key.clone(), found.content.clone())));
             let state = self.state()?;
-            let acceptance = found.zip(state.plate(&id)).and_then(|(found, plate)| plate.acceptance(&found.key, &found.content));
+            let acceptance = found.zip(state.plate(&id)).and_then(|((key, content), plate)| plate.acceptance(&key, &content));
             let acceptance = acceptance.ok_or_else(|| fail!("not_found.warning").with("op", self.operation))?;
             self.push(Command::AcceptWarning { plate: plate_target(&id), acceptance, is_accepted: true });
         }

@@ -121,6 +121,13 @@ fn spots(report: &Report) -> Vec<Spot<'_>> {
     joints.chain(report.bars.iter().map(Spot::Bar)).chain(report.thin.iter().map(Spot::Sheet)).take(MOST_SPOTS).collect()
 }
 
+pub fn weak_joints(object: &Object) -> Option<Vec<String>> {
+    let report = known_strength(object, &[1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0])?;
+    let is_weak = |spot: &Spot| matches!(spot, Spot::Joint(_)) && spot.is_weak();
+    let names: Vec<String> = spots(&report).iter().enumerate().filter(|(_, spot)| is_weak(spot)).map(|(index, _)| format!("w{}", index + 1)).collect();
+    (!names.is_empty()).then_some(names)
+}
+
 fn verdict(report: &Report) -> &'static str {
     let spots = spots(report);
     if spots.iter().any(Spot::is_weak) {

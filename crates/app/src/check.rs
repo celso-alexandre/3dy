@@ -5,6 +5,7 @@ use eframe::egui::{self, Align2, Rect, Stroke, StrokeKind, Ui, pos2, vec2};
 use slicer_editor::{Command, Revision};
 use slicer_engine::Slice;
 use slicer_guard::Handed;
+use slicer_mcp::checks::{Doubt, OpenCheck};
 use slicer_mcp::{Refusal, SliceResult};
 use slicer_model::PlateId;
 
@@ -34,6 +35,8 @@ pub struct Work {
     checked_once: Vec<(String, PlateId, String)>,
     pub is_checking: bool,
     has_details: bool,
+    dismissed: Vec<(String, String, String)>,
+    is_measuring: bool,
     floating: Option<(Arc<Slice>, Vec<[f32; 3]>)>,
     pub layers: Option<Layers>,
 }
@@ -75,6 +78,7 @@ enum Fix {
     SupportEverywhere,
     HybridSupport,
     Turn,
+    Model,
 }
 
 struct Issue {
@@ -86,6 +90,7 @@ struct Issue {
     piece: Option<String>,
     fix: Vec<Fix>,
     stops: bool,
+    model: Option<OpenCheck>,
 }
 
 fn fix_for(key: &str) -> Vec<Fix> {
@@ -119,6 +124,25 @@ fn label_of(fix: Fix) -> &'static str {
         Fix::Support | Fix::SupportEverywhere => text("check.support"),
         Fix::HybridSupport => text("check.hybrid_support"),
         Fix::Turn => text("check.turn"),
+        Fix::Model => text("check.model_fix"),
+    }
+}
+
+fn model_words(doubt: &Doubt) -> String {
+    let number = |value: f64| format!("{value:.1}").replace('.', ",");
+    match doubt {
+        Doubt::Thin { width, needed, is_neck } => fill(if *is_neck { "check.model_neck" } else { "check.model_joint" }, &[("width", &number(*width)), ("needed", &number(*needed))]),
+        Doubt::Specks { count, .. } => fill("check.model_specks", &[("count", &count.to_string())]),
+        Doubt::Falls { is_aside: true, .. } => text("check.model_leans").to_owned(),
+        Doubt::Falls { .. } => text("check.model_foot").to_owned(),
+    }
+}
+
+fn model_fix(doubt: &Doubt) -> &'static str {
+    match doubt {
+        Doubt::Thin { .. } => text("check.reinforce"),
+        Doubt::Specks { .. } => text("check.clean"),
+        Doubt::Falls { .. } => text("check.brim"),
     }
 }
 
@@ -233,10 +257,10 @@ impl App {
         let revision = self.editor().plate_revision(&plate);
         let failed = self.work.failed.iter().filter(|(known, at, when, _)| (known, at, *when) == (&tab, &plate, revision));
         let mut issues: Vec<Issue> =
-            failed.map(|(_, _, _, failure)| Issue { key: failure.code.clone(), content: String::new(), is_asked_every_time: false, words: failure.message.clone(), details: None, piece: None, fix: fix_for(&failure.code), stops: true }).collect();
+            failed.map(|(_, _, _, failure)| Issue { key: failure.code.clone(), content: String::new(), is_asked_every_time: false, words: failure.message.clone(), details: None, piece: None, fix: fix_for(&failure.code), stops: true, model: None }).collect();
         const TOWER: &str = "tower_without_place";
         if self.lacks_place_for_tower() && !issues.iter().any(|issue| issue.key == TOWER) {
-            issues.push(Issue { key: TOWER.to_owned(), content: String::new(), is_asked_every_time: false, words: text("app.tower_without_place").to_owned(), details: None, piece: None, fix: fix_for(TOWER), stops: true });
+            issues.push(Issue { key: TOWER.to_owned(), content: String::new(), is_asked_every_time: false, words: text("app.tower_without_place").to_owned(), details: None, piece: None, fix: fix_for(TOWER), stops: true, model: None });
         }
         if let Some(slice) = self.slice_details() {
             issues.extend(slice.report.findings.iter().filter(|finding| is_worth_showing(finding) && finding.key() != "own_commands").map(|finding| Issue {
@@ -248,10 +272,33 @@ impl App {
                 piece: finding.original().and_then(slicer_engine::named_piece).map(str::to_owned),
                 fix: fix_for(finding.key()),
                 stops: finding.stops_printing(),
+                model: None,
             }));
         }
+        let models = self.desk.workspace().checks(&tab).into_iter().filter(|open| open.plate == plate && !self.is_dismissed(&tab, open));
+        issues.extend(models.map(|open| Issue { key: open.check.key().to_owned(), content: open.check.content(), is_asked_every_time: false, words: model_words(&open.check.doubt), details: None, piece: None, fix: vec![Fix::Model], stops: false, model: Some(open) }));
         issues.sort_by_key(|issue| !issue.stops);
         issues
+    }
+
+    fn is_dismissed(&self, tab: &str, open: &OpenCheck) -> bool {
+        self.work.dismissed.iter().any(|(own, key, content)| (own.as_str(), key.as_str(), content) == (tab, open.check.key(), &open.check.content()))
+    }
+
+    fn measure_after(&mut self, tab: String, fixed: OpenCheck) {
+        let Some(object) = self.document().objects.get(&fixed.object).cloned() else { return };
+        self.work.is_measuring = true;
+        let work = move || slicer_mcp::checks::measure(&object, &std::sync::atomic::AtomicBool::new(false));
+        self.later(work, move |app, checks| {
+            app.work.is_measuring = false;
+            let left = app.desk.workspace_mut().measured_again(&tab, &fixed, checks.unwrap_or_default());
+            app.ui.notice = Some(match (left.map(|left| left.doubt), &fixed.check.doubt) {
+                (Some(Doubt::Thin { width, .. }), _) => fill("check.still_thin", &[("width", &format!("{width:.1}").replace('.', ","))]),
+                (Some(_), _) => text("check.still_there").to_owned(),
+                (None, Doubt::Falls { .. }) => text("check.brim_done").to_owned(),
+                (None, _) => text("check.solved").to_owned(),
+            });
+        });
     }
 
     pub fn issue_count(&self) -> usize {
@@ -387,6 +434,7 @@ impl App {
                 self.work.is_checking = false;
                 return self.start_shaping(item, crate::shaping::Task::Lay);
             }
+            Fix::Model => return,
             Fix::Again => {
                 let (tab, plate) = self.place();
                 self.work.failed.retain(|(known, at, _, _)| (known, at) != (&tab, &plate));
@@ -426,6 +474,10 @@ impl App {
             theme.text(ui.painter(), pos2(left, rect.min.y + 76.0), Align2::LEFT_TOP, &shown.detail, regular(13.0), theme.muted, width);
             return;
         }
+        if self.work.is_measuring {
+            theme.text(ui.painter(), pos2(left, rect.min.y + 52.0), Align2::LEFT_TOP, text("check.measuring"), semibold(15.0), theme.text, width);
+            return;
+        }
         let (accepted, left_over): (Vec<Issue>, Vec<Issue>) = self.issues().into_iter().partition(|issue| self.is_accepted(issue));
         if let Some(issue) = left_over.first() {
             let mut y = rect.min.y + 52.0;
@@ -440,15 +492,28 @@ impl App {
             ui.painter().galley(card.min + vec2(14.0, 14.0), galley, theme.text);
             y = card.max.y + 12.0;
             let (mut chosen, mut is_passed) = (None, false);
+            if let Some(open) = &issue.model {
+                if self.button(ui, wide(y), "zoom", text("check.zoom"), false) {
+                    self.zoom_to(&open.spot);
+                }
+                y += 46.0;
+            }
             for (at, fix) in issue.fix.iter().enumerate() {
                 let name = if at == 0 { "fix".to_owned() } else { format!("fix {}", at + 1) };
-                if self.button(ui, wide(y), &name, label_of(*fix), at == 0) {
+                if self.button(ui, wide(y), &name, issue.model.as_ref().map_or(label_of(*fix), |open| model_fix(&open.check.doubt)), at == 0) {
                     chosen = Some((*fix, issue.piece.clone()));
                 }
                 y += 46.0;
             }
             if !issue.stops {
                 is_passed = self.button(ui, wide(y), "pass issue", text("check.accept"), issue.fix.is_empty());
+            }
+            if let Some(open) = &issue.model {
+                y += 52.0;
+                if self.link(ui, pos2(left, y), "dismiss issue", text("check.dismiss")) {
+                    let (tab, _) = self.place();
+                    self.work.dismissed.push((tab, open.check.key().to_owned(), open.check.content()));
+                }
             }
             if let Some(details) = &issue.details {
                 y += if issue.stops { 4.0 } else { 52.0 };
@@ -461,6 +526,18 @@ impl App {
             }
             if is_passed {
                 self.accept(issue, true);
+            }
+            if let (Some(_), Some(open)) = (&chosen, &issue.model) {
+                let (tab, _) = self.place();
+                match self.desk.workspace_mut().fix_of(&tab, open) {
+                    Some(commands) => {
+                        if self.run(model_fix(&open.check.doubt), commands, None) {
+                            self.measure_after(tab, open.clone());
+                        }
+                    }
+                    None => self.ui.notice = Some(text("app.not_done").to_owned()),
+                }
+                return;
             }
             chosen.into_iter().for_each(|(fix, piece)| self.apply(fix, piece.as_deref()));
             return;
@@ -572,6 +649,10 @@ impl App {
     }
 
     pub fn floating_marks(&mut self, ui: &Ui, rect: Rect) {
+        if self.work.is_checking {
+            let first = self.issues().into_iter().find(|issue| !self.is_accepted(issue)).and_then(|issue| issue.model);
+            self.ring_marks(ui, rect, first.into_iter().map(|open| open.spot.point.map(|value| value as f32)));
+        }
         if let Some(slice) = self.slice_details().filter(|_| self.work.is_checking) {
             let spots = slice.report.findings.iter().flat_map(slicer_engine::Finding::spots);
             self.ring_marks(ui, rect, spots.map(|spot| spot.place()));

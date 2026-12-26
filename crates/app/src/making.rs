@@ -100,10 +100,14 @@ impl App {
             self.ui.notice = Some(problem);
         }
         if let Some(made) = self.desk.workspace_mut().take_made().pop() {
-            self.ui.notice = Some(match made.weak {
-                Some(weak) => fill("making.ready_weak", &[("name", &made.name), ("width", &format!("{:.1}", weak.width).replace('.', ","))]),
-                None => fill("making.ready", &[("name", &made.name)]),
+            let is_here = self.tabs.get(self.active).is_some_and(|tab| tab.id == made.tab);
+            self.ui.notice = Some(match made.doubts {
+                0 => fill("making.ready", &[("name", &made.name)]),
+                _ => fill("making.ready_check", &[("name", &made.name)]),
             });
+            if made.doubts > 0 && is_here {
+                self.open_check();
+            }
         }
         let going: Vec<_> = self
             .desk

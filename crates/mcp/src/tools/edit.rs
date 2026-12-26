@@ -135,6 +135,8 @@ fn change(workspace: &mut Workspace, arguments: &Value, imported: &Imported) -> 
         };
         return commit(workspace, position, ready);
     }
+    let own_tab = workspace.tabs[position].id.clone();
+    let checks = workspace.checks(&own_tab);
     let Workspace { tabs, machines, measures, folders, slices, .. } = &mut *workspace;
     let tab = &tabs[position];
     let known = slices.iter().filter(|((own, plate), sliced)| *own == tab.id && sliced.revision == tab.editor.plate_revision(plate));
@@ -142,6 +144,7 @@ fn change(workspace: &mut Workspace, arguments: &Value, imported: &Imported) -> 
     let mut compiler = Compiler::new(&mut tabs[position], machines, measures, label(arguments), base);
     compiler.made.clone_from(&imported.made);
     compiler.warnings = warnings;
+    compiler.checks = checks;
     let compiled = compile(&mut compiler, &operations, imported, folders);
     if let Some(making) = compiler.unmade.take() {
         return make_first(compiler.operation, making, arguments, imported);
