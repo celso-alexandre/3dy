@@ -40,14 +40,22 @@ pub enum Heard {
 impl Trellis {
     pub fn installed() -> Option<Self> {
         let home = PathBuf::from(std::env::var_os("HOME")?);
-        outside("places.folders").into_iter().find_map(|folder| Self::inside(&home.join(folder)))
+        let folders: Vec<PathBuf> = outside("places.folders").into_iter().map(|folder| home.join(folder)).collect();
+        Self::among(&folders)
     }
 
     pub fn inside(folder: &Path) -> Option<Self> {
-        let folder = folder.canonicalize().ok()?;
-        let program = outside("places.programs").into_iter().map(|name| folder.join(name)).find(|path| path.is_file())?;
-        let models = outside("places.models").into_iter().map(|name| folder.join(name)).find(|path| path.join("shape_flow_512.gguf").is_file())?;
-        Some(Self { program: program.canonicalize().ok()?, models: models.canonicalize().ok()? })
+        Self::among(&[folder.to_path_buf()])
+    }
+
+    pub fn among(folders: &[PathBuf]) -> Option<Self> {
+        let found = |names: &str, is_it: fn(&Path) -> bool| -> Vec<PathBuf> {
+            let places = folders.iter().flat_map(|folder| outside(names).into_iter().map(move |name| folder.join(name)));
+            places.filter(|path| is_it(path)).filter_map(|path| path.canonicalize().ok()).collect()
+        };
+        let models = found("places.models", |path| path.join("shape_flow_512.gguf").is_file()).into_iter().next()?;
+        let programs: Vec<Self> = found("places.programs", Path::is_file).into_iter().map(|program| Self { program, models: models.clone() }).collect();
+        programs.iter().find(|own| own.shows_stages()).or(programs.first()).cloned()
     }
 
     fn shows_stages(&self) -> bool {
@@ -232,6 +240,24 @@ impl Log {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_program_that_shows_the_shape_uses_models_found_elsewhere() {
+        let root = std::env::temp_dir().join(format!("3dy-places-{}", std::process::id()));
+        let (old, own) = (root.join("old"), root.join("own"));
+        fs::create_dir_all(old.join("models/q8")).expect("made");
+        fs::create_dir_all(&own).expect("made");
+        fs::write(old.join("models/q8/shape_flow_512.gguf"), "x").expect("written");
+        fs::write(old.join("trellis-cli"), "plain").expect("written");
+        let folders = [old.clone(), own.clone()];
+        let real = |path: PathBuf| path.canonicalize().expect("there");
+        assert_eq!(Trellis::among(&folders).map(|found| found.program), Some(real(old.join("trellis-cli"))));
+        fs::write(own.join("trellis-cli"), "knows --stages").expect("written");
+        let found = Trellis::among(&folders).expect("both");
+        assert_eq!((found.program, found.models), (real(own.join("trellis-cli")), real(old.join("models/q8"))));
+        assert_eq!(Trellis::among(&[own]), None);
+        fs::remove_dir_all(root).expect("removed");
+    }
 
     #[test]
     fn stages_are_read_from_the_lines_of_the_program() {
