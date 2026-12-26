@@ -104,6 +104,9 @@ cargo test --release --locked --offline -p slicer-package -p slicer-model -p sli
 %{_metainfodir}/io.github.celso_alexandre.threedy.metainfo.xml
 
 %changelog
+* Fri Dec 25 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.5-1
+- A model made from a picture is seen on the plate while it forms
+
 * Fri Dec 25 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.4-1
 - Slicing without a printer asks for one beside the button
 

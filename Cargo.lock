@@ -2623,7 +2623,7 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 
 [[package]]
 name = "slicer-app"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "bytemuck",
  "eframe",
@@ -2655,7 +2655,7 @@ dependencies = [
 
 [[package]]
 name = "slicer-corpus"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "serde_json",
  "sha2",
@@ -2669,7 +2669,7 @@ dependencies = [
 
 [[package]]
 name = "slicer-editor"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "serde",
  "serde_json",
@@ -2679,7 +2679,7 @@ dependencies = [
 
 [[package]]
 name = "slicer-engine"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "png",
  "rustix 1.1.7",
@@ -2699,7 +2699,7 @@ dependencies = [
 
 [[package]]
 name = "slicer-generator"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "rustix 1.1.7",
  "serde",
@@ -2712,7 +2712,7 @@ dependencies = [
 
 [[package]]
 name = "slicer-guard"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "libc",
  "rustix 1.1.7",
@@ -2722,7 +2722,7 @@ dependencies = [
 
 [[package]]
 name = "slicer-import"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "png",
  "serde",
@@ -2740,7 +2740,7 @@ dependencies = [
 
 [[package]]
 name = "slicer-layout"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "slicer-editor",
  "slicer-model",
@@ -2751,7 +2751,7 @@ dependencies = [
 
 [[package]]
 name = "slicer-links"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "quick-xml 0.43.0",
  "rcgen",
@@ -2764,7 +2764,7 @@ dependencies = [
 
 [[package]]
 name = "slicer-mcp"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "png",
  "rustix 1.1.7",
@@ -2785,7 +2785,7 @@ dependencies = [
 
 [[package]]
 name = "slicer-model"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "serde",
  "serde_json",
@@ -2793,14 +2793,14 @@ dependencies = [
 
 [[package]]
 name = "slicer-package"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "zip",
 ]
 
 [[package]]
 name = "slicer-paint"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "png",
  "slicer-model",
@@ -2810,7 +2810,7 @@ dependencies = [
 
 [[package]]
 name = "slicer-printers"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "aes",
  "base64",
@@ -2831,7 +2831,7 @@ dependencies = [
 
 [[package]]
 name = "slicer-profiles"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "serde_json",
  "slicer-editor",
@@ -2846,7 +2846,7 @@ dependencies = [
 
 [[package]]
 name = "slicer-project"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "serde",
  "serde_json",
@@ -2856,11 +2856,11 @@ dependencies = [
 
 [[package]]
 name = "slicer-strength"
-version = "0.2.4"
+version = "0.2.5"
 
 [[package]]
 name = "slicer-threemf"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "quick-xml 0.43.0",
  "serde",
@@ -2872,7 +2872,7 @@ dependencies = [
 
 [[package]]
 name = "slicer-view"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "glam",
  "png",
