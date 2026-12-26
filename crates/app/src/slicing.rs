@@ -65,6 +65,8 @@ fn refusal(problem: &Problem) -> Refusal {
     }
 }
 
+const MODEL: &str = "3dy-model";
+
 fn known_program(other: &str) -> Option<&'static str> {
     let other = other.to_lowercase();
     let known = [("bambu", "machine.bambu_short"), ("anycubic", "machine.anycubic_short")];
@@ -83,7 +85,7 @@ fn show(control: &Control, progress: &Progress) {
     control.note(progress.clone());
     match progress {
         Progress::Waiting { other, ahead } => {
-            let who = known_program(other).map(|name| fill("slicing.busy", &[("app", name)]));
+            let who = who_is_busy(other);
             control.report([Some(place_words(*ahead)), who].into_iter().flatten().collect::<Vec<_>>().join(", "), None);
         }
         Progress::Preparing => control.report(text("slicing.preparing"), None),
@@ -96,6 +98,9 @@ fn show(control: &Control, progress: &Progress) {
 }
 
 pub fn who_is_busy(other: &str) -> Option<String> {
+    if other == MODEL {
+        return Some(text("slicing.busy_model").to_owned());
+    }
     known_program(other).map(|name| fill("slicing.busy", &[("app", name)]))
 }
 

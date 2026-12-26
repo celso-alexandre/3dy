@@ -173,6 +173,13 @@ impl Tab {
         self.camera.frame_points(&points, 0.3);
     }
 
+    pub fn show_also(&mut self, other: Bounds) {
+        if !self.is_in_view(other) {
+            let points: Vec<DVec3> = self.view().pieces.iter().map(|piece| piece.bounds()).chain([other]).flat_map(|bounds| bounds.corners()).collect();
+            self.camera.frame_points(&points, 0.3);
+        }
+    }
+
     pub fn is_in_view(&self, bounds: Bounds) -> bool {
         let inside = |point: DVec2| point.min_element() >= 0.0 && point.x <= self.camera.viewport.x && point.y <= self.camera.viewport.y;
         bounds.corners().into_iter().all(|corner| self.camera.project(corner).is_some_and(inside))
@@ -348,6 +355,7 @@ pub struct App {
     pub start: crate::start::Start,
     pub shaping: Option<crate::shaping::Shaping>,
     pub adding: crate::adding::Adding,
+    pub makings: crate::making::Makings,
     pub dropping: crate::dropping::Dropping,
     pub apart: crate::apart::Apart,
     painter: Arc<Painter>,
@@ -430,6 +438,7 @@ impl App {
             start: crate::start::Start::standard(),
             shaping: None,
             adding: crate::adding::Adding::default(),
+            makings: crate::making::Makings::default(),
             dropping,
             apart: crate::apart::Apart::default(),
             recovery_offered: first_shown.is_some(),
@@ -739,6 +748,7 @@ impl App {
         self.follow_ahead();
         self.tell_purge();
         self.follow_turns(ctx);
+        self.follow_makings(ctx);
         self.follow_claude(ctx);
         self.follow_showing(ctx);
         self.follow_presence(ctx);
@@ -849,6 +859,10 @@ impl App {
         if self.note_steps().is_some() {
             ctx.request_repaint();
         }
+    }
+
+    pub fn lead_to_plate(&mut self, tab: String, plate: PlateId) {
+        self.plate_to_show = Some((tab, plate));
     }
 
     fn show_asked_plate(&mut self) {
@@ -1322,7 +1336,10 @@ impl App {
         let size = [(rect.width() * scale).max(16.0) as u32, (rect.height() * scale).max(16.0) as u32];
         let is_covered = ui.input(|input| input.pointer.latest_pos()).is_some_and(|at| self.ui.is_over_control(at));
         self.in_view = response.contains_pointer() && !is_covered;
-        self.renderer.set_meshes(&self.tabs[self.active].shapes.geometries());
+        let mut meshes = self.tabs[self.active].shapes.geometries();
+        let own_meshes = meshes.len();
+        meshes.extend(self.makings.geometries().cloned());
+        self.renderer.set_meshes(&meshes);
         let tab = &mut self.tabs[self.active];
         tab.camera.viewport = DVec2::new(f64::from(rect.width()), f64::from(rect.height()));
         if !tab.framed {
@@ -1330,6 +1347,7 @@ impl App {
             tab.show_everything(76.0, 26.0);
         }
         self.frame_painting();
+        self.frame_makings();
         self.navigate(ui, rect);
         let dragging = self.drag.is_some() && self.travel > 0.0;
         let interacting = dragging || self.moved_at.elapsed() < Duration::from_millis(180);
@@ -1346,11 +1364,14 @@ impl App {
         let mut view = self.picture(plate, &camera, size, self.budget(interacting), true, only);
         self.add_layers(&mut view);
         view.scan = if view.paths.is_none() { self.scan() } else { None };
-        let mut texture = self.draw(0, view.clone());
+        let mut shown = view.clone();
+        self.add_makings(&mut shown, own_meshes);
+        let mut texture = self.draw(0, shown);
         if !interacting && let Some(marked) = self.mark(&view, scale) {
             texture = marked;
         }
         ui.painter().image(texture, rect, whole, egui::Color32::WHITE);
+        self.makings_photos(ui, rect);
     }
 
     fn mark(&mut self, view: &View, scale: f32) -> Option<TextureId> {

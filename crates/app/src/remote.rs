@@ -115,7 +115,8 @@ impl App {
 
     fn describe(&self) -> String {
         let general = format!(
-            "direct={} links={}/{:?} showing={:?} replacing={} news={} tabs={} active={} opening={} popup={} cursor={:?} notice={:?} shaping={:?} {}",
+            "makings={} direct={} links={}/{:?} showing={:?} replacing={} news={} tabs={} active={} opening={} popup={} cursor={:?} notice={:?} shaping={:?} {}",
+            self.describe_makings(),
             self.describe_direct(),
             self.arriving.describe(),
             self.links_switch(),

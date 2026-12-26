@@ -10,6 +10,7 @@ use slicer_model::{ObjectId, PlateId};
 
 use crate::app::App;
 use crate::listener::{Heard, Listener};
+use crate::making::is_picture;
 use crate::text::text;
 use crate::theme::semibold;
 use crate::workbench::{LEFT, Popup, TABS};
@@ -34,7 +35,7 @@ enum Target {
 }
 
 pub fn is_ours(path: &Path) -> bool {
-    path.extension().is_some_and(|ending| ending.eq_ignore_ascii_case("3mf")) || Kind::of(path).is_some()
+    path.extension().is_some_and(|ending| ending.eq_ignore_ascii_case("3mf")) || Kind::of(path).is_some() || is_picture(path)
 }
 
 fn decoded(text: &str) -> Option<PathBuf> {
@@ -130,7 +131,18 @@ impl App {
             self.ui.notice = Some(text("app.unreadable_drop").to_owned());
         }
         let unknown = Pos2::new(LEFT, TABS + 1.0);
-        if self.drop_target(at.unwrap_or(unknown)) == Target::Tab {
+        let target = self.drop_target(at.unwrap_or(unknown));
+        let (pictures, ours): (Vec<PathBuf>, Vec<PathBuf>) = ours.into_iter().partition(|path| is_picture(path));
+        if !pictures.is_empty() && target == Target::Tab {
+            self.ui.notice = Some(text("making.needs_project").to_owned());
+        } else if !pictures.is_empty() {
+            let (tab, plate) = self.place();
+            pictures.into_iter().for_each(|path| self.make_from_picture(tab.clone(), plate.clone(), path));
+        }
+        if ours.is_empty() {
+            return ctx.request_repaint();
+        }
+        if target == Target::Tab {
             return ours.into_iter().for_each(|path| self.open(path, ctx));
         }
         self.ui.close();
@@ -215,8 +227,8 @@ mod tests {
 
     #[test]
     fn only_files_we_can_open_are_ours() {
-        let ours = ["/a.3mf", "/a.3MF", "/a.stl", "/a.Obj"].map(|path| is_ours(Path::new(path)));
-        assert_eq!(ours, [true; 4]);
-        assert!(!["/a.png", "/a", "/3mf", "/a.3mf.crdownload"].iter().any(|path| is_ours(Path::new(path))));
+        let ours = ["/a.3mf", "/a.3MF", "/a.stl", "/a.Obj", "/a.png"].map(|path| is_ours(Path::new(path)));
+        assert_eq!(ours, [true; 5]);
+        assert!(!["/a.gif", "/a", "/3mf", "/a.3mf.crdownload"].iter().any(|path| is_ours(Path::new(path))));
     }
 }

@@ -14,6 +14,7 @@ use crate::app::App;
 use crate::dialogs::{self, Answer};
 use crate::edits;
 use crate::files::open_message;
+use crate::making::is_picture;
 use crate::report::Report;
 use crate::text::{count, fill, text};
 use crate::theme::{Icon, medium, regular, semibold};
@@ -81,10 +82,12 @@ fn largest(bounds: Bounds) -> f64 {
 impl App {
     pub fn choose_file_to_join(&mut self, plate: usize) {
         let tab = &self.tabs[self.active];
-        let (id, into) = (tab.id.clone(), Into::Plate(tab.plates[plate].id.clone()));
+        let (id, plate) = (tab.id.clone(), tab.plates[plate].id.clone());
+        let into = Into::Plate(plate.clone());
         let beside = self.file().path.as_deref().and_then(Path::parent).map(PathBuf::from);
         let folder = beside.or_else(|| std::env::var_os("HOME").map(PathBuf::from)).unwrap_or_default();
-        self.later(move || dialogs::choose_open(&folder), move |app, answer| match answer {
+        self.later(move || dialogs::choose_to_join(&folder), move |app, answer| match answer {
+            Some(Answer::File(path)) if is_picture(&path) => app.make_from_picture(id, plate, path),
             Some(Answer::File(path)) => app.join_file(id, path, into),
             Some(Answer::Cancelled) => {}
             _ => app.ui.notice = Some(text("join.no_dialog").to_owned()),
@@ -198,6 +201,7 @@ impl App {
     }
 
     pub fn adding_overlay(&mut self, ui: &mut Ui, rect: Rect) {
+        self.makings_overlay(ui, rect);
         self.size_card(ui, rect);
         self.join_bar(ui, rect);
         self.overlap_bar(ui, rect);

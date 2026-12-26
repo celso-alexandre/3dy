@@ -23,6 +23,7 @@ slicer-profiles.workspace = true
 slicer-layout.workspace = true
 slicer-engine.workspace = true
 slicer-guard.workspace = true
+slicer-generator.workspace = true
 slicer-links.workspace = true
 slicer-printers.workspace = true
 serde_json.workspace = true

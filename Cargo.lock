@@ -2635,6 +2635,7 @@ dependencies = [
  "serde_json",
  "slicer-editor",
  "slicer-engine",
+ "slicer-generator",
  "slicer-guard",
  "slicer-import",
  "slicer-layout",

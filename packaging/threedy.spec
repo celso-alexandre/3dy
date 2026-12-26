@@ -32,6 +32,7 @@ BuildRequires:  libappstream-glib
 
 Requires:       flatpak
 Requires:       util-linux-core
+Requires:       bubblewrap
 Requires:       systemd
 Requires:       vulkan-loader%{?_isa}
 Requires:       libwayland-client%{?_isa}

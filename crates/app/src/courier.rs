@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 use slicer_engine::EngineWork;
+use slicer_generator::GeneratorWork;
 use slicer_guard::Work;
 use slicer_links::{Client, Failure, Handler, Link, Partial, Progress, Status, downloads_folder};
 
@@ -92,6 +93,14 @@ impl Work for OutsideWork {
 
     fn slice(&self, details: Value, folder: &Path, link: &slicer_guard::Link) {
         EngineWork.slice(details, folder, link);
+    }
+
+    fn can_make(&self, _: Value) -> Value {
+        GeneratorWork::installed().can_make()
+    }
+
+    fn make(&self, _: Value, folder: &Path, link: &slicer_guard::Link) {
+        GeneratorWork::installed().make(folder, link);
     }
 
     fn printers(&self, details: Value, window: &slicer_guard::Link) {

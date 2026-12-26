@@ -2,6 +2,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 
 const KINDS: &str = "*.3mf *.stl *.obj *.3MF *.STL *.OBJ";
+const KINDS_TO_JOIN: &str = "*.3mf *.stl *.obj *.glb *.png *.jpg *.jpeg *.3MF *.STL *.OBJ *.GLB *.PNG *.JPG *.JPEG";
 
 pub use slicer_guard::Chosen as Answer;
 
@@ -18,6 +19,10 @@ fn one_at_a_time(ask: impl FnOnce() -> Answer) -> Answer {
 
 pub fn choose_open(folder: &Path) -> Answer {
     one_at_a_time(|| slicer_guard::choose_open(folder, KINDS))
+}
+
+pub fn choose_to_join(folder: &Path) -> Answer {
+    one_at_a_time(|| slicer_guard::choose_open(folder, KINDS_TO_JOIN))
 }
 
 pub fn choose_save(suggested: &Path) -> Answer {

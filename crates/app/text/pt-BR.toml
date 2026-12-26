@@ -113,6 +113,18 @@ other_printer = "As peças novas ainda têm ajustes de outra impressora. Escolha
 pieces_left.one = "{count} peça estava fora das mesas e não veio"
 pieces_left.many = "{count} peças estavam fora das mesas e não vieram"
 
+[making]
+step = "Modelo da foto {name}"
+ready = "{name} está pronta na mesa"
+left = "faltam uns {minutes} min"
+under_a_minute = "falta menos de 1 min"
+nearly = "quase pronta"
+waiting_for = "Na fila: {what}"
+cancel = "Cancelar"
+close = "Fechar"
+again = "Tentar de novo"
+needs_project = "Para fazer um modelo 3D de uma foto, abra um projeto e solte a foto na mesa"
+
 [size]
 question = "Qual é o tamanho certo?"
 turned = "Virei a peça para imprimir melhor"
@@ -374,6 +386,7 @@ next = "Na fila: é a próxima"
 place = "Na fila: {place}º lugar"
 place_short = "{place}º"
 busy = "o {app} está fatiando"
+busy_model = "um modelo 3D está sendo feito"
 running = "Fatiando {plate}"
 more = "mais {count}"
 seconds = "{seconds} s"
