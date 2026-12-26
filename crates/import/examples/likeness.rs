@@ -59,7 +59,11 @@ fn main() {
         let start = std::time::Instant::now();
         let made = made("x", &bytes, 60.0, photo, &options).expect("made");
         let colors: Vec<String> = made.document.plates[0].settings.palette.iter().map(|slot| format!("#{:02x}{:02x}{:02x}", slot.color.red, slot.color.green, slot.color.blue)).collect();
-        println!("photo={} {colors:?} {:.1?}", photo.is_some(), start.elapsed());
+        println!("photo={} {colors:?} filled {:?} triangles {} repairs {:?} {:.1?}", photo.is_some(), made.report.filled, made.report.triangles, made.report.repairs, start.elapsed());
+        if photo.is_some() {
+            let project = |known: &_| slicer_project::write(&made.document, known, &Default::default());
+            slicer_threemf::save(&made.document, None, &project, std::path::Path::new(&format!("{out}.3mf"))).expect("saves");
+        }
         draw(&made.document)
     });
     let mut text = format!("P6 {} {SIZE} 255\n", SIZE * 2).into_bytes();

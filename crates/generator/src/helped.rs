@@ -69,13 +69,21 @@ impl GeneratorWork {
         };
         let made = best(self.trellis.as_ref(), self.finest).and_then(|(trellis, detail)| {
             let cache = folder.parent().unwrap_or(folder).join(SHADERS);
-            trellis.make(detail, folder, &cache, &|| link.is_ready(Duration::ZERO).unwrap_or(true), &mut |heard| match heard {
+            let make = |detail: Detail| trellis.make(detail, folder, &cache, &|| link.is_ready(Duration::ZERO).unwrap_or(true), &mut |heard| match heard {
                 Heard::Shape(file) => send(News::Shape, &[&file]),
                 Heard::Stage(stage) => {
                     let at = STAGES.iter().position(|known| *known == stage).unwrap_or(0);
                     send(News::Stage { stage: at as u8, left: detail.seconds[at..].iter().sum() }, &[]);
                 }
-            })
+            });
+            match make(detail) {
+                Err(trouble) if detail != PLAIN && trouble.may_pass_with_less() => {
+                    eprintln!("again with less detail: {trouble:?}");
+                    let _ = std::fs::remove_file(folder.join("model.glb"));
+                    make(PLAIN)
+                }
+                made => made,
+            }
         });
         match made {
             Ok(file) => send(News::Done, &[&file]),

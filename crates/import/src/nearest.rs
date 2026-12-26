@@ -155,6 +155,15 @@ impl Nearest {
     }
 }
 
+pub fn parallel_few<Value: Send>(count: usize, make: impl Fn(usize) -> Value + Sync) -> Vec<Value> {
+    let threads = std::thread::available_parallelism().map_or(1, |threads| threads.get().min(6));
+    let size = count.div_ceil(threads).max(1);
+    std::thread::scope(|scope| {
+        let running: Vec<_> = (0..count).step_by(size).map(|start| (start, &make)).map(|(start, make)| scope.spawn(move || (start..(start + size).min(count)).map(make).collect::<Vec<_>>())).collect();
+        running.into_iter().flat_map(|one| one.join().unwrap_or_else(|panic| std::panic::resume_unwind(panic))).collect()
+    })
+}
+
 pub fn parallel<Value: Send>(count: usize, make: impl Fn(usize) -> Value + Sync) -> Vec<Value> {
     const MOST_THREADS: usize = 6;
     let threads = std::thread::available_parallelism().map_or(1, |threads| threads.get().min(MOST_THREADS));

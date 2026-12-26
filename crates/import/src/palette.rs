@@ -16,7 +16,8 @@ const SPOT: f64 = 0.012;
 const INK_SHARE: f64 = 0.03;
 const DARK: f64 = 16.0;
 const INK_CHROMA: f64 = 14.0;
-const EYES: f64 = 0.3;
+const EYES: f64 = 0.45;
+const SHADES: f64 = 15.0;
 
 pub(crate) fn lab(color: Rgb) -> Lab {
     let linear = |value: u8| {
@@ -133,16 +134,26 @@ pub fn find(raw: &Raw, most: usize, is_figure: bool) -> Palette {
     Palette::new(groups.into_iter().map(|(color, _)| from_lab(color)).collect(), false, found)
 }
 
+fn seen_apart(a: Lab, b: Lab) -> f64 {
+    ((2.0 * (a[0] - b[0])).powi(2) + (a[1] - b[1]).powi(2) + (a[2] - b[2]).powi(2)).sqrt()
+}
+
 fn figure(samples: &[(Lab, f64)], most: usize) -> (Vec<(Lab, f64)>, usize) {
     let (groups, found) = group(samples, GROUPS);
     let whole: f64 = groups.iter().map(|(_, share)| share).sum();
-    let groups: Vec<(Lab, f64)> = groups.into_iter().filter(|(_, share)| *share >= LEAST_SHARE / 2.0 * whole).collect();
+    let mut groups: Vec<(Lab, f64)> = groups.into_iter().filter(|(_, share)| *share >= LEAST_SHARE / 2.0 * whole).collect();
+    loop {
+        let pairs = (0..groups.len()).flat_map(|a| (a + 1..groups.len()).map(move |b| (a, b)));
+        let Some((a, b)) = pairs.min_by(|x, y| seen_apart(groups[x.0].0, groups[x.1].0).total_cmp(&seen_apart(groups[y.0].0, groups[y.1].0))).filter(|(a, b)| seen_apart(groups[*a].0, groups[*b].0) < SHADES) else { break };
+        let (second, first) = (groups.remove(b), groups[a]);
+        groups[a] = (if second.1 > first.1 { second.0 } else { first.0 }, first.1 + second.1);
+    }
     if groups.len() <= most {
         return (groups, found);
     }
     let is_ink = |color: Lab| color[0] < DARK && color[1].hypot(color[2]) < INK_CHROMA;
     let weights: Vec<f64> = groups.iter().map(|(color, share)| (share / whole).sqrt().max(if is_ink(*color) { EYES } else { 0.0 })).collect();
-    let away: Vec<Vec<f64>> = groups.iter().map(|(a, _)| groups.iter().map(|(b, _)| ((2.0 * (a[0] - b[0])).powi(2) + (a[1] - b[1]).powi(2) + (a[2] - b[2]).powi(2)).sqrt()).collect()).collect();
+    let away: Vec<Vec<f64>> = groups.iter().map(|(a, _)| groups.iter().map(|(b, _)| seen_apart(*a, *b)).collect()).collect();
     let loss = |kept: u32| -> f64 { (0..groups.len()).map(|own| weights[own] * (0..groups.len()).filter(|other| kept >> other & 1 == 1).map(|other| away[own][other]).fold(f64::INFINITY, f64::min)).sum() };
     let choices = (0..1_u32 << groups.len()).filter(|kept| kept.count_ones() as usize == most);
     let best = choices.min_by(|a, b| loss(*a).total_cmp(&loss(*b))).unwrap_or(1);
@@ -272,6 +283,10 @@ mod tests {
 
     #[test]
     fn a_figure_keeps_its_black_eyes_when_the_places_are_few() {
+        let owl = [([151, 114, 88], 6000), ([218, 193, 158], 1000), ([203, 82, 85], 800), ([230, 153, 68], 160), ([240, 170, 90], 160), ([215, 135, 55], 80), ([225, 222, 220], 400), ([61, 61, 62], 60)];
+        let palette = find(&shaded(&owl), 4, true);
+        let has = |wanted: Rgb| palette.colors.iter().any(|color| (0..3).all(|axis| color[axis].abs_diff(wanted[axis]) < 20));
+        assert!([0, 1, 2, 7].into_iter().all(|at| has(owl[at].0)), "{:?}", palette.colors);
         let owl = [([151, 114, 88], 6000), ([218, 193, 158], 1200), ([203, 82, 85], 800), ([230, 153, 68], 400), ([225, 222, 220], 400), ([45, 45, 46], 60)];
         let palette = find(&shaded(&owl), 4, true);
         let has = |wanted: Rgb| palette.colors.iter().any(|color| (0..3).all(|axis| color[axis].abs_diff(wanted[axis]) < 20));

@@ -100,7 +100,10 @@ impl App {
             self.ui.notice = Some(problem);
         }
         if let Some(made) = self.desk.workspace_mut().take_made().pop() {
-            self.ui.notice = Some(fill("making.ready", &[("name", &made.name)]));
+            self.ui.notice = Some(match made.weak {
+                Some(weak) => fill("making.ready_weak", &[("name", &made.name), ("width", &format!("{:.1}", weak.width).replace('.', ","))]),
+                None => fill("making.ready", &[("name", &made.name)]),
+            });
         }
         let going: Vec<_> = self
             .desk

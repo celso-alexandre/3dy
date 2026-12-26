@@ -26,6 +26,10 @@ fn gigabytes(bytes: u64) -> String {
 }
 
 impl Trouble {
+    pub fn may_pass_with_less(&self) -> bool {
+        matches!(self, Self::OutOfGraphics | Self::OutOfMemory | Self::TooSlow | Self::Broken { .. })
+    }
+
     pub fn passes(&self) -> Option<String> {
         let key = match self {
             Self::CardInUse => "waiting.card",

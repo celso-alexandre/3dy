@@ -116,6 +116,7 @@ pieces_left.many = "{count} peças estavam fora das mesas e não vieram"
 [making]
 step = "Modelo da foto {name}"
 ready = "{name} está pronta na mesa"
+ready_weak = "{name} está pronta, mas tem um ponto fino ({width} mm) que pode quebrar"
 left = "faltam uns {minutes} min"
 under_a_minute = "falta menos de 1 min"
 nearly = "quase pronta"

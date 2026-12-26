@@ -40,11 +40,12 @@ pub struct Options<'a> {
     pub most_colors: Option<usize>,
     pub keeps_side: bool,
     pub photo: Option<&'a crate::Photo>,
+    pub is_shell: bool,
 }
 
 impl<'a> Options<'a> {
     pub fn new(target: &'a Target, machines: &'a [Machine]) -> Self {
-        Self { target, machines, units: None, most_colors: None, keeps_side: false, photo: None }
+        Self { target, machines, units: None, most_colors: None, keeps_side: false, photo: None, is_shell: false }
     }
 }
 
@@ -63,6 +64,7 @@ pub struct Report {
     pub colors: usize,
     pub specks_removed: usize,
     pub fits_the_bed: bool,
+    pub filled: Option<crate::Filled>,
 }
 
 #[derive(Debug)]
@@ -86,7 +88,7 @@ pub fn open(path: &Path, options: &Options) -> Result<Imported, ImportError> {
 }
 
 pub fn made(name: &str, bytes: &[u8], longest_side: f64, photo: Option<&crate::Photo>, options: &Options) -> Result<Imported, ImportError> {
-    let options = Options { units: Some(Units::NoUnit { height: longest_side }), keeps_side: true, photo, ..options.clone() };
+    let options = Options { units: Some(Units::NoUnit { height: longest_side }), keeps_side: true, photo, is_shell: true, ..options.clone() };
     from_bytes(name, Kind::Glb, bytes, &|_| None, &options)
 }
 
@@ -109,6 +111,9 @@ pub(crate) fn from_bytes(name: &str, kind: Kind, bytes: &[u8], files: Reader, op
         Kind::Obj => obj::read(bytes, files, &mut notes)?,
         Kind::Glb => glb::read(bytes, files, &mut notes)?,
     };
+    if let Some(photo) = options.photo {
+        crate::likeness::straighten(&mut raw, photo);
+    }
     let is_figure = options.photo.is_some_and(|photo| crate::likeness::match_photo(&mut raw, photo));
     let [low, high] = raw.bounds().ok_or(ImportError::Empty)?;
     let written_size = subtract(high, low);
@@ -126,6 +131,7 @@ pub(crate) fn from_bytes(name: &str, kind: Kind, bytes: &[u8], files: Reader, op
         return Err(ImportError::Refused(format!("the model is {longest:.0} mm long")));
     }
     raw.points.iter_mut().flatten().for_each(|value| *value *= factor);
+    let filled = if options.is_shell { crate::solid::fill(&mut raw) } else { None };
     let repairs = repair(&mut raw);
     if raw.triangles.is_empty() {
         return Err(ImportError::Empty);
@@ -172,6 +178,7 @@ pub(crate) fn from_bytes(name: &str, kind: Kind, bytes: &[u8], files: Reader, op
         colors_found,
         colors: document.plates[0].settings.palette.len(),
         specks_removed,
+        filled,
         fits_the_bed: (0..3).all(|axis| size[axis] <= f64::from(bed[axis])),
     };
     Ok(Imported { document, report })

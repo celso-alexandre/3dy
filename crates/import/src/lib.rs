@@ -16,6 +16,7 @@ mod remake;
 mod replace;
 mod scene;
 mod side;
+mod solid;
 mod stl;
 mod texture;
 mod units;
@@ -33,6 +34,7 @@ pub use repair::Repairs;
 pub use remake::{GonePiece, ProjectProblem, ProjectReplaced, ProjectReport, SwappedPiece, replace_project};
 pub use replace::{Layer, Lost, PaintFrom, ReplaceProblem, ReplaceReport, Replaced, Replacing, SizeFrom, SizeRule, open_with_picture, replace_part, replace_piece};
 pub use side::Side;
+pub use solid::Filled;
 pub use texture::{KnownPicture, PictureProblem, PictureReplaced, PictureReport, PictureSource, kept_picture, picture_source, replace_picture};
 pub use units::Units;
 

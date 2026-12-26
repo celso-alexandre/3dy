@@ -47,6 +47,27 @@ pub struct Raw {
     pub textured: Vec<Textured>,
     pub pictures: Vec<Picture>,
     pub picture_names: Vec<String>,
+    pub origin: Option<std::sync::Arc<Origin>>,
+}
+
+pub struct Origin {
+    pub nearest: crate::nearest::Nearest,
+    pub seen: Vec<usize>,
+    pub raw: Raw,
+    pub far: f64,
+}
+
+impl std::fmt::Debug for Origin {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
+        write!(formatter, "Origin({})", self.seen.len())
+    }
+}
+
+impl Origin {
+    fn color(&self, point: Point, normal: Option<Point>) -> Option<Rgb> {
+        let hit = self.nearest.find(point, normal, self.far).or_else(|| self.nearest.find(point, None, self.far))?;
+        Some(self.raw.color(self.seen[hit.triangle], hit.shares))
+    }
 }
 
 impl Raw {
@@ -119,6 +140,13 @@ impl Raw {
     }
 
     pub fn color(&self, triangle: usize, shares: [f32; 3]) -> Rgb {
+        if let Some(origin) = &self.origin {
+            let corners = self.corners(triangle);
+            let point = std::array::from_fn(|axis| (0..3).map(|corner| corners[corner][axis] * f64::from(shares[corner])).sum());
+            if let Some(color) = origin.color(point, crate::vector::unit(crate::vector::area_vector(corners))) {
+                return color;
+            }
+        }
         if let Some((picture, place)) = self.in_picture(triangle, shares) {
             return picture.at(place);
         }

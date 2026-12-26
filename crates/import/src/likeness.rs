@@ -11,9 +11,14 @@ const DEEP: f64 = 0.02;
 const RIM: usize = 3;
 const CLEAR: u8 = 128;
 const GROUND: f64 = 7.0;
+const LEAST_GROUND: f64 = 1.2;
 const STEP: f64 = 2.5;
 const LEAST_ALIKE: f64 = 0.88;
 const LEAST_PAIRS: usize = 40;
+const STANDS: f64 = 0.86;
+const LEAST_TIPPED: f64 = 20.0;
+const BETTER: f64 = 0.08;
+const LEAST_STRAIGHT: f64 = 0.75;
 const LIT: f64 = 0.6;
 const BITS: usize = 6;
 
@@ -64,8 +69,11 @@ fn is_subject(photo: &Photo) -> Vec<bool> {
     let rim: Vec<usize> = rim.collect();
     rim.iter().for_each(|at| (0..3).for_each(|axis| axes[axis].push(colors[*at][axis])));
     let usual: Lab = axes.map(|mut values| middle(&mut values, 0.5));
+    let mut away: Vec<f64> = rim.iter().map(|at| apart(colors[*at], usual).sqrt()).collect();
+    let ground = (3.0 * middle(&mut away, 0.8)).clamp(LEAST_GROUND, GROUND);
+    let step = STEP.min(ground);
     for at in rim {
-        if !is_ground[at] && apart(colors[at], usual) < GROUND * GROUND {
+        if !is_ground[at] && apart(colors[at], usual) < ground * ground {
             is_ground[at] = true;
             open.push((at, colors[at]));
         }
@@ -74,7 +82,7 @@ fn is_subject(photo: &Photo) -> Vec<bool> {
         let (x, y) = (at % width, at / width);
         let near = [(x > 0).then(|| at - 1), (x + 1 < width).then(|| at + 1), (y > 0).then(|| at - width), (y + 1 < height).then(|| at + width)];
         for next in near.into_iter().flatten() {
-            let is_alike = apart(colors[next], usual) < GROUND * GROUND && apart(colors[next], from) < STEP * STEP;
+            let is_alike = apart(colors[next], usual) < ground * ground && apart(colors[next], from) < step * step;
             if !is_ground[next] && is_alike {
                 is_ground[next] = true;
                 open.push((next, colors[next]));
@@ -237,6 +245,41 @@ fn view_of(dots: &[Dot], kinds: &[u8], count: usize, photo: &Photo) -> Option<Vi
     (found.1.alike >= LEAST_ALIKE).then_some(found.0)
 }
 
+fn tipped(point: Point, forward: f64, aside: f64) -> Point {
+    let ((sine, cosine), [x, y, z]) = (forward.to_radians().sin_cos(), point);
+    let (y, z) = (cosine * y - sine * z, sine * y + cosine * z);
+    let (sine, cosine) = aside.to_radians().sin_cos();
+    [cosine * x + sine * z, y, cosine * z - sine * x]
+}
+
+pub fn straighten(raw: &mut Raw, photo: &Photo) -> Option<[f64; 2]> {
+    let subject = subject(photo, COARSE_GRID)?;
+    let dots: Vec<Dot> = dots(raw)?.into_iter().step_by(COARSE).collect();
+    let views: Vec<View> = [-20.0, 0.0, 20.0].into_iter().flat_map(|around| [0.0, 14.0, 28.0].map(|above| View { around, above, near: 0.2 })).collect();
+    let alike = |[forward, aside]: [f64; 2]| {
+        let turned: Vec<Dot> = dots.iter().map(|dot| Dot { point: tipped(dot.point, forward, aside), normal: tipped(dot.normal, forward, aside), ..*dot }).collect();
+        views.iter().map(|view| seen(&turned, 1, *view, subject.shape.grid).1.alike(&subject.shape)).fold(0.0, f64::max)
+    };
+    let best = |angles: Vec<[f64; 2]>| {
+        let found = crate::nearest::parallel_few(angles.len(), |at| (angles[at], alike(angles[at])));
+        found.into_iter().max_by(|a, b| a.1.total_cmp(&b.1))
+    };
+    let standing = alike([0.0; 2]);
+    if standing >= STANDS {
+        return None;
+    }
+    let steps = |by: f64, count: i32| (-count..=count).map(move |step| f64::from(step) * by);
+    let (mut angles, _) = best(steps(15.0, 6).flat_map(|forward| steps(15.0, 2).map(move |aside| [forward, aside])).collect())?;
+    let around = angles;
+    let (finer, found) = best(steps(5.0, 2).flat_map(|forward| steps(5.0, 2).map(move |aside| [around[0] + forward, around[1] + aside])).collect())?;
+    angles = finer;
+    if angles[0].abs().max(angles[1].abs()) < LEAST_TIPPED || found < standing + BETTER || found < LEAST_STRAIGHT {
+        return None;
+    }
+    raw.points.iter_mut().for_each(|point| *point = tipped(*point, angles[0], angles[1]));
+    Some(angles)
+}
+
 pub fn match_photo(raw: &mut Raw, photo: &Photo) -> bool {
     let Some(dots) = dots(raw).filter(|dots| !dots.is_empty()) else { return false };
     let samples: Vec<(Lab, f64)> = dots.iter().step_by(4).map(|dot| (dot.color, 1.0)).collect();
@@ -352,6 +395,26 @@ mod tests {
         assert!(!has(&raw, SKIN) && !has(&raw, COAT));
         assert!(match_photo(&mut raw, &photo));
         assert!([SKIN, COAT, EYE].into_iter().all(|color| has(&raw, color)));
+    }
+
+    #[test]
+    fn a_white_beard_is_told_from_a_white_wall() {
+        const SIDE: usize = 80;
+        let inside = |at: usize| (20..60).contains(&(at % SIDE)) && (20..60).contains(&(at / SIDE));
+        let wall = |at: usize| 255 - (at % 2) as u8;
+        let pixels = (0..SIDE * SIDE).map(|at| if inside(at) { [242, 238, 235, 255] } else { [wall(at), 255, 255, 255] }).collect();
+        let found = is_subject(&Photo { width: SIDE, height: SIDE, pixels });
+        assert!((0..SIDE * SIDE).all(|at| found[at] == inside(at)));
+    }
+
+    #[test]
+    fn a_figure_that_lies_down_is_put_on_its_feet_and_a_standing_one_stays() {
+        let photo = photo_of(&figure(|color| color), View { around: 10.0, above: 8.0, near: 0.2 });
+        let mut raw = figure(|color| color);
+        assert_eq!(straighten(&mut raw, &photo), None);
+        raw.points.iter_mut().for_each(|point| *point = tipped(*point, -75.0, 0.0));
+        let [forward, aside] = straighten(&mut raw, &photo).expect("it was lying");
+        assert!((forward - 75.0).abs() <= 10.0 && aside.abs() <= 10.0, "{forward} {aside}");
     }
 
     #[test]

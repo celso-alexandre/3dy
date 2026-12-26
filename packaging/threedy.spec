@@ -108,6 +108,14 @@ cargo test --release --locked --offline -p slicer-package -p slicer-model -p sli
 %{_metainfodir}/io.github.celso_alexandre.threedy.metainfo.xml
 
 %changelog
+* Sat Dec 26 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.8-1
+- A model made from a photo is solid: the generator only makes a thin shell
+- Loose crumbs are taken off, the surface is smoothed and the base is flat
+- A model that comes lying down is put on its feet
+- A neck or joint that would break is told as soon as the model is ready
+- Less detail is tried when the finest does not work
+- A white figure in front of a white wall gets the colors of its photo
+
 * Sat Dec 26 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.7-1
 - A model made from a photo gets the colors of the photo, and keeps its black eyes
 - 3dy brings its own generator, so the shape is seen forming on every computer

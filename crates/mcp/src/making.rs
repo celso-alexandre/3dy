@@ -32,6 +32,7 @@ const USUAL_WIDTH: f64 = 0.6;
 const TRY_AGAIN: Duration = Duration::from_millis(250);
 const LONGEST_HOLD: Duration = Duration::from_secs(10 * 60);
 const NEW_PLATE: &str = "plate for the made piece";
+const REINFORCE_FIRST: &str = "it would break: edit reinforce on this piece before anything else, then look at it with view and tell the person its size";
 const LOOK_FIRST: &str = "look at it with view and tell the person its size; a side the picture does not show is a guess";
 
 #[derive(Clone, Debug, PartialEq)]
@@ -74,6 +75,7 @@ pub struct Making {
     picture: Arc<Vec<u8>>,
     source: PathBuf,
     is_own_project: bool,
+    weak: Option<Weak>,
     look: Arc<Mutex<Look>>,
     stop: Arc<Mutex<Option<Control>>>,
     is_stopped: Arc<AtomicBool>,
@@ -86,6 +88,22 @@ pub struct Made {
     pub name: String,
     pub pieces: Vec<PlacementId>,
     pub took: Duration,
+    pub weak: Option<Weak>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Weak {
+    pub width: f64,
+    pub needed: f64,
+    pub is_neck: bool,
+}
+
+fn weakest(document: &Document, control: &Control) -> Option<Weak> {
+    const AS_IT_IS: crate::bounds::Linear = [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0];
+    let report = crate::strength::strength_of(document.objects.values().next()?, &AS_IT_IS, control.stop())?;
+    let weak = report.joints.iter().filter(|joint| joint.risk() < slicer_strength::Risk::Doubtful);
+    let worst = weak.min_by(|a, b| (a.width / a.needed()).total_cmp(&(b.width / b.needed())))?;
+    Some(Weak { width: worst.width, needed: worst.needed(), is_neck: worst.is_neck })
 }
 
 fn locked<T>(value: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -335,6 +353,7 @@ fn place(workspace: &mut Workspace, wish: ModelWish, picture: Picture, expected:
         picture: picture.bytes,
         source: PathBuf::new(),
         is_own_project: false,
+        weak: None,
         look: Arc::new(Mutex::new(look)),
         stop: Arc::default(),
         is_stopped: Arc::default(),
@@ -392,9 +411,13 @@ fn make(workspace: &mut Workspace, id: &str) -> Step {
                 })
             });
             let result = if control.is_cancelled() { Err(fail!("cancelled")) } else { result };
+            let weak = result.as_ref().ok().and_then(|imported| weakest(&imported.document, control));
             let since = Instant::now();
             Box::new(move |workspace: &mut Workspace| match result {
-                Ok(imported) => land(workspace, &id, Arc::new(imported), since),
+                Ok(imported) => {
+                    workspace.makings.iter_mut().filter(|making| making.id == id).for_each(|making| making.weak = weak);
+                    land(workspace, &id, Arc::new(imported), since)
+                }
                 Err(answer) => Step::Answer(ended(workspace, &id, answer)),
             }) as Finish
         }),
@@ -454,7 +477,7 @@ fn land(workspace: &mut Workspace, id: &str, imported: Arc<Imported>, since: Ins
     let Some(making) = workspace.makings.iter().find(|making| making.id == id && !making.is_stopped.load(Ordering::Acquire)) else {
         return Step::Answer(ended(workspace, id, fail!("cancelled")));
     };
-    let (wish, center, began) = (making.wish.clone(), making.center, making.look().began);
+    let (wish, center, began, weak) = (making.wish.clone(), making.center, making.look().began, making.weak);
     let Some(position) = workspace.tabs.iter().position(|tab| tab.id == wish.tab) else {
         return Step::Answer(ended(workspace, id, fail!("cancelled")));
     };
@@ -487,11 +510,11 @@ fn land(workspace: &mut Workspace, id: &str, imported: Arc<Imported>, since: Ins
     let new: Vec<PlacementId> = placed(workspace.tabs[position].editor.document()).into_iter().filter(|piece| !old.contains(piece)).collect();
     let took = began.elapsed();
     workspace.makings.retain(|making| making.id != id);
-    workspace.made.push(Made { id: id.to_owned(), tab: wish.tab, name: wish.name, pieces: new, took });
+    workspace.made.push(Made { id: id.to_owned(), tab: wish.tab, name: wish.name, pieces: new, took, weak });
     let most = workspace.made.len().saturating_sub(MOST_MADE);
     workspace.made.drain(..most);
     let size = imported.report.size.map(crate::tools::round);
-    Step::Answer(answer.with("size_mm", json!(size)).with("took_seconds", took.as_secs()).with("next", LOOK_FIRST))
+    Step::Answer(answer.with("size_mm", json!(size)).with("took_seconds", took.as_secs()).with("weakest_spot", weak.map_or(Value::Null, |weak| json!({"kind": if weak.is_neck { "neck" } else { "joint" }, "width_mm": crate::tools::round(weak.width), "needs_mm": crate::tools::round(weak.needed)}))).with("next", if weak.is_some() { REINFORCE_FIRST } else { LOOK_FIRST }))
 }
 
 fn placed(document: &Document) -> Vec<PlacementId> {
