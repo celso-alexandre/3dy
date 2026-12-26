@@ -18,6 +18,8 @@ Source2:        io.github.celso_alexandre.threedy.desktop
 Source3:        io.github.celso_alexandre.threedy.metainfo.xml
 Source4:        THIRD-PARTY-NOTICES.txt
 Source5:        io.github.celso_alexandre.threedy.links.desktop
+Source6:        trellis-cli
+Source7:        GENERATOR-NOTICES.txt
 
 ExclusiveArch:  x86_64
 Provides:       3dy = %{version}-%{release}
@@ -74,11 +76,12 @@ cargo build --release --locked --offline -p slicer-app -p slicer-printers --bin 
 %install
 install -D -m 0755 target/release/slicer-app %{buildroot}%{_bindir}/3dy
 install -D -m 0755 target/release/3dy-printer %{buildroot}%{_bindir}/3dy-printer
+install -D -m 0755 %{SOURCE6} %{buildroot}%{_libexecdir}/3dy/trellis-cli
 install -D -m 0644 assets/icon.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/io.github.celso_alexandre.threedy.svg
 install -D -m 0644 crates/app/assets/icon-128.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/io.github.celso_alexandre.threedy.png
 install -D -m 0644 %{SOURCE3} %{buildroot}%{_metainfodir}/io.github.celso_alexandre.threedy.metainfo.xml
 desktop-file-install --dir=%{buildroot}%{_datadir}/applications %{SOURCE2} %{SOURCE5}
-cp -p %{SOURCE4} .
+cp -p %{SOURCE4} %{SOURCE7} .
 
 %check
 %{?rust_folder:export PATH=%{rust_folder}/bin:$PATH}
@@ -94,9 +97,10 @@ cargo test --release --locked --offline -p slicer-package -p slicer-model -p sli
 %endif
 
 %files
-%license LICENSE THIRD-PARTY-NOTICES.txt
+%license LICENSE THIRD-PARTY-NOTICES.txt GENERATOR-NOTICES.txt
 %{_bindir}/3dy
 %{_bindir}/3dy-printer
+%{_libexecdir}/3dy
 %{_datadir}/applications/io.github.celso_alexandre.threedy.desktop
 %{_datadir}/applications/io.github.celso_alexandre.threedy.links.desktop
 %{_datadir}/icons/hicolor/scalable/apps/io.github.celso_alexandre.threedy.svg
@@ -104,6 +108,11 @@ cargo test --release --locked --offline -p slicer-package -p slicer-model -p sli
 %{_metainfodir}/io.github.celso_alexandre.threedy.metainfo.xml
 
 %changelog
+* Sat Dec 26 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.7-1
+- A model made from a photo gets the colors of the photo, and keeps its black eyes
+- 3dy brings its own generator, so the shape is seen forming on every computer
+- Model files another program already downloaded are used where they are
+
 * Sat Dec 26 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.6-1
 - A photo opened, dropped or pasted becomes a 3D model in a project of its own
 - The start screen says which quality this computer can make

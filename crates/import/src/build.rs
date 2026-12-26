@@ -39,11 +39,12 @@ pub struct Options<'a> {
     pub units: Option<Units>,
     pub most_colors: Option<usize>,
     pub keeps_side: bool,
+    pub photo: Option<&'a crate::Photo>,
 }
 
 impl<'a> Options<'a> {
     pub fn new(target: &'a Target, machines: &'a [Machine]) -> Self {
-        Self { target, machines, units: None, most_colors: None, keeps_side: false }
+        Self { target, machines, units: None, most_colors: None, keeps_side: false, photo: None }
     }
 }
 
@@ -84,8 +85,8 @@ pub fn open(path: &Path, options: &Options) -> Result<Imported, ImportError> {
     from_bytes(&name, kind, &bytes, &beside(path), options)
 }
 
-pub fn made(name: &str, bytes: &[u8], longest_side: f64, options: &Options) -> Result<Imported, ImportError> {
-    let options = Options { units: Some(Units::NoUnit { height: longest_side }), keeps_side: true, ..options.clone() };
+pub fn made(name: &str, bytes: &[u8], longest_side: f64, photo: Option<&crate::Photo>, options: &Options) -> Result<Imported, ImportError> {
+    let options = Options { units: Some(Units::NoUnit { height: longest_side }), keeps_side: true, photo, ..options.clone() };
     from_bytes(name, Kind::Glb, bytes, &|_| None, &options)
 }
 
@@ -108,6 +109,7 @@ pub(crate) fn from_bytes(name: &str, kind: Kind, bytes: &[u8], files: Reader, op
         Kind::Obj => obj::read(bytes, files, &mut notes)?,
         Kind::Glb => glb::read(bytes, files, &mut notes)?,
     };
+    let is_figure = options.photo.is_some_and(|photo| crate::likeness::match_photo(&mut raw, photo));
     let [low, high] = raw.bounds().ok_or(ImportError::Empty)?;
     let written_size = subtract(high, low);
     if length(written_size) <= 0.0 {
@@ -146,7 +148,7 @@ pub(crate) fn from_bytes(name: &str, kind: Kind, bytes: &[u8], files: Reader, op
     };
     let size = subtract(high, low);
     let most = options.most_colors.unwrap_or(options.target.machine.places.len()).clamp(1, 32);
-    let palette = raw.has_colors().then(|| palette::find(&raw, most));
+    let palette = raw.has_colors().then(|| palette::find(&raw, most, is_figure));
     let (color, specks_removed) = palette.as_ref().map_or_else(Default::default, |palette| {
         let states: Vec<u8> = (1..=palette.colors.len().max(1) as u8).collect();
         painted(&raw, &mesh, palette, &states, 1, |_| None)

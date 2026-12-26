@@ -37,10 +37,16 @@ pub enum Heard {
     Shape(File),
 }
 
+fn beside(program: &Path) -> Vec<PathBuf> {
+    let Some(folder) = program.parent() else { return Vec::new() };
+    folder.parent().map(|above| above.join("libexec/3dy")).into_iter().chain([folder.to_path_buf()]).collect()
+}
+
 impl Trellis {
     pub fn installed() -> Option<Self> {
         let home = PathBuf::from(std::env::var_os("HOME")?);
-        let folders: Vec<PathBuf> = outside("places.folders").into_iter().map(|folder| home.join(folder)).collect();
+        let mut folders = std::env::current_exe().map(|program| beside(&program)).unwrap_or_default();
+        folders.extend(outside("places.folders").into_iter().map(|folder| home.join(folder)));
         Self::among(&folders)
     }
 
@@ -240,6 +246,12 @@ impl Log {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_own_program_is_looked_for_where_every_package_puts_it() {
+        assert_eq!(beside(Path::new("/usr/bin/3dy"))[0], Path::new("/usr/libexec/3dy"));
+        assert!(beside(Path::new("/app/libexec/3dy/3dy")).contains(&PathBuf::from("/app/libexec/3dy")));
+    }
 
     #[test]
     fn a_program_that_shows_the_shape_uses_models_found_elsewhere() {

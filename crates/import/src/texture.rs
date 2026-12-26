@@ -290,7 +290,7 @@ pub fn replace_picture(document: &Document, object: &ObjectId, part: &PartId, in
     };
     let mut only = raw.clone();
     only.keep(|triangle| wanted[triangle]);
-    let found = palette::find(&only, most_colors.unwrap_or(usize::from(texture.most_colors)).clamp(1, 32));
+    let found = palette::find(&only, most_colors.unwrap_or(usize::from(texture.most_colors)).clamp(1, 32), false);
 
     let base = own.color.filter(|color| color.0 != 0).unwrap_or(owner.color);
     let used_before: BTreeSet<ColorId> = printing(owner);

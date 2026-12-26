@@ -372,6 +372,7 @@ fn make(workspace: &mut Workspace, id: &str) -> Step {
     let tab = workspace.tabs.iter().find(|tab| tab.id == making.wish.tab);
     let machine = tab.and_then(|tab| tab.editor.document().plates.iter().find(|plate| plate.id == making.wish.plate)?.machine.clone());
     let (id, wish, picture) = (making.id.clone(), making.wish.clone(), making.picture.clone());
+    let photo = making.photo.clone();
     let (look, stop, is_stopped) = (making.look.clone(), making.stop.clone(), making.is_stopped.clone());
     Step::Work {
         blocks: false,
@@ -385,7 +386,7 @@ fn make(workspace: &mut Workspace, id: &str) -> Step {
                 hear(&look, MakingNews::Stage { stage: MakingStage::Adding, left: Some(Duration::from_secs(5)) }, wish.longest_side, control);
                 hear(&look, MakingNews::Shape(bytes.clone()), wish.longest_side, control);
                 let (target, machines) = crate::project::printer_for(machine.as_ref()).ok_or_else(|| fail!("making.failed"))?;
-                slicer_import::made(&wish.name, &bytes, wish.longest_side, &slicer_import::Options::new(target, &machines)).map_err(|error| match error {
+                slicer_import::made(&wish.name, &bytes, wish.longest_side, Some(&photo), &slicer_import::Options::new(target, &machines)).map_err(|error| match error {
                     ImportError::Empty => fail!("making.nothing_found"),
                     other => fail!("making.failed").with("reason", other.to_string()),
                 })

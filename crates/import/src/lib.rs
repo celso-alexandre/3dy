@@ -3,6 +3,7 @@ mod cut;
 mod flat;
 mod glb;
 mod join;
+mod likeness;
 mod nearest;
 mod obj;
 mod palette;

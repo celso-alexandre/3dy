@@ -1,8 +1,8 @@
 use crate::raw::{Raw, Rgb};
 
-type Lab = [f64; 3];
+pub(crate) type Lab = [f64; 3];
 
-const GROUPS: usize = 12;
+pub(crate) const GROUPS: usize = 12;
 const ROUNDS: usize = 25;
 const MOST_SAMPLES: usize = 60_000;
 const LEAST_SHARE: f64 = 0.002;
@@ -14,8 +14,11 @@ const BLACK: f64 = 9.0;
 const WHITE: f64 = 46.0;
 const SPOT: f64 = 0.012;
 const INK_SHARE: f64 = 0.03;
+const DARK: f64 = 16.0;
+const INK_CHROMA: f64 = 14.0;
+const EYES: f64 = 0.3;
 
-fn lab(color: Rgb) -> Lab {
+pub(crate) fn lab(color: Rgb) -> Lab {
     let linear = |value: u8| {
         let value = f64::from(value) / 255.0;
         if value <= 0.04045 { value / 12.92 } else { ((value + 0.055) / 1.055).powf(2.4) }
@@ -28,7 +31,7 @@ fn lab(color: Rgb) -> Lab {
     [0.5 * (116.0 * y - 16.0), 500.0 * (x - y), 200.0 * (y - z)]
 }
 
-fn from_lab(color: Lab) -> Rgb {
+pub(crate) fn from_lab(color: Lab) -> Rgb {
     let y = (2.0 * color[0] + 16.0) / 116.0;
     let (x, z) = (y + color[1] / 500.0, y - color[2] / 200.0);
     let inverse = |value: f64| if value.powi(3) > 0.008856 { value.powi(3) } else { (value - 16.0 / 116.0) / 7.787 };
@@ -40,11 +43,11 @@ fn from_lab(color: Lab) -> Rgb {
     })
 }
 
-fn apart(a: Lab, b: Lab) -> f64 {
+pub(crate) fn apart(a: Lab, b: Lab) -> f64 {
     (0..3).map(|axis| (a[axis] - b[axis]).powi(2)).sum()
 }
 
-fn nearest(color: Lab, groups: &[Lab]) -> usize {
+pub(crate) fn nearest(color: Lab, groups: &[Lab]) -> usize {
     (0..groups.len()).min_by(|a, b| apart(color, groups[*a]).total_cmp(&apart(color, groups[*b]))).unwrap_or(0)
 }
 
@@ -87,7 +90,7 @@ fn exact(raw: &Raw, areas: &[f64], most: usize) -> Option<Vec<Rgb>> {
     Some(known.into_iter().map(|(color, _)| color).collect())
 }
 
-pub fn find(raw: &Raw, most: usize) -> Palette {
+pub fn find(raw: &Raw, most: usize, is_figure: bool) -> Palette {
     let most = most.max(1);
     let areas: Vec<f64> = (0..raw.triangles.len()).map(|triangle| crate::vector::length(crate::vector::area_vector(raw.corners(triangle)))).collect();
     if let Some(colors) = exact(raw, &areas, most) {
@@ -125,9 +128,28 @@ pub fn find(raw: &Raw, most: usize) -> Palette {
             !edges[place - 1] || !is_mixed(*color)
         });
     }
-    let (mut groups, found) = group(&samples, most);
+    let (mut groups, found) = if is_figure { figure(&samples, most) } else { group(&samples, most) };
     groups.sort_by(|a, b| b.1.total_cmp(&a.1));
     Palette::new(groups.into_iter().map(|(color, _)| from_lab(color)).collect(), false, found)
+}
+
+fn figure(samples: &[(Lab, f64)], most: usize) -> (Vec<(Lab, f64)>, usize) {
+    let (groups, found) = group(samples, GROUPS);
+    let whole: f64 = groups.iter().map(|(_, share)| share).sum();
+    let groups: Vec<(Lab, f64)> = groups.into_iter().filter(|(_, share)| *share >= LEAST_SHARE / 2.0 * whole).collect();
+    if groups.len() <= most {
+        return (groups, found);
+    }
+    let is_ink = |color: Lab| color[0] < DARK && color[1].hypot(color[2]) < INK_CHROMA;
+    let weights: Vec<f64> = groups.iter().map(|(color, share)| (share / whole).sqrt().max(if is_ink(*color) { EYES } else { 0.0 })).collect();
+    let away: Vec<Vec<f64>> = groups.iter().map(|(a, _)| groups.iter().map(|(b, _)| ((2.0 * (a[0] - b[0])).powi(2) + (a[1] - b[1]).powi(2) + (a[2] - b[2]).powi(2)).sqrt()).collect()).collect();
+    let loss = |kept: u32| -> f64 { (0..groups.len()).map(|own| weights[own] * (0..groups.len()).filter(|other| kept >> other & 1 == 1).map(|other| away[own][other]).fold(f64::INFINITY, f64::min)).sum() };
+    let choices = (0..1_u32 << groups.len()).filter(|kept| kept.count_ones() as usize == most);
+    let best = choices.min_by(|a, b| loss(*a).total_cmp(&loss(*b))).unwrap_or(1);
+    let mut kept: Vec<(Lab, f64)> = (0..groups.len()).filter(|own| best >> own & 1 == 1).map(|own| (groups[own].0, 0.0)).collect();
+    let colors: Vec<Lab> = kept.iter().map(|(color, _)| *color).collect();
+    groups.iter().for_each(|(color, share)| kept[nearest(*color, &colors)].1 += share);
+    (kept, found)
 }
 
 fn to_mix(color: Lab, a: Lab, b: Lab) -> f64 {
@@ -143,7 +165,7 @@ fn weight((color, share): (Lab, f64), whole: f64) -> f64 {
     if is_ink { share.max(INK_SHARE) } else { share }
 }
 
-fn group(samples: &[(Lab, f64)], most: usize) -> (Vec<(Lab, f64)>, usize) {
+pub(crate) fn group(samples: &[(Lab, f64)], most: usize) -> (Vec<(Lab, f64)>, usize) {
     let mut groups = vec![samples[samples.len() / 2].0];
     let mut away = vec![f64::INFINITY; samples.len()];
     while groups.len() < GROUPS.min(samples.len()) {
@@ -227,11 +249,11 @@ mod tests {
     #[test]
     fn shades_become_few_colors_and_a_small_one_survives() {
         let raw = shaded(&[([230, 180, 150], 3000), ([40, 60, 120], 2000), ([90, 55, 30], 900), ([10, 10, 12], 40)]);
-        let palette = find(&raw, 4);
+        let palette = find(&raw, 4, false);
         assert_eq!((palette.colors.len(), palette.is_exact), (4, false));
         assert!(palette.colors.iter().any(|color| color.iter().all(|value| *value < 40)));
-        assert_eq!(find(&raw, 2).colors.len(), 2);
-        let two = find(&shaded(&[([230, 180, 150], 3000), ([40, 60, 120], 2000)]), 7);
+        assert_eq!(find(&raw, 2, false).colors.len(), 2);
+        let two = find(&shaded(&[([230, 180, 150], 3000), ([40, 60, 120], 2000)]), 7, false);
         assert_eq!(two.colors.len(), 2, "{:?}", two.colors);
     }
 
@@ -239,20 +261,29 @@ mod tests {
     fn large_areas_win_over_small_spots_and_ink_stays() {
         let house = [([190, 40, 35], 3000), ([95, 140, 60], 2500), ([222, 196, 150], 2500), ([110, 75, 50], 1200), ([40, 70, 190], 40), ([130, 50, 160], 40)];
         let has = |palette: &Palette, wanted: Rgb| palette.colors.iter().any(|color| (0..3).all(|axis| color[axis].abs_diff(wanted[axis]) < 16));
-        let palette = find(&shaded(&house), 4);
+        let palette = find(&shaded(&house), 4, false);
         assert!(house[..4].iter().all(|(color, _)| has(&palette, *color)), "{:?}", palette.colors);
         let owl = [([150, 95, 50], 3000), ([225, 195, 150], 2000), ([175, 125, 80], 1500), ([230, 150, 40], 300), ([10, 10, 11], 60)];
         let raw = shaded(&owl);
-        let palette = find(&raw, 4);
+        let palette = find(&raw, 4, false);
         assert!([0, 1, 3, 4].into_iter().all(|at| has(&palette, owl[at].0)), "{:?}", palette.colors);
         assert!(palette.colors.iter().all(|color| raw.colors.iter().any(|corners| corners[0].iter().zip(color).all(|(a, b)| a.abs_diff(*b) <= 1))));
+    }
+
+    #[test]
+    fn a_figure_keeps_its_black_eyes_when_the_places_are_few() {
+        let owl = [([151, 114, 88], 6000), ([218, 193, 158], 1200), ([203, 82, 85], 800), ([230, 153, 68], 400), ([225, 222, 220], 400), ([45, 45, 46], 60)];
+        let palette = find(&shaded(&owl), 4, true);
+        let has = |wanted: Rgb| palette.colors.iter().any(|color| (0..3).all(|axis| color[axis].abs_diff(wanted[axis]) < 20));
+        assert!([0, 1, 2, 5].into_iter().all(|at| has(owl[at].0)), "{:?}", palette.colors);
+        assert_eq!(find(&shaded(&owl), 7, true).colors.len(), 6);
     }
 
     #[test]
     fn a_few_plain_colors_are_kept_exactly() {
         let mut raw = shaded(&[([1, 2, 3], 5), ([200, 100, 50], 9)]);
         raw.colors.iter_mut().for_each(|colors| *colors = [if colors[0][0] < 100 { [1, 2, 3] } else { [200, 100, 50] }; 3]);
-        let palette = find(&raw, 4);
+        let palette = find(&raw, 4, false);
         assert_eq!((palette.colors.clone(), palette.is_exact), (vec![[200, 100, 50], [1, 2, 3]], true));
         assert_eq!(palette.index([1, 2, 3]), 1);
     }

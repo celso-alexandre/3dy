@@ -12,8 +12,8 @@ trap 'rm -rf "$WORK"' EXIT
 if [ -n "${RUNTIME_FILE:-}" ]; then cp "$RUNTIME_FILE" "$WORK/runtime"; else curl -fsSL --retry 3 -o "$WORK/runtime" "$RUNTIME_URL"; fi
 echo "$RUNTIME_SHA256  $WORK/runtime" | sha256sum -c --quiet
 APP=$WORK/app
-install -Dm755 -t "$APP/usr/bin" "$PROGRAMS"/3dy "$PROGRAMS"/3dy-printer
-install -Dm644 -t "$APP/usr/share/licenses/threedy" LICENSE THIRD-PARTY-NOTICES.txt
+install -Dm755 -t "$APP/usr/bin" "$PROGRAMS"/3dy "$PROGRAMS"/3dy-printer "$PROGRAMS"/trellis-cli
+install -Dm644 -t "$APP/usr/share/licenses/threedy" LICENSE THIRD-PARTY-NOTICES.txt "${NOTICES:-generated}/GENERATOR-NOTICES.txt"
 install -Dm644 -t "$APP/usr/share/applications" "share/$ID.desktop"
 install -Dm644 -t "$APP/usr/share/metainfo" "share/$ID.metainfo.xml"
 install -Dm644 assets/icon.svg "$APP/usr/share/icons/hicolor/scalable/apps/$ID.svg"

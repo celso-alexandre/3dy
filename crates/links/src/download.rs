@@ -50,6 +50,7 @@ pub enum Failure {
     TooSlow,
     CutOff,
     NotAProject,
+    Damaged,
     DiskFull,
     Disk,
     Cancelled,
@@ -67,6 +68,7 @@ impl Failure {
             Self::TooSlow => "failure.too_slow",
             Self::CutOff => "failure.cut_off",
             Self::NotAProject => "failure.not_a_project",
+            Self::Damaged => "failure.damaged",
             Self::DiskFull => "failure.disk_full",
             Self::Disk => "failure.disk",
             Self::Cancelled => "failure.cancelled",
@@ -80,7 +82,7 @@ impl Failure {
         }
     }
 
-    fn of_reading(error: &io::Error) -> Self {
+    pub(crate) fn of_reading(error: &io::Error) -> Self {
         let inner = error
             .get_ref()
             .and_then(|inner| inner.downcast_ref::<ureq::Error>());
@@ -91,7 +93,7 @@ impl Failure {
         }
     }
 
-    fn of_request(error: &ureq::Error) -> Self {
+    pub(crate) fn of_request(error: &ureq::Error) -> Self {
         match error {
             ureq::Error::Timeout(ureq::Timeout::Connect | ureq::Timeout::Resolve) => {
                 Self::NoConnection
@@ -128,8 +130,8 @@ pub struct Progress {
 
 #[derive(Clone, Debug)]
 pub struct Client {
-    agent: ureq::Agent,
-    limits: Limits,
+    pub(crate) agent: ureq::Agent,
+    pub(crate) limits: Limits,
 }
 
 #[expect(deprecated)]

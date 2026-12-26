@@ -1,0 +1,295 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 9233fd6..e24f917 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -99,6 +99,7 @@ add_library(trellis_core STATIC
+   src/mesh_voxelize.cpp
+   src/ss_decoder.cpp
+   src/mesh_glb.cpp
++  src/stage_files.cpp
+   src/dinov3.cpp
+   src/pixal3d.cpp
+   src/naf.cpp
+diff --git a/include/stage_files.h b/include/stage_files.h
+new file mode 100644
+index 0000000..b4c9f1f
+--- /dev/null
++++ b/include/stage_files.h
+@@ -0,0 +1,34 @@
++// Shapes in between, for a viewer that follows a run (--stages FOLDER).
++#pragma once
++#include <array>
++#include <cstdint>
++#include <string>
++#include <vector>
++
++namespace trellis {
++
++// Writes <folder>/<number>-<name>.glb through a ".part" file that is renamed when complete, then
++// prints "stage<TAB>name<TAB>seconds<TAB>path" on stdout. A failure is only a warning: the run
++// goes on, because its result does not depend on these files.
++class StageFiles {
++public:
++    StageFiles(std::string folder, double start, int64_t seed);
++    bool on() const { return !folder_.empty(); }
++    // The outer faces of the active voxels of a cubic grid of side `res`.
++    void blocks(const std::vector<std::array<int,3>>& coords, int res);
++    // The decoded surface, averaged on a coarse lattice to stay small. Input is not changed.
++    void shape(const std::vector<float>& verts, const std::vector<int32_t>& faces);
++    // A copy of the finished file.
++    void final_model(const std::string& path);
++
++private:
++    void publish(const char* name, const std::vector<float>& verts, const std::vector<int32_t>& faces, double began);
++    void finish(const std::string& part, const std::string& target, const char* name, bool written, double began);
++    std::string target(const char* name);
++    std::string folder_;
++    double start_;
++    int64_t seed_;
++    int number_ = 0;
++};
++
++} // namespace trellis
+diff --git a/include/trellis_args.h b/include/trellis_args.h
+index 28440e2..c150bde 100644
+--- a/include/trellis_args.h
++++ b/include/trellis_args.h
+@@ -105,6 +105,7 @@ struct TrellisParams {
+                                 // pipelines (binary: i32 V,F,Mv,res; f32 verts[V*3];
+                                 // i32 faces[F*3]; i32 coords[Mv*3]; f32 pbr6[Mv*6];
+                                 // same layout as the TRELLIS_DUMP_POST debug env)
++    std::string stages;         // --stages DIR: also write the shapes in between (stage_files.h)
+     bool bg_only = false;       // background removal only: write the cutout and skip the rest
+ 
+     int  steps    = 0;          // flow sampler steps; 0 = model default (12). Lowering this
+diff --git a/src/stage_files.cpp b/src/stage_files.cpp
+new file mode 100644
+index 0000000..34aa018
+--- /dev/null
++++ b/src/stage_files.cpp
+@@ -0,0 +1,159 @@
++#include "stage_files.h"
++#include "mesh_glb.h"
++#include "uv_bake.h"
++
++#include <algorithm>
++#include <chrono>
++#include <cstdio>
++#include <filesystem>
++#include <system_error>
++#include <unordered_map>
++
++namespace trellis {
++namespace fs = std::filesystem;
++
++static double clock_seconds() {
++    return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
++}
++
++// Averages the vertices that share a lattice cell and are connected inside it. The decoder makes
++// walls of two thin sheets; averaging a whole cell would mix them and leave rings on the surface.
++static void coarsen(const std::vector<float>& verts, const std::vector<int32_t>& faces, int lattice,
++                    std::vector<float>& out_verts, std::vector<int32_t>& out_faces) {
++    const size_t count = verts.size() / 3;
++    std::vector<uint32_t> cell(count);
++    std::vector<int32_t> root(count);
++    for (size_t v = 0; v < count; ++v) {
++        uint32_t key = 0;
++        for (int a = 0; a < 3; ++a)
++            key = key * (uint32_t)lattice + (uint32_t)std::clamp((int)((verts[3*v+a] + 0.5f) * lattice), 0, lattice - 1);
++        cell[v] = key;
++        root[v] = (int32_t)v;
++    }
++    auto find = [&](int32_t v) {
++        while (root[v] != v) { root[v] = root[root[v]]; v = root[v]; }
++        return v;
++    };
++    for (size_t f = 0; f + 2 < faces.size(); f += 3) {
++        for (int e = 0; e < 3; ++e) {
++            const int32_t a = faces[f + e], b = faces[f + (e + 1) % 3];
++            if (cell[a] == cell[b]) root[find(a)] = find(b);
++        }
++    }
++    std::vector<int32_t> index(count, -1), members;
++    std::vector<double> sums;
++    for (size_t v = 0; v < count; ++v) {
++        const int32_t r = find((int32_t)v);
++        if (index[r] < 0) { index[r] = (int32_t)members.size(); members.push_back(0); sums.insert(sums.end(), 3, 0.0); }
++        const int32_t i = index[r];
++        ++members[i];
++        for (int a = 0; a < 3; ++a) sums[3*(size_t)i+a] += verts[3*v+a];
++    }
++    out_verts.resize(sums.size());
++    for (size_t i = 0; i < sums.size(); ++i) out_verts[i] = (float)(sums[i] / members[i / 3]);
++    out_faces.clear();
++    for (size_t f = 0; f + 2 < faces.size(); f += 3) {
++        const int32_t a = index[find(faces[f])], b = index[find(faces[f+1])], c = index[find(faces[f+2])];
++        if (a != b && b != c && a != c) out_faces.insert(out_faces.end(), { a, b, c });
++    }
++}
++
++StageFiles::StageFiles(std::string folder, double start, int64_t seed)
++    : folder_(std::move(folder)), start_(start), seed_(seed) {
++    if (!on()) return;
++    std::error_code ec;
++    fs::create_directories(folder_, ec);
++    if (ec) {
++        fprintf(stderr, "[stages] cannot create %s: %s\n", folder_.c_str(), ec.message().c_str());
++        folder_.clear();
++    }
++}
++
++std::string StageFiles::target(const char* name) {
++    return (fs::path(folder_) / (std::to_string(++number_) + "-" + name + ".glb")).string();
++}
++
++void StageFiles::finish(const std::string& part, const std::string& target, const char* name, bool written, double began) {
++    std::error_code ec;
++    if (written) fs::rename(part, target, ec);
++    if (!written || ec) {
++        std::error_code ignored;
++        fs::remove(part, ignored);
++        fprintf(stderr, "[stages] could not write %s\n", target.c_str());
++        return;
++    }
++    const double end = clock_seconds();
++    fprintf(stderr, "[stages] %s took %.3fs\n", name, end - began);
++    printf("stage\t%s\t%.2f\t%s\n", name, end - start_, target.c_str());
++    fflush(stdout);
++}
++
++void StageFiles::publish(const char* name, const std::vector<float>& verts, const std::vector<int32_t>& faces, double began) {
++    const std::string to = target(name), part = to + ".part";
++    const bool ok = write_glb(part.c_str(), verts.data(), (int64_t)verts.size() / 3,
++                              faces.data(), (int64_t)faces.size() / 3, nullptr, seed_);
++    finish(part, to, name, ok, began);
++}
++
++void StageFiles::blocks(const std::vector<std::array<int,3>>& coords, int res) {
++    if (!on() || coords.empty()) return;
++    const double began = clock_seconds();
++    std::vector<uint8_t> full((size_t)res * res * res, 0);
++    auto at = [&](int x, int y, int z) -> bool {
++        if (x < 0 || y < 0 || z < 0 || x >= res || y >= res || z >= res) return false;
++        return full[((size_t)x * res + y) * res + z] != 0;
++    };
++    for (const auto& c : coords) full[((size_t)c[0] * res + c[1]) * res + c[2]] = 1;
++
++    std::unordered_map<int64_t, int32_t> corners;
++    std::vector<float> verts;
++    std::vector<int32_t> faces;
++    auto corner = [&](const std::array<int,3>& p) {
++        const int64_t key = ((int64_t)p[0] * (res + 1) + p[1]) * (res + 1) + p[2];
++        const auto [entry, added] = corners.emplace(key, (int32_t)(verts.size() / 3));
++        if (added) for (int a = 0; a < 3; ++a) verts.push_back((float)p[a] / (float)res - 0.5f);
++        return entry->second;
++    };
++    for (const auto& c : coords) {
++        for (int axis = 0; axis < 3; ++axis) {
++            for (int side = 0; side < 2; ++side) {
++                std::array<int,3> next = c;
++                next[axis] += side ? 1 : -1;
++                if (at(next[0], next[1], next[2])) continue;
++                const int u = (axis + 1) % 3, v = (axis + 2) % 3;
++                std::array<int,3> p[4] = { c, c, c, c };
++                for (auto& q : p) q[axis] += side;
++                p[1][u] += 1; p[2][u] += 1; p[2][v] += 1; p[3][v] += 1;
++                const int32_t i[4] = { corner(p[0]), corner(p[1]), corner(p[2]), corner(p[3]) };
++                if (side) faces.insert(faces.end(), { i[0], i[1], i[2], i[0], i[2], i[3] });
++                else      faces.insert(faces.end(), { i[0], i[2], i[1], i[0], i[3], i[2] });
++            }
++        }
++    }
++    publish("blocks", verts, faces, began);
++}
++
++void StageFiles::shape(const std::vector<float>& verts, const std::vector<int32_t>& faces) {
++    if (!on() || faces.empty()) return;
++    const double began = clock_seconds();
++    constexpr size_t kMostFaces = 400000;
++    std::vector<float> small_verts;
++    std::vector<int32_t> small_faces;
++    for (int lattice : { 192, 128, 96 }) {
++        coarsen(verts, faces, lattice, small_verts, small_faces);
++        if (small_faces.size() / 3 <= kMostFaces) break;
++    }
++    fill_small_holes(small_faces);
++    publish("shape", small_verts, small_faces, began);
++}
++
++void StageFiles::final_model(const std::string& path) {
++    if (!on()) return;
++    const double began = clock_seconds();
++    const std::string to = target("final"), part = to + ".part";
++    std::error_code ec;
++    fs::copy_file(path, part, fs::copy_options::overwrite_existing, ec);
++    finish(part, to, "final", !ec, began);
++}
++
++} // namespace trellis
+diff --git a/src/trellis_args.cpp b/src/trellis_args.cpp
+index ee24780..42c91e0 100644
+--- a/src/trellis_args.cpp
++++ b/src/trellis_args.cpp
+@@ -240,6 +240,8 @@ void print_usage(const char* argv0, bool server) {
+         "      --normal-map on|off bake a tangent-space normal map from the dense remeshed\n"
+         "                          shell onto the decimated mesh (3rd GLB texture; default off)\n"
+         "      --dump-bg           also write the background-removal cutout as <out>_cutout.png\n"
++        "      --stages DIR        also write each shape to DIR when its stage is done, and print\n"
++        "                          \"stage<TAB>name<TAB>seconds<TAB>file\" for each (default off)\n"
+         "      --dump-post PATH    write the raw decoded mesh + sparse PBR volume to PATH and\n"
+         "                          exit (skips remesh/decimate/UV/bake/GLB) -- for external\n"
+         "                          post-processing pipelines\n"
+@@ -355,6 +357,7 @@ bool parse_args(int argc, char** argv, TrellisParams& p) {
+         else if (a == "--xatlas")               { p.xatlas = true; }
+         else if (a == "--box-uv")               { p.xatlas = false; }
+         else if (a == "--dump-post")            { const char* v = need(a.c_str()); if (!v) return false; p.dump_post = v; }
++        else if (a == "--stages")               { const char* v = need(a.c_str()); if (!v) return false; p.stages = v; }
+         else if (a == "--band")                 { const char* v = need(a.c_str()); if (!v) return false; p.band = atoi(v); }
+         else if (a == "--decim")                { const char* v = need(a.c_str()); if (!v) return false; p.decim = atoi(v); }
+         else if (a == "--faces")                { const char* v = need(a.c_str()); if (!v) return false;
+diff --git a/src/trellis_cli.cpp b/src/trellis_cli.cpp
+index 24518d4..e210882 100644
+--- a/src/trellis_cli.cpp
++++ b/src/trellis_cli.cpp
+@@ -18,6 +18,7 @@
+ #include "shape_decoder.h"
+ #include "dual_grid.h"
+ #include "mesh_glb.h"
++#include "stage_files.h"
+ #include "uv_bake.h"
+ #include "tri_bvh.h"
+ #include "remesh_dc.h"
+@@ -330,6 +331,7 @@ int trellis_run(const trellis::TrellisParams& cfg) {
+     std::mt19937 rng(run_seed); std::normal_distribution<float> randn(0.f, 1.f);
+     auto noise = [&](size_t n){ vector<float> v(n); for (auto& x : v) x = randn(rng); return v; };
+     double t0 = now();
++    trellis::StageFiles stages(cfg.stages, t0, run_seed);
+ 
+     // --refine-mesh: load and normalise the mesh up front so a bad file fails before any model
+     // is loaded (docs/spec/31-mesh-refine.md).
+@@ -631,6 +633,7 @@ int trellis_run(const trellis::TrellisParams& cfg) {
+         trellis::g_backend = saved_backend;
+         vector<float> logits = trellis::ss_decode(d, zdec); d.free();
+         coords = trellis::ss_coords(logits, 64, 32);
++        if (stages.on()) stages.blocks(trellis::ss_coords(logits, 64, 64), 64);
+     }
+     if (cfg.voxply) { FILE*f=fopen("out/myvox.ply","wb"); fprintf(f,"ply\nformat binary_little_endian 1.0\nelement vertex %zu\nproperty float x\nproperty float y\nproperty float z\nelement face 0\nproperty list uchar int vertex_indices\nend_header\n",coords.size()); for(auto&c:coords){float p[3]={(c[0]+0.5f)/32-0.5f,(c[1]+0.5f)/32-0.5f,(c[2]+0.5f)/32-0.5f}; fwrite(p,4,3,f);} fclose(f); }
+     printf("      active voxels @res32 = %d\n", (int)coords.size());
+@@ -801,6 +804,8 @@ int trellis_run(const trellis::TrellisParams& cfg) {
+             printf("      [dump] pre-remesh mesh -> %s\n", dp); fflush(stdout); }
+     }
+ 
++    if (stages.on()) stages.shape(mesh.verts, mesh.faces);
++
+     vector<float> colors, pbr6, dual_pbr6;   // colors = base RGB (PLY); pbr6 = per-vertex [V*6] for UV bake
+     const std::string retopo_dual_post=(retopo_run/"dual-high.post").string();
+     const char* dual_pbr_path=cfg.retopo_dual_pbr ? retopo_dual_post.c_str() : std::getenv("TRELLIS_DUMP_DUAL_PBR_POST");
+@@ -1293,6 +1298,7 @@ int trellis_run(const trellis::TrellisParams& cfg) {
+         trellis::write_glb(outglb.c_str(), mesh.verts.data(), mesh.V(), mesh.faces.data(), mesh.F(),
+                            colors.empty() ? nullptr : colors.data(), run_seed,
+                            cfg.copyright.empty() ? nullptr : cfg.copyright.c_str());
++    stages.final_model(outglb);
+     std::string ply = outglb.substr(0, outglb.find_last_of('.')) + ".ply";
+     trellis::write_ply(ply.c_str(), mesh.verts.data(), mesh.V(), mesh.faces.data(), mesh.F(), colors.empty() ? nullptr : colors.data());
+     printf("done in %.1fs -> %s (+ %s)\n", now() - t0, outglb.c_str(), ply.c_str());

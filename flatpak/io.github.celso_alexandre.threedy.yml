@@ -24,12 +24,13 @@ modules:
       - CARGO_HOME=$PWD/.cargo-home RUSTFLAGS="--remap-path-prefix=$PWD=/threedy -Clink-arg=-Wl,-z,relro,-z,now" cargo build --release --locked --offline -p slicer-app -p slicer-printers --bin slicer-app --bin 3dy-printer
       - install -Dm755 target/release/slicer-app /app/libexec/3dy/3dy
       - install -Dm755 target/release/3dy-printer /app/libexec/3dy/3dy-printer
+      - install -Dm755 generated/trellis-cli /app/libexec/3dy/trellis-cli
       - install -Dm755 flatpak/3dy /app/bin/3dy
       - install -Dm644 -t /app/share/applications share/io.github.celso_alexandre.threedy.desktop share/io.github.celso_alexandre.threedy.links.desktop
       - install -Dm644 -t /app/share/metainfo share/io.github.celso_alexandre.threedy.metainfo.xml
       - install -Dm644 assets/icon.svg /app/share/icons/hicolor/scalable/apps/io.github.celso_alexandre.threedy.svg
       - install -Dm644 crates/app/assets/icon-128.png /app/share/icons/hicolor/128x128/apps/io.github.celso_alexandre.threedy.png
-      - install -Dm644 -t /app/share/licenses/io.github.celso_alexandre.threedy LICENSE THIRD-PARTY-NOTICES.txt
+      - install -Dm644 -t /app/share/licenses/io.github.celso_alexandre.threedy LICENSE THIRD-PARTY-NOTICES.txt generated/GENERATOR-NOTICES.txt
     sources:
       - type: dir
         path: ..

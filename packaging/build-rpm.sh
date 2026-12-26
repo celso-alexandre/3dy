@@ -28,6 +28,7 @@ mv "$WORK/src" "$WORK/threedy-$VERSION"
 pack "$WORK" "threedy-$VERSION" "$WORK/top/SOURCES/threedy-$VERSION.tar.gz"
 pack "$WORK/vendor" vendor "$WORK/top/SOURCES/threedy-$VERSION-vendor.tar.gz"
 rm -rf "$WORK/vendor"
+cp "${GENERATOR:?the folder made by generator/build.sh}"/{trellis-cli,GENERATOR-NOTICES.txt} "$WORK/top/SOURCES/"
 cp "$REPO"/share/io.github.celso_alexandre.threedy.{desktop,links.desktop,metainfo.xml} "$WORK/top/SOURCES/"
 
 rpmbuild -bb "$REPO/packaging/threedy.spec" \
