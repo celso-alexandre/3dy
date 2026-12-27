@@ -23,12 +23,31 @@ jobs:
         with:
           persist-credentials: false
       - run: curl -fsSLo bambu.zip "$BAMBU.zip" && 7z x -y -obambu bambu.zip >/dev/null && find bambu -iname 'bambu-studio*.exe'
-      - name: Slice the cube
-        timeout-minutes: 5
+      - name: Libraries that this Windows lacks
         run: |
-          program=$(find bambu -iname 'bambu-studio.exe' | head -1); mkdir out
-          time "$program" --debug 2 --outputdir "$(cygpath -w "$PWD/out")" --slice 1 --export-3mf sliced.gcode.3mf "$(cygpath -w "$PWD/.github/ports/cube.3mf")" >log.txt 2>&1; echo "exit $?"
-          tail -5 log.txt; ls -la out; head -c 400 out/result.json; test -s out/plate_1.gcode
+          pip install --quiet pefile
+          python - <<'P'
+          import os, pefile
+          root = 'bambu'; own = {f.lower() for f in os.listdir(root)}; system = os.path.join(os.environ['SystemRoot'], 'System32')
+          for name in sorted(os.listdir(root)):
+              if name.lower().endswith(('.exe', '.dll')):
+                  pe = pefile.PE(os.path.join(root, name), fast_load=True)
+                  pe.parse_data_directories([pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_IMPORT']])
+                  for entry in getattr(pe, 'DIRECTORY_ENTRY_IMPORT', []):
+                      dll = entry.dll.decode().lower()
+                      if dll not in own and not dll.startswith(('api-ms-', 'ext-ms-')) and not os.path.exists(os.path.join(system, dll)):
+                          print(name, 'needs', dll)
+          P
+      - name: Slice the cube as it is
+        shell: pwsh
+        continue-on-error: true
+        run: .github/ports/slice.ps1
+      - name: Add Media Foundation, which Windows for people has
+        shell: pwsh
+        run: Install-WindowsFeature Server-Media-Foundation | Format-List Success, RestartNeeded
+      - name: Slice the cube
+        shell: pwsh
+        run: .github/ports/slice.ps1
   mac:
     runs-on: macos-15
     steps:
@@ -39,5 +58,5 @@ jobs:
       - name: Slice the cube
         timeout-minutes: 5
         run: |
-          mkdir out; time BambuStudio.app/Contents/MacOS/BambuStudio --debug 2 --outputdir "$PWD/out" --slice 1 --export-3mf sliced.gcode.3mf "$PWD/.github/ports/cube.3mf" >log.txt 2>&1 || echo "exit $?"
+          set +e; mkdir out; time BambuStudio.app/Contents/MacOS/BambuStudio --debug 2 --outputdir "$PWD/out" --slice 1 --export-3mf sliced.gcode.3mf "$PWD/.github/ports/cube.3mf" >log.txt 2>&1; echo "exit $?"
           tail -5 log.txt; ls -la out; head -c 400 out/result.json; test -s out/plate_1.gcode
