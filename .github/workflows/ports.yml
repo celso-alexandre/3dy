@@ -1,0 +1,44 @@
+name: Windows and Mac
+
+on:
+  push:
+    branches: [windows-mac]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ports
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup update stable && rustup default stable && rustc --version
+      - name: Which crates compile
+        run: |
+          failed=0
+          for crate in language model package editor profiles project threemf layout import paint strength guard links engine printers mcp view generator app; do
+            if cargo check --locked -p "slicer-$crate" >"$crate.txt" 2>&1; then
+              echo "ok      $crate"
+            else
+              failed=1
+              echo "FAILED  $crate: $(grep -cE '^error' "$crate.txt") errors, first in $(grep -m1 -oE 'could not compile `[^`]+`' "$crate.txt")"
+            fi
+          done
+          for crate in guard package mcp engine; do
+            echo "::group::$crate"; grep -E '^error' -A4 "$crate.txt" | head -60 || true; echo "::endgroup::"
+          done
+          exit $failed
