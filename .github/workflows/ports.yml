@@ -32,13 +32,16 @@ jobs:
       - run: cargo build --locked -p slicer-app --features commands
       - run: cargo test --locked -p slicer-guard -p slicer-language -p slicer-engine --lib
       - name: It does not open without protection
+        if: always()
         run: |
           if target/debug/slicer-app.exe .github/ports/cube.3mf; then echo "it opened"; exit 1; fi
       - name: Official slicers
+        if: always()
         run: |
           curl -fsSLo bambu.zip "$BAMBU.zip" && 7z x -y -o"C:/Program Files/Bambu Studio" bambu.zip >/dev/null
           choco install anycubic-slicer-next -y --no-progress >choco.txt || tail -20 choco.txt
       - run: python .github/ports/drive.py target/debug/slicer-app.exe .github/ports/cube.3mf shots/bambu
+        if: always()
       - run: python .github/ports/drive.py target/debug/slicer-app.exe .github/ports/cube-kobra.3mf shots/anycubic
         if: always()
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -58,18 +61,27 @@ jobs:
       - run: cargo build --locked -p slicer-app --features commands
       - run: cargo test --locked -p slicer-guard -p slicer-language -p slicer-engine --lib
       - name: It does not open without protection
+        if: always()
         run: |
           if target/debug/slicer-app .github/ports/cube.3mf; then echo "it opened"; exit 1; fi
       - name: Bambu Studio
-        run: curl -fsSLo bambu.dmg "$BAMBU.dmg" && hdiutil attach -nobrowse -quiet -mountpoint "$PWD/disk" bambu.dmg && cp -R disk/BambuStudio.app /Applications/ && hdiutil detach -quiet disk
+        if: always()
+        run: |
+          curl -fsSLo bambu.dmg "$BAMBU.dmg"
+          yes | PAGER=cat hdiutil attach -nobrowse -mountpoint /tmp/bambu bambu.dmg | tail -3
+          ls -la /tmp/bambu; cp -R /tmp/bambu/*.app /Applications/; ls /Applications/*ambu*/Contents/MacOS
       - name: Anycubic Slicer Next
+        if: always()
         continue-on-error: true
         run: |
-          curl -fsSL https://anycubic.com/slicerNextDownload -o page.html
+          curl -fsSL https://anycubic.com/slicerNextDownload -o page.html; wc -c page.html
           grep -oE "https?:[^\"' <>]+\.(dmg|exe|pkg|zip)" page.html | sort -u | head -20
           url=$(grep -oE "https?:[^\"' <>]+\.dmg" page.html | grep -iE 'arm|apple|universal|silicon' | head -1); echo "chosen: $url"
-          curl -fsSLo anycubic.dmg "$url" && hdiutil attach -nobrowse -quiet -mountpoint "$PWD/disk" anycubic.dmg && cp -R disk/*.app /Applications/; ls -d /Applications/*nycubic*/Contents/MacOS/*
+          curl -fsSLo anycubic.dmg "$url"
+          yes | PAGER=cat hdiutil attach -nobrowse -mountpoint /tmp/anycubic anycubic.dmg | tail -3
+          ls /tmp/anycubic; cp -R /tmp/anycubic/*.app /Applications/; ls -d /Applications/*nycubic*/Contents/MacOS/*
       - run: python3 .github/ports/drive.py target/debug/slicer-app .github/ports/cube.3mf shots/bambu
+        if: always()
       - run: python3 .github/ports/drive.py target/debug/slicer-app .github/ports/cube-kobra.3mf shots/anycubic
         if: always()
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

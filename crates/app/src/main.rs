@@ -66,12 +66,17 @@ use slicer_view::picture::Painter;
 
 const APPLICATION_ID: &str = "io.github.celso_alexandre.threedy";
 
+fn triangle_numbers(adapter: &wgpu::Adapter) -> wgpu::Features {
+    let is_refused = adapter.get_info().backend == wgpu::Backend::Dx12 || remote::IS_AVAILABLE && std::env::var_os("THREEDY_LOOK_UP_CORNERS").is_some();
+    if is_refused { wgpu::Features::empty() } else { adapter.features() & wgpu::Features::PRIMITIVE_INDEX }
+}
+
 fn graphics() -> egui_wgpu::WgpuSetup {
     let mut setup = egui_wgpu::WgpuSetupCreateNew::without_display_handle();
     setup.device_descriptor = Arc::new(|adapter| {
         let wanted = wgpu::Limits { max_texture_dimension_2d: 8192, ..wgpu::Limits::default() };
         wgpu::DeviceDescriptor {
-            required_features: wgpu::Features::PRIMITIVE_INDEX,
+            required_features: triangle_numbers(adapter),
             required_limits: wanted.or_worse_values_from(&adapter.limits()),
             memory_hints: wgpu::MemoryHints::MemoryUsage,
             ..Default::default()

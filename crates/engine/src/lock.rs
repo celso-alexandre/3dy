@@ -186,6 +186,7 @@ mod tests {
         std::fs::remove_dir_all(folder).expect("removed");
     }
 
+    #[cfg(unix)]
     #[test]
     fn a_home_with_two_names_is_locked_once() {
         let homes = std::env::temp_dir().join(format!("slicer-homes-{}", std::process::id()));

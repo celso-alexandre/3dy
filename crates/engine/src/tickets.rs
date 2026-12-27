@@ -118,6 +118,7 @@ mod tests {
         std::fs::remove_dir_all(folder).expect("removed");
     }
 
+    #[cfg(unix)]
     #[test]
     fn a_link_in_place_of_the_folder_is_refused() {
         let base = std::env::temp_dir().join(format!("3dy-tickets-link-{}", std::process::id()));

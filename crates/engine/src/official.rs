@@ -363,6 +363,7 @@ mod tests {
         assert_eq!(status("other"), None);
     }
 
+    #[cfg(unix)]
     #[test]
     fn only_plain_files_of_the_engine_are_used() {
         let folder = std::env::temp_dir().join(format!("slicer-own-file-{}", std::process::id()));

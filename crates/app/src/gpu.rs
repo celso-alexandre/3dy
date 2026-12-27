@@ -77,7 +77,45 @@ struct Varying {
 }
 "#;
 
-const SHADER: &str = r#"
+const PULLED: &str = r#"
+@group(0) @binding(1) var<storage, read> regions: array<u32>;
+@group(0) @binding(2) var<storage, read> paint: array<u32>;
+@group(0) @binding(3) var<storage, read> corners: array<u32>;
+@group(0) @binding(4) var<storage, read> places: array<f32>;
+
+struct Piece { @builtin(position) clip: vec4<f32>, @location(0) world: vec3<f32>, @location(1) @interpolate(flat) index: u32 }
+
+fn corner(at: u32) -> vec3<f32> {
+    let place = corners[at] * 3u;
+    return (item.model * vec4(places[place], places[place + 1u], places[place + 2u], 1.0)).xyz;
+}
+
+@vertex fn mesh_vertex(@builtin(vertex_index) at: u32) -> Piece {
+    let world = corner(at);
+    return Piece(item.view_projection * vec4(world, 1.0), world, at / 3u);
+}
+
+@vertex fn shadow_vertex(@builtin(vertex_index) at: u32) -> Piece {
+    let place = corner(at);
+    let world = vec3(place.xy + place.z * vec2(0.22, 0.16), 0.0);
+    return Piece(item.view_projection * vec4(world, 1.0), world, at / 3u);
+}
+
+@fragment fn mesh_fragment(v: Piece) -> @location(0) vec4<f32> {
+    return painted(v.world, paint[regions[v.index]]);
+}
+
+@fragment fn id_fragment(v: Piece) -> @location(0) vec2<u32> {
+    return vec2(u32(item.bed.w), regions[v.index]);
+}
+
+@fragment fn shadow_fragment(v: Piece) -> @location(0) vec4<f32> {
+    if (v.world.x < 0.0 || v.world.y < 0.0 || v.world.x > item.bed.x || v.world.y > item.bed.y) { discard; }
+    return vec4(item.shadow.rgb, 1.0);
+}
+"#;
+
+const PIECES: &str = r#"
 @group(0) @binding(1) var<storage, read> regions: array<u32>;
 @group(0) @binding(2) var<storage, read> paint: array<u32>;
 
@@ -89,13 +127,7 @@ struct Varying { @builtin(position) clip: vec4<f32>, @location(0) world: vec3<f3
 }
 
 @fragment fn mesh_fragment(v: Varying, @builtin(primitive_index) index: u32) -> @location(0) vec4<f32> {
-    var color = lit(item.palette[paint[regions[index]] & 127u].rgb, v.world).rgb;
-    if (item.scanning.x > 0.0) {
-        let above = v.world.z - item.scan.w;
-        if (item.scanning.x > 1.5 && above > 0.0) { color = mix(color, item.shadow.rgb, 0.68); }
-        color = mix(color, item.scan.rgb, 0.9 * (1.0 - smoothstep(item.scanning.y * 0.4, item.scanning.y, abs(above))));
-    }
-    return vec4(color, 1.0);
+    return painted(v.world, paint[regions[index]]);
 }
 
 @fragment fn id_fragment(v: Varying, @builtin(primitive_index) index: u32) -> @location(0) vec2<u32> {
@@ -111,7 +143,21 @@ struct Varying { @builtin(position) clip: vec4<f32>, @location(0) world: vec3<f3
     if (v.world.x < 0.0 || v.world.y < 0.0 || v.world.x > item.bed.x || v.world.y > item.bed.y) { discard; }
     return vec4(item.shadow.rgb, 1.0);
 }
+"#;
 
+const PAINTED: &str = r#"
+fn painted(world: vec3<f32>, slot: u32) -> vec4<f32> {
+    var color = lit(item.palette[slot & 127u].rgb, world).rgb;
+    if (item.scanning.x > 0.0) {
+        let above = world.z - item.scan.w;
+        if (item.scanning.x > 1.5 && above > 0.0) { color = mix(color, item.shadow.rgb, 0.68); }
+        color = mix(color, item.scan.rgb, 0.9 * (1.0 - smoothstep(item.scanning.y * 0.4, item.scanning.y, abs(above))));
+    }
+    return vec4(color, 1.0);
+}
+"#;
+
+const SHADER: &str = r#"
 struct Bead { @builtin(position) clip: vec4<f32>, @location(0) world: vec3<f32>, @location(1) @interpolate(flat) color: u32 }
 
 @vertex fn bead_vertex(@builtin(vertex_index) index: u32, @location(0) ends: vec4<f32>, @location(1) size: vec3<f32>, @location(2) color: u32) -> Bead {
@@ -305,6 +351,8 @@ struct Overlay {
 pub struct Renderer {
     state: RenderState,
     layout: wgpu::BindGroupLayout,
+    piece_layout: wgpu::BindGroupLayout,
+    pulls: bool,
     screen_layout: wgpu::BindGroupLayout,
     mesh: wgpu::RenderPipeline,
     shadow: wgpu::RenderPipeline,
@@ -349,13 +397,16 @@ impl Renderer {
         let samples = if state.adapter.get_info().device_type == wgpu::DeviceType::Cpu { 1 } else { 4 };
         let module = |source: &str| device.create_shader_module(wgpu::ShaderModuleDescriptor { label: None, source: wgpu::ShaderSource::Wgsl(source.into()) });
         let split = SHADER.find("struct Mark").unwrap_or(SHADER.len());
-        let scene = module(&["enable primitive_index;", ITEM, &SHADER[..split]].concat());
+        let pulls = !device.features().contains(wgpu::Features::PRIMITIVE_INDEX);
+        let scene = module(&[ITEM, &SHADER[..split]].concat());
+        let pieces = module(&if pulls { [ITEM, PAINTED, PULLED].concat() } else { ["enable primitive_index;", ITEM, PAINTED, PIECES].concat() });
         let (screen, sketch) = (module(&SHADER[split..]), module(&[ITEM, CANVAS].concat()));
         let uniform = buffer_type(wgpu::BufferBindingType::Uniform);
         let storage = buffer_type(wgpu::BufferBindingType::Storage { read_only: true });
         let texture = |sample_type| wgpu::BindingType::Texture { sample_type, view_dimension: wgpu::TextureViewDimension::D2, multisampled: false };
         let bindings = |entries: &[wgpu::BindGroupLayoutEntry]| device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor { label: None, entries });
         let layout = bindings(&[entry(0, uniform), entry(1, storage), entry(2, storage)]);
+        let piece_layout = if pulls { bindings(&[entry(0, uniform), entry(1, storage), entry(2, storage), entry(3, storage), entry(4, storage)]) } else { layout.clone() };
         let canvas_layout = bindings(&[entry(0, uniform), entry(1, storage), entry(2, storage), entry(3, storage), entry(4, storage)]);
         let screen_layout = bindings(&[
             entry(0, uniform),
@@ -402,11 +453,12 @@ impl Renderer {
             })
         };
         let (triangles, lines) = (wgpu::PrimitiveTopology::TriangleList, wgpu::PrimitiveTopology::LineList);
-        let mesh = pipeline(&scene, &layout, ["mesh_vertex", "mesh_fragment"], triangles, 12, COLOR, samples, Some(true));
-        let shadow = pipeline(&scene, &layout, ["shadow_vertex", "shadow_fragment"], triangles, 12, COLOR, samples, Some(false));
+        let stride = if pulls { 0 } else { 12 };
+        let mesh = pipeline(&pieces, &piece_layout, ["mesh_vertex", "mesh_fragment"], triangles, stride, COLOR, samples, Some(true));
+        let shadow = pipeline(&pieces, &piece_layout, ["shadow_vertex", "shadow_fragment"], triangles, stride, COLOR, samples, Some(false));
         let plate = pipeline(&scene, &layout, ["flat_vertex", "flat_fragment"], triangles, 24, COLOR, samples, Some(false));
         let line = pipeline(&scene, &layout, ["flat_vertex", "flat_fragment"], lines, 24, COLOR, samples, Some(false));
-        let ids = pipeline(&scene, &layout, ["mesh_vertex", "id_fragment"], triangles, 12, IDS, 1, Some(true));
+        let ids = pipeline(&pieces, &piece_layout, ["mesh_vertex", "id_fragment"], triangles, stride, IDS, 1, Some(true));
         let screen = pipeline(&screen, &screen_layout, ["screen_vertex", "screen_fragment"], triangles, 0, COLOR, 1, None);
         let canvas = pipeline(&sketch, &canvas_layout, ["canvas_vertex", "canvas_fragment"], triangles, 0, COLOR, samples, Some(true));
         let canvas_ids = pipeline(&sketch, &canvas_layout, ["canvas_vertex", "canvas_id"], triangles, 0, IDS, 1, Some(true));
@@ -441,6 +493,8 @@ impl Renderer {
             device.create_buffer(&wgpu::BufferDescriptor { label: None, size: 16, usage: wgpu::BufferUsages::STORAGE, mapped_at_creation: false });
         Renderer {
             layout,
+            piece_layout,
+            pulls,
             screen_layout,
             mesh,
             shadow,
@@ -467,7 +521,7 @@ impl Renderer {
 
     pub fn describe(&self) -> String {
         let info = self.state.adapter.get_info();
-        format!("{:?} {}", info.backend, info.name)
+        format!("{:?} {}{}", info.backend, info.name, if self.pulls { ", corners looked up" } else { "" })
     }
 
     pub fn software(&self) -> bool {
@@ -520,12 +574,12 @@ impl Renderer {
             .iter()
             .map(|mesh| GpuMesh {
                 source: mesh.clone(),
-                positions: self.buffer(bytes(&mesh.positions), wgpu::BufferUsages::VERTEX),
+                positions: self.buffer(bytes(&mesh.positions), if self.pulls { wgpu::BufferUsages::STORAGE } else { wgpu::BufferUsages::VERTEX }),
                 levels: mesh
                     .levels
                     .iter()
                     .map(|level| Part {
-                        indices: self.buffer(bytes(&level.indices), wgpu::BufferUsages::INDEX),
+                        indices: self.buffer(bytes(&level.indices), if self.pulls { wgpu::BufferUsages::STORAGE } else { wgpu::BufferUsages::INDEX }),
                         regions: self.buffer(bytes(&level.regions), wgpu::BufferUsages::STORAGE),
                         count: level.indices.len() as u32,
                     })
@@ -553,15 +607,18 @@ impl Renderer {
         let uniform = self.buffer(bytes(&data), wgpu::BufferUsages::UNIFORM);
         let paint = item.map(|i| self.buffer(bytes(&i.colors.0), wgpu::BufferUsages::STORAGE));
         let regions = item.map_or(&self.dummy, |i| &self.meshes[i.mesh].levels[level].regions);
-        self.state.device.create_bind_group(&wgpu::BindGroupDescriptor {
-            label: None,
-            layout: &self.layout,
-            entries: &[
-                wgpu::BindGroupEntry { binding: 0, resource: uniform.as_entire_binding() },
-                wgpu::BindGroupEntry { binding: 1, resource: regions.as_entire_binding() },
-                wgpu::BindGroupEntry { binding: 2, resource: paint.as_ref().unwrap_or(&self.dummy).as_entire_binding() },
-            ],
-        })
+        let mut entries = vec![
+            wgpu::BindGroupEntry { binding: 0, resource: uniform.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 1, resource: regions.as_entire_binding() },
+            wgpu::BindGroupEntry { binding: 2, resource: paint.as_ref().unwrap_or(&self.dummy).as_entire_binding() },
+        ];
+        if let Some(item) = item.filter(|_| self.pulls) {
+            let mesh = &self.meshes[item.mesh];
+            entries.push(wgpu::BindGroupEntry { binding: 3, resource: mesh.levels[level].indices.as_entire_binding() });
+            entries.push(wgpu::BindGroupEntry { binding: 4, resource: mesh.positions.as_entire_binding() });
+        }
+        let layout = if item.is_some() { &self.piece_layout } else { &self.layout };
+        self.state.device.create_bind_group(&wgpu::BindGroupDescriptor { label: None, layout, entries: &entries })
     }
 
     fn bind_palette(&self, view: &View, palette: &Arc<Vec<[f32; 4]>>) -> wgpu::BindGroup {
@@ -588,6 +645,9 @@ impl Renderer {
         let mesh = &self.meshes[mesh];
         let part = &mesh.levels[level];
         pass.set_bind_group(0, bound, &[]);
+        if self.pulls {
+            return pass.draw(0..part.count, 0..1);
+        }
         pass.set_vertex_buffer(0, mesh.positions.slice(..));
         pass.set_index_buffer(part.indices.slice(..), wgpu::IndexFormat::Uint32);
         pass.draw_indexed(0..part.count, 0, 0..1);
@@ -736,7 +796,10 @@ impl Renderer {
         let flat = self.bind(view, None, 0);
         let plate = self.buffer(bytes(&view.plate), wgpu::BufferUsages::VERTEX);
         let lines = self.buffer(bytes(&view.lines), wgpu::BufferUsages::VERTEX);
-        let coarse = |item: &Item| self.meshes[item.mesh].source.level_for(if self.software() { 12_000 } else { 100_000 } / view.items.len().max(1)).max(item.level);
+        let coarse = |item: &Item| {
+            let level = self.meshes[item.mesh].source.level_for(if self.software() { 12_000 } else { 100_000 } / view.items.len().max(1)).max(item.level);
+            if self.pulls { item.level } else { level }
+        };
         let bound: Vec<_> = view.items.iter().map(|item| self.bind(view, Some(item), item.level)).collect();
         let [r, g, b] = view.background.map(f64::from);
         let (color, resolve) = target.color.as_ref().map_or((&target.picture, None), |color| (color, Some(&target.picture)));
