@@ -3,6 +3,7 @@ name: Windows and Mac
 on:
   push:
     branches: [windows-mac]
+    paths: ["**.rs", "**.toml", Cargo.lock, .github/workflows/ports.yml]
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,43 @@
+name: Official slicers on Windows and Mac
+
+on:
+  push:
+    branches: [windows-mac]
+    paths: [.github/workflows/engines.yml, .github/ports/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  BAMBU: https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/Bambu_Studio_v02.09.02.65-20261207204539
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: curl -fsSLo bambu.zip "$BAMBU.zip" && 7z x -y -obambu bambu.zip >/dev/null && find bambu -iname 'bambu-studio*.exe'
+      - name: Slice the cube
+        timeout-minutes: 5
+        run: |
+          program=$(find bambu -iname 'bambu-studio.exe' | head -1); mkdir out
+          time "$program" --debug 2 --outputdir "$(cygpath -w "$PWD/out")" --slice 1 --export-3mf sliced.gcode.3mf "$(cygpath -w "$PWD/.github/ports/cube.3mf")" >log.txt 2>&1; echo "exit $?"
+          tail -5 log.txt; ls -la out; head -c 400 out/result.json; test -s out/plate_1.gcode
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: curl -fsSLo bambu.dmg "$BAMBU.dmg" && hdiutil attach -nobrowse -quiet -mountpoint "$PWD/disk" bambu.dmg && cp -R disk/BambuStudio.app . && ls BambuStudio.app/Contents/MacOS
+      - name: Slice the cube
+        timeout-minutes: 5
+        run: |
+          mkdir out; time BambuStudio.app/Contents/MacOS/BambuStudio --debug 2 --outputdir "$PWD/out" --slice 1 --export-3mf sliced.gcode.3mf "$PWD/.github/ports/cube.3mf" >log.txt 2>&1 || echo "exit $?"
+          tail -5 log.txt; ls -la out; head -c 400 out/result.json; test -s out/plate_1.gcode
