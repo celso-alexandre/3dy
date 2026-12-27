@@ -42,7 +42,7 @@ pub fn value_words(value: &SettingValue) -> String {
 }
 
 pub fn setting_words(key: &str) -> String {
-    Knowledge::standard().get(key).map_or_else(|| key.to_owned(), |known| known.name.to_lowercase())
+    Knowledge::standard().get(key).map_or_else(|| key.to_owned(), |known| slicer_language::inside_a_sentence(known.name))
 }
 
 fn names_filament(key: &str) -> bool {
@@ -50,12 +50,12 @@ fn names_filament(key: &str) -> bool {
 }
 
 fn color_words(found: Color) -> String {
-    color::name(rgb(found)).to_lowercase()
+    slicer_language::inside_a_sentence(color::name(rgb(found)))
 }
 
 fn plate_words(label: &str, position: usize) -> String {
     let word = text("notice.plate_word");
-    let named = label.trim().split_once(' ').filter(|(first, _)| first.to_lowercase() == word).map_or(label.trim(), |(_, rest)| rest);
+    let named = label.trim().split_once(' ').filter(|(first, _)| first.to_lowercase() == word.to_lowercase()).map_or(label.trim(), |(_, rest)| rest);
     if named.is_empty() { format!("{word} {}", position + 1) } else { format!("{word} {named}") }
 }
 

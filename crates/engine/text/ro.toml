@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "{program} nu e instalat pe acest calculator."
+advice = "Instalează {program} din magazinul de aplicații și încearcă din nou."
+[problem.unknown_plate]
+cause = "Această placă nu mai există."
+advice = "Alege altă placă."
+[problem.no_machine]
+cause = "Această placă nu are încă o imprimantă."
+advice = "Alege imprimanta acestei plăci."
+[problem.other_printer]
+cause = "Setările acestei plăci sunt pentru {settings}, dar placa merge la {machine}."
+advice = "Alege din nou imprimanta ca să adaptezi setările."
+[problem.empty_plate]
+cause = "Această placă nu are piese de imprimat."
+advice = "Pune o piesă pe placă."
+[problem.blank_purge]
+cause = "Purjarea de la culoarea {from} la culoarea {to} nu a fost calculată."
+advice = "Cere calcularea purjării pentru această placă."
+[problem.too_many_colors]
+cause = "Prea multe culori: placa folosește {colors}, iar imprimanta are doar {places}."
+advice = "Unește culorile asemănătoare sau folosește imprimanta cu mai multe culori."
+[problem.broken_mesh]
+cause = "Plasa piesei {piece} e deteriorată."
+advice = "Repară piesa sau importă din nou modelul."
+[problem.outside_plate]
+cause = "Aceste piese ies de pe placă sau sunt prea mari: {pieces}."
+advice = "Mută, întoarce sau micșorează piesele ca să încapă pe placă."
+[problem.unreachable]
+cause = "O parte din imprimare e într-un loc unde imprimanta nu ajunge."
+advice = "Îndepărtează piesele, suporturile și turnul de marginile plăcii."
+[problem.pieces_collide]
+cause = "Unele piese sunt prea apropiate între ele."
+advice = "Depărtează piesele."
+[problem.tower_collides]
+cause = "Turnul de purjare atinge o piesă."
+advice = "Mută turnul sau piesele."
+[problem.not_enough_memory]
+cause = "Nu e destulă memorie liberă: trebuie {needed} GB și sunt {available} GB."
+advice = "Închide alte programe și încearcă din nou."
+[problem.out_of_memory]
+cause = "Piesa e prea grea de calculat: a depășit limita de {limit} GB de memorie."
+advice = "Simplifică modelul sau împarte-l pe două plăci."
+[problem.timed_out]
+cause = "Felierea a depășit {minutes} min și a fost oprită."
+advice = "Simplifică modelul sau folosește straturi mai groase."
+[problem.busy]
+cause = "Altă lucrare grea folosește încă calculatorul: {other}."
+advice = "Așteaptă să se termine și încearcă din nou."
+[problem.cancelled]
+cause = "Felierea a fost anulată."
+advice = "Feliază din nou când vrei."
+[problem.settings_refused]
+cause = "Slicerul a refuzat o setare a acestei plăci: {details}."
+advice = "Adu-o înapoi la normal."
+[problem.temperatures_differ]
+cause = "Filamentele de pe această placă au nevoie de temperaturi foarte diferite."
+advice = "Folosește pe o placă filamente de același tip."
+[problem.plate_type_unsuitable]
+cause = "Acest filament nu se potrivește cu suprafața de imprimare aleasă."
+advice = "Schimbă suprafața de imprimare sau filamentul."
+[problem.spiral_impossible]
+cause = "Modul vază nu merge cu această placă."
+advice = "Oprește modul vază sau lasă o singură piesă, de o singură culoare."
+[problem.layers_need_other_support]
+cause = "Această placă are straturi de înălțimi diferite, iar suportul arbore organic nu merge cu ele."
+advice = "Schimbă suportul în arbore hibrid. Straturile rămân cum sunt."
+[problem.nothing_in_layers]
+cause = "O piesă are straturi goale sau stă în aer: {details}."
+advice = "Așază piesa pe placă sau repară modelul."
+[problem.crashed]
+cause = "Slicerul s-a închis singur în mijlocul lucrării."
+advice = "Încearcă din nou. Dacă se repetă, verifică dacă modelul are un defect."
+[problem.failed]
+cause = "Slicerul nu a putut felia această placă (cod {code})."
+advice = "Verifică piesele și setările acestei plăci."
+[problem.bad_result]
+cause = "Fișierul feliat a ieșit incomplet."
+advice = "Feliază din nou."
+[problem.no_protection]
+cause = "Nu am putut limita memoria slicerului, așa că nu am feliat."
+advice = "Repornește calculatorul și încearcă din nou."
+[problem.disk]
+cause = "Nu am putut scrie fișierele felierii."
+advice = "Verifică dacă e spațiu liber pe disc."
+[finding.merged_pieces]
+cause = "Piese lipite între ele la primul strat: {pieces}."
+advice = "Depărtează aceste piese ca să nu iasă unite."
+[finding.tower_crosses]
+cause = "Turnul de purjare trece prin: {pieces}. Imprimat așa, strică piesa."
+advice = "Îndepărtează turnul de acea piesă și feliază din nou."
+[finding.pieces_cross]
+cause = "Piese imprimate una în alta: {pieces}."
+advice = "Depărtează aceste piese și feliază din nou."
+[finding.tower_in_support]
+cause = "Turnul de purjare trece prin suport. Unul îl poate dărâma pe celălalt în timpul imprimării."
+advice = "Îndepărtează turnul și feliază din nou."
+[finding.tower_touches_support]
+cause = "Turnul de purjare atinge suportul."
+advice = "De obicei se imprimă bine, dar cu mai mult spațiu e mai sigur."
+[finding.head_hits_piece]
+cause = "Când se imprimă piesă cu piesă, capul de imprimare lovește: {pieces}."
+advice = "Depărtează piesele sau imprimă-le pe toate odată."
+[finding.tower_outside]
+cause = "Turnul de purjare iese de pe placă cu {over} mm, {side}."
+advice = "Mută turnul pe placă."
+[finding.support_outside]
+cause = "Suportul iese de pe placă cu {over} mm, {side}."
+advice = "Îndepărtează piesa de acea margine."
+[finding.piece_outside]
+cause = "O parte din piesă iese de pe placă cu {over} mm, {side}."
+advice = "Mută piesa pe placă."
+[finding.unknown_pieces]
+cause = "Nu am recunoscut toate piesele din fișierul feliat, așa că greutatea pe piesă poate lipsi."
+advice = "Verifică straturile înainte de imprimare."
+[finding.drawn_pictures]
+cause = "Imaginile din fișier sunt un desen simplu, văzut de sus."
+advice = "Asta nu schimbă imprimarea."
+[finding.weight_differs]
+cause = "Greutatea calculată de mine ({ours} g) diferă de cea a programului oficial ({official} g)."
+advice = "Verifică straturile înainte de imprimare."
+[finding.setting_ignored]
+cause = "Programul oficial nu a folosit aceste setări ale plăcii: {settings}."
+advice = "Nu imprima. Feliază din nou."
+[finding.unused_color]
+cause = "Aceste culori ale plăcii nu apar în imprimare: {colors}."
+advice = "Dacă partea colorată e foarte subțire, mărește puțin desenul."
+[finding.roll_not_listed]
+cause = "Anycubic Slicer nu va arăta culoarea {color} în lista de role din fereastra de trimitere, deși e prima care se imprimă."
+advice = "Înainte de trimitere, verifică ce rolă va folosi imprimanta pentru acea culoare."
+[problem.disk_full]
+cause = "Discul e aproape plin: trebuie {needed} GB liberi și sunt {available} GB."
+advice = "Șterge fișierele pe care nu le mai folosești și încearcă din nou."
+[finding.setting_unused]
+cause = "Programul acestei imprimante nu folosește aceste setări: {settings}."
+advice = "Verifică straturile înainte de imprimare."
+[problem.dangerous]
+cause = "Pentru siguranță, nu am feliat această placă. {danger}"
+advice = "Folosește comenzile și temperaturile normale ale imprimantei."
+[finding.layer_change_lost]
+cause = "O schimbare de culoare sau o comandă cerută de fișier în mijlocul imprimării nu a fost preluată. Înălțime: {heights} mm."
+advice = "Nu imprima. Feliază din nou. Dacă se repetă, slicerul nu poate face acea schimbare la această piesă."
+[finding.own_commands]
+cause = "{commands} Am folosit comenzile normale ale imprimantei."
+advice = "Dacă ai încredere în fișier, poți alege să folosești comenzile lui."
+
+[compare]
+absent = "nu există"
+setting = "Setarea {setting}: {ours} la noi, {theirs} în cel oficial."
+nozzle = "Temperatura duzei: {ours} °C la noi, {theirs} °C în cel oficial."
+bed = "Temperatura plăcii: {ours} °C la noi, {theirs} °C în cel oficial."
+purge = "Purjare de la {from} la {to}: {ours} mm³ la noi, {theirs} mm³ în cel oficial."
+changes = "Schimbări de culoare: {ours} la noi, {theirs} în cel oficial."
+order = "De la stratul {layer}, culorile vin în altă ordine."
+colors = "Culori folosite: {ours} la noi, {theirs} în cel oficial."
+layers = "Straturi: {ours} la noi până la {own_height} mm (primul de {own_first} mm), {theirs} în cel oficial până la {other_height} mm (primul de {other_first} mm)."
+weight = "{kind}, {color}: {ours} g la noi, {theirs} g în cel oficial."
+moved = "La noi toate piesele sunt deplasate la fel: {across} și {along}."
+right = "{distance} mm la dreapta"
+left = "{distance} mm la stânga"
+back = "{distance} mm în spate"
+front = "{distance} mm în față"
+rearranged = "Piesele sunt în alte locuri, la cel mult {distance} mm distanță."
+pieces = "Număr de piese: {ours} la noi, {theirs} în cel oficial."
+start = "Comenzi de început, linii diferite: {ours} doar la noi (ca {own_line}), {theirs} doar în cel oficial (ca {other_line})."
+end = "Comenzi de sfârșit, linii diferite: {ours} doar la noi (ca {own_line}), {theirs} doar în cel oficial (ca {other_line})."
+time = "Timp: {ours} la noi, {theirs} în cel oficial."
+causes = "Poate veni de la: {settings}."
+more = "Alte diferențe la {topic}: {count}."
+equal = "La fel în ambele: {topics}."
+[compare.topic]
+settings = "setări"
+nozzle = "temperatura duzei"
+bed = "temperatura plăcii"
+purge = "purjarea la fiecare schimbare"
+color_order = "ordinea culorilor"
+layers = "straturi"
+weight = "greutatea pe culoare"
+supports = "suporturi"
+place = "locul pieselor"
+start = "comenzi de început"
+end = "comenzi de sfârșit"
+time = "timp"
+[compare.kind]
+outer_wall = "Perete exterior"
+inner_wall = "Perete interior"
+overhang_wall = "Perete suspendat"
+sparse_infill = "Umplere rară"
+solid_infill = "Umplere solidă"
+top_surface = "Suprafața superioară"
+bottom_surface = "Suprafața inferioară"
+bridge = "Punte"
+gap_infill = "Umplerea golurilor"
+ironing = "Călcare"
+skirt = "Fustă"
+brim = "Margine"
+support = "Suport"
+support_interface = "Interfață de suport"
+tower = "Turn de purjare"
+start = "Început"
+purge = "Purjare"
+other = "Alte linii"
+
+[problem.unsafe]
+cause = "Verificarea finală a găsit o problemă în fișierul de imprimare. {reasons}"
+advice = "Nu îl imprim așa. Verifică setările plăcii și feliază din nou."
+[side]
+left = "în stânga"
+right = "în dreapta"
+front = "în față"
+back = "în spate"
+below = "jos"
+above = "sus"
+[safety]
+hot_nozzle = "Duza ajunge la {found} °C la culoarea {color}, iar limita pentru {material} e {wanted} °C."
+cold_nozzle = "Duza imprimă la {found} °C la culoarea {color}, iar {material} are nevoie de cel puțin {wanted} °C."
+hot_command = "O comandă din fișier cere {found} °C la duză, iar limita acestei imprimări e {wanted} °C."
+hot_bed = "Placa ajunge la {found} °C, iar limita e {wanted} °C."
+outside = "{what} iese de pe placă {side}: ajunge la {axis} = {found} mm, iar imprimanta ajunge doar la {axis} = {wanted} mm. Îndepărtează piesele de acea parte."
+movement = "O mișcare"
+unreadable = "Există o mișcare fără număr."
+layers = "Numărul de straturi din fișier e {found} în loc de {wanted}."
+pauses = "Numărul de pauze din fișier e {found} în loc de {wanted}."
+colors = "Numărul de culori din fișier e {found} în loc de {wanted}, sau culorile sunt încurcate."
+ending = "Lipsesc comenzile de sfârșit, care opresc încălzirea."
+purge = "Tabelul de purjare al fișierului lipsește sau diferă de purjarea acestei plăci."
+
+color_list = "Lista de culori a fișierului nu se potrivește cu locurile arătate aici: locul {color} e diferit."
+color_place = "Fișierul imprimă cu locul {color}, care nu are nicio culoare de pe această placă."
+color_swapped = "Culorile au ieșit încurcate: ce ține de locul {color} s-ar imprima cu locul {found}."
+
+[finding.note_floating]
+cause = "O parte din piesă începe în aer, fără nimic dedesubt."
+advice = "Adaugă suport sau întoarce piesa."
+[finding.note_overhang]
+cause = "O parte mare din piesă stă în aer și poate cădea."
+advice = "Adaugă suport sau întoarce piesa."
+[finding.note_only_from_plate]
+cause = "O parte din piesă nu are suport, pentru că suportul poate porni doar de pe placă."
+advice = "Lasă suportul să pornească și de pe piesă sau întoarce piesa."
+[finding.note_too_close]
+cause = "Unele piese sunt prea apropiate. Duza le poate lovi."
+advice = "Depărtează piesele."
+[finding.note_keep_out]
+cause = "O piesă e într-un colț al plăcii pe care îl folosește imprimanta."
+advice = "Îndepărtează piesa de acel colț."
+[finding.note_too_tall]
+cause = "O piesă e prea înaltă și imprimanta o poate lovi."
+advice = "Culcă piesa sau micșoreaz-o."
+[finding.note_empty_layer]
+cause = "La o anumită înălțime, piesa nu are nimic de imprimat."
+advice = "Întoarce piesa sau adaugă suport."
+[finding.note_timelapse]
+cause = "Filmarea imprimării poate ieși altfel sau poate lăsa un semn pe piesă."
+advice = "Dacă nu folosești filmarea, nu se schimbă nimic."
+[finding.note_clogging]
+cause = "Acest filament se înmoaie de la căldura din imprimantă și poate înfunda duza."
+advice = "Imprimă cu ușa deschisă sau fără capac."
+[finding.note_wrong_plate]
+cause = "Suprafața de imprimare aleasă nu se potrivește cu unul dintre filamente."
+advice = "Schimbă suprafața de imprimare în setări."
+[finding.note_tower]
+cause = "Turnul de purjare nu se potrivește cu o setare a acestei plăci."
+advice = "Uită-te la straturi dacă turnul a ieșit bine."
+[finding.note_shrinkage]
+cause = "Acest filament se strânge când se răcește. Dimensiunea se poate schimba puțin."
+advice = "Contează doar dacă piesa trebuie să intre în alta."
+[finding.note_unknown]
+cause = "Slicerul a semnalat o problemă la această placă."
+advice = "Uită-te la straturi. Dacă ceva pare ciudat, întoarce piesa sau adaugă suport."

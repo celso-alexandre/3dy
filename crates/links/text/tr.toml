@@ -1,0 +1,69 @@
+[menu]
+open_links = "MakerWorld bağlantılarını 3dy ile aç"
+explain = "Sitede \"Open in Bambu Studio\" düğmesine tıkladığınızda model burada açılır. Bunu kapatırsanız önceki programa dönülür."
+
+[download]
+title = "İndiriliyor: {name}"
+from = "kaynak: {host}"
+cancel = "İptal"
+done = "İndirildi: {name}"
+
+[refusal]
+not_a_link = "Bu bağlantı MakerWorld bağlantısı değil."
+other_site = "Bağlantı MakerWorld sitesinden gelmiyor. 3dy yalnızca oradan indirir."
+not_secure = "Bağlantı güvenli değil. Modeli sitede yeniden açın."
+not_a_project = "Bağlantı bir 3mf dosyasına ait değil."
+too_many = "Zaten çok fazla indirme var. Birinin bitmesini bekleyin."
+
+[failure]
+no_connection = "MakerWorld sitesine ulaşamadım. İnterneti veya güvenlik duvarını kontrol edip tekrar deneyin."
+not_trusted = "Site, MakerWorld olduğunu kanıtlayamadı. Hiçbir şey indirilmedi."
+sent_elsewhere = "MakerWorld bizi başka bir siteye yönlendirdi. Hiçbir şey indirilmedi."
+expired = "Bağlantının süresi doldu. Sitede yeniden \"Open in Bambu Studio\" düğmesine tıklayın."
+refused = "MakerWorld dosyayı vermedi. Daha sonra tekrar deneyin."
+too_large = "Dosya çok büyük."
+too_slow = "İndirme çok uzun sürdü veya yarıda kaldı. Tekrar deneyin."
+cut_off = "Dosya eksik geldi. Tekrar deneyin."
+damaged = "İndirilen dosya beklenen dosya değildi ve silindi. Tekrar deneyin."
+not_a_project = "Gelen şey bir 3mf dosyası değil. Hiçbir şey saklanmadı."
+disk_full = "Diskte bu dosya için yer yok."
+disk = "İndirilenler klasörüne kaydedemedim."
+cancelled = "İndirme iptal edildi."
+
+[handler]
+not_installed = "3dy bu bilgisayara henüz kurulmadı."
+disk = "Bağlantıları açan programı değiştiremedim."
+overruled = "Sistem bağlantıları hâlâ başka bir programda açıyor ({name})."
+
+[credit]
+question = "Satılabilir mi?"
+author = "Modeli yapan: {author}"
+unknown_author = "Yapan belirtilmemiş"
+license = "Lisans: {license}"
+no_license = "Lisans belirtilmemiş"
+original = "Temel alınan modeli yapan: {author}"
+find_page = "Sayfayı MakerWorld'de bul"
+
+[selling.yes]
+answer = "Satabilirsiniz"
+reason = "Modeli yapan her türlü kullanıma izin veriyor. Tanınmış bir karakter veya marka için yine de sahibinin izni gerekir."
+
+[selling.with_credit]
+answer = "Modeli yapanı belirterek satabilirsiniz"
+reason = "Satarken modeli yapanı ve lisansı yazın. Tanınmış bir karakter veya marka için yine de sahibinin izni gerekir."
+
+[selling.check_license]
+answer = "Lisansı kontrol edin"
+reason = "Modeli değiştirmenize izin vermiyor. Satışa izin olup olmadığına sayfadan bakın."
+
+[selling.needs_author]
+answer = "Modeli yapandan ticari lisans almadan olmaz"
+reason = "Kişisel kullanım içindir. Bazı tasarımcılar ticari lisans satar: modelin sayfasına bakın."
+
+[selling.no]
+answer = "Satamazsınız"
+reason = "Lisans ticari kullanımı yasaklıyor."
+
+[selling.unknown]
+answer = "Satmadan önce sayfaya bakın"
+reason = "Dosyada lisans belirtilmemiş veya bilinen bir lisans değil."

@@ -1,0 +1,672 @@
+accel_to_decel_enable	เปิดใช้งาน accel_to_decel	ความเร็ว
+accel_to_decel_factor		ความเร็ว
+activate_air_filtration	เปิดใช้งานการกรองอากาศ
+activate_air_filtration_during_print	ระหว่างพิมพ์
+adaptive_infill_gradient		ระดับความแรง
+adaptive_infill_interior_density		ระดับความแรง
+adaptive_infill_mode		ระดับความแรง	ปิดใช้งาน|||||||
+adaptive_layer_height		คุณภาพ
+additional_cooling_fan_speed	ความเร็วพัดลม
+additional_fan_full_speed_layer	ความเร็วพัดลมสูงสุดที่ชั้น
+align_infill_direction_to_model		ระดับความแรง
+alternate_extra_wall	ผนังเสริมสลับชั้น	ระดับความแรง
+ams_filament_load_time_ams	เวลาป้อนเส้นวัสดุ AMS
+ams_filament_load_time_ams_lite	เวลาป้อนเส้นวัสดุ AMS Lite
+ams_filament_load_time_n3f_s	เวลาป้อนเส้นวัสดุ N3F/N3S
+ams_filament_unload_time_ams	เวลาลำเลียงออกเส้นวัสดุ AMS
+ams_filament_unload_time_ams_lite	เวลาลำเลียงออกเส้นวัสดุ AMS Lite
+ams_filament_unload_time_n3f_s	เวลาลำเลียงออกเส้นวัสดุ N3F/N3S
+apply_scarf_seam_on_circles	รอยตะเข็บแบบสคาร์ฟบนวงกลมที่ชดเชย
+aux_fan_independent_control	การควบคุมพัดลมเสริมแบบอิสระที่เลือกได้
+aux_fan_standard_side	ด้านติดตั้งพัดลมเสริมมาตรฐาน		ไม่ได้กำหนด|ซ้าย|ขวา|ทั้งคู่
+auxiliary_fan	พัดลมระบายความร้อนชิ้นงานเสริม
+avoid_crossing_wall_includes_support	หลีกเลี่ยงการตัดผ่านผนัง - รวมโครงสร้างรองรับ	คุณภาพ
+bed_custom_model	โมเดลฐานพิมพ์ที่กำหนดเอง
+bed_custom_texture	ลวดลายฐานพิมพ์ที่กำหนดเอง
+bed_temperature_formula	ประเภทอุณหภูมิฐาน		ตามเส้นวัสดุแรก|ตามอุณหภูมิสูงสุด
+before_layer_change_gcode	G-code ก่อนเปลี่ยนชั้น
+belt_frame_tilt_angle		พื้นที่ที่พิมพ์ได้
+belt_frame_tilt_decouple		พื้นที่ที่พิมพ์ได้
+belt_printer		พื้นที่ที่พิมพ์ได้
+belt_printer_infinite_y		พื้นที่ที่พิมพ์ได้
+belt_purge_tower_object		ตัวเลือกการไล่
+belt_purge_tower_width		พื้นที่ที่พิมพ์ได้
+belt_slice_rotation		พื้นที่ที่พิมพ์ได้
+belt_slice_rotation_angle		พื้นที่ที่พิมพ์ได้
+belt_support_floor_offset		พื้นที่ที่พิมพ์ได้
+best_object_pos	ตำแหน่งวัตถุที่ดีที่สุด
+bottom_color_penetration_layers	จำนวนชั้นซึมผ่านของสีด้านล่าง	ระดับความแรง
+bottom_layer_direction		ระดับความแรง
+bottom_shell_layers	จำนวนชั้นเปลือกล่าง	ระดับความแรง
+bottom_shell_thickness	ความหนาของเปลือกล่าง	ระดับความแรง
+bottom_solid_infill_flow_ratio		ขั้นสูง
+bottom_surface_density	ความหนาแน่นของพื้นผิวด้านล่าง	ระดับความแรง
+bottom_surface_filament_id	ผิวหน้าด้านล่าง	เอ็กซ์ทรูเดอร์
+bottom_surface_fill_order		ระดับความแรง
+bottom_surface_pattern	รูปแบบผิวด้านล่าง	ระดับความแรง
+bridge_acceleration	สะพาน	ความเร็ว
+bridge_angle		ระดับความแรง
+bridge_density		ระดับความแรง
+bridge_flow		คุณภาพ
+bridge_line_width	สะพาน	คุณภาพ
+bridge_no_support	ไม่สร้างโครงสร้างรองรับบริเวณสะพาน	โครงสร้างรองรับ
+bridge_speed	ภายนอก	ความเร็ว
+brim_ears_detection_length		โครงสร้างรองรับ
+brim_ears_max_angle		โครงสร้างรองรับ
+brim_ears_outer_only		โครงสร้างรองรับ
+brim_flow_ratio		โครงสร้างรองรับ
+brim_object_gap	ระยะห่างระหว่างปีกกับวัตถุ	โครงสร้างรองรับ
+brim_type	ประเภทปีก	โครงสร้างรองรับ	อัตโนมัติ||ระบายสีแล้ว|ปีกด้านนอกเท่านั้น|ปีกด้านในเท่านั้น|ปีกด้านนอกและด้านใน|ไม่มีปีก|
+brim_use_efc_outline		โครงสร้างรองรับ
+brim_width	ความกว้างปีก	โครงสร้างรองรับ
+build_plate_tilt_x		โครงสร้างรองรับ
+build_plate_tilt_y		โครงสร้างรองรับ
+center_of_surface_pattern		ระดับความแรง
+chamber_temperature	อุณหภูมิห้องพิมพ์
+chamber_temperatures	อุณหภูมิห้องพิมพ์
+change_filament_gcode	G-code เปลี่ยนเส้นวัสดุ
+circle_compensation_manual_offset	ระยะออฟเซ็ตที่ผู้ใช้กำหนดเอง
+circle_compensation_speed	ความเร็วในการชดเชยวงกลม
+close_additional_fan_first_x_layers	สำหรับชั้นแรก ๆ
+close_optional_fan_first_x_layers	สำหรับชั้นแรก ๆ
+combine_brims		โครงสร้างรองรับ
+complete_print_exhaust_fan_speed	ความเร็วพัดลม
+conformal_hub_radius	รัศมีบริเวณศูนย์กลาง
+conformal_infill	การเติมแบบคอนฟอร์มอล
+conformal_link_flip_layers	ชั้นย้อนกลับแบบคอนฟอร์มอล
+conformal_link_keep_layers	ชั้นด้านหน้าแบบคอนฟอร์มอล
+conformal_pole	จุดศูนย์กลางรัศมี		แต่ละชั้น|แกน|เส้นโค้งเกลี่ยเรียบ
+conformal_ray_count	จำนวนเส้นรัศมี
+conformal_stagger	การสลับตำแหน่งชั้น		ปิด|แบบสลับ
+cool_plate_temp	อุณหภูมิฐาน
+cooling_filter_enabled	ใช้ตัวกรองการระบายความร้อน
+cooling_perimeter_transition_distance	ระยะเปลี่ยนผ่านเส้นขอบนอก
+cooling_slowdown_logic	ตรรกะการชะลอความเร็วเพื่อการระบายความร้อน		ระบายความร้อนแบบสม่ำเสมอ|พื้นผิวสม่ำเสมอ
+counter_coef_1	สัมประสิทธิ์เส้นรอบนอก 1
+counter_coef_2	สัมประสิทธิ์เส้นรอบนอก 2
+counter_coef_3	สัมประสิทธิ์เส้นรอบนอก 3
+counter_limit_max	ขีดจำกัดเส้นรอบนอกสูงสุด
+counter_limit_min	ขีดจำกัดเส้นรอบนอกต่ำสุด
+counterbore_hole_bridging	พิมพ์สะพานรูเคาน์เตอร์บอร์	คุณภาพ	ไม่มี|พิมพ์สะพานบางส่วน|ชั้นเฉพาะกิจ
+default_acceleration	การพิมพ์ปกติ	ความเร็ว
+default_ams_type	ประเภท AMS เริ่มต้น
+default_filament_colour	สีเริ่มต้น
+default_filament_profile	โปรไฟล์เส้นวัสดุเริ่มต้น
+default_jerk	ค่าเริ่มต้น	ความเร็ว
+default_junction_deviation		ความเร็ว
+default_print_profile	โปรไฟล์กระบวนการเริ่มต้น
+default_wipe_tower_pos	ตำแหน่งเริ่มต้นของไวป์ทาวเวอร์
+detect_floating_vertical_shell	ตรวจจับเปลือกแนวตั้งที่ลอยอยู่
+detect_narrow_internal_solid_infill		ระดับความแรง
+detect_overhang_wall		คุณภาพ
+detect_thin_wall		ระดับความแรง
+diameter_limit	ขีดจำกัดเส้นผ่านศูนย์กลาง
+dont_filter_internal_bridges		คุณภาพ	ตัวกรอง||
+dont_slow_down_outer_wall	ไม่ชะลอความเร็วของผนังด้านนอก
+draft_shield			ปิดใช้งาน|เปิดใช้งาน
+during_print_exhaust_fan_speed	ความเร็วพัดลม
+effect_plate_temp	อุณหภูมิฐาน
+effect_plate_temp_initial_layer	อุณหภูมิฐานของชั้นแรก
+elefant_foot_compensation	การชดเชยการบานออก	คุณภาพ
+elefant_foot_compensation_layers		คุณภาพ
+elefant_foot_layers_density		คุณภาพ
+embedding_wall_into_infill	การฝังผนังลงในโครงสร้างเติม
+emit_machine_limits_to_gcode		ข้อจำกัดของเครื่อง
+enable_arc_fitting	ปรับโค้ง		ปิดใช้งาน|เปิดใช้งาน|
+enable_circle_compensation	ชดเชยขนาดรูและเส้นรอบวงวงกลมอัตโนมัติ
+enable_extra_bridge_layer		คุณภาพ	ปิดใช้งาน|||
+enable_height_slowdown	ชะลอความเร็วตามความสูง	ความเร็ว
+enable_mixed_color_sublayer	ชั้นย่อยสีผสม	คุณภาพ
+enable_order_independent_overlap_carving	การเจาะส่วนทับซ้อนโดยไม่ขึ้นกับลำดับ
+enable_overhang_speed		ความเร็ว
+enable_power_loss_recovery			การตั้งค่าเครื่องพิมพ์|เปิดใช้งาน|ปิดใช้งาน
+enable_pressure_advance	เปิดใช้งานการชดเชยแรงดันล่วงหน้า
+enable_prime_tower	เปิดใช้งาน
+enable_support	เปิดใช้งานโครงสร้างรองรับ	โครงสร้างรองรับ
+enable_support_ironing	เปิดใช้งานการรีดเรียบส่วนเชื่อมต่อโครงสร้างรองรับ	โครงสร้างรองรับ
+enable_tower_interface_features	เปิดใช้งานฟีเจอร์ส่วนเชื่อมต่อทาวเวอร์
+enable_wrapping_detection	เปิดใช้งานการตรวจจับการจับเป็นก้อน
+enforce_support_layers		โครงสร้างรองรับ
+eng_plate_temp	อุณหภูมิฐาน
+ensure_vertical_shell_thickness	รักษาความหนาของเปลือกแนวตั้ง	ระดับความแรง	ไม่มี|||ทั้งหมด
+exclude_object	ยกเว้นวัตถุ
+extra_brim_width		โครงสร้างรองรับ
+extra_perimeters_on_overhangs		คุณภาพ
+extra_solid_infills		ระดับความแรง
+extruder_clearance_dist_to_rod	ระยะห่างถึงแกน
+extruder_clearance_height_to_lid	ความสูงถึงฝา
+extruder_clearance_height_to_rod	ความสูงถึงแกน
+extruder_clearance_max_radius	รัศมีสูงสุด
+extruder_clearance_radius	รัศมี
+extruder_colour	สีของเอ็กซ์ทรูเดอร์
+extruder_nozzle_volume_type			มาตรฐาน|อัตราการไหลสูง|TPU อัตราการไหลสูง|E3D อัตราการไหลสูง|
+extruder_offset	ระยะออฟเซ็ตเอ็กซ์ทรูเดอร์
+extruder_printable_area	พื้นที่ที่เอ็กซ์ทรูเดอร์พิมพ์ได้
+extruder_printable_height	ความสูงที่เอ็กซ์ทรูเดอร์พิมพ์ได้
+extruder_type	ประเภท		ขับเคลื่อนโดยตรง|โบว์เดน
+fan_cooling_layer_time	ระยะเวลาต่อชั้น
+fan_direction	ทิศทางพัดลม		ไม่ได้กำหนด|ซ้าย|ขวา|ทั้งคู่
+fan_max_speed	ความเร็วพัดลม
+fan_min_speed	ความเร็วพัดลม
+farthest_point_timelapse	ไทม์แลปส์ ณ จุดไกลที่สุด
+filament_adaptive_volumetric_speed	ความเร็วตามปริมาตรแบบปรับได้
+filament_adhesiveness_category	ประเภทการยึดเกาะ
+filament_change_length	ความยาวการอัดเส้นวัสดุ
+filament_change_length_nc	การเปลี่ยนชุดหัวพิมพ์
+filament_colour	สี
+filament_colour_type	ค่า HRC ของหัวฉีดที่ต้องการ
+filament_cooling_before_tower	การระบายความร้อนทาวเวอร์เช็ดหัว
+filament_cost	ราคา
+filament_density	ความหนาแน่น
+filament_diameter	เส้นผ่านศูนย์กลาง
+filament_end_gcode	G-code สิ้นสุด
+filament_extruder_compatibility	ความเข้ากันได้ระหว่างเส้นวัสดุกับเอ็กซ์ทรูเดอร์
+filament_flow_ratio	อัตราส่วนการไหล
+filament_flush_temp	อุณหภูมิการไล่เส้น
+filament_flush_temp_fast	อุณหภูมิการไล่เส้น
+filament_flush_volumetric_speed	ความเร็วเชิงปริมาตรในการไล่เส้น
+filament_idle_travel_cooling_enabled	การระบายความร้อนขณะเคลื่อนที่ว่าง
+filament_ironing_flow	อัตราการไหลของการรีดเรียบ	คุณภาพ
+filament_ironing_inset	ระยะเว้นขอบการรีดเรียบ	คุณภาพ
+filament_ironing_spacing	ระยะห่างเส้นการรีดเรียบ	คุณภาพ
+filament_ironing_speed	ความเร็วการรีดเรียบ	ความเร็ว
+filament_is_mixed	เป็นเส้นวัสดุผสม
+filament_is_support	วัสดุโครงสร้างรองรับ
+filament_max_volumetric_speed	ความเร็วตามปริมาตรสูงสุด
+filament_metal_stickiness	ความเหนียวติดโลหะ		ไม่มี|ต่ำ|ปานกลาง|สูง
+filament_minimal_purge_on_wipe_tower	วัสดุส่วนเกินขั้นต่ำบนทาวเวอร์เช็ดหัว
+filament_mixed_components	ส่วนประกอบเส้นวัสดุผสม
+filament_mixed_gradient	การไล่ระดับเส้นวัสดุผสม
+filament_mixed_gradient_curve	เส้นโค้งไล่ระดับเส้นวัสดุผสม
+filament_mixed_gradient_per_part	การไล่ระดับเส้นวัสดุผสมแยกตามชิ้นส่วน
+filament_mixed_gradient_range	ช่วงการไล่ระดับเส้นวัสดุผสม
+filament_mixed_sublayer_ratios	อัตราส่วนชั้นย่อยของเส้นวัสดุผสม
+filament_notes	บันทึกเกี่ยวกับเส้นวัสดุ
+filament_pre_cooling_temperature	การเปลี่ยนเอ็กซ์ทรูเดอร์
+filament_pre_cooling_temperature_nc	การเปลี่ยนชุดหัวพิมพ์
+filament_pre_heating_enabled	ให้ความร้อนล่วงหน้าเมื่อเปลี่ยนเอ็กซ์ทรูเดอร์
+filament_preheat_temperature_delta	ส่วนต่างอุณหภูมิการอุ่นเครื่อง
+filament_prime_tower_speed_factor_curve	เส้นโค้งปัจจัยความเร็วของไพรม์ทาวเวอร์
+filament_prime_volume	การเปลี่ยนเส้นวัสดุ
+filament_prime_volume_nc	การเปลี่ยนชุดหัวพิมพ์
+filament_printable	เส้นวัสดุพิมพ์ได้
+filament_ramming_travel_time	การเปลี่ยนเอ็กซ์ทรูเดอร์
+filament_ramming_travel_time_nc	การเปลี่ยนชุดหัวพิมพ์
+filament_ramming_volumetric_speed	การเปลี่ยนเอ็กซ์ทรูเดอร์
+filament_ramming_volumetric_speed_nc	การเปลี่ยนชุดหัวพิมพ์
+filament_retract_length_nc	ความยาวเมื่อเปลี่ยนชุดหัวพิมพ์
+filament_scarf_gap	ระยะห่างความลาดเอียงแบบสคาร์ฟ
+filament_scarf_height	ความสูงเริ่มต้นของสคาร์ฟ
+filament_scarf_length	ความยาวของสคาร์ฟ
+filament_scarf_seam_type	ประเภทรอยตะเข็บแบบสคาร์ฟ		ไม่มี|โครงร่าง|โครงร่างและรู
+filament_soluble	วัสดุละลายน้ำ
+filament_start_gcode	G-code เริ่มต้น
+filament_tower_interface_pre_extrusion_dist	ระยะการฉีดวัสดุเบื้องต้นของชั้นส่วนเชื่อมต่อ
+filament_tower_interface_pre_extrusion_length	ความยาวการฉีดวัสดุเบื้องต้นของชั้นส่วนเชื่อมต่อ
+filament_tower_interface_print_temp	อุณหภูมิการพิมพ์ของชั้นส่วนเชื่อมต่อ
+filament_tower_interface_purge_volume	ความยาวการไล่วัสดุส่วนเกินของชั้นส่วนเชื่อมต่อ
+filament_tower_ironing_area	พื้นที่รีดเรียบของทาวเวอร์
+filament_type	ประเภท
+filament_velocity_adaptation_factor	ปัจจัยการปรับเปลี่ยนความเร็ว
+filament_vendor	ผู้จำหน่าย
+filename_format	รูปแบบชื่อไฟล์
+fill_multiline		ระดับความแรง
+filter_out_gap_fill	กรองช่องว่างขนาดเล็กออก
+fins_extrude_safe_temp	อุณหภูมิที่ปลอดภัยการอัดรีดครีบ
+first_layer_flow_ratio		ขั้นสูง
+first_layer_print_sequence	ลำดับการพิมพ์ชั้นแรก
+first_x_layer_fan_speed	ความเร็วพัดลม
+first_x_layer_optional_fan_speed	ความเร็วพัดลม
+first_x_layer_part_fan_speed	ความเร็วพัดลม
+flush_into_infill	ไล่ลงในโครงสร้างเติมของวัตถุ	ตัวเลือกการไล่
+flush_into_objects	ไล่ลงในวัตถุนี้	ตัวเลือกการไล่
+flush_into_support	ไล่ลงในโครงสร้างรองรับของวัตถุ	ตัวเลือกการไล่
+flush_volumes_matrix	ปริมาณการไล่เส้น
+full_fan_speed_layer	ความเร็วพัดลมสูงสุดที่ชั้น
+fuzzy_skin	ผิวขรุขระ	อื่น ๆ	|โครงร่าง||โครงร่างและรู|ผนังทั้งหมด|ปิดใช้งาน
+fuzzy_skin_first_layer	ใช้ผิวขรุขระกับชั้นแรก	อื่น ๆ
+fuzzy_skin_layers_between_ripple_offset		อื่น ๆ
+fuzzy_skin_mode	โหมดการสร้างผิวขรุขระ	อื่น ๆ	การเบี่ยงทิศทาง|การฉีด|ผสม
+fuzzy_skin_noise_type	รูปแบบสัญญาณรบกวนสร้างผิวขรุขระ	อื่น ๆ	คลาสสิก|||||
+fuzzy_skin_octaves		อื่น ๆ
+fuzzy_skin_persistence	ความต่อเนื่องของสัญญาณรบกวนสร้างผิวขรุขระ	อื่น ๆ
+fuzzy_skin_point_distance	ระยะห่างจุดผิวขรุขระ	อื่น ๆ
+fuzzy_skin_ripple_offset		อื่น ๆ
+fuzzy_skin_ripples_per_layer		อื่น ๆ
+fuzzy_skin_scale	ขนาดลักษณะผิวขรุขระ	อื่น ๆ
+fuzzy_skin_thickness	ความหนาผิวขรุขระ	อื่น ๆ
+gap_fill_flow_ratio		ขั้นสูง
+gap_fill_target		ระดับความแรง
+gap_infill_speed	เติมช่องว่าง	ความเร็ว
+gcode_add_line_number	เพิ่มหมายเลขบรรทัด
+gcode_flavor	ประเภท G-code
+grab_length	ความยาวตัวจับ
+gyroid_optimized		ระดับความแรง
+hole_coef_1	สัมประสิทธิ์รู 1
+hole_coef_2	สัมประสิทธิ์รู 2
+hole_coef_3	สัมประสิทธิ์รู 3
+hole_limit_max	ขีดจำกัดรูสูงสุด
+hole_limit_min	ขีดจำกัดรูต่ำสุด
+hole_to_polyhole		คุณภาพ
+hole_to_polyhole_max_edges		คุณภาพ
+hole_to_polyhole_threshold		คุณภาพ
+hole_to_polyhole_twisted		คุณภาพ
+host_type	ประเภทโฮสต์
+hot_plate_temp	อุณหภูมิฐาน
+imex_viz_theme			มาตรฐาน|||
+impact_strength_z	แรงกระแทกแนวแกน Z
+independent_support_layer_height	ความหนาต่อชั้นของโครงสร้างรองรับแบบอิสระ	โครงสร้างรองรับ
+infill_anchor		ระดับความแรง	0 (ไม่มีจุดยึดที่เปิดอยู่)|||||1000 (ไม่จำกัด)
+infill_anchor_max		ระดับความแรง
+infill_combination	ควบรวมการเติม	ระดับความแรง
+infill_combination_max_layer_height		ระดับความแรง
+infill_complete_top		ระดับความแรง
+infill_direction		ระดับความแรง
+infill_instead_top_bottom_surfaces	ใช้โครงสร้างเติมแทนพื้นผิวด้านบนและด้านล่าง
+infill_jerk	โครงสร้างเติม	ความเร็ว
+infill_lock_depth	ความลึกในการล็อกการเติม	ระดับความแรง
+infill_overhang_angle		ระดับความแรง
+infill_rotate_step	สเต็ปหมุนโครงภายใน
+infill_shift_step	ระยะเลื่อนโครงสร้างเติม	ระดับความแรง
+infill_wall_overlap		ระดับความแรง
+initial_layer_acceleration	ชั้นแรก	ความเร็ว
+initial_layer_flow_ratio	อัตราการไหลสำหรับชั้นแรก	คุณภาพ
+initial_layer_infill_line_width	การเติมเต็มชั้นเริ่มต้น	คุณภาพ
+initial_layer_jerk	ชั้นแรก	ความเร็ว
+initial_layer_line_width	ชั้นแรก	คุณภาพ
+initial_layer_min_bead_width		คุณภาพ
+initial_layer_print_height		คุณภาพ
+initial_layer_speed	ชั้นแรก
+initial_layer_travel_speed		ความเร็ว
+inner_wall_acceleration	ผนังด้านใน	ความเร็ว
+inner_wall_filament_id		เอ็กซ์ทรูเดอร์
+inner_wall_flow_ratio		ขั้นสูง
+inner_wall_jerk	ผนังด้านใน	ความเร็ว
+inner_wall_line_width	ผนังด้านใน	คุณภาพ
+inner_wall_speed	ผนังด้านใน	ความเร็ว
+interface_shells	เปลือกส่วนเชื่อมต่อ	คุณภาพ
+interlocking_beam	ใช้คานยึดประสาน	ขั้นสูง
+interlocking_beam_layer_count	จำนวนชั้นของคานยึดประสาน	ขั้นสูง
+interlocking_beam_width	ความกว้างของคานยึดประสาน	ขั้นสูง
+interlocking_boundary_avoidance	ระบบป้องกันการชนขอบยึดประสาน	ขั้นสูง
+interlocking_depth	ความลึกของการยึดประสาน	ขั้นสูง
+interlocking_orientation	ทิศทางการยึดประสาน	ขั้นสูง
+internal_bridge_angle		ระดับความแรง
+internal_bridge_density		ระดับความแรง
+internal_bridge_flow		คุณภาพ
+internal_bridge_speed	ภายใน	ความเร็ว
+internal_bridge_support_thickness	ความหนาโครงสร้างรองรับสะพานเชื่อมภายใน
+internal_solid_filament_id	โครงทึบภายใน	เอ็กซ์ทรูเดอร์
+internal_solid_infill_acceleration	โครงทึบภายใน	ความเร็ว
+internal_solid_infill_flow_ratio		ขั้นสูง
+internal_solid_infill_line_width	โครงทึบภายใน	คุณภาพ
+internal_solid_infill_pattern	รูปแบบโครงทึบภายใน	ระดับความแรง
+internal_solid_infill_speed	โครงทึบภายใน	ความเร็ว
+ironing_angle		คุณภาพ
+ironing_angle_fixed		คุณภาพ
+ironing_direction	ทิศทางการรีดเรียบ	คุณภาพ
+ironing_expansion		คุณภาพ
+ironing_fan_speed	ความเร็วพัดลมการรีดเรียบ
+ironing_flow	อัตราการไหลของการรีดเรียบ	คุณภาพ
+ironing_inset	ระยะเว้นขอบการรีดเรียบ	คุณภาพ
+ironing_pattern	รูปแบบการรีดเรียบ	คุณภาพ	แบบเส้นตรง|วงแหวนซ้อน
+ironing_spacing	ระยะห่างเส้นการรีดเรียบ	คุณภาพ
+ironing_speed	ความเร็วการรีดเรียบ	คุณภาพ
+ironing_type		คุณภาพ	ไม่มีการรีดเรียบ|||
+is_infill_first	พิมพ์ส่วนเติมก่อน	คุณภาพ
+lateral_lattice_angle_1		ระดับความแรง
+lateral_lattice_angle_2		ระดับความแรง
+lattice_angle_1	มุมโครงตาข่าย 1
+lattice_angle_2	มุมโครงตาข่าย 2
+layer_change_gcode	G-code เปลี่ยนชั้น
+layer_height	ความหนาต่อชั้น	คุณภาพ
+leading_brim_length		โครงสร้างรองรับ
+lightning_overhang_angle		ระดับความแรง
+lightning_prune_angle		ระดับความแรง
+lightning_straightening_angle		ระดับความแรง
+line_width	ค่าเริ่มต้น	คุณภาพ
+locked_skeleton_infill_pattern	รูปแบบการเติมสเกเลตัน		วงแหวนซ้อน|แบบเส้นตรง|ตาราง|เส้น|ลูกบาศก์|สามเหลี่ยม|สามเหลี่ยม-หกเหลี่ยม|โค้งเกลียวต่อเนื่อง|รังผึ้ง|เส้นตรงขนาน|รังผึ้ง 3 มิติ|เส้นโค้งฮิลเบิร์ต|เส้นวนก้นหอยอาร์คิมิดีส|เกลียวแปดแฉก|ลายไขว้|ซิกแซก|ไขว้ซิกแซก
+locked_skin_infill_pattern	รูปแบบการเติมผิว		วงแหวนซ้อน|แบบเส้นตรง|ตาราง|เส้น|ลูกบาศก์|สามเหลี่ยม|สามเหลี่ยม-หกเหลี่ยม|โค้งเกลียวต่อเนื่อง|รังผึ้ง|เส้นตรงขนาน|รังผึ้ง 3 มิติ|เส้นโค้งฮิลเบิร์ต|เส้นวนก้นหอยอาร์คิมิดีส|เกลียวแปดแฉก|ลายไขว้|ซิกแซก|ไขว้ซิกแซก
+long_retractions_when_ec	การดึงเส้นกลับแบบยาวเมื่อเปลี่ยนเอ็กซ์ทรูเดอร์
+machine_end_gcode	G-code สิ้นสุด
+machine_hotend_change_time	เวลาในการเปลี่ยนชุดหัวพิมพ์
+machine_load_filament_time	เวลาป้อนเส้นวัสดุ
+machine_max_acceleration_extruding	ความเร่งสูงสุดในการฉีด	ข้อจำกัดของเครื่อง
+machine_max_acceleration_retracting	ความเร่งสูงสุดในการดึงเส้นกลับ	ข้อจำกัดของเครื่อง
+machine_max_acceleration_travel	ความเร่งสูงสุดในการเคลื่อนที่	ข้อจำกัดของเครื่อง
+machine_max_junction_deviation		ข้อจำกัดของเครื่อง
+machine_max_printed_mass	มวลงานพิมพ์สูงสุดที่อนุญาต	ข้อจำกัดของเครื่อง
+machine_min_extruding_rate	ความเร็วต่ำสุดในการฉีด	ข้อจำกัดของเครื่อง
+machine_min_travel_rate	ความเร็วการเคลื่อนที่ต่ำสุด	ข้อจำกัดของเครื่อง
+machine_pause_gcode	G-code หยุดชั่วคราว
+machine_start_gcode	G-code เริ่มต้น
+machine_switch_extruder_time	เวลาเปลี่ยนเอ็กซ์ทรูเดอร์
+machine_unload_filament_time	เวลาลำเลียงออกเส้นวัสดุ
+make_overhang_printable		คุณภาพ
+make_overhang_printable_angle		คุณภาพ
+make_overhang_printable_hole_size		คุณภาพ
+max_bridge_length	ความยาวสะพานสูงสุด	โครงสร้างรองรับ
+max_layer_height	สูงสุด
+max_resonance_avoidance_speed	สูงสุด
+max_travel_detour_distance		คุณภาพ
+min_bead_width	ความกว้างผนังขั้นต่ำ	คุณภาพ
+min_feature_size	ขนาดรายละเอียดขั้นต่ำ	คุณภาพ
+min_layer_height	ต่ำสุด
+min_length_factor		คุณภาพ
+min_resonance_avoidance_speed	ต่ำสุด
+min_width_top_surface		คุณภาพ
+minimum_sparse_infill_area	ขีดจำกัดขั้นต่ำสำหรับโครงภายในโปร่ง	ระดับความแรง
+mmu_segmented_region_interlocking_depth	ความลึกของการยึดประสานของบริเวณที่แบ่งส่วน	ขั้นสูง
+mmu_segmented_region_max_width	ความกว้างสูงสุดของบริเวณที่แบ่งส่วน	ขั้นสูง
+modifier_ignore_infill	ตัวปรับแต่งข้ามการตั้งค่าการเติม
+monotonic_travel_into_wall	ยืดระยะทางการเคลื่อนแบบโมโนโทนิกไลน์
+no_slow_down_for_cooling_on_outwalls	ไม่ชะลอความเร็วของผนังด้านนอก
+nozzle_diameter	เส้นผ่านศูนย์กลางหัวฉีด
+nozzle_height	ความสูงของหัวฉีด
+nozzle_temperature	อุณหภูมิหัวฉีด
+nozzle_temperature_range_high	สูงสุด
+nozzle_temperature_range_low	ต่ำสุด
+nozzle_type			ไม่ได้กำหนด||||ทองเหลือง
+nozzle_volume	ปริมาตรหัวฉีด
+nozzle_volume_type	ประเภทปริมาตรหัวฉีด
+only_one_wall_first_layer	ผนังเพียงเส้นเดียวบนชั้นแรก	คุณภาพ
+only_one_wall_top	พิมพ์ผนังเพียงเส้นเดียวบนผิวหน้าด้านบน	คุณภาพ
+ooze_prevention	เปิดใช้งาน
+optional_cooling_fan_speed	ความเร็วพัดลม
+optional_fan_full_speed_layer	ความเร็วพัดลมสูงสุดที่ชั้น
+other_layers_print_sequence	ลำดับการพิมพ์ชั้นอื่น ๆ
+outer_wall_acceleration	ผนังด้านนอก	ความเร็ว
+outer_wall_filament_id		เอ็กซ์ทรูเดอร์
+outer_wall_flow_ratio		ขั้นสูง
+outer_wall_jerk	ผนังด้านนอก	ความเร็ว
+outer_wall_line_width	ผนังด้านนอก	คุณภาพ
+outer_wall_speed	ผนังด้านนอก	ความเร็ว
+overhang_1_4_speed		ความเร็ว
+overhang_2_4_speed		ความเร็ว
+overhang_3_4_speed		ความเร็ว
+overhang_4_4_speed		ความเร็ว
+overhang_flow_ratio		ขั้นสูง
+overhang_reverse		คุณภาพ
+overhang_reverse_internal_only		คุณภาพ
+overhang_reverse_threshold		คุณภาพ
+overhang_threshold_participating_cooling	เกณฑ์ส่วนยื่นสำหรับเริ่มเปิดใช้งานพัดลมระบายความร้อน
+overhang_totally_speed		ความเร็ว
+override_filament_scarf_seam_setting	เขียนทับการตั้งค่ารอยตะเข็บแบบสคาร์ฟของเส้นวัสดุ	คุณภาพ
+override_process_overhang_speed	เขียนทับความเร็วการพิมพ์ส่วนยื่น
+periodic_modifier	ตัวปรับแต่งแบบวนรอบ
+periodic_modifier_apply_layers	ตัวปรับแต่งแบบวนรอบปรับใช้ชั้น
+periodic_modifier_skip_layers	ตัวปรับแต่งแบบวนรอบข้ามชั้น
+post_process	สคริปต์หลังกระบวนการ
+pre_start_fan_time	เวลาเริ่มพัดลมล่วงหน้า
+precise_outer_wall	ผนังที่แม่นยำ	คุณภาพ
+precise_z_height	ความสูงแกน Z แบบแม่นยำ	คุณภาพ
+pressure_advance	การชดเชยแรงดันล่วงหน้า
+prime_tower_acceleration	ความเร่ง
+prime_tower_brim_width	ความกว้างปีก		อัตโนมัติ
+prime_tower_enable_framework	ครีบภายใน
+prime_tower_extra_rib_length	ความยาวครีบพิเศษ
+prime_tower_feedrate_factor	ปัจจัยอัตราการป้อนสำหรับไพรม์ทาวเวอร์
+prime_tower_fillet_wall	ผนังแบบมุมโค้ง
+prime_tower_infill_gap	ระยะห่างการเติม
+prime_tower_ironing_speed	ความเร็วการรีดเรียบ
+prime_tower_line_ironing	รีดเส้นลาก
+prime_tower_line_width	ความกว้างของเส้น
+prime_tower_max_speed	ความเร็วสูงสุด
+prime_tower_ramming_line_width	ความกว้างของเส้นอัด
+prime_tower_rib_wall	ผนังครีบ
+prime_tower_rib_width	ความกว้างของครีบ
+prime_tower_side_scrape	การขูดด้านข้างหลังเปลี่ยนเครื่องมือ
+prime_tower_side_scrape_along_length	ความยาวการขูดตามผนังด้านข้าง
+prime_tower_side_scrape_face	จำนวนผนังสำหรับการขูดด้านข้าง		ซ้ายและขวา|ด้านหน้าและด้านหลัง
+prime_tower_side_scrape_height	ความสูงยกสำหรับการขูดด้านข้าง
+prime_tower_side_scrape_length	ความยาวการขูดด้านข้าง
+prime_tower_side_scrape_point_spacing	ระยะห่างจุดสำหรับการขูดด้านข้าง
+prime_tower_side_scrape_speed	ความเร็วในการขูดด้านข้าง
+prime_tower_side_scrape_wall_gap	ช่องว่างผนังสำหรับการขูดด้านข้าง
+prime_tower_skip_points	ข้ามจุด
+prime_tower_tail_slowdown_volume	ปริมาตรลดความเร็วส่วนท้าย
+prime_tower_tail_speed_factor	ปัจจัยความเร็วท้าย
+prime_tower_width	ความกว้าง
+prime_tower_wipe_distance	ระยะการเช็ด
+prime_tower_wipe_speed	ความเร็วในการเช็ด
+print_flow_ratio	อัตราส่วนการไหล	คุณภาพ
+print_host	ชื่อโฮสต์, IP หรือ URL
+print_host_webui	UI อุปกรณ์
+print_in_clockwise	พิมพ์วงรอบตามเข็มนาฬิกา
+print_order			ค่าเริ่มต้น|||
+print_sequence	ลำดับการพิมพ์		ตามชั้น|ตามวัตถุ
+printable_area	พื้นที่ที่พิมพ์ได้
+printable_height	ความสูงที่พิมพ์ได้
+printer_notes	บันทึกเกี่ยวกับเครื่องพิมพ์
+printer_structure	โครงสร้างเครื่องพิมพ์		ไม่ได้กำหนด||||
+printhost_apikey	คีย์ API / รหัสผ่าน
+printhost_authorization_type	ประเภทการอนุญาต
+printhost_cafile	ไฟล์ CA ของ HTTPS
+printhost_password	รหัสผ่าน
+printhost_port	เครื่องพิมพ์
+printhost_ssl_ignore_revoke	ข้ามการตรวจสอบการเพิกถอนใบรับรอง HTTPS
+printhost_user	ผู้ใช้
+process_notes	บันทึกเกี่ยวกับกระบวนการ
+raft_contact_distance	ระยะห่างแกน Z ของจุดสัมผัสฐานรองรับ	โครงสร้างรองรับ
+raft_expansion	การขยายฐานรองรับ	โครงสร้างรองรับ
+raft_first_layer_density		โครงสร้างรองรับ
+raft_first_layer_expansion		โครงสร้างรองรับ
+raft_layers	ชั้นฐานรองรับ	โครงสร้างรองรับ
+reduce_crossing_wall		คุณภาพ
+reduce_fan_stop_start_freq	เปิดพัดลมทิ้งไว้ตลอดเวลา
+reduce_infill_retraction	ลดการดึงเส้นกลับช่วงการเติม
+reduce_infill_retraction_mode	ลดการดึงเส้นกลับช่วงการเติม		ปิดใช้งาน|อัตโนมัติ|เปิดใช้งาน
+relative_bridge_angle		ระดับความแรง
+resolution	ความละเอียด
+retract_before_wipe	ปริมาณการดึงเส้นกลับก่อนเช็ด
+retract_restart_extra	ความยาวเพิ่มเติมเมื่อเริ่มต้นใหม่
+retraction_distances_when_cut	ระยะการดึงเส้นกลับเมื่อตัด
+retraction_distances_when_ec	ระยะการดึงเส้นกลับเมื่อเปลี่ยนเอ็กซ์ทรูเดอร์
+retraction_length	ระยะการดึงเส้นกลับ
+retraction_minimum_travel	เกณฑ์ระยะเคลื่อนที่
+role_base_wipe_speed	ความเร็วในการเช็ดตามบทบาท	คุณภาพ
+role_based_wipe_speed		ความเร็ว
+scan_first_layer	สแกนชั้นแรก
+scarf_angle_threshold		คุณภาพ
+scarf_joint_flow_ratio		คุณภาพ
+scarf_joint_speed		คุณภาพ
+scarf_overhang_threshold		คุณภาพ
+seam_embedded_headroom		คุณภาพ
+seam_gap	ระยะห่างรอยตะเข็บ	คุณภาพ
+seam_placement_away_from_overhangs	การวางรอยตะเข็บให้ห่างจากส่วนยื่น (ทดลอง)	คุณภาพ
+seam_position	ตำแหน่งรอยตะเข็บ	คุณภาพ	ใกล้ที่สุด|จัดตามแนว||ด้านหลัง|สุ่ม
+seam_slope_conditional		คุณภาพ
+seam_slope_entire_loop	สคาร์ฟรอบผนังทั้งหมด	คุณภาพ
+seam_slope_gap	ระยะห่างความลาดเอียงแบบสคาร์ฟ	คุณภาพ
+seam_slope_inner_walls	รอยต่อสคาร์ฟสำหรับผนังด้านใน	คุณภาพ
+seam_slope_min_length	ความยาวของสคาร์ฟ	คุณภาพ
+seam_slope_start_height	ความสูงเริ่มต้นของสคาร์ฟ	คุณภาพ
+seam_slope_steps	ขั้นตอนสคาร์ฟ	คุณภาพ
+seam_slope_type		คุณภาพ	ไม่มี|โครงร่าง|โครงร่างและรู
+separated_infills		ระดับความแรง
+set_other_flow_ratios		ขั้นสูง
+silent_mode	รองรับโหมดเงียบ
+skeleton_infill_density	ความหนาแน่นของการเติมสเกเลตัน	ระดับความแรง
+skeleton_infill_line_width	ความกว้างของเส้นสเกเลตัน	ระดับความแรง
+skin_infill_density	ความหนาแน่นของการเติมผิว	ระดับความแรง
+skin_infill_depth	ความลึกของการเติมผิว	ระดับความแรง
+skin_infill_line_width	ความกว้างของเส้นส่วนผิว	ระดับความแรง
+skirt_distance	ระยะสเกิร์ต
+skirt_height	ความสูงสเกิร์ต
+skirt_loops	จำนวนรอบสเกิร์ต
+skirt_per_object	สเกิร์ตต่อวัตถุ
+skirt_start_angle		โครงสร้างรองรับ
+skirt_type			ผสม|ตามวัตถุ
+slice_closing_radius	รัศมีปิดช่องว่างการตัดแบ่ง	คุณภาพ
+slicing_mode	โหมดการตัดแบ่ง	อื่น ๆ	ค่าเริ่มต้น|คู่-คี่|ปิดรู
+slow_down_for_layer_cooling	ลดความเร็วการพิมพ์เพื่อให้ชั้นระบายความร้อนได้ดีขึ้น
+slow_down_layer_time	ระยะเวลาต่อชั้น
+slow_down_layers		ความเร็ว
+slow_down_min_speed	ความเร็วการพิมพ์ต่ำสุด
+slowdown_end_acc	อัตราเร่งที่ความสูงสิ้นสุด	ความเร็ว
+slowdown_end_height	ความสูงสิ้นสุด	ความเร็ว
+slowdown_end_speed	ความเร็วที่ความสูงสิ้นสุด	ความเร็ว
+slowdown_for_curled_perimeters		ความเร็ว
+slowdown_start_acc	อัตราเร่งที่ความสูงเริ่มต้น	ความเร็ว
+slowdown_start_height	ความสูงเริ่มต้น	ความเร็ว
+slowdown_start_speed	ความเร็วที่ความสูงเริ่มต้น	ความเร็ว
+small_area_infill_flow_compensation		คุณภาพ
+small_perimeter_speed	ขอบชิ้นงานขนาดเล็ก	ความเร็ว
+small_perimeter_threshold		ความเร็ว
+small_support_perimeter_speed		ความเร็ว
+small_support_perimeter_threshold		ความเร็ว
+smooth_coefficient	ค่าสัมประสิทธิ์ความราบรื่น	คุณภาพ
+smooth_speed_discontinuity_area	ปรับความเร็วให้ราบรื่นในจุดที่ความเร็วไม่ต่อเนื่อง	คุณภาพ
+solid_infill_direction		ระดับความแรง
+solid_infill_filament		เอ็กซ์ทรูเดอร์
+solid_infill_rotate_template		ระดับความแรง
+sparse_infill_acceleration	โครงภายในโปร่ง	ความเร็ว
+sparse_infill_anchor	ความยาวจุดยึดของโครงภายในโปร่ง		0 (ไม่มีจุดยึดที่เปิดอยู่)|||||1000 (ไม่จำกัด)
+sparse_infill_anchor_max	ความยาวสูงสุดของจุดยึดโครงภายในโปร่ง		0 (ไม่ยึด)|||||1000 (ไม่จำกัด)
+sparse_infill_density	ความหนาแน่นของโครงภายในโปร่ง	ระดับความแรง
+sparse_infill_filament	เส้นวัสดุสำหรับโครงภายในโปร่ง	เอ็กซ์ทรูเดอร์
+sparse_infill_filament_id	โครงสร้างเติม	เอ็กซ์ทรูเดอร์
+sparse_infill_flow_ratio		ขั้นสูง
+sparse_infill_lattice_angle_1	มุมโครงตาข่าย 1
+sparse_infill_lattice_angle_2	มุมโครงตาข่าย 2
+sparse_infill_line_width	โครงภายในโปร่ง	คุณภาพ
+sparse_infill_pattern	รูปแบบโครงภายในโปร่ง	ระดับความแรง	แบบเส้นตรง|เส้นตรงขนาน|ซิกแซก|ไขว้ซิกแซก|ซิกแซกล็อก|เส้น|ตาราง|สามเหลี่ยม|สามเหลี่ยม-หกเหลี่ยม|ลูกบาศก์|ลูกบาศก์ปรับได้||ลูกบาศก์รองรับ|ฟ้าผ่า|รังผึ้ง|รังผึ้ง 3 มิติ|||ลายไขว้|||โค้งเกลียวต่อเนื่อง|วงแหวนซ้อน|เส้นโค้งฮิลเบิร์ต|เส้นวนก้นหอยอาร์คิมิดีส|เกลียวแปดแฉก
+sparse_infill_rotate_template		ระดับความแรง
+sparse_infill_smooth_factor		ระดับความแรง
+sparse_infill_speed	โครงภายในโปร่ง	ความเร็ว
+spiral_mode	แจกันเกลียว
+spiral_mode_max_xy_smoothing	การเกลี่ยเรียบในแนวแกน XY สูงสุด
+spiral_mode_smooth	เกลียวเรียบ
+staggered_inner_seams		คุณภาพ
+standby_temperature_delta	ความผันผวนของอุณหภูมิ
+start_end_points	จุดเริ่มต้นและจุดสิ้นสุด
+sub_top_surface_pattern	รูปแบบพื้นผิวย่อยด้านบน
+supertack_plate_temp	อุณหภูมิฐาน
+support_angle	มุมของรูปแบบ	โครงสร้างรองรับ
+support_base_pattern	รูปแบบฐาน	โครงสร้างรองรับ	ค่าเริ่มต้น|แบบเส้นตรง|ตารางเส้นตรง|รังผึ้ง|ฟ้าผ่า|กลวง
+support_base_pattern_spacing	ระยะห่างรูปแบบฐาน	โครงสร้างรองรับ
+support_bottom_interface_spacing	ระยะห่างส่วนเชื่อมต่อด้านล่าง	โครงสร้างรองรับ
+support_bottom_z_distance	ระยะห่างแกน Z ด้านล่าง	โครงสร้างรองรับ
+support_critical_regions_only	สร้างโครงสร้างรองรับเฉพาะจุดวิกฤตเท่านั้น	โครงสร้างรองรับ
+support_expansion		โครงสร้างรองรับ
+support_fast_purge_mode	รองรับโหมดวัสดุส่วนเกินแบบเร็ว
+support_filament	โครงสร้างรองรับ/ฐานรองรับ	โครงสร้างรองรับ
+support_flow_ratio		ขั้นสูง
+support_interface_bottom_layers	ชั้นส่วนเชื่อมต่อด้านล่าง	โครงสร้างรองรับ	เหมือนด้านบน
+support_interface_filament	ส่วนเชื่อมต่อโครงสร้างรองรับ/ฐานรองรับ	โครงสร้างรองรับ
+support_interface_flow_ratio		ขั้นสูง
+support_interface_loop_pattern		โครงสร้างรองรับ
+support_interface_not_for_body	หลีกเลี่ยงเส้นวัสดุส่วนเชื่อมต่อสำหรับฐาน	โครงสร้างรองรับ
+support_interface_pattern	รูปแบบส่วนเชื่อมต่อ	โครงสร้างรองรับ	ค่าเริ่มต้น|แบบเส้นตรง|วงแหวนซ้อน||เส้นใยประสานแนวตรง|ตาราง
+support_interface_spacing	ระยะห่างส่วนเชื่อมต่อด้านบน	โครงสร้างรองรับ
+support_interface_speed	ส่วนเชื่อมต่อโครงสร้างรองรับ	ความเร็ว
+support_interface_top_layers	ชั้นส่วนเชื่อมต่อด้านบน	โครงสร้างรองรับ
+support_ironing		โครงสร้างรองรับ
+support_ironing_direction	ทิศทางการรีดเรียบโครงสร้างรองรับ	โครงสร้างรองรับ
+support_ironing_flow		โครงสร้างรองรับ
+support_ironing_inset	ระยะร่นสำหรับการรีดเรียบโครงสร้างรองรับ	โครงสร้างรองรับ
+support_ironing_pattern		โครงสร้างรองรับ	แบบเส้นตรง|วงแหวนซ้อน
+support_ironing_spacing		โครงสร้างรองรับ
+support_ironing_speed	ความเร็วในการรีดเรียบโครงสร้างรองรับ	โครงสร้างรองรับ
+support_line_width	โครงสร้างรองรับ	คุณภาพ
+support_object_first_layer_gap	ระยะห่างระหว่างชั้นแรกของโครงสร้างรองรับกับวัตถุ	โครงสร้างรองรับ
+support_object_xy_distance		โครงสร้างรองรับ
+support_on_build_plate_only	เฉพาะบนแผ่นฐานสำหรับขึ้นรูป	โครงสร้างรองรับ
+support_remove_small_overhang		โครงสร้างรองรับ
+support_speed	โครงสร้างรองรับ	ความเร็ว
+support_style	รูปแบบ	โครงสร้างรองรับ	|ตาราง|แนบชิด||ต้นไม้แบบเรียวเล็ก|ต้นไม้แบบแข็งแรง|ต้นไม้แบบไฮบริด
+support_threshold_angle	มุมขีดจำกัด	โครงสร้างรองรับ
+support_threshold_overlap		โครงสร้างรองรับ
+support_top_z_distance	ระยะห่างแกน Z ด้านบน	โครงสร้างรองรับ
+support_type	ประเภท	โครงสร้างรองรับ
+symmetric_infill_y_axis		ระดับความแรง
+sync_auxiliary_fan_to_second_fan	ซิงค์พัดลมเสริมกับพัดลมเครื่องที่สอง
+temperature_vitrification	อุณหภูมิอ่อนตัว
+template_custom_gcode	G-code ที่กำหนดเอง
+textured_cool_plate_temp	อุณหภูมิฐาน
+textured_plate_temp	อุณหภูมิฐาน
+thick_bridges		คุณภาพ
+thick_internal_bridges		คุณภาพ
+thumbnail_size	ขนาดภาพขนาดย่อ
+timelapse_type	ไทม์แลปส์		|เกลี่ยเรียบ
+toolchange_cyclic_first_layer		ขั้นสูง
+toolchange_cyclic_order		ขั้นสูง
+toolchange_ordering		ขั้นสูง	ค่าเริ่มต้น|
+top_area_threshold	ขีดจำกัดพื้นที่ส่วนบน
+top_bottom_infill_wall_overlap		ระดับความแรง
+top_color_penetration_layers	จำนวนชั้นซึมผ่านของสีด้านบน	ระดับความแรง
+top_layer_direction		ระดับความแรง
+top_one_wall_type	พิมพ์ผนังเพียงเส้นเดียวบนผิวหน้าด้านบน	คุณภาพ	ไม่ใช้งาน|ผิวด้านบน|ผิวด้านบนสุด
+top_shell_layers	จำนวนชั้นทึบด้านบน	ระดับความแรง
+top_shell_thickness	ความหนาของเปลือกบน	ระดับความแรง
+top_solid_infill_flow_ratio	อัตราการไหลสำหรับผิวด้านบน	ขั้นสูง
+top_surface_acceleration	ผิวหน้าด้านบน	ความเร็ว
+top_surface_density	ความหนาแน่นของผิวหน้าด้านบน	ระดับความแรง
+top_surface_expansion		ระดับความแรง
+top_surface_expansion_direction		ระดับความแรง
+top_surface_expansion_margin		ระดับความแรง
+top_surface_filament_id	ผิวหน้าด้านบน	เอ็กซ์ทรูเดอร์
+top_surface_fill_order		ระดับความแรง	ค่าเริ่มต้น||
+top_surface_jerk	ผิวหน้าด้านบน	ความเร็ว
+top_surface_line_width	ผิวหน้าด้านบน	คุณภาพ
+top_surface_pattern	รูปแบบผิวด้านบน	ระดับความแรง	โมโนโทนิก|โมโนโทนิกไลน์|แบบเส้นตรง|เส้นตรงขนาน|วงแหวนซ้อน||เส้นโค้งฮิลเบิร์ต|เส้นวนก้นหอยอาร์คิมิดีส|เกลียวแปดแฉก
+top_surface_speed	ผิวหน้าด้านบน	ความเร็ว
+top_z_overrides_xy_distance	Z มีผลเหนือ X/Y	โครงสร้างรองรับ
+travel_acceleration	เคลื่อนที่	ความเร็ว
+travel_jerk	เคลื่อนที่	ความเร็ว
+travel_short_distance_acceleration	เคลื่อนที่ระยะสั้น
+travel_speed	เคลื่อนที่
+tree_support_adaptive_layer_height		คุณภาพ
+tree_support_angle_slow		โครงสร้างรองรับ
+tree_support_auto_brim		คุณภาพ
+tree_support_branch_angle		โครงสร้างรองรับ
+tree_support_branch_angle_organic		โครงสร้างรองรับ
+tree_support_branch_diameter		โครงสร้างรองรับ
+tree_support_branch_diameter_angle		โครงสร้างรองรับ
+tree_support_branch_diameter_organic		โครงสร้างรองรับ
+tree_support_branch_distance		โครงสร้างรองรับ
+tree_support_branch_distance_organic		โครงสร้างรองรับ
+tree_support_brim_width		คุณภาพ
+tree_support_tip_diameter		โครงสร้างรองรับ
+tree_support_top_rate		โครงสร้างรองรับ
+tree_support_wall_count	จำนวนรอบผนังของโครงสร้างรองรับ	โครงสร้างรองรับ
+unsupported_wall_last		คุณภาพ
+upward_compatible_machine	เครื่องที่เข้ากันได้กับรุ่นที่สูงกว่า
+use_firmware_retraction	ใช้การดึงเส้นกลับด้วยเฟิร์มแวร์
+use_relative_e_distances	ใช้ระยะ E แบบสัมพัทธ์
+vertical_shell_speed	ความเร็วเปลือกแนวตั้ง	ความเร็ว
+volumetric_speed_coefficients	ค่าสัมประสิทธิ์พหุนามความเร็วตามปริมาตรสูงสุด
+wall_direction		คุณภาพ
+wall_distribution_count	จำนวนผนังที่กระจาย	คุณภาพ
+wall_filament	ผนัง	เอ็กซ์ทรูเดอร์
+wall_generator	ตัวสร้างผนัง	คุณภาพ	คลาสสิก|อาราคนี
+wall_loops	จำนวนรอบผนัง	ระดับความแรง
+wall_maximum_deviation		คุณภาพ
+wall_maximum_resolution		คุณภาพ
+wall_sequence		คุณภาพ
+wall_transition_angle	มุมขีดจำกัดการเปลี่ยนผ่านผนัง	คุณภาพ
+wall_transition_filter_deviation	ระยะขอบตัวกรองการเปลี่ยนผ่านผนัง	คุณภาพ
+wall_transition_length	ระยะเปลี่ยนผ่านของผนัง	คุณภาพ
+wipe	เช็ดขณะดึงเส้นกลับ
+wipe_before_external_loop		คุณภาพ
+wipe_distance	ระยะการเช็ด
+wipe_inward		คุณภาพ
+wipe_inward_distance		คุณภาพ
+wipe_on_loops		คุณภาพ
+wipe_speed	ความเร็วในการเช็ด	ความเร็ว
+wipe_tower_extra_rib_length	ความยาวครีบพิเศษ
+wipe_tower_filament		เอ็กซ์ทรูเดอร์
+wipe_tower_fillet_wall	ผนังแบบมุมโค้ง
+wipe_tower_rib_width	ความกว้างของครีบ
+wipe_tower_wall_type			สี่เหลี่ยม|กรวย|
+wrapping_detection_gcode	G-code สำหรับการตรวจจับการจับเป็นก้อน
+wrapping_detection_layers	ชั้นการตรวจจับการจับเป็นก้อน
+wrapping_exclude_area	การวัดค่าแบบสัมผัสไม่รวมพื้นที่จับเป็นก้อน
+xy_contour_compensation	การชดเชยเส้นรอบนอกในแนวแกน XY	คุณภาพ
+xy_hole_compensation	การชดเชยรูในแนวแกน XY	คุณภาพ
+z_direction_outwall_speed_continuous	ความเร็วการเกลี่ยเรียบผนังในแนวแกน Z (ทดลอง)	คุณภาพ
+z_hop_types			อัตโนมัติ|แนวฉาก|ลาดเอียง|เกลียว
+zaa_dont_alternate_fill_direction		คุณภาพ
+zaa_enabled		คุณภาพ
+zaa_min_z		คุณภาพ
+zaa_minimize_perimeter_height		คุณภาพ

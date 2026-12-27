@@ -1,0 +1,657 @@
+accel_to_decel_enable	Aktifkan accel_to_decel	Kecepatan
+accel_to_decel_factor		Kecepatan
+activate_air_filtration	Aktifkan filtrasi udara
+activate_air_filtration_during_print	Selama pencetakan
+adaptive_infill_gradient		Kekuatan
+adaptive_infill_interior_density		Kekuatan
+adaptive_infill_mode		Kekuatan	Dinonaktifkan|||||||
+adaptive_layer_height		Kualitas
+additional_cooling_fan_speed	Kecepatan kipas
+additional_fan_full_speed_layer	Kecepatan kipas penuh pada lapisan
+align_infill_direction_to_model		Kekuatan
+alternate_extra_wall	Lapisan dinding ekstra bergantian	Kekuatan
+ams_filament_load_time_ams	Waktu muat filamen AMS
+ams_filament_load_time_ams_lite	Waktu muat filamen AMS Lite
+ams_filament_load_time_n3f_s	Waktu muat filamen N3F/N3S
+ams_filament_unload_time_ams	Waktu bongkar filamen AMS
+ams_filament_unload_time_ams_lite	Waktu bongkar filamen AMS Lite
+ams_filament_unload_time_n3f_s	Waktu bongkar filamen N3F/N3S
+apply_scarf_seam_on_circles	Terapkan Sambungan Serong pada Lingkaran Kompensasi
+aux_fan_independent_control	Kontrol kipas tambahan opsional secara independen
+aux_fan_standard_side	Sisi kipas tambahan standar		Tidak terdefinisi|Kiri|Kanan|Keduanya
+auxiliary_fan	Kipas pendingin komponen tambahan
+avoid_crossing_wall_includes_support	Hindari melintasi dinding - Termasuk penyangga	Kualitas
+bed_custom_model	Model alas kustom
+bed_custom_texture	Tekstur alas kustom
+bed_temperature_formula	Jenis suhu alas		Berdasarkan filamen Pertama|Berdasarkan Suhu Tertinggi
+before_layer_change_gcode	G-code sebelum pergantian lapisan
+belt_frame_tilt_angle		Ruang yang dapat dicetak
+belt_frame_tilt_decouple		Ruang yang dapat dicetak
+belt_printer		Ruang yang dapat dicetak
+belt_printer_infinite_y		Ruang yang dapat dicetak
+belt_purge_tower_object		Opsi Pembilasan
+belt_purge_tower_width		Ruang yang dapat dicetak
+belt_slice_rotation		Ruang yang dapat dicetak
+belt_slice_rotation_angle		Ruang yang dapat dicetak
+belt_support_floor_offset		Ruang yang dapat dicetak
+best_object_pos	Posisi objek terbaik
+bottom_color_penetration_layers	Lapisan penetrasi cat bawah	Kekuatan
+bottom_layer_direction		Kekuatan
+bottom_shell_layers	Jumlah lapisan cangkang bawah	Kekuatan
+bottom_shell_thickness	Ketebalan cangkang bawah	Kekuatan
+bottom_solid_infill_flow_ratio		Lanjutan
+bottom_surface_density	Kepadatan permukaan bawah	Kekuatan
+bottom_surface_filament_id	Permukaan bawah	Ekstruder
+bottom_surface_fill_order		Kekuatan
+bottom_surface_pattern	Pola permukaan bawah	Kekuatan
+bridge_acceleration	Menjembatani	Kecepatan
+bridge_angle		Kekuatan
+bridge_density		Kekuatan
+bridge_flow		Kualitas
+bridge_line_width	Menjembatani	Kualitas
+bridge_no_support	Jangan dukung jembatan	Dukungan
+bridge_speed	Eksternal	Kecepatan
+brim_ears_detection_length		Dukungan
+brim_ears_max_angle		Dukungan
+brim_ears_outer_only		Dukungan
+brim_flow_ratio		Dukungan
+brim_object_gap	Celah Brim-Objek	Dukungan
+brim_type	Jenis brim	Dukungan	Otomatis||Tercat|Hanya Brim Luar|Hanya Brim Dalam|Brim Luar dan Dalam|Tanpa Brim|
+brim_use_efc_outline		Dukungan
+brim_width	Lebar Brim	Dukungan
+build_plate_tilt_x		Dukungan
+build_plate_tilt_y		Dukungan
+center_of_surface_pattern		Kekuatan
+chamber_temperature	Suhu ruangan
+chamber_temperatures	Suhu ruangan
+change_filament_gcode	G-code ganti filamen
+circle_compensation_manual_offset	Offset Kustom Pengguna
+circle_compensation_speed	Kecepatan Kompensasi Lingkaran
+close_additional_fan_first_x_layers	Untuk yang pertama
+close_optional_fan_first_x_layers	Untuk yang pertama
+combine_brims		Dukungan
+complete_print_exhaust_fan_speed	Kecepatan kipas
+conformal_hub_radius	Radius wilayah tengah
+conformal_infill	Pengisian konformal
+conformal_link_flip_layers	Lapisan terbalik konformal
+conformal_link_keep_layers	Lapisan maju konformal
+conformal_pole	Pusat radial		Setiap lapisan|Sumbu|Kurva halus
+conformal_ray_count	Jumlah garis radial
+conformal_stagger	Susunan lapisan bertingkat		Mati|Bergantian
+cool_plate_temp	Suhu alas
+cooling_filter_enabled	Gunakan filter pendingin
+cooling_perimeter_transition_distance	Jarak transisi perimeter
+cooling_slowdown_logic	Logika perlambatan pendinginan		Pendinginan seragam|Permukaan konsisten
+counter_limit_max	Maks batas kontur
+counter_limit_min	Batas minimum kontur
+counterbore_hole_bridging	Jembatani lubang counterbore	Kualitas	Tidak ada|Sebagian dijembatani|Lapisan pengorbanan
+default_acceleration	Pencetakan normal	Kecepatan
+default_ams_type	Jenis AMS default
+default_filament_colour	Warna Default
+default_filament_profile	Profil filamen default
+default_jerk		Kecepatan
+default_junction_deviation		Kecepatan
+default_print_profile	Profil proses default
+default_wipe_tower_pos	Posisi default menara pembersih
+detect_floating_vertical_shell	Deteksi cangkang vertikal mengambang
+detect_narrow_internal_solid_infill		Kekuatan
+detect_overhang_wall		Kualitas
+detect_thin_wall		Kekuatan
+diameter_limit	Batas diameter
+dont_filter_internal_bridges		Kualitas
+dont_slow_down_outer_wall	Jangan perlambat dinding luar
+draft_shield			Dinonaktifkan|Diaktifkan
+during_print_exhaust_fan_speed	Kecepatan kipas
+effect_plate_temp	Suhu alas
+effect_plate_temp_initial_layer	Suhu alas lapisan awal
+elefant_foot_compensation	Kompensasi kaki gajah	Kualitas
+elefant_foot_compensation_layers		Kualitas
+elefant_foot_layers_density		Kualitas
+embedding_wall_into_infill	Menanamkan dinding ke dalam pengisian
+emit_machine_limits_to_gcode		Batasan mesin
+enable_arc_fitting	Pencocokan busur		Dinonaktifkan|Diaktifkan|
+enable_circle_compensation	Kompensasi Kontur-Lubang Lingkaran Otomatis
+enable_extra_bridge_layer		Kualitas	Dinonaktifkan|||
+enable_height_slowdown	Perlambat berdasarkan tinggi	Kecepatan
+enable_mixed_color_sublayer	Sublapisan warna campuran	Kualitas
+enable_order_independent_overlap_carving	Pemotongan tumpang tindih bebas urutan
+enable_overhang_speed		Kecepatan
+enable_power_loss_recovery			Pengaturan Printer|Aktifkan|Dinonaktifkan
+enable_pressure_advance	Aktifkan pressure advance
+enable_prime_tower	Aktifkan
+enable_support	Aktifkan Dukungan	Dukungan
+enable_support_ironing	Aktifkan penyetrikaan antarmuka penyangga	Dukungan
+enable_tower_interface_features	Aktifkan fitur antarmuka menara
+enable_wrapping_detection	Aktifkan deteksi penggumpalan
+enforce_support_layers		Dukungan
+eng_plate_temp	Suhu alas
+ensure_vertical_shell_thickness	Pastikan ketebalan cangkang vertikal	Kekuatan	Tidak ada|||Semua
+exclude_object	Kecualikan objek
+extra_brim_width		Dukungan
+extra_perimeters_on_overhangs		Kualitas
+extra_solid_infills		Kekuatan
+extruder_clearance_dist_to_rod	Jarak ke batang
+extruder_clearance_height_to_lid	Tinggi ke tutup
+extruder_clearance_height_to_rod	Tinggi ke batang
+extruder_clearance_max_radius	Radius Maks
+extruder_colour	Warna Ekstruder
+extruder_nozzle_volume_type			Standar|Aliran Tinggi|Aliran Tinggi TPU|Aliran Tinggi E3D|
+extruder_offset	Offset Ekstruder
+extruder_printable_area	Area yang dapat dicetak ekstruder
+extruder_printable_height	Tinggi yang dapat dicetak ekstruder
+extruder_type	Tipe		Penggerak Langsung|
+fan_cooling_layer_time	Waktu Lapisan
+fan_direction	Arah kipas		Tidak terdefinisi|Kiri|Kanan|Keduanya
+fan_max_speed	Kecepatan kipas
+fan_min_speed	Kecepatan kipas
+farthest_point_timelapse	Timelapse titik terjauh
+filament_adaptive_volumetric_speed	Kecepatan volumetrik adaptif
+filament_adhesiveness_category	Kategori Daya Rekat
+filament_change_length	Panjang ramming filamen
+filament_change_length_nc	Pergantian hotend
+filament_colour	Warna
+filament_colour_type	HRC nosel yang diperlukan
+filament_cooling_before_tower	Pendinginan menara penyeka
+filament_cost	Harga
+filament_density	Kepadatan
+filament_end_gcode	G-code akhir
+filament_extruder_compatibility	Kompatibilitas Filamen-Ekstruder
+filament_flow_ratio	Rasio Aliran
+filament_flush_temp	Suhu Pembersihan
+filament_flush_temp_fast	Suhu Pembersihan
+filament_flush_volumetric_speed	Kecepatan Volumetrik Pembersihan
+filament_idle_travel_cooling_enabled	Pendinginan perjalanan idle
+filament_ironing_flow	Aliran penyetrikaan	Kualitas
+filament_ironing_inset	Sisipan penyetrikaan	Kualitas
+filament_ironing_spacing	Jarak garis penyetrikaan	Kualitas
+filament_ironing_speed	Kecepatan penyetrikaan	Kecepatan
+filament_is_mixed	Apakah filamen campuran
+filament_is_support	Material penyangga
+filament_max_volumetric_speed	Kecepatan volumetrik maksimum
+filament_metal_stickiness	Kelekatan logam		Tidak ada|Rendah|Sedang|Tinggi
+filament_minimal_purge_on_wipe_tower	Jumlah purging minimum pada menara wipe
+filament_mixed_components	Komponen filamen campuran
+filament_mixed_gradient	Gradien filamen campuran
+filament_mixed_gradient_curve	Kurva gradien filamen campuran
+filament_mixed_gradient_per_part	Gradien per bagian filamen campuran
+filament_mixed_gradient_range	Rentang gradien filamen campuran
+filament_mixed_sublayer_ratios	Rasio sublapisan filamen campuran
+filament_notes	Catatan Filamen
+filament_pre_cooling_temperature	Pergantian ekstruder
+filament_pre_cooling_temperature_nc	Pergantian hotend
+filament_pre_heating_enabled	Pemanasan awal saat pergantian ekstruder
+filament_preheat_temperature_delta	Selisih suhu pra-pemanasan
+filament_prime_tower_speed_factor_curve	Kurva faktor kecepatan menara utama
+filament_prime_volume	Penggantian filamen
+filament_prime_volume_nc	Pergantian hotend
+filament_printable	Filamen dapat dicetak
+filament_ramming_travel_time	Pergantian ekstruder
+filament_ramming_travel_time_nc	Pergantian hotend
+filament_ramming_volumetric_speed	Pergantian ekstruder
+filament_ramming_volumetric_speed_nc	Pergantian hotend
+filament_retract_length_nc	panjang penarikan saat mengganti hotend
+filament_scarf_gap	Jarak kemiringan scarf
+filament_scarf_height	Ketinggian awal scarf
+filament_scarf_length	Panjang sambungan scarf
+filament_scarf_seam_type	Jenis sambungan scarf		Tidak ada|Kontur|Kontur dan lubang
+filament_soluble	Material larut
+filament_start_gcode	G-code Awal
+filament_tower_interface_pre_extrusion_dist	Jarak pra-ekstrusi lapisan antarmuka
+filament_tower_interface_pre_extrusion_length	Panjang pra-ekstrusi lapisan antarmuka
+filament_tower_interface_print_temp	Suhu cetak lapisan antarmuka
+filament_tower_interface_purge_volume	Panjang pembersihan menara bilas
+filament_tower_ironing_area	Area setrika menara
+filament_type	Tipe
+filament_velocity_adaptation_factor	Faktor Adaptasi Kecepatan
+filename_format	Format nama file
+fill_multiline		Kekuatan
+filter_out_gap_fill	Saring celah kecil
+fins_extrude_safe_temp	Suhu aman ekstrusi sirip
+first_layer_flow_ratio		Lanjutan
+first_layer_print_sequence	Urutan cetak lapisan pertama
+first_x_layer_fan_speed	Kecepatan kipas
+first_x_layer_optional_fan_speed	Kecepatan kipas
+first_x_layer_part_fan_speed	Kecepatan kipas
+flush_into_infill	Ratakan ke bagian isi objek	Opsi Pembilasan
+flush_into_objects	Pembilasan ke objek ini	Opsi Pembilasan
+flush_into_support	Pembilasan ke penyangga objek	Opsi Pembilasan
+flush_volumes_matrix	Volume pembilasan
+full_fan_speed_layer	Kecepatan kipas penuh pada lapisan
+fuzzy_skin	Kulit Berbulu	Lainnya	|Kontur||Kontur dan lubang|Semua dinding|Dinonaktifkan
+fuzzy_skin_first_layer	Terapkan kulit berbulu ke lapisan pertama	Lainnya
+fuzzy_skin_layers_between_ripple_offset		Lainnya
+fuzzy_skin_mode	Mode generator kulit berbulu	Lainnya	Pergeseran|Ekstrusi|Gabungan
+fuzzy_skin_noise_type	Jenis derau kulit berbulu	Lainnya	Klasik|||||
+fuzzy_skin_octaves		Lainnya
+fuzzy_skin_persistence	Persistensi derau kulit berbulu	Lainnya
+fuzzy_skin_point_distance	Jarak titik kulit berbulu	Lainnya
+fuzzy_skin_ripple_offset		Lainnya
+fuzzy_skin_ripples_per_layer		Lainnya
+fuzzy_skin_scale	Ukuran fitur kulit berbulu	Lainnya
+fuzzy_skin_thickness	Ketebalan kulit berbulu	Lainnya
+gap_fill_flow_ratio		Lanjutan
+gap_fill_target		Kekuatan
+gap_infill_speed	Isian celah	Kecepatan
+gcode_add_line_number	Tambahkan Nomor Garis
+gcode_flavor	Gaya G-code
+grab_length	Panjang pegangan
+gyroid_optimized		Kekuatan
+hole_limit_max	Maks batas lubang
+hole_limit_min	Min batas lubang
+hole_to_polyhole		Kualitas
+hole_to_polyhole_max_edges		Kualitas
+hole_to_polyhole_threshold		Kualitas
+hole_to_polyhole_twisted		Kualitas
+host_type	Jenis Host
+hot_plate_temp	Suhu alas
+imex_viz_theme			Standar|||
+impact_strength_z	Kekuatan benturan Z
+independent_support_layer_height	Tinggi lapisan penyangga independen	Dukungan
+infill_anchor		Kekuatan	0 (tanpa jangkar)|||||1000 (tidak terbatas)
+infill_anchor_max		Kekuatan
+infill_combination	Kombinasi pengisian	Kekuatan
+infill_combination_max_layer_height		Kekuatan
+infill_complete_top		Kekuatan
+infill_direction		Kekuatan
+infill_instead_top_bottom_surfaces	Gunakan pengisian sebagai pengganti permukaan atas dan bawah
+infill_jerk	Isian	Kecepatan
+infill_lock_depth	Kedalaman saling mengunci pengisian	Kekuatan
+infill_overhang_angle		Kekuatan
+infill_rotate_step	Langkah rotasi pengisian
+infill_shift_step	Langkah pergeseran pengisian	Kekuatan
+infill_wall_overlap		Kekuatan
+initial_layer_acceleration	Lapisan pertama	Kecepatan
+initial_layer_flow_ratio	Rasio aliran lapisan awal	Kualitas
+initial_layer_infill_line_width	Pengisian lapisan awal	Kualitas
+initial_layer_jerk	Lapisan pertama	Kecepatan
+initial_layer_line_width	Lapisan pertama	Kualitas
+initial_layer_min_bead_width		Kualitas
+initial_layer_print_height		Kualitas
+initial_layer_speed	Lapisan pertama
+initial_layer_travel_speed		Kecepatan
+inner_wall_acceleration	Dinding dalam	Kecepatan
+inner_wall_filament_id		Ekstruder
+inner_wall_flow_ratio		Lanjutan
+inner_wall_jerk	Dinding dalam	Kecepatan
+inner_wall_line_width	Dinding dalam	Kualitas
+inner_wall_speed	Dinding dalam	Kecepatan
+interface_shells	Cangkang antarmuka	Kualitas
+interlocking_beam	Gunakan balok saling mengunci	Lanjutan
+interlocking_beam_layer_count	Lapisan balok saling mengunci	Lanjutan
+interlocking_beam_width	Lebar balok saling mengunci	Lanjutan
+interlocking_boundary_avoidance	Penghindaran batas saling mengunci	Lanjutan
+interlocking_depth	Kedalaman saling mengunci	Lanjutan
+interlocking_orientation	Arah saling mengunci	Lanjutan
+internal_bridge_angle		Kekuatan
+internal_bridge_density		Kekuatan
+internal_bridge_flow		Kualitas
+internal_bridge_speed		Kecepatan
+internal_bridge_support_thickness	Ketebalan penopang jembatan internal
+internal_solid_filament_id	Pengisian padat internal	Ekstruder
+internal_solid_infill_acceleration	Pengisian padat internal	Kecepatan
+internal_solid_infill_flow_ratio		Lanjutan
+internal_solid_infill_line_width	Pengisian padat internal	Kualitas
+internal_solid_infill_pattern	Pola pengisian padat internal	Kekuatan
+internal_solid_infill_speed	Pengisian padat internal	Kecepatan
+ironing_angle		Kualitas
+ironing_angle_fixed		Kualitas
+ironing_direction	Arah penyetrikaan	Kualitas
+ironing_expansion		Kualitas
+ironing_fan_speed	Kecepatan kipas penyetrikaan
+ironing_flow	Aliran penyetrikaan	Kualitas
+ironing_inset	Sisipan penyetrikaan	Kualitas
+ironing_pattern	Pola Penyetrikaan	Kualitas	Rektilinear|Konsentris
+ironing_spacing	Jarak garis penyetrikaan	Kualitas
+ironing_speed	Kecepatan penyetrikaan	Kualitas
+ironing_type		Kualitas	Tanpa penyetrikaan|||
+is_infill_first	Cetak isian terlebih dahulu	Kualitas
+lateral_lattice_angle_1		Kekuatan
+lateral_lattice_angle_2		Kekuatan
+lattice_angle_1	Sudut kisi 1
+lattice_angle_2	Sudut kisi 2
+layer_change_gcode	G-code Pergantian Lapisan
+layer_height	Tinggi lapisan	Kualitas
+leading_brim_length		Dukungan
+lightning_overhang_angle		Kekuatan
+lightning_prune_angle		Kekuatan
+lightning_straightening_angle		Kekuatan
+line_width		Kualitas
+locked_skeleton_infill_pattern	Pola Pengisian Jarang Kerangka		Konsentris|Rektilinear|Kisi|Garis|Kubik|Segitiga|Tri-heksagon|Giroid|Sarang Lebah|Rektilinear Disejajarkan|Sarang Lebah 3D|Kurva Hilbert|Tali busur Archimedes|Spiral Oktagram|Garis Silang||
+locked_skin_infill_pattern	Pola pengisian kulit		Konsentris|Rektilinear|Kisi|Garis|Kubik|Segitiga|Tri-heksagon|Giroid|Sarang Lebah|Rektilinear Disejajarkan|Sarang Lebah 3D|Kurva Hilbert|Tali busur Archimedes|Spiral Oktagram|Garis Silang||
+long_retractions_when_ec	Penarikan panjang saat ganti ekstruder
+machine_end_gcode	G-code akhir
+machine_hotend_change_time	Waktu penggantian hotend
+machine_load_filament_time	Waktu Muat Filamen
+machine_max_acceleration_extruding	Akselerasi Ekstrusi Maksimum	Batasan mesin
+machine_max_acceleration_retracting	Akselerasi maksimum untuk penarikan kembali	Batasan mesin
+machine_max_acceleration_travel	Akselerasi maksimum untuk perjalanan	Batasan mesin
+machine_max_junction_deviation		Batasan mesin
+machine_max_printed_mass	Massa cetakan maksimum yang diizinkan	Batasan mesin
+machine_min_extruding_rate	Kecepatan ekstrusi minimum	Batasan mesin
+machine_min_travel_rate	Kecepatan perjalanan minimum	Batasan mesin
+machine_pause_gcode	G-code Jeda
+machine_start_gcode	G-code Awal
+machine_switch_extruder_time	Waktu pergantian ekstruder
+machine_unload_filament_time	Waktu Bongkar Filamen
+make_overhang_printable		Kualitas
+make_overhang_printable_angle		Kualitas
+make_overhang_printable_hole_size		Kualitas
+max_bridge_length	Panjang jembatan maks	Dukungan
+max_layer_height	Maks
+max_resonance_avoidance_speed	Maks
+max_travel_detour_distance		Kualitas
+min_bead_width	Lebar lapisan dinding minimum	Kualitas
+min_feature_size	Ukuran fitur minimum	Kualitas
+min_length_factor		Kualitas
+min_width_top_surface		Kualitas
+minimum_sparse_infill_area	Ambang batas pengisian sparse minimal	Kekuatan
+mmu_segmented_region_interlocking_depth	Kedalaman penguncian area tersegmentasi	Lanjutan
+mmu_segmented_region_max_width	Lebar maksimum area tersegmentasi	Lanjutan
+modifier_ignore_infill	Pengubah mengabaikan pengaturan pengisian
+monotonic_travel_into_wall	Perpanjangan perjalanan garis monotonik
+no_slow_down_for_cooling_on_outwalls	Jangan perlambat dinding luar
+nozzle_diameter	Diameter Nosel
+nozzle_height	Tinggi nosel
+nozzle_temperature	Suhu Nosel
+nozzle_temperature_range_high	Maks
+nozzle_type			Tidak terdefinisi||||Kuningan
+nozzle_volume	Volume rongga dalam nosel
+nozzle_volume_type	Jenis Volume Nosel
+only_one_wall_first_layer	Hanya satu dinding pada lapisan pertama	Kualitas
+only_one_wall_top	Hanya satu dinding pada permukaan atas	Kualitas
+ooze_prevention	Aktifkan
+optional_cooling_fan_speed	Kecepatan kipas
+optional_fan_full_speed_layer	Kecepatan kipas penuh pada lapisan
+other_layers_print_sequence	Urutan cetak lapisan lainnya
+outer_wall_acceleration	Dinding luar	Kecepatan
+outer_wall_filament_id		Ekstruder
+outer_wall_flow_ratio		Lanjutan
+outer_wall_jerk	Dinding luar	Kecepatan
+outer_wall_line_width	Dinding luar	Kualitas
+outer_wall_speed	Dinding luar	Kecepatan
+overhang_1_4_speed		Kecepatan
+overhang_2_4_speed		Kecepatan
+overhang_3_4_speed		Kecepatan
+overhang_4_4_speed		Kecepatan
+overhang_flow_ratio		Lanjutan
+overhang_reverse		Kualitas
+overhang_reverse_internal_only		Kualitas
+overhang_reverse_threshold		Kualitas
+overhang_threshold_participating_cooling	Ambang batas overhang untuk pendinginan yang berpartisipasi
+overhang_totally_speed		Kecepatan
+override_filament_scarf_seam_setting	Timpa pengaturan sambungan scarf filamen	Kualitas
+override_process_overhang_speed	Timpa kecepatan overhang
+periodic_modifier	Pengubah periodik
+periodic_modifier_apply_layers	Lapisan penerapan pengubah periodik
+periodic_modifier_skip_layers	Lapisan lewati pengubah periodik
+post_process	Skrip pasca-pemrosesan
+pre_start_fan_time	Waktu pra-start kipas
+precise_outer_wall	Dimensi Dinding yang Akurat	Kualitas
+precise_z_height	Tinggi Z presisi	Kualitas
+prime_tower_acceleration	Akselerasi
+prime_tower_brim_width	Lebar Brim		Otomatis
+prime_tower_enable_framework	Rusuk internal
+prime_tower_extra_rib_length	Panjang rib tambahan
+prime_tower_feedrate_factor	Faktor laju gerak menara utama
+prime_tower_fillet_wall	Fillet dinding
+prime_tower_infill_gap	Celah infill
+prime_tower_ironing_speed	Kecepatan penyetrikaan
+prime_tower_line_ironing	Perataan garis
+prime_tower_line_width	Lebar garis
+prime_tower_max_speed	Kecepatan maksimum
+prime_tower_ramming_line_width	Lebar lapisan ramming
+prime_tower_rib_wall	Dinding rib
+prime_tower_rib_width	Lebar rib
+prime_tower_side_scrape	Pengikisan samping setelah pergantian alat
+prime_tower_side_scrape_along_length	Panjang dinding sepanjang pengikisan samping
+prime_tower_side_scrape_face	Dinding pengikisan samping		Kiri dan kanan|Depan dan belakang
+prime_tower_side_scrape_height	Ketinggian pengangkatan saat pengikisan samping
+prime_tower_side_scrape_length	Panjang pengikisan samping
+prime_tower_side_scrape_point_spacing	Jarak antar titik pengikisan samping
+prime_tower_side_scrape_speed	Kecepatan pengikisan samping
+prime_tower_side_scrape_wall_gap	Celah dinding saat pengikisan samping
+prime_tower_skip_points	Lewati titik
+prime_tower_tail_slowdown_volume	Volume perlambatan ekor
+prime_tower_tail_speed_factor	Faktor kecepatan ekor
+prime_tower_width	Lebar
+prime_tower_wipe_distance	Jarak pembersihan
+prime_tower_wipe_speed	Kecepatan wipe
+print_flow_ratio	Rasio Aliran	Kualitas
+print_host	Nama Host, IP, atau URL
+print_host_webui	Antarmuka Perangkat
+print_in_clockwise	Cetak loop searah jarum jam
+print_sequence	Urutan cetak		Berdasarkan lapisan|Berdasarkan objek
+printable_area	Area yang dapat dicetak
+printable_height	Tinggi yang dapat dicetak
+printer_notes	Catatan Printer
+printer_structure	Struktur Printer		Tidak terdefinisi||||
+printhost_apikey	Kunci API / Kata Sandi
+printhost_authorization_type	Jenis Otorisasi
+printhost_cafile	File CA HTTPS
+printhost_password	Kata Sandi
+printhost_ssl_ignore_revoke	Abaikan pemeriksaan pencabutan sertifikat HTTPS
+printhost_user	Nama Pengguna
+process_notes	Catatan Proses
+raft_contact_distance	Jarak Z Kontak Rakit	Dukungan
+raft_expansion	Ekspansi Rakit	Dukungan
+raft_first_layer_density		Dukungan
+raft_first_layer_expansion		Dukungan
+raft_layers	Lapisan Rakit	Dukungan
+reduce_crossing_wall		Kualitas
+reduce_fan_stop_start_freq	Pertahankan kipas selalu aktif
+reduce_infill_retraction	Kurangi penarikan isian
+reduce_infill_retraction_mode	Kurangi penarikan isian		Dinonaktifkan|Otomatis|Diaktifkan
+relative_bridge_angle		Kekuatan
+resolution	Resolusi
+retract_before_wipe	Jumlah penarikan sebelum usap
+retract_restart_extra	Panjang ekstra saat memulai ulang
+retraction_distances_when_cut	Jarak penarikan saat memotong
+retraction_distances_when_ec	Jarak penarikan saat ganti ekstruder
+retraction_length	Panjang Penarikan
+retraction_minimum_travel	Ambang batas jarak perjalanan
+role_base_wipe_speed	Kecepatan wipe berbasis peran	Kualitas
+role_based_wipe_speed		Kecepatan
+scan_first_layer	Pindai lapisan pertama
+scarf_angle_threshold		Kualitas
+scarf_joint_flow_ratio		Kualitas
+scarf_joint_speed		Kualitas
+scarf_overhang_threshold		Kualitas
+seam_embedded_headroom		Kualitas
+seam_gap	Celah Sambungan	Kualitas
+seam_placement_away_from_overhangs	Penempatan sambungan jauh dari overhang (eksperimental)	Kualitas
+seam_position	Posisi Sambungan	Kualitas	Terdekat|Disejajarkan||Belakang|Acak
+seam_slope_conditional		Kualitas
+seam_slope_entire_loop	Scarf di seluruh dinding	Kualitas
+seam_slope_gap	Jarak kemiringan scarf	Kualitas
+seam_slope_inner_walls	Sambungan scarf untuk dinding dalam	Kualitas
+seam_slope_min_length	Panjang sambungan scarf	Kualitas
+seam_slope_start_height	Ketinggian awal scarf	Kualitas
+seam_slope_steps	Langkah scarf	Kualitas
+seam_slope_type		Kualitas	Tidak ada|Kontur|Kontur dan lubang
+separated_infills		Kekuatan
+set_other_flow_ratios		Lanjutan
+silent_mode	Mendukung Mode Senyap
+skeleton_infill_density	Kepadatan Pengisian Kerangka	Kekuatan
+skeleton_infill_line_width	Lebar garis kerangka	Kekuatan
+skin_infill_density	Kepadatan pengisian kulit	Kekuatan
+skin_infill_depth	Kedalaman pengisian kulit	Kekuatan
+skin_infill_line_width	Lebar garis kulit	Kekuatan
+skirt_distance	Jarak Skirt
+skirt_height	Tinggi Skirt
+skirt_loops	Loop skirt
+skirt_per_object	Skirt per objek
+skirt_start_angle		Dukungan
+skirt_type			Gabungan|Berdasarkan objek
+slice_closing_radius	Radius Penutup Celah Pemotongan	Kualitas
+slicing_mode	Mode Pemotongan	Lainnya	|Ganjil-Genap|Tutup Lubang
+slow_down_for_layer_cooling	Perlambat pencetakan untuk pendinginan lapisan yang lebih baik
+slow_down_layer_time	Waktu Lapisan
+slow_down_layers		Kecepatan
+slow_down_min_speed	Kecepatan cetak minimum
+slowdown_end_acc	Akselerasi pada tinggi akhir	Kecepatan
+slowdown_end_height	Tinggi akhir	Kecepatan
+slowdown_end_speed	Kecepatan pada tinggi akhir	Kecepatan
+slowdown_for_curled_perimeters		Kecepatan
+slowdown_start_acc	Akselerasi pada tinggi mulai	Kecepatan
+slowdown_start_height	Tinggi mulai	Kecepatan
+slowdown_start_speed	Kecepatan pada tinggi mulai	Kecepatan
+small_area_infill_flow_compensation		Kualitas
+small_perimeter_speed	Perimeter kecil	Kecepatan
+small_perimeter_threshold		Kecepatan
+small_support_perimeter_speed		Kecepatan
+small_support_perimeter_threshold		Kecepatan
+smooth_coefficient	Koefisien kelancaran	Kualitas
+smooth_speed_discontinuity_area	Haluskan area diskontinuitas kecepatan	Kualitas
+solid_infill_direction		Kekuatan
+solid_infill_filament		Ekstruder
+solid_infill_rotate_template		Kekuatan
+sparse_infill_acceleration	Isian sparse	Kecepatan
+sparse_infill_anchor	Panjang jangkar isian sparse		0 (tanpa jangkar)|||||1000 (tidak terbatas)
+sparse_infill_anchor_max	Panjang maksimum jangkar isian sparse		0 (tidak dijangkarkan)|||||1000 (tidak terbatas)
+sparse_infill_density	Kepadatan pengisian sparse	Kekuatan
+sparse_infill_filament	Filamen isian sparse	Ekstruder
+sparse_infill_filament_id	Isian	Ekstruder
+sparse_infill_flow_ratio		Lanjutan
+sparse_infill_lattice_angle_1	Sudut kisi 1
+sparse_infill_lattice_angle_2	Sudut kisi 2
+sparse_infill_line_width	Isian sparse	Kualitas
+sparse_infill_pattern	Pola pengisian sparse	Kekuatan	Rektilinear|Rektilinear Disejajarkan||||Garis|Kisi|Segitiga|Tri-heksagon|Kubik|Kubik Adaptif||Kubik Dukungan|Petir|Sarang Lebah|Sarang Lebah 3D|||Garis Silang|||Giroid|Konsentris|Kurva Hilbert|Tali busur Archimedes|Spiral Oktagram
+sparse_infill_rotate_template		Kekuatan
+sparse_infill_smooth_factor		Kekuatan
+sparse_infill_speed	Isian sparse	Kecepatan
+spiral_mode	Vas spiral
+spiral_mode_max_xy_smoothing	Penghalusan XY Maksimal
+spiral_mode_smooth	Vas Spiral Halus
+staggered_inner_seams		Kualitas
+standby_temperature_delta	Suhu Pelunakan
+start_end_points	Titik awal akhir
+sub_top_surface_pattern	Pola permukaan bawah-atas
+supertack_plate_temp	Suhu alas
+support_angle	Sudut Pola	Dukungan
+support_base_pattern	Pola dasar	Dukungan	|Rektilinear|Kisi persegi|Sarang Lebah|Petir|Berongga
+support_base_pattern_spacing	Jarak pola dasar	Dukungan
+support_bottom_interface_spacing	Jarak antarmuka bawah	Dukungan
+support_bottom_z_distance	Jarak Z Bawah	Dukungan
+support_critical_regions_only	Hanya dukung area kritis	Dukungan
+support_expansion		Dukungan
+support_fast_purge_mode	Mendukung mode pembersihan cepat
+support_filament	Basis dukungan/raft	Dukungan
+support_flow_ratio		Lanjutan
+support_interface_bottom_layers	Lapisan antarmuka bawah	Dukungan	Sama seperti atas
+support_interface_filament	Antarmuka dukungan/raft	Dukungan
+support_interface_flow_ratio		Lanjutan
+support_interface_loop_pattern		Dukungan
+support_interface_not_for_body	Hindari filamen antarmuka untuk basis	Dukungan
+support_interface_pattern	Pola antarmuka	Dukungan	|Rektilinear|Konsentris||Rectilinear berselang-seling|Kisi
+support_interface_spacing	Jarak antarmuka atas	Dukungan
+support_interface_speed	Antarmuka penyangga	Kecepatan
+support_interface_top_layers	Lapisan antarmuka atas	Dukungan
+support_ironing		Dukungan
+support_ironing_direction	Arah penyetrikaan penyangga	Dukungan
+support_ironing_flow		Dukungan
+support_ironing_inset	Sisipan penyetrikaan penyangga	Dukungan
+support_ironing_pattern		Dukungan	Rektilinear|Konsentris
+support_ironing_spacing		Dukungan
+support_ironing_speed	Kecepatan penyetrikaan penyangga	Dukungan
+support_line_width	Dukungan	Kualitas
+support_object_first_layer_gap	Jarak lapisan pertama penyangga/objek	Dukungan
+support_object_xy_distance		Dukungan
+support_on_build_plate_only	Hanya di pelat cetak	Dukungan
+support_remove_small_overhang		Dukungan
+support_speed	Dukungan	Kecepatan
+support_style	Gaya	Dukungan	|Kisi|Pas||Pohon Ramping|Pohon Kuat|Pohon Hibrida
+support_threshold_angle	Sudut ambang batas	Dukungan
+support_threshold_overlap		Dukungan
+support_top_z_distance	Jarak Z Atas	Dukungan
+support_type	Tipe	Dukungan
+symmetric_infill_y_axis		Kekuatan
+sync_auxiliary_fan_to_second_fan	Sinkronkan kipas tambahan dengan kipas kedua
+temperature_vitrification	Suhu pelunakan
+template_custom_gcode	G-code Kustom
+textured_cool_plate_temp	Suhu alas
+textured_plate_temp	Suhu alas
+thick_bridges		Kualitas
+thick_internal_bridges		Kualitas
+thumbnail_size	Ukuran Gambar Mini
+timelapse_type			|Halus
+toolchange_cyclic_first_layer		Lanjutan
+toolchange_cyclic_order		Lanjutan
+toolchange_ordering		Lanjutan
+top_area_threshold	Ambang batas area atas
+top_bottom_infill_wall_overlap		Kekuatan
+top_color_penetration_layers	Lapisan Penetrasi Cat Atas	Kekuatan
+top_layer_direction		Kekuatan
+top_one_wall_type	Hanya satu dinding pada permukaan atas	Kualitas	Tidak diterapkan|Permukaan atas|Permukaan paling atas
+top_shell_layers	Lapisan cangkang atas	Kekuatan
+top_shell_thickness	Ketebalan cangkang atas	Kekuatan
+top_solid_infill_flow_ratio	Rasio aliran permukaan atas	Lanjutan
+top_surface_acceleration	Permukaan atas	Kecepatan
+top_surface_density	Kepadatan permukaan atas	Kekuatan
+top_surface_expansion		Kekuatan
+top_surface_expansion_direction		Kekuatan
+top_surface_expansion_margin		Kekuatan
+top_surface_filament_id	Permukaan atas	Ekstruder
+top_surface_fill_order		Kekuatan
+top_surface_jerk	Permukaan atas	Kecepatan
+top_surface_line_width	Permukaan atas	Kualitas
+top_surface_pattern	Pola permukaan atas	Kekuatan	Monotonik|Garis monotonik|Rektilinear|Rektilinear Disejajarkan|Konsentris||Kurva Hilbert|Tali busur Archimedes|Spiral Oktagram
+top_surface_speed	Permukaan atas	Kecepatan
+top_z_overrides_xy_distance	Z menimpa X/Y	Dukungan
+travel_acceleration	Pergerakan	Kecepatan
+travel_jerk	Pergerakan	Kecepatan
+travel_short_distance_acceleration	Perjalanan pendek
+travel_speed	Pergerakan
+tree_support_adaptive_layer_height		Kualitas
+tree_support_angle_slow		Dukungan
+tree_support_auto_brim		Kualitas
+tree_support_branch_angle		Dukungan
+tree_support_branch_angle_organic		Dukungan
+tree_support_branch_diameter		Dukungan
+tree_support_branch_diameter_angle		Dukungan
+tree_support_branch_diameter_organic		Dukungan
+tree_support_branch_distance		Dukungan
+tree_support_branch_distance_organic		Dukungan
+tree_support_brim_width		Kualitas
+tree_support_tip_diameter		Dukungan
+tree_support_top_rate		Dukungan
+tree_support_wall_count	Lingkaran dinding penyangga	Dukungan
+unsupported_wall_last		Kualitas
+upward_compatible_machine	mesin yang kompatibel ke atas
+use_firmware_retraction	Penarikan Firmware
+use_relative_e_distances	Gunakan jarak E relatif
+vertical_shell_speed	Kecepatan cangkang vertikal	Kecepatan
+volumetric_speed_coefficients	Koefisien multinomial kecepatan volumetrik maksimum
+wall_direction		Kualitas
+wall_distribution_count	Jumlah distribusi dinding	Kualitas
+wall_filament	Dinding	Ekstruder
+wall_generator	Generator dinding	Kualitas	Klasik|
+wall_loops	Lingkaran Dinding	Kekuatan
+wall_maximum_deviation		Kualitas
+wall_maximum_resolution		Kualitas
+wall_sequence		Kualitas
+wall_transition_angle	Sudut ambang batas transisi dinding	Kualitas
+wall_transition_filter_deviation	Margin filter transisi dinding	Kualitas
+wall_transition_length	Panjang transisi dinding	Kualitas
+wipe	Bersihkan saat penarikan
+wipe_before_external_loop		Kualitas
+wipe_distance	Jarak pembersihan
+wipe_inward		Kualitas
+wipe_inward_distance		Kualitas
+wipe_on_loops		Kualitas
+wipe_speed	Kecepatan wipe	Kecepatan
+wipe_tower_extra_rib_length	Panjang rib tambahan
+wipe_tower_filament		Ekstruder
+wipe_tower_fillet_wall	Fillet dinding
+wipe_tower_rib_width	Lebar rib
+wipe_tower_wall_type			Persegi Panjang|Kerucut|
+wrapping_detection_gcode	G-code deteksi penggumpalan
+wrapping_detection_layers	Lapisan deteksi penggumpalan
+wrapping_exclude_area	Area pengecualian probing penggumpalan
+xy_contour_compensation	Kompensasi kontur X-Y	Kualitas
+xy_hole_compensation	Kompensasi lubang X-Y	Kualitas
+z_direction_outwall_speed_continuous	Menghaluskan kecepatan dinding sepanjang Z (eksperimental)	Kualitas
+z_hop_types			Otomatis||Miring|
+zaa_dont_alternate_fill_direction		Kualitas
+zaa_enabled		Kualitas
+zaa_min_z		Kualitas
+zaa_minimize_perimeter_height		Kualitas

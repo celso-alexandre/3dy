@@ -106,6 +106,10 @@ impl KnownSetting {
     }
 }
 
+pub(crate) fn has_spaces() -> bool {
+    matches!(slicer_language::current().script, Script::Common | Script::Korean)
+}
+
 pub fn plain(text: &str) -> String {
     let letters = text.chars().flat_map(char::to_lowercase).map(|letter| match letter {
         'á' | 'à' | 'â' | 'ã' | 'ä' | 'å' | 'ă' | 'ą' => 'a',
@@ -151,7 +155,7 @@ impl Knowledge {
 
     pub fn search<'a>(&self, query: &str, keys: impl Iterator<Item = &'a String>) -> Vec<(usize, &'a String)> {
         let query = plain(query.trim());
-        let has_spaces = slicer_language::current().script == Script::Common || slicer_language::current().script == Script::Korean;
+        let has_spaces = has_spaces();
         let words: Vec<&str> = query.split_whitespace().filter(|word| word.len() > 1).collect();
         if words.is_empty() {
             return Vec::new();

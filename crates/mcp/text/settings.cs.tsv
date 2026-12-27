@@ -1,0 +1,741 @@
+accel_to_decel_enable	Povolit accel_to_decel	Rychlost
+accel_to_decel_factor	accel_to_decel	Rychlost
+activate_air_filtration	Aktivovat filtraci vzduchu
+activate_air_filtration_during_print	Během tisku
+activate_chamber_temp_control	Aktivovat řízení teploty
+adaptive_bed_mesh_margin	Okraj sítě
+adaptive_infill_gradient		Pevnost
+adaptive_infill_interior_density		Pevnost
+adaptive_infill_mode		Pevnost	Zakázáno|||||||
+adaptive_layer_height	Adaptivní výška vrstvy	Kvalita
+adaptive_pressure_advance	Povolit adaptivní pressure advance (beta)
+adaptive_pressure_advance_bridges	Statický Pressure Advance pro můstky
+adaptive_pressure_advance_model	Adaptivní měření posunu tlaku (beta)
+adaptive_pressure_advance_overhangs	Povolit adaptivní Pressure Advance uvnitř prvků (beta)
+additional_cooling_fan_speed	Rychlost ventilátoru
+additional_fan_full_speed_layer	Plná rychlost ventilátoru při vrstvě
+align_infill_direction_to_model	Zarovnat směry podle modelu	Pevnost
+alternate_extra_wall	Střídavá přídavná stěna	Pevnost
+apply_scarf_seam_on_circles	Zkosený šev na kompenzačních kružnicích
+aux_fan_standard_side			Nedefinováno|Vlevo|Vpravo|Oboje
+auxiliary_fan	Pomocný ventilátor chlazení dílu
+avoid_crossing_wall_includes_support	Vyhnout se překročení stěny – včetně podpěr	Kvalita
+bbl_calib_mark_logo	Zobrazit automatické kalibrační značky
+bbl_use_printhost	Použít externí host pro tiskárnu
+bed_custom_model	Vlastní model podložky
+bed_custom_texture	Vlastní textura podložky
+bed_exclude_area	Vynechaná oblast podložky
+bed_mesh_max	Maximální síť podložky
+bed_mesh_min	Minimální síť podložky
+bed_mesh_probe_distance	Vzdálenost sondovacích bodů
+bed_temperature_formula	Typ teploty podložky		Podle prvního filamentu|Podle nejvyšší teploty
+before_layer_change_gcode	G-kód před změnou vrstvy
+belt_frame_tilt_angle		Tisknutelný prostor
+belt_frame_tilt_decouple		Tisknutelný prostor
+belt_printer		Tisknutelný prostor
+belt_printer_infinite_y		Tisknutelný prostor
+belt_purge_tower_object		Možnosti proplachu
+belt_purge_tower_width		Tisknutelný prostor
+belt_slice_rotation		Tisknutelný prostor
+belt_slice_rotation_angle		Tisknutelný prostor
+belt_support_floor_offset		Tisknutelný prostor
+best_object_pos	Optimální poloha objektu
+bottom_color_penetration_layers	Spodní vrstvy průniku barvy	Pevnost
+bottom_layer_direction		Pevnost
+bottom_shell_layers	Spodní vrstvy pláště	Pevnost
+bottom_shell_thickness	Tloušťka spodní skořepiny	Pevnost
+bottom_solid_infill_flow_ratio	Poměr průtoku spodní vrstvy	Pokročilé
+bottom_surface_density	Hustota spodního povrchu	Pevnost
+bottom_surface_filament_id	Spodní povrch	Extrudery
+bottom_surface_fill_order		Pevnost
+bottom_surface_pattern	Vzor spodního povrchu	Pevnost
+bridge_acceleration	Most	Rychlost
+bridge_angle	Směr výplně externího mostu	Pevnost
+bridge_density	Hustota externího mostu	Pevnost
+bridge_flow	Průtok mostu	Kvalita
+bridge_line_width	Most	Kvalita
+bridge_no_support	Nepodpěrovat mosty	Podpěry
+bridge_speed	Externí	Rychlost
+brim_ears_detection_length	Poloměr detekce uší límce	Podpěry
+brim_ears_max_angle	Maximální úhel uší límce	Podpěry
+brim_ears_outer_only		Podpěry
+brim_flow_ratio	Poměr průtoku límce	Podpěry
+brim_object_gap	Mezera mezi lemem a objektem	Podpěry
+brim_type	Typ lemu	Podpěry	Automaticky|Uši myši|Zapnuto|Pouze vnější lem|Pouze vnitřní lem|Vnější a vnitřní lem|Bez límce|
+brim_use_efc_outline		Podpěry
+brim_width	Šířka lemu	Podpěry
+build_plate_tilt_x		Podpěry
+build_plate_tilt_y		Podpěry
+center_of_surface_pattern		Pevnost
+chamber_temperature	Teplota komory
+chamber_temperatures	Teplota komory
+change_extrusion_role_gcode	Změnit G-kód pro úlohu extruze
+change_filament_gcode	G-kód při změně filamentu
+circle_compensation_manual_offset	Uživatelsky definovaný offset
+circle_compensation_speed	Rychlost kompenzace kružnice
+close_additional_fan_first_x_layers	Pro první
+close_fan_the_first_x_layers	První bez chlazení
+close_optional_fan_first_x_layers	Pro první
+combine_brims		Podpěry
+complete_print_exhaust_fan_speed	Rychlost ventilátoru
+conformal_stagger			Vypnuto|
+cool_plate_temp	Teplota podložky
+cool_plate_temp_initial_layer	Počáteční teplota podložky první vrstvy
+cooling_filter_enabled	Použít filtr pro chlazení
+cooling_perimeter_transition_distance	Vzdálenost přechodu perimetru
+cooling_slowdown_logic	Logika zpomalení chlazení		Jednotné chlazení|Konzistentní povrch
+cooling_tube_length	Délka chladící trubičky
+cooling_tube_retraction	Pozice chladící trubičky
+counter_coef_1	Koeficient počítadla 1
+counter_coef_2	Koeficient obrysu 2
+counter_coef_3	Koeficient obrysu 3
+counter_limit_max	Maximální limit obrysu
+counter_limit_min	Minimální limit obrysu
+counterbore_hole_bridging	Zápustné otvory v můstcích	Kvalita	Žádné|Částečně mostováno|Obětovaná vrstva
+default_acceleration	Normální tisk	Rychlost
+default_bed_type	Výchozí typ podložky
+default_filament_colour	Výchozí barva
+default_filament_profile	Výchozí profil filamentu
+default_jerk	Výchozí	Rychlost
+default_junction_deviation	Junction Deviation	Rychlost
+default_print_profile	Výchozí profil procesu
+deretraction_speed	Rychlost deretrakce
+detect_floating_vertical_shell	Detekovat plovoucí svislé stěny
+detect_narrow_internal_solid_infill	Detekovat úzkou vnitřní plnou výplň	Pevnost
+detect_overhang_wall	Detekovat převislou stěnu	Kvalita
+detect_thin_wall	Detekovat tenkou stěnu	Pevnost
+diameter_limit	Limit průměru
+disable_m73	Zakázat nastavení zbývající doby tisku
+dont_filter_internal_bridges	Filtrovat malé vnitřní mosty	Kvalita	Filtrace|Omezená filtrace|Bez filtrování
+dont_slow_down_outer_wall	Nezpomalovat vnější obrysy
+draft_shield	Ochranný štít		Zakázáno|Povoleno
+during_print_exhaust_fan_speed	Rychlost ventilátoru
+effect_plate_temp	Teplota podložky
+effect_plate_temp_initial_layer	Teplota podložky počáteční vrstvy
+elefant_foot_compensation	Kompenzace sloní nohy	Kvalita
+elefant_foot_compensation_layers	Vrstvy kompenzace sloní nohy	Kvalita
+elefant_foot_layers_density		Kvalita
+embedding_wall_into_infill	Zapuštění stěny do výplně
+emit_machine_limits_to_gcode	Odeslat limity do G-kódu	Limity stroje
+enable_arc_fitting	Přizpůsobení oblouku		Zakázáno|Povoleno|
+enable_belt_purge_tower		Multimateriál
+enable_circle_compensation	Automatická kompenzace obrysu kruhového otvoru
+enable_extra_bridge_layer	Další mostové vrstvy (beta)	Kvalita	Zakázáno|Pouze externí most|Pouze vnitřní most|Použít na vše
+enable_filament_ramming	Povolit rapidní extruzi filamentu
+enable_height_slowdown	Zpomalit podle výšky	Rychlost
+enable_mixed_color_sublayer	Podvrstva smíšených barev	Kvalita
+enable_overhang_bridge_fan	Vynutit chlazení pro převisy a mosty
+enable_overhang_speed	Zpomalit pro převisy	Rychlost
+enable_power_loss_recovery			Nastavení tiskárny|Povolit|Zakázáno
+enable_pressure_advance	Povolit kompenzaci tlaku
+enable_prime_tower	Povolit
+enable_support	Povolit podpěru	Podpěry
+enable_support_ironing	Povolit žehlení rozhraní podpěr	Podpěry
+enable_tower_interface_features	Povolit funkce rozhraní primovací věže
+enable_wrapping_detection	Povolit detekci shlukování
+enforce_support_layers		Podpěry
+eng_plate_temp	Teplota podložky
+eng_plate_temp_initial_layer	Počáteční teplota podložky první vrstvy
+ensure_vertical_shell_thickness	Zajistit tloušťku svislého pláště	Pevnost	Žádné|Jen kritické|Střední|Vše
+exclude_object	Vyloučit objekty
+extra_brim_width		Podpěry
+extra_loading_move	Extra délka při zavádění
+extra_perimeters_on_overhangs	Dodatečné perimetry u převisů	Kvalita
+extra_solid_infills	Vložte pevné vrstvy	Pevnost
+extruder_clearance_dist_to_rod	Vzdálenost k tyči
+extruder_clearance_height_to_lid	Výška ke krytu
+extruder_clearance_height_to_rod	Výška vůči tyči
+extruder_clearance_max_radius	Maximální poloměr
+extruder_clearance_radius	Poloměr
+extruder_colour	Barva extruderu
+extruder_nozzle_volume_type			Běžné|Vysoký průtok|TPU vysoký průtok||
+extruder_offset	Posun extruderu
+extruder_printable_area	Tisknutelná oblast extruderu
+extruder_printable_height	Tisknutelná výška extruderu
+extruder_type	Typ		Přímý pohon|Bowden
+extrusion_rate_smoothing_external_perimeter_only	Použít pouze na vnější prvky
+fan_cooling_layer_time	Čas vrstvy
+fan_direction	Směr ventilátoru		Nedefinováno|Vlevo|Vpravo|Oboje
+fan_kickstart	Čas spuštění ventilátoru
+fan_max_speed	Rychlost ventilátoru
+fan_min_speed	Rychlost ventilátoru
+fan_speedup_overhangs	Pouze převisy
+fan_speedup_time	Čas zrychlení ventilátoru
+filament_adaptive_volumetric_speed	Adaptivní objemová rychlost
+filament_adhesiveness_category	Kategorie přilnavosti
+filament_change_length	Délka filamentu pro primování
+filament_change_length_nc	Výměna hotendu
+filament_colour	Barva
+filament_colour_type	Požadovaná tvrdost trysky HRC
+filament_cooling_before_tower	Chlazení stírací věže
+filament_cooling_final_speed	Rychlost posledního pohybu chlazení
+filament_cooling_initial_speed	Rychlost prvního pohybu chlazení
+filament_cooling_moves	Počet chladících pohybů
+filament_cost	Cena
+filament_density	Hustota
+filament_diameter	Průměr
+filament_end_gcode	Koncový G-kód
+filament_extruder_compatibility	Kompatibilita filamentu s extruderem
+filament_flow_ratio	Průtok
+filament_flush_temp	Teplota proplachu
+filament_flush_temp_fast	Teplota proplachu
+filament_flush_volumetric_speed	Objemová rychlost proplachu
+filament_ironing_flow	Průtok při žehlení	Kvalita
+filament_ironing_inset	Odsazení žehlení	Kvalita
+filament_ironing_spacing	Rozteč linií žehlení	Kvalita
+filament_ironing_speed	Rychlost žehlení	Rychlost
+filament_is_mixed	Je to smíšený filament
+filament_is_support	Podpůrný materiál
+filament_loading_speed	Rychlost zavádění
+filament_loading_speed_start	Počáteční rychlost zavádění
+filament_max_volumetric_speed	Maximální objemový průtok
+filament_metal_stickiness	Přilnavost ke kovu		Žádné|Nízký|Střední|Vysoký
+filament_minimal_purge_on_wipe_tower	Minimální vytlačení na čisticí věži
+filament_mixed_components	Složky smíšeného filamentu
+filament_mixed_gradient	Gradient smíšeného filamentu
+filament_mixed_gradient_curve	Křivka gradientu míchaného filamentu
+filament_mixed_gradient_per_part	Teil-Verlauf der Mischfilamente
+filament_mixed_gradient_range	Rozsah gradientu smíšeného filamentu
+filament_mixed_sublayer_ratios	Poměry podvrstev smíšeného filamentu
+filament_multitool_ramming	Povolení rapidní extruze tiskárny s více nástroji
+filament_multitool_ramming_flow	Průtok při rapidní extruzi pro více nástrojů
+filament_multitool_ramming_volume	Objem rapidní extruze pro tiskárnu s více nástroji
+filament_notes	Poznámky k filamentu
+filament_pre_cooling_temperature	Výměna extruderu
+filament_pre_cooling_temperature_nc	Výměna hotendu
+filament_preheat_temperature_delta	Teplotní rozdíl při předehřevu
+filament_prime_volume	Změna filamentu
+filament_prime_volume_nc	Výměna hotendu
+filament_printable	Filament je tisknutelný
+filament_ramming_parameters	Parametry rapidní extruze
+filament_ramming_travel_time	Výměna extruderu
+filament_ramming_travel_time_nc	Výměna hotendu
+filament_ramming_volumetric_speed	Výměna extruderu
+filament_ramming_volumetric_speed_nc	Výměna hotendu
+filament_retract_length_nc	délka při výměně hotendu
+filament_scarf_gap	Mezera zkosení
+filament_scarf_height	Počáteční výška zkosení
+filament_scarf_length	Délka zkosení
+filament_scarf_seam_type	Typ zkosení švu		Žádné|Obrys|Obrys a otvor
+filament_shrink	Srážení (XY)
+filament_shrinkage_compensation_z	Srážení (Z)
+filament_soluble	Rozpustný materiál
+filament_stamping_distance	Vzdálenost vtlačení měřená od středu chladicí trubičky
+filament_stamping_loading_speed	Rychlost vtlačení
+filament_start_gcode	Počáteční G-kód
+filament_toolchange_delay	Zpoždění po vyjmutí
+filament_tower_interface_pre_extrusion_dist	Předvytlačovací vzdálenost vrstvy rozhraní
+filament_tower_interface_pre_extrusion_length	Předvytlačovací délka vrstvy rozhraní
+filament_tower_interface_print_temp	Teplota tisku vrstvy rozhraní
+filament_tower_interface_purge_volume	Délka pročištění vrstvy rozhraní
+filament_tower_ironing_area	Plocha žehlení věže
+filament_type	Typ
+filament_unloading_speed	Rychlost vysunutí
+filament_unloading_speed_start	Počáteční rychlost vysouvání filamentu
+filament_velocity_adaptation_factor	Faktor přizpůsobení rychlosti
+filament_vendor	Dodavatel
+filename_format	Formát názvu souboru
+fill_multiline	Víceřádková výplň	Pevnost
+filter_out_gap_fill	Odstranit malé mezery	Vrstvy a perimetry
+first_layer_flow_ratio	Poměr průtoku první vrstvy	Pokročilé
+first_layer_print_sequence	Pořadí tisku první vrstvy
+first_x_layer_fan_speed	Rychlost ventilátoru
+first_x_layer_optional_fan_speed	Rychlost ventilátoru
+first_x_layer_part_fan_speed	Rychlost ventilátoru
+flush_into_infill	Propláchnout do výplně objektů	Možnosti proplachu
+flush_into_objects	Propláchnout do tohoto objektu	Možnosti proplachu
+flush_into_support	Propláchnout do podpěr objektů	Možnosti proplachu
+flush_volumes_matrix	Objemy proplachu
+full_fan_speed_layer	Plná rychlost ventilátoru při vrstvě
+fuzzy_skin	Drsná kůže	Ostatní	|Obrys||Obrys a otvor|Všechny stěny|Zakázáno
+fuzzy_skin_first_layer	Použít drsný povrch na první vrstvu	Ostatní
+fuzzy_skin_layers_between_ripple_offset		Ostatní
+fuzzy_skin_mode	Režim generování drsného povrchu	Ostatní	Posun|Vytlačování|Kombinovaný
+fuzzy_skin_noise_type	Typ šumu drsného povrchu	Ostatní	Klasický|Perlin|Vlnění|Rýhovaný multifraktál|Voronoi|
+fuzzy_skin_octaves	Oktávy šumu Fuzzy Skin	Ostatní
+fuzzy_skin_persistence	Perzistence šumu drsného povrchu	Ostatní
+fuzzy_skin_point_distance	Vzdálenost bodů drsného povrchu	Ostatní
+fuzzy_skin_ripple_offset		Ostatní
+fuzzy_skin_ripples_per_layer		Ostatní
+fuzzy_skin_scale	Velikost prvků drsného povrchu	Ostatní
+fuzzy_skin_thickness	Tloušťka drsného povrchu	Ostatní
+gap_fill_flow_ratio	Poměr průtoku vyplnění mezer	Pokročilé
+gap_fill_target	Použít vyplnění mezer	Pevnost	Všude|Horní a dolní povrchy|Nikde
+gap_infill_speed	Výplň mezery	Rychlost
+gcode_add_line_number	Přidat číslo řádku
+gcode_comments	Komentáře do G-kódu
+gcode_flavor	Typ G-kódu
+gcode_label_objects	Označování objektů
+grab_length	Délka zachycení
+gyroid_optimized		Pevnost
+high_current_on_filament_swap	Zvýšený proud do extruderového motoru při výměně filamentu
+hole_coef_1	Koeficient díry 1
+hole_coef_2	Koeficient díry 2
+hole_coef_3	Koeficient díry 3
+hole_limit_max	Maximální limit díry
+hole_limit_min	Minimální limit díry
+hole_to_polyhole	Převést otvor na polyotvor (Mnohoúhelníkový-Otvor)	Kvalita
+hole_to_polyhole_max_edges		Kvalita
+hole_to_polyhole_threshold	Míra detekce polyotvoru	Kvalita
+hole_to_polyhole_twisted	Otočit polyotvor	Kvalita
+host_type	Typ hostitele
+hot_plate_temp	Teplota podložky
+hot_plate_temp_initial_layer	Počáteční teplota podložky první vrstvy
+idle_temperature	Teplota při nečinnosti
+imex_viz_theme			Běžné|||
+impact_strength_z	Rázová houževnatost Z
+independent_support_layer_height	Nezávislá výška vrstvy podpěry	Podpěry
+infill_anchor	Délka kotvy vnitřní výplně	Pevnost	0 (žádné otevřené kotvy)|||||1000 (neomezeno)
+infill_anchor_max	Maximální délka výplňové kotvy	Pevnost
+infill_combination	Kombinace výplně	Pevnost
+infill_combination_max_layer_height	Kombinace výplně – maximální výška vrstvy	Pevnost
+infill_complete_top		Pevnost
+infill_direction	Směr řídké výplně	Pevnost
+infill_instead_top_bottom_surfaces	Použít výplň místo horních a spodních povrchů
+infill_jerk	Výplň	Rychlost
+infill_lock_depth	Hloubka uzamčení výplně	Pevnost
+infill_overhang_angle	Úhel převisu výplně	Pevnost
+infill_rotate_step	Krok otočení výplně
+infill_shift_step	Krok posunu výplně	Pevnost
+infill_wall_overlap	Překrytí výplně/stěny	Pevnost
+initial_layer_acceleration	První vrstva	Rychlost
+initial_layer_flow_ratio	Průtok první vrstvy	Kvalita
+initial_layer_infill_line_width	Výplň počáteční vrstvy	Kvalita
+initial_layer_infill_speed	Výplň první vrstvy
+initial_layer_jerk	První vrstva	Rychlost
+initial_layer_line_width	První vrstva	Kvalita
+initial_layer_min_bead_width	Minimální šířka stěny první vrstvy	Kvalita
+initial_layer_print_height	Výška první vrstvy	Kvalita
+initial_layer_speed	První vrstva
+initial_layer_travel_speed	Cestovní rychlost první vrstvy	Rychlost
+inner_wall_acceleration	Vnitřní stěna	Rychlost
+inner_wall_filament_id	Vnitřní stěny	Extrudery
+inner_wall_flow_ratio	Poměr průtoku vnitřní stěny	Pokročilé
+inner_wall_jerk	Vnitřní stěna	Rychlost
+inner_wall_line_width	Vnitřní stěna	Kvalita
+inner_wall_speed	Vnitřní stěna	Rychlost
+interface_shells	Pláště rozhraní	Kvalita
+interlocking_beam	Použít vzájemné prokládání nosníků	Pokročilé
+interlocking_beam_layer_count	Prolínající se vrstvy nosníků	Pokročilé
+interlocking_beam_width	Šířka propojovacího nosníku	Pokročilé
+interlocking_boundary_avoidance	Vyhýbání se propojovacím hranicím	Pokročilé
+interlocking_depth	Hloubka propojení	Pokročilé
+interlocking_orientation	Směr propojení	Pokročilé
+internal_bridge_angle	Směr výplně vnitřního mostu	Pevnost
+internal_bridge_density	Hustota vnitřního mostu	Pevnost
+internal_bridge_fan_speed	Rychlost ventilátoru pro vnitřní mosty
+internal_bridge_flow	Poměr průtoku pro vnitřní most	Kvalita
+internal_bridge_speed	Interní	Rychlost
+internal_bridge_support_thickness	Tloušťka vnitřní podpěry mostu
+internal_solid_filament_id	Plná výplň	Extrudery
+internal_solid_infill_acceleration	Plná výplň	Rychlost
+internal_solid_infill_flow_ratio	Poměr průtoku vnitřní plné výplně	Pokročilé
+internal_solid_infill_line_width	Plná výplň	Kvalita
+internal_solid_infill_pattern	Vzor vnitřní plné výplně	Pevnost
+internal_solid_infill_speed	Plná výplň	Rychlost
+ironing_angle	Posun úhlu žehlení	Kvalita
+ironing_angle_fixed		Kvalita
+ironing_direction	směr žehlení	Kvalita
+ironing_expansion		Kvalita
+ironing_fan_speed	Rychlost ventilátoru při žehlení
+ironing_flow	Průtok při žehlení	Kvalita
+ironing_inset	Odsazení žehlení	Kvalita
+ironing_pattern	Vzor žehlení	Kvalita	Přímkové|Koncentrické
+ironing_spacing	Rozteč linií žehlení	Kvalita
+ironing_speed	Rychlost žehlení	Kvalita
+ironing_type	Typ vyhlazování	Kvalita	Žádné žehlení|||Všechny pevné vrstvy
+is_infill_first	Tisknout nejprve výplň	Kvalita
+lateral_lattice_angle_1	Úhel boční mřížky 1	Pevnost
+lateral_lattice_angle_2	Úhel boční mřížky 2	Pevnost
+lattice_angle_1	Úhel mřížky 1
+lattice_angle_2	Úhel mřížky 2
+layer_change_gcode	G-kód pro změnu vrstvy
+layer_height	Výška vrstvy	Kvalita
+leading_brim_length		Podpěry
+lightning_overhang_angle		Pevnost
+lightning_prune_angle		Pevnost
+lightning_straightening_angle		Pevnost
+line_width	Výchozí	Kvalita
+locked_skeleton_infill_pattern	Vzor skeletové výplně		Koncentrické|Přímkové|Mřížka|Linie|Krychlový|Trojúhelníky|Trihexagon|Gyroid|Včelí plástev|Zarovnaný pravoúhlý|3D včelí plást|Hilbertova křivka|Archimédovy akordy|Oktagramová spirála|Křížové šrafování|Cik-cak|Křížový cik-cak
+locked_skin_infill_pattern	Vzor výplně povrchu		Koncentrické|Přímkové|Mřížka|Linie|Krychlový|Trojúhelníky|Trihexagon|Gyroid|Včelí plástev|Zarovnaný pravoúhlý|3D včelí plást|Hilbertova křivka|Archimédovy akordy|Oktagramová spirála|Křížové šrafování|Cik-cak|Křížový cik-cak
+long_retractions_when_cut	Dlouhá retrakce při přeříznutí (beta)
+long_retractions_when_ec	Dlouhá retrakce při výměně extruderu
+machine_end_gcode	Koncový G-kód
+machine_hotend_change_time	Interval výměny hotendu
+machine_load_filament_time	Doba zavedení filamentu
+machine_max_acceleration_extruding	Maximální zrychlení při vytlačování	Limity stroje
+machine_max_acceleration_retracting	Maximální zrychlení při zpětném pohybu	Limity stroje
+machine_max_acceleration_travel	Maximální zrychlení při posuvu	Limity stroje
+machine_max_junction_deviation	Maximální odchylka křižovatky	Limity stroje
+machine_max_printed_mass		Limity stroje
+machine_min_extruding_rate	Minimální rychlost extruze	Limity stroje
+machine_min_travel_rate	Minimální rychlost přejezdu	Limity stroje
+machine_pause_gcode	G-kód pro pauzu
+machine_start_gcode	Počáteční G-kód
+machine_switch_extruder_time	Čas přepnutí extruderu
+machine_tool_change_time	Čas výměny nástroje
+machine_unload_filament_time	Doba vysunutí filamentu
+make_overhang_printable	Umožnit tisk převisů	Kvalita
+make_overhang_printable_angle	Umožnit tisk převisů maximálního úhlu	Kvalita
+make_overhang_printable_hole_size	Oblast otvoru pro tisk převisu bez podpěr	Kvalita
+manual_filament_change	Manuální výměna filamentu
+max_bridge_length	Maximální délka mostu	Podpěry
+max_layer_height	Maximum
+max_resonance_avoidance_speed	Maximum
+max_travel_detour_distance	Vyhněte se křížení stěn – maximální délka objížďky	Kvalita
+max_volumetric_extrusion_rate_slope	Vyhlazení rychlosti extruze
+max_volumetric_extrusion_rate_slope_segment_length	Délka úseku pro vyhlazení
+min_bead_width	Minimální šířka stěny	Kvalita
+min_feature_size	Minimální velikost prvku	Kvalita
+min_layer_height	Minimum
+min_length_factor	Minimální délka stěny	Kvalita
+min_resonance_avoidance_speed	Minimum
+min_skirt_length	Minimální délka extruze okraje
+min_width_top_surface	Hranice jedné stěny	Kvalita
+minimum_sparse_infill_area	Minimální práh řídké výplně	Pevnost
+mmu_segmented_region_interlocking_depth	Hloubka propojení segmentované oblasti	Pokročilé
+mmu_segmented_region_max_width	Maximální šířka segmentované oblasti	Pokročilé
+monotonic_travel_into_wall	Prodloužení pojezdu monotónních linií
+no_slow_down_for_cooling_on_outwalls	Nezpomalovat vnější obrysy
+notes	Poznámky k nastavení
+nozzle_diameter	Průměr trysky
+nozzle_height	Výška trysky
+nozzle_hrc	Tryska HRC
+nozzle_temperature	Teplota trysky
+nozzle_temperature_range_high	Maximum
+nozzle_temperature_range_low	Minimum
+nozzle_type	Typ trysky		Nedefinováno|Kalená ocel|Nerezová ocel||Mosaz
+nozzle_volume	Objem trysky
+nozzle_volume_type	Typ objemu trysky
+only_one_wall_first_layer	Pouze jedna stěna na první vrstvě	Kvalita
+only_one_wall_top	Pouze jedna stěna na horních površích	Kvalita
+ooze_prevention	Povolit
+optional_cooling_fan_speed	Rychlost ventilátoru
+optional_fan_full_speed_layer	Plná rychlost ventilátoru při vrstvě
+other_layers_print_sequence	Pořadí tisku ostatních vrstev
+outer_wall_acceleration	Vnější stěna	Rychlost
+outer_wall_filament_id	Vnější stěny	Extrudery
+outer_wall_flow_ratio	Poměr průtoku vnější stěny	Pokročilé
+outer_wall_jerk	Vnější stěna	Rychlost
+outer_wall_line_width	Vnější stěna	Kvalita
+outer_wall_speed	Vnější stěna	Rychlost
+overhang_1_4_speed		Rychlost
+overhang_2_4_speed		Rychlost
+overhang_3_4_speed		Rychlost
+overhang_4_4_speed		Rychlost
+overhang_fan_speed	Rychlost ventilátoru pro převisy a vnější mosty
+overhang_fan_threshold	Prahová hodnota aktivace chlazení převisů
+overhang_flow_ratio	Poměr průtoku převisů	Pokročilé
+overhang_reverse	Obrácení převisu	Kvalita
+overhang_reverse_internal_only	Obrátit pouze vnitřní obvody	Kvalita
+overhang_reverse_threshold	Hranice obrácení převisu	Kvalita
+overhang_threshold_participating_cooling	Práh převisu pro aktivaci chlazení		|||||100%
+overhang_totally_speed	100%	Rychlost
+override_filament_scarf_seam_setting	Přepsat nastavení spoje švu pro filament	Kvalita
+parking_pos_retraction	Parkovací pozice filamentu
+pellet_flow_coefficient	Koeficient průtoku pelet
+pellet_modded_printer	Tiskárna na pelety
+post_process	Skripty pro následné zpracování
+pre_start_fan_time	Doba před spuštěním ventilátoru
+precise_outer_wall	Přesná stěna	Kvalita
+precise_z_height	Přesná výška Z	Kvalita
+preferred_orientation	Preferovaná orientace
+preheat_steps	Kroky předehřevu
+preheat_time	Doba předehřevu
+pressure_advance	Kompenzace tlaku
+prime_tower_acceleration	Zrychlení
+prime_tower_brim_width	Šířka lemu		Automaticky
+prime_tower_enable_framework	Vnitřní výztuhy
+prime_tower_extra_rib_length	Dodatečná délka výztuhy
+prime_tower_fillet_wall	Zaoblení stěny
+prime_tower_infill_gap	Rozestup výplně
+prime_tower_ironing_speed	Rychlost žehlení
+prime_tower_line_width	Šířka linie
+prime_tower_max_speed	Maximální rychlost
+prime_tower_rib_wall	Žebrová stěna
+prime_tower_rib_width	Šířka žebra
+prime_tower_skip_points	Přeskočit body
+prime_tower_width	Šířka
+prime_tower_wipe_distance	Délka očištění
+prime_tower_wipe_speed	Rychlost stírání
+prime_volume	Základní objem
+print_flow_ratio	Průtok	Kvalita
+print_host	Název hostitele, IP adresa nebo URL
+print_host_webui	Uživatelské rozhraní zařízení
+print_in_clockwise	Tisknout smyčky po směru hodinových ručiček
+print_order	Pořadí v rámci vrstvy		Výchozí|Jako seznam objektů||
+print_sequence	Pořadí tisku		Podle vrstvy|Podle objektu
+printable_area	Tisknutelná oblast
+printable_height	Tisknutelná výška
+printer_model	Typ tiskárny
+printer_notes	Poznámky k tiskárně
+printer_structure	Konstrukce tiskárny		Nedefinováno|CoreXY|I3|Hbot|Delta
+printer_technology	Technologie tisku
+printer_variant	Varianta tiskárny
+printhost_apikey	API klíč / heslo
+printhost_authorization_type	Typ autorizace		|HTTP digest
+printhost_cafile	Soubor CA pro HTTPS
+printhost_password	Heslo
+printhost_port	Tiskárna
+printhost_ssl_ignore_revoke	Ignorovat kontroly zneplatnění certifikátů HTTPS
+printhost_user	Uživatel
+printing_by_object_gcode	G-code mezi objekty
+process_notes	Poznámky k procesu
+purge_in_prime_tower	Očistit do čistící věže
+raft_contact_distance	Kontaktní Z vzdálenost podložky	Podpěry
+raft_expansion	Rozšíření podložky	Podpěry
+raft_first_layer_density	Hustota první vrstvy	Podpěry
+raft_first_layer_expansion	Rozšíření první vrstvy	Podpěry
+raft_layers	Vrstvy podložky	Podpěry
+reduce_crossing_wall	Vyhněte se křížení stěn	Kvalita
+reduce_fan_stop_start_freq	Ponechat ventilátor vždy zapnutý
+reduce_infill_retraction	Snížit retrakci výplně
+reduce_infill_retraction_mode	Snížit retrakci výplně		Zakázáno|Automaticky|Povoleno
+relative_bridge_angle		Pevnost
+resolution	Rozlišení
+resonance_avoidance	Vyhýbání rezonancím
+retract_before_wipe	Množství retrakce před setřením
+retract_length_toolchange	Délka retrakce (Změna nástroje)
+retract_lift_above	Dolní hranice Z-hopu
+retract_lift_below	Horní hranice Z-hop
+retract_lift_enforce	Na površích		Všechny povrchy|Pouze Horní|Pouze Spodní|Horní a Spodní
+retract_restart_extra	Dodatečná délka při restartu
+retract_restart_extra_toolchange	Dodatečná délka při restartu (Změna nástroje)
+retract_when_changing_layer	Retrakce při změně vrstvy
+retraction_distances_when_cut	Vzdálenost retrakce při odříznutí
+retraction_distances_when_ec	Vzdálenost retrakce při změně extruderu
+retraction_length	Délka retrakce
+retraction_minimum_travel	Prahová vzdálenost pohybu
+retraction_speed	Rychlost retrakce
+role_base_wipe_speed	Rychlost stírání podle role	Kvalita
+role_based_wipe_speed		Rychlost
+scan_first_layer	Skenovat první vrstvu
+scarf_angle_threshold	Prahová hodnota úhlu pro podmínku	Kvalita
+scarf_joint_flow_ratio	Poměr průtoku spoje límce	Kvalita
+scarf_joint_speed	Rychlost spoje límce	Kvalita
+scarf_overhang_threshold	Prahová hodnota převisu pro podmínku	Kvalita
+seam_embedded_headroom		Kvalita
+seam_gap	Mezera švu	Kvalita
+seam_placement_away_from_overhangs	Umístění švu mimo převisy (experimentální)	Kvalita
+seam_position	Pozice švu	Kvalita	Nejbližší|Zarovnáno|Zarovnat zpět|Vzadu|Náhodně
+seam_slope_conditional	Podmíněný šikmý spoj	Kvalita
+seam_slope_entire_loop	Šikmý spoj po celém obvodu stěny	Kvalita
+seam_slope_gap	Mezera zkosení	Kvalita
+seam_slope_inner_walls	Šikmý spoj pro vnitřní stěny	Kvalita
+seam_slope_min_length	Délka zkosení	Kvalita
+seam_slope_start_height	Počáteční výška zkosení	Kvalita
+seam_slope_steps	Kroky zkosení	Kvalita
+seam_slope_type	Spoj límce na švu (beta)	Kvalita	Žádné|Obrys|Obrys a otvor
+separated_infills		Pevnost
+set_other_flow_ratios	Nastavit další poměry průtoku	Pokročilé
+silent_mode	Tichý režim podpěr
+single_extruder_multi_material	MultiMaterial tisk s jedním extruderem
+single_extruder_multi_material_priming	Příprava všech tiskových extruderů
+single_loop_draft_shield	Jedna smyčka po první vrstvě
+skeleton_infill_density	Hustota výplně skeletu	Pevnost
+skeleton_infill_line_width	Šířka čáry kostry	Pevnost
+skin_infill_density	Hustota výplně povrchu	Pevnost
+skin_infill_depth	Hloubka povrchové výplně	Pevnost
+skin_infill_line_width	Šířka čáry povrchu	Pevnost
+skirt_distance	Vzdálenost sukně
+skirt_height	Výška sukně
+skirt_loops	Počet smyček sukně
+skirt_speed	Rychlost obrysu
+skirt_start_angle	Počáteční bod okraje	Podpěry
+skirt_type	Typ obrysu		Kombinovaný|Podle objektu
+slice_closing_radius	Poloměr uzavírání mezer při řezu	Kvalita
+slicing_mode	Režim řezání	Ostatní	Výchozí|Sudý-lichý|Zavřít díry
+slow_down_for_layer_cooling	Zpomalit tisk pro lepší chlazení vrstvy
+slow_down_layer_time	Čas vrstvy
+slow_down_layers	Počet pomalých vrstev	Rychlost
+slow_down_min_speed	Minimální rychlost tisku
+slowdown_end_acc	Zrychlení v koncové výšce	Rychlost
+slowdown_end_height	Koncová výška	Rychlost
+slowdown_end_speed	Rychlost v koncové výšce	Rychlost
+slowdown_for_curled_perimeters	Zpomalení pro zakroucené obvody	Rychlost
+slowdown_start_acc	Zrychlení ve výchozí výšce	Rychlost
+slowdown_start_height	Počáteční výška	Rychlost
+slowdown_start_speed	Rychlost ve výchozí výšce	Rychlost
+small_area_infill_flow_compensation	Kompenzace průtoku na malé ploše (beta)	Kvalita
+small_area_infill_flow_compensation_model	Model kompenzace průtoku
+small_perimeter_speed	Malé obvody	Rychlost
+small_perimeter_threshold	Hranice malého perimetru	Rychlost
+small_support_perimeter_speed		Rychlost
+small_support_perimeter_threshold		Rychlost
+smooth_coefficient	Koeficient vyhlazení	Kvalita
+smooth_speed_discontinuity_area	Oblast nespojitosti vyhlazení rychlosti	Kvalita
+solid_infill_direction	Směr plného vyplnění	Pevnost
+solid_infill_filament		Extrudery
+solid_infill_rotate_template	Šablona rotace plného výplně	Pevnost
+sparse_infill_acceleration	Řídká výplň	Rychlost
+sparse_infill_anchor	Délka kotvy řídké výplně		0 (žádné otevřené kotvy)|||||1000 (neomezeno)
+sparse_infill_anchor_max	Maximální délka kotvy řidší výplně		0 (bez kotvení)|||||1000 (neomezeno)
+sparse_infill_density	Hustota řídké výplně	Pevnost
+sparse_infill_filament	Filament pro řídkou výplň	Extrudery
+sparse_infill_filament_id	Výplň	Extrudery
+sparse_infill_flow_ratio	Poměr průtoku řídké výplně	Pokročilé
+sparse_infill_lattice_angle_1	Úhel mřížky 1
+sparse_infill_lattice_angle_2	Úhel mřížky 2
+sparse_infill_line_width	Řídká výplň	Kvalita
+sparse_infill_pattern	Vzor řídké výplně	Pevnost	Přímkové|Zarovnaný pravoúhlý|Cik-cak|Křížový cik-cak|Uzamčený zag|Linie|Mřížka|Trojúhelníky|Trihexagon|Krychlový|Adaptivní kubický|Čtvrtinový kubický|Podpěrný kubický|Blesk|Včelí plástev|3D včelí plást|Boční plást|Boční mřížka|Křížové šrafování|TPMS-D|TPMS-FK|Gyroid|Koncentrické|Hilbertova křivka|Archimédovy akordy|Oktagramová spirála
+sparse_infill_rotate_template	Šablona rotace řídké výplně	Pevnost
+sparse_infill_smooth_factor		Pevnost
+sparse_infill_speed	Řídká výplň	Rychlost
+spiral_finishing_flow_ratio	Poměr průtoku pro dokončovací spirálu
+spiral_mode	Spirálová váza
+spiral_mode_max_xy_smoothing	Maximální vyhlazení v ose XY
+spiral_mode_smooth	Plynulá spirála
+spiral_starting_flow_ratio	Počáteční poměr průtoku pro spirálu
+staggered_inner_seams	Odstupňované vnitřní švy	Kvalita
+standby_temperature_delta	Kolísání teploty
+start_end_points	Spustit koncové body
+supertack_plate_temp	Teplota podložky
+supertack_plate_temp_initial_layer	Počáteční teplota podložky první vrstvy
+support_air_filtration	Podpora filtrace vzduchu
+support_angle	Úhel vzoru	Podpěry
+support_base_pattern	Základní vzor	Podpěry	Výchozí|Přímkové|Přímková mřížka|Včelí plástev|Blesk|Dutý
+support_base_pattern_spacing	Rozestup základního vzoru	Podpěry
+support_bottom_interface_spacing	Spodní mezera rozhraní	Podpěry
+support_bottom_z_distance	Spodní vzdálenost Z	Podpěry
+support_chamber_temp_control	Řízení teploty komory podpory
+support_critical_regions_only	Podpěrovat pouze kritické oblasti	Podpěry
+support_expansion	Normální rozšíření podpor	Podpěry
+support_filament	Základna podpěry a raftu	Podpěry
+support_flow_ratio	Poměr průtoku podpěr	Pokročilé
+support_interface_bottom_layers	Spodní vrstva rozhraní	Podpěry	Stejné jako vrchní
+support_interface_filament	Rozhraní podpůrného raftu	Podpěry
+support_interface_flow_ratio	Poměr průtoku rozhraní podpěr	Pokročilé
+support_interface_loop_pattern	Rozhraní používá vzor smyčky	Podpěry
+support_interface_not_for_body	Vyhnout se použití filamentového rozhraní pro základnu	Podpěry
+support_interface_pattern	Vzor rozhraní	Podpěry	Výchozí|Přímkové|Koncentrické||Přímkové prokládání|Mřížka
+support_interface_spacing	Rozestup vrstev vrchního rozhraní	Podpěry
+support_interface_speed	Rozhraní podpěry	Rychlost
+support_interface_top_layers	Vrchní vrstva rozhraní	Podpěry	0|||
+support_ironing	Vyhlazování rozhraní podpory	Podpěry
+support_ironing_direction	Směr žehlení podpěry	Podpěry
+support_ironing_flow	Průtok žehlení podpory	Podpěry
+support_ironing_inset	Vložení žehlení podpěry	Podpěry
+support_ironing_pattern	Vzor žehlení podpory	Podpěry	Přímkové|Koncentrické
+support_ironing_spacing	Rozteč linií žehlení podpory	Podpěry
+support_ironing_speed	Rychlost žehlení podpěry	Podpěry
+support_line_width	Podpěry	Kvalita
+support_material_interface_fan_speed	Rychlost ventilátoru kontaktních vrstev podpěr
+support_multi_bed_types	Podpora více typů tiskové plochy
+support_object_first_layer_gap	Mezera první vrstvy mezi podpěrami a objektem	Podpěry
+support_object_xy_distance	Vzdálenost XY podpory od objektu	Podpěry
+support_on_build_plate_only	Pouze na tiskové podložce	Podpěry
+support_remove_small_overhang	Ignorovat malé převisy	Podpěry
+support_speed	Podpěry	Rychlost
+support_style	Styl	Podpěry	Výchozí (Mřížka/Organické)|Mřížka|Přiléhavé|Organické|Štíhlý strom|Pevný strom|Hybridní strom
+support_threshold_angle	Hraniční úhel	Podpěry
+support_threshold_overlap	Prahové překrytí	Podpěry
+support_top_z_distance	Horní vzdálenost Z	Podpěry
+support_type	Typ	Podpěry	Normální (auto)|Strom (auto)|Normální (manuální)|Strom (manuální)
+symmetric_infill_y_axis	Symetrická výplň podle osy Y	Pevnost
+temperature_vitrification	Teplota měknutí
+template_custom_gcode	Vlastní G-kód
+textured_cool_plate_temp	Teplota podložky
+textured_cool_plate_temp_initial_layer	Počáteční teplota podložky první vrstvy
+textured_plate_temp	Teplota podložky
+textured_plate_temp_initial_layer	Počáteční teplota podložky první vrstvy
+thick_bridges	Silné vnější mosty	Kvalita
+thick_internal_bridges	Silné vnitřní mosty	Kvalita
+thumbnail_size	Velikost miniatury
+thumbnails	Náhledy G-kódu
+thumbnails_format	Formát náhledových obrázků G-kódu
+time_cost	Náklady na čas
+time_lapse_gcode	Časosběr G-code
+timelapse_type	Časosběr		Tradiční|Vyhladit
+toolchange_cyclic_first_layer		Pokročilé
+toolchange_cyclic_order		Pokročilé
+toolchange_ordering		Pokročilé	Výchozí|
+top_area_threshold	Prahová hodnota horní plochy
+top_bottom_infill_wall_overlap	Překrytí plné výplně/stěny nahoře/dole	Pevnost
+top_color_penetration_layers	Vrchní vrstvy průniku barvy	Pevnost
+top_layer_direction		Pevnost
+top_one_wall_type	Pouze jedna stěna na horních površích	Kvalita	Nepoužít|Horní povrchy|Horní povrch
+top_shell_layers	Pevné horní vrstvy	Pevnost
+top_shell_thickness	Tloušťka horní vrstvy	Pevnost
+top_solid_infill_flow_ratio	Průtok horního povrchu	Pokročilé
+top_surface_acceleration	Horní povrch	Rychlost
+top_surface_density	Hustota horního povrchu	Pevnost
+top_surface_expansion		Pevnost
+top_surface_expansion_direction		Pevnost
+top_surface_expansion_margin		Pevnost
+top_surface_filament_id	Horní povrch	Extrudery
+top_surface_fill_order		Pevnost	Výchozí||
+top_surface_jerk	Horní povrch	Rychlost
+top_surface_line_width	Horní povrch	Kvalita
+top_surface_pattern	Vzor horního povrchu	Pevnost	Monotonní|Monotonní čára|Přímkové|Zarovnaný pravoúhlý|Koncentrické||Hilbertova křivka|Archimédovy akordy|Oktagramová spirála
+top_surface_speed	Horní povrch	Rychlost
+top_z_overrides_xy_distance	Z přepisuje X/Y	Podpěry
+travel_acceleration	Pohyb	Rychlost
+travel_jerk	Pohyb	Rychlost
+travel_short_distance_acceleration	Krátký přesun
+travel_slope	Úhel přejezdu
+travel_speed	Pohyb
+tree_support_adaptive_layer_height	Adaptivní výška vrstvy	Kvalita
+tree_support_angle_slow	Preferovaný úhel větve	Podpěry
+tree_support_auto_brim	Automatická šířka límce	Kvalita
+tree_support_branch_angle	Úhel větve podpěr stromu	Podpěry
+tree_support_branch_angle_organic	Úhel větve podpěr stromu	Podpěry
+tree_support_branch_diameter	Průměr větve podpěr stromů	Podpěry
+tree_support_branch_diameter_angle	Úhel definující průměr větve	Podpěry
+tree_support_branch_diameter_organic	Průměr větve podpěr stromů	Podpěry
+tree_support_branch_distance	Vzdálenost větví podpěr stromů	Podpěry
+tree_support_branch_distance_organic	Vzdálenost větví podpěr stromů	Podpěry
+tree_support_brim_width	Šířka Límce podpěr stromů	Kvalita
+tree_support_tip_diameter	Průměr hrotu	Podpěry
+tree_support_top_rate	Hustota větví	Podpěry
+tree_support_wall_count	Smyčky stěn podpěry	Podpěry
+unsupported_wall_last		Kvalita
+upward_compatible_machine	zařízení kompatibilní s vyššími verzemi
+use_firmware_retraction	Použít firmwarovou retrakci
+use_relative_e_distances	Použít relativní vzdálenosti E
+vertical_shell_speed	Rychlost svislých stěn	Rychlost
+volumetric_speed_coefficients	Multinomické koeficienty maximální objemové rychlosti
+wall_direction	Směr smyček stěn	Kvalita	Protisměru hodinových ručiček|Po směru hodinových ručiček
+wall_distribution_count	Počet rozdělení stěn	Kvalita
+wall_filament	Stěny	Extrudery
+wall_generator	Generátor stěn	Kvalita	Klasický|Arachne
+wall_loops	Počet stěn	Pevnost
+wall_maximum_deviation		Kvalita
+wall_maximum_resolution		Kvalita
+wall_sequence	Pořadí tisku stěn	Kvalita	Vnitřní/vnější|Vnější/Vnitřní|Vnitřní/vnější/vnitřní
+wall_transition_angle	Práhový úhel přechodu stěny	Kvalita
+wall_transition_filter_deviation	Hranice filtru přechodu stěny	Kvalita
+wall_transition_length	Délka přechodu stěny	Kvalita
+wipe	Stírat při retrakci
+wipe_before_external_loop	Očištění před vnějším okruhem	Kvalita
+wipe_distance	Délka očištění
+wipe_inward		Kvalita
+wipe_inward_distance		Kvalita
+wipe_on_loops	Čistit na smyčce	Kvalita
+wipe_speed	Rychlost stírání	Rychlost
+wipe_tower_bridging	Maximální vzdálenost přemostění
+wipe_tower_cone_angle	Úhel vrcholu stabilizačního kužele
+wipe_tower_extra_flow	Navýšení průtoku pro čištění
+wipe_tower_extra_rib_length	Dodatečná délka výztuhy
+wipe_tower_extra_spacing	Rozteč čistících linek v čistící věži
+wipe_tower_filament	Čistící věž	Extrudery
+wipe_tower_fillet_wall	Zaoblení stěny
+wipe_tower_max_purge_speed	Maximální rychlost tisku věže na očištění trysky
+wipe_tower_no_sparse_layers	Žádné řídké vrstvy (beta)
+wipe_tower_rib_width	Šířka žebra
+wipe_tower_rotation_angle	Úhel natočení čistící věže
+wipe_tower_type	Typ čistící věže		Typ 1|Typ 2
+wipe_tower_wall_type	Typ stěny		Obdélník|Kužel|Žebra
+wiping_volumes_extruders	Objemy čištění - zaváděné/vyjmuté objemy
+wrapping_detection_gcode	G-kód pro detekci shlukování
+wrapping_detection_layers	Vrstvy pro detekci shlukování
+wrapping_exclude_area	Sondování – vyloučit oblast s usazeninami
+xy_contour_compensation	Kompenzace obrysu v ose X-Y	Kvalita
+xy_hole_compensation	Kompenzace otvorů v ose X-Y	Kvalita
+z_direction_outwall_speed_continuous	Vyhlazování rychlosti stěn podél osy Z (experimentální)	Kvalita
+z_hop	Výška Z-hopu
+z_hop_types	Typ Z-hopu		Automaticky|Normální|Sklon|Spirála
+z_offset	Odsazení Z
+zaa_dont_alternate_fill_direction		Kvalita
+zaa_enabled		Kvalita
+zaa_min_z		Kvalita
+zaa_minimize_perimeter_height		Kvalita

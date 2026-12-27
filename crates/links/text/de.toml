@@ -1,0 +1,69 @@
+[menu]
+open_links = "MakerWorld-Links in 3dy öffnen"
+explain = "Wenn du auf der Website auf „Open in Bambu Studio“ klickst, öffnet sich das Modell hier. Schaltest du das aus, ist wieder das vorherige Programm dran."
+
+[download]
+title = "{name} wird heruntergeladen"
+from = "von {host}"
+cancel = "Abbrechen"
+done = "Heruntergeladen: {name}"
+
+[refusal]
+not_a_link = "Dieser Link ist nicht von MakerWorld."
+other_site = "Der Link kommt nicht von MakerWorld. 3dy lädt nur von dort herunter."
+not_secure = "Der Link ist nicht sicher. Öffne das Modell noch einmal auf der Website."
+not_a_project = "Der Link führt nicht zu einer 3mf-Datei."
+too_many = "Es laufen schon zu viele Downloads. Warte, bis einer fertig ist."
+
+[failure]
+no_connection = "Ich konnte MakerWorld nicht erreichen. Prüfe das Internet oder die Firewall und versuche es noch mal."
+not_trusted = "Die Website konnte nicht nachweisen, dass sie MakerWorld ist. Es wurde nichts heruntergeladen."
+sent_elsewhere = "MakerWorld hat uns auf eine andere Website geschickt. Es wurde nichts heruntergeladen."
+expired = "Der Link ist abgelaufen. Klicke auf der Website noch einmal auf „Open in Bambu Studio“."
+refused = "MakerWorld hat die Datei nicht herausgegeben. Versuche es später noch mal."
+too_large = "Die Datei ist zu groß."
+too_slow = "Der Download hat zu lange gedauert oder ist stehen geblieben. Versuche es noch mal."
+cut_off = "Die Datei kam unvollständig an. Versuche es noch mal."
+damaged = "Die heruntergeladene Datei ist nicht die erwartete und wurde gelöscht. Versuche es noch mal."
+not_a_project = "Angekommen ist keine 3mf-Datei. Es wurde nichts behalten."
+disk_full = "Auf der Festplatte ist kein Platz für diese Datei."
+disk = "Ich konnte nicht im Download-Ordner speichern."
+cancelled = "Download abgebrochen."
+
+[handler]
+not_installed = "3dy ist auf diesem Computer noch nicht installiert."
+disk = "Ich konnte das Programm, das die Links öffnet, nicht ändern."
+overruled = "Das System öffnet die Links weiterhin in einem anderen Programm ({name})."
+
+[credit]
+question = "Darfst du es verkaufen?"
+author = "Modell von {author}"
+unknown_author = "Urheber nicht angegeben"
+license = "Lizenz: {license}"
+no_license = "Lizenz nicht angegeben"
+original = "Nach einem Modell von {author}"
+find_page = "Seite auf MakerWorld suchen"
+
+[selling.yes]
+answer = "Du darfst es verkaufen"
+reason = "Jede Nutzung ist erlaubt. Bekannte Figuren oder Marken brauchen trotzdem die Erlaubnis der Rechteinhaber."
+
+[selling.with_credit]
+answer = "Du darfst es mit Namensnennung verkaufen"
+reason = "Nenne beim Verkauf den Urheber und die Lizenz. Bekannte Figuren oder Marken brauchen trotzdem die Erlaubnis der Rechteinhaber."
+
+[selling.check_license]
+answer = "Prüfe die Lizenz"
+reason = "Sie erlaubt nicht, das Modell zu verändern. Sieh auf der Seite nach, ob Verkaufen erlaubt ist."
+
+[selling.needs_author]
+answer = "Nicht ohne kommerzielle Lizenz des Urhebers"
+reason = "Es ist für den privaten Gebrauch. Manche verkaufen eine kommerzielle Lizenz: Sieh auf der Seite des Modells nach."
+
+[selling.no]
+answer = "Du darfst es nicht verkaufen"
+reason = "Die Lizenz verbietet die kommerzielle Nutzung."
+
+[selling.unknown]
+answer = "Prüfe vor dem Verkauf die Seite"
+reason = "Die Datei nennt keine Lizenz, oder ich kenne sie nicht."

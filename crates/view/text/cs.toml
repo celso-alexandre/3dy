@@ -1,0 +1,5 @@
+[error]
+nothing_there = "Není tam žádný díl, který by šel ukázat."
+bad_zoom = "Nerozumím, o kterou část jde. Použijte \"z 40..60\" nebo \"v12 C4:F7\"."
+view_not_found = "Tento obrázek už neexistuje. Požádejte o nový."
+no_piece = "Tento díl není na žádné podložce."

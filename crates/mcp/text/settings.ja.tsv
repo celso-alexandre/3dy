@@ -1,0 +1,784 @@
+accel_to_decel_enable	加減速制御を有効にする	速度
+accel_to_decel_factor	加減速	速度
+activate_air_filtration	エアフィルター有効化
+activate_air_filtration_during_print	印刷中
+activate_chamber_temp_control	温度制御を有効化
+adaptive_bed_mesh_margin	メッシュマージン
+adaptive_infill_gradient		強度
+adaptive_infill_interior_density		強度
+adaptive_infill_mode		強度	無効化|||||||
+adaptive_layer_height	アダプティブ積層ピッチ	品質
+adaptive_pressure_advance	アダプティブプレッシャーアドバンスを有効にする (ベータ)
+adaptive_pressure_advance_bridges	ブリッジ用の固定Pressure Advance
+adaptive_pressure_advance_model	アダプティブプレッシャーアドバンスの測定値 (ベータ)
+adaptive_pressure_advance_overhangs	フィーチャー内でのアダプティブPressure Advanceを有効にする (ベータ)
+additional_cooling_fan_speed	回転速度
+additional_fan_full_speed_layer	最大回転速度の積層
+align_infill_direction_to_model	方向をモデルに合わせる	強度
+alternate_extra_wall	代替エクストラウォール	強度
+ams_filament_load_time_ams	AMSフィラメントのロード時間
+ams_filament_load_time_ams_lite	AMS Liteフィラメントのロード時間
+ams_filament_load_time_n3f_s	N3F/N3Sフィラメントのロード時間
+ams_filament_unload_time_ams	AMSフィラメントのアンロード時間
+ams_filament_unload_time_ams_lite	AMS Liteフィラメントのアンロード時間
+ams_filament_unload_time_n3f_s	N3F/N3Sフィラメントのアンロード時間
+apply_scarf_seam_on_circles	補正サークル上のスカーフ継ぎ目
+aux_fan_independent_control	オプションの補助ファンの独立制御
+aux_fan_standard_side	標準補助ファンの側		未定義|左側|右側|両方
+auxiliary_fan	パーツ補助冷却ファン
+avoid_crossing_wall_includes_support	壁越え回避（サポートを含む）	品質
+bbl_calib_mark_logo	自動キャリブレーションマークを表示
+bbl_use_printhost	サードパーティ印刷ホストを使用
+bed_custom_model	カスタムベッドモデル
+bed_custom_texture	カスタムベッドテクスチャ
+bed_exclude_area	除外領域
+bed_mesh_max	ベッドメッシュ最大
+bed_mesh_min	ベッドメッシュ最小
+bed_mesh_probe_distance	プローブポイント距離
+bed_temperature_formula	ベッド温度タイプ		最初のフィラメントの順序|最高温度順
+before_layer_change_gcode	積層変更前のG-code
+belt_frame_tilt_angle		造形可能領域
+belt_frame_tilt_decouple		造形可能領域
+belt_printer		造形可能領域
+belt_printer_infinite_y		造形可能領域
+belt_purge_tower_object		フラッシュオプション
+belt_purge_tower_width		造形可能領域
+belt_slice_rotation		造形可能領域
+belt_slice_rotation_angle		造形可能領域
+belt_support_floor_offset		造形可能領域
+best_object_pos	最適なオブジェクト位置
+bottom_color_penetration_layers	下塗りの浸透層数	強度
+bottom_layer_direction		強度
+bottom_shell_layers	底面層数	強度
+bottom_shell_thickness	底面厚さ	強度
+bottom_solid_infill_flow_ratio	底面フロー率	高度な設定
+bottom_surface_density	ボトム表面密度	強度
+bottom_surface_filament_id	底面	押出機
+bottom_surface_fill_order		強度
+bottom_surface_pattern	底面パターン	強度
+bridge_acceleration	ブリッジ	速度
+bridge_angle	外部ブリッジインフィル方向	強度
+bridge_density	外部ブリッジ密度	強度
+bridge_flow	ブリッジ流量	品質
+bridge_line_width	ブリッジ	品質
+bridge_no_support	ブリッジにサポートしない	サポート
+bridge_speed	外部	速度
+brim_ears_detection_length	ブリムイヤー検出半径	サポート
+brim_ears_max_angle	ブリムイヤー最大角度	サポート
+brim_ears_outer_only		サポート
+brim_flow_ratio	ブリムの流量比	サポート
+brim_object_gap	ブリムとオブジェクトの間隔	サポート
+brim_type	ブリムタイプ	サポート	自動|マウスイヤー|塗装済み|外側のブリムのみ|内側のブリムのみ|外側と内側のブリム|ブリム無し|
+brim_use_efc_outline		サポート
+brim_width	ブリム幅	サポート
+build_plate_tilt_x		サポート
+build_plate_tilt_y		サポート
+center_of_surface_pattern		強度
+chamber_temperature	チャンバー温度
+chamber_temperatures	チャンバー温度
+change_extrusion_role_gcode	押出ロール変更G-code
+change_filament_gcode	フィラメント変更G-code
+circle_compensation_manual_offset	ユーザーカスタマイズオフセット
+circle_compensation_speed	円補正速度
+close_additional_fan_first_x_layers	最初に
+close_fan_the_first_x_layers	冷却しない最初層数
+close_optional_fan_first_x_layers	最初に
+combine_brims		サポート
+complete_print_exhaust_fan_speed	回転速度
+conformal_hub_radius	中心領域半径
+conformal_infill	コンフォーマルインフィル
+conformal_link_flip_layers	コンフォーマル反転レイヤー
+conformal_link_keep_layers	コンフォーマル前方レイヤー
+conformal_pole	放射状中心		各レイヤー|軸|スムーズカーブ
+conformal_ray_count	放射状ライン数
+conformal_stagger	レイヤースタッガー		オフ|オルタネート
+cool_plate_temp	ベッド温度
+cool_plate_temp_initial_layer	1層目ベッド温度
+cooling_filter_enabled	冷却フィルターを使用
+cooling_perimeter_transition_distance	外周の遷移距離
+cooling_slowdown_logic	冷却時の減速ロジック		均一冷却|表面品質優先
+cooling_tube_length	冷却チューブの長さ
+cooling_tube_retraction	冷却チューブ位置
+counter_coef_1	カウンター係数1
+counter_coef_2	輪郭係数 2
+counter_coef_3	輪郭係数 3
+counter_limit_max	輪郭上限
+counter_limit_min	輪郭下限
+counterbore_hole_bridging	座ぐり穴のブリッジ処理	品質	無し|部分ブリッジ|犠牲層
+default_acceleration	通常造形	速度
+default_ams_type	デフォルトのAMSタイプ
+default_bed_type	デフォルトベッドタイプ
+default_filament_colour	デフォルト色
+default_filament_profile	デフォルト フィラメント プロファイル
+default_jerk	デフォルト	速度
+default_junction_deviation	接合偏差	速度
+default_print_profile	デフォルト プロセスプロファイル
+default_wipe_tower_pos	デフォルトのワイプタワー位置
+deretraction_speed	復帰速度
+detect_floating_vertical_shell	浮遊する垂直シェルを検出
+detect_narrow_internal_solid_infill	薄いソリッド インフィル検出	強度
+detect_overhang_wall	オーバーハングを検出	品質
+detect_thin_wall	薄い壁を検出	強度
+diameter_limit	直径制限
+disable_m73	残り印刷時間の設定を無効化
+dont_filter_internal_bridges	小さな内部ブリッジを除外	品質	フィルター|制限付きフィルタリング|フィルタリングなし
+dont_slow_down_outer_wall	外周壁の速度を低下させない
+draft_shield	保護シールド		無効化|有効
+during_print_exhaust_fan_speed	回転速度
+effect_plate_temp	ベッド温度
+effect_plate_temp_initial_layer	1層目ベッド温度
+elefant_foot_compensation	象足補正	品質
+elefant_foot_compensation_layers	象の足補正レイヤー	品質
+elefant_foot_layers_density		品質
+embedding_wall_into_infill	壁をインフィルに埋め込む
+emit_machine_limits_to_gcode	制限値をG-codeに出力	プリンター制限
+enable_arc_fitting	曲線フィッティング		無効化|有効|
+enable_belt_purge_tower		マルチマテリアル
+enable_circle_compensation	自動円輪郭穴補正
+enable_extra_bridge_layer	追加ブリッジレイヤー（ベータ）	品質	無効化|外部ブリッジのみ|内部ブリッジのみ|すべてに適用
+enable_filament_ramming	フィラメントラミングを有効にする
+enable_height_slowdown	高さに応じて減速	速度
+enable_mixed_color_sublayer	混色サブレイヤー	品質
+enable_order_independent_overlap_carving	順序に依存しない重なり部分の切り抜き
+enable_overhang_bridge_fan	オーバーハングとブリッジの強制冷却
+enable_overhang_speed	オーバーハング減速	速度
+enable_power_loss_recovery			プリンタ設定|有効化|無効化
+enable_pressure_advance	圧力進行を有効にする
+enable_prime_tower	有効化
+enable_support	有効化	サポート
+enable_support_ironing	サポートインターフェースのアイロニングを有効化	サポート
+enable_tower_interface_features	プライムタワーのインターフェース機能を有効化
+enable_wrapping_detection	クラミング検出を有効にする
+enforce_support_layers		サポート
+eng_plate_temp	ベッド温度
+eng_plate_temp_initial_layer	1層目ベッド温度
+ensure_vertical_shell_thickness	壁の厚さを確保	強度	無し|重要のみ|中程度|すべて
+exclude_object	オブジェクトを除外
+extra_brim_width		サポート
+extra_loading_move	追加ローディング長さ
+extra_perimeters_on_overhangs	オーバーハングの追加外周	品質
+extra_solid_infills	ソリッドレイヤーを挿入	強度
+extruder_clearance_dist_to_rod	レールまでの距離
+extruder_clearance_height_to_lid	蓋までの高さ
+extruder_clearance_height_to_rod	レールまでの高さ
+extruder_clearance_max_radius	最大半径
+extruder_clearance_radius	半径
+extruder_colour	押出機の色
+extruder_nozzle_volume_type			標準|大流量|TPUハイフロー|E3Dハイフロー|
+extruder_offset	押出機オフセット
+extruder_printable_area	エクストルーダーの印刷可能エリア
+extruder_printable_height	エクストルーダーの印刷可能高さ
+extruder_type	タイプ		ダイレクトドライブ|Bowden
+extrusion_rate_smoothing_external_perimeter_only	外側のフィーチャーにのみ適用
+fan_cooling_layer_time	積層時間
+fan_direction	ファンの向き		未定義|左側|右側|両方
+fan_kickstart	ファンのキックスタート時間
+fan_max_speed	回転速度
+fan_min_speed	回転速度
+fan_speedup_overhangs	オーバーハングのみ
+fan_speedup_time	ファン加速時間
+farthest_point_timelapse	最遠点タイムラプス
+filament_adaptive_volumetric_speed	適応体積速度
+filament_adhesiveness_category	粘着性カテゴリー
+filament_change_length	フィラメントラム長
+filament_change_length_nc	ホットエンドの変更
+filament_colour	色
+filament_colour_type	ノズルHRC
+filament_cooling_before_tower	ワイプタワー冷却
+filament_cooling_final_speed	最後の冷却移動の速度
+filament_cooling_initial_speed	冷却移動の最初の速度
+filament_cooling_moves	冷却移動回数
+filament_cost	価格
+filament_density	密度
+filament_diameter	直径
+filament_end_gcode	終了G-code
+filament_extruder_compatibility	フィラメントと押出機の互換性
+filament_flow_ratio	流量比
+filament_flush_temp	フラッシュ温度
+filament_flush_temp_fast	フラッシュ温度
+filament_flush_volumetric_speed	フラッシュの体積速度
+filament_idle_travel_cooling_enabled	アイドル移動冷却
+filament_ironing_flow	アイロン時の流量比率	品質
+filament_ironing_inset	アイロニングインセット	品質
+filament_ironing_spacing	アイロン時にライン間隔	品質
+filament_ironing_speed	アイロン時の移動速度	速度
+filament_is_mixed	混合フィラメントとして設定
+filament_is_support	サポート材料
+filament_loading_speed	ローディング速度
+filament_loading_speed_start	ローディング開始時の速度
+filament_max_volumetric_speed	最大体積速度
+filament_metal_stickiness	金属への付着性		無し|低い|中位|高い
+filament_minimal_purge_on_wipe_tower	プライムタワー上最小フラッシュ量
+filament_mixed_components	混合フィラメントの構成要素
+filament_mixed_gradient	混合フィラメントのグラデーション
+filament_mixed_gradient_curve	混合フィラメント勾配曲線
+filament_mixed_gradient_per_part	パーツごとの混合フィラメントグラデーション
+filament_mixed_gradient_range	混合フィラメントのグラデーション範囲
+filament_mixed_sublayer_ratios	混合フィラメントのサブレイヤー比率
+filament_multitool_ramming	マルチツールのセットアップでラミングを有効にする
+filament_multitool_ramming_flow	マルチツールラミングフロー
+filament_multitool_ramming_volume	マルチツールラミング量
+filament_notes	フィラメントノート
+filament_pre_cooling_temperature	押出機の変更
+filament_pre_cooling_temperature_nc	ホットエンドの変更
+filament_pre_heating_enabled	押出機交換時の予熱
+filament_preheat_temperature_delta	予熱温度差
+filament_prime_tower_speed_factor_curve	プライムタワーの速度係数曲線
+filament_prime_volume	フィラメント交換
+filament_prime_volume_nc	ホットエンドの変更
+filament_printable	造形可能なフィラメント
+filament_ramming_parameters	ラミングパラメーター
+filament_ramming_travel_time	押出機の変更
+filament_ramming_travel_time_nc	ホットエンドの変更
+filament_ramming_volumetric_speed	押出機の変更
+filament_ramming_volumetric_speed_nc	ホットエンドの変更
+filament_retract_length_nc	ノズル切替時のリトラクト長さ
+filament_scarf_gap	スカーフ斜面ギャップ
+filament_scarf_height	スカーフ開始高さ
+filament_scarf_length	スカーフの長さ
+filament_scarf_seam_type	スカーフ継ぎ目タイプ		無し|輪郭|輪郭と穴
+filament_shrink	収縮率 (XY)
+filament_shrinkage_compensation_z	収縮率 (Z)
+filament_soluble	可溶性材料
+filament_stamping_distance	冷却チューブの中心から測定したスタンピング距離
+filament_stamping_loading_speed	スタンピングのローディング速度
+filament_start_gcode	スタートG-code
+filament_toolchange_delay	アンロードした後の待ち時間
+filament_tower_interface_pre_extrusion_dist	インターフェース層の事前押出し距離
+filament_tower_interface_pre_extrusion_length	インターフェース層の事前押出し長さ
+filament_tower_interface_print_temp	インターフェース層の造形温度
+filament_tower_interface_purge_volume	インターフェース層のパージ長さ
+filament_tower_ironing_area	タワーアイロニング領域
+filament_type	タイプ
+filament_unloading_speed	アップロードスピード
+filament_unloading_speed_start	最初のアンロードスピード
+filament_velocity_adaptation_factor	速度適応係数
+filament_vendor	ベンダー
+filename_format	ファイル名形式
+fill_multiline	マルチラインフィル	強度
+filter_out_gap_fill	微小な隙間を除外	積層と境界
+fins_extrude_safe_temp	フィン押出安全温度
+first_layer_flow_ratio	初期レイヤーフロー率	高度な設定
+first_layer_print_sequence	1層目の印刷順序
+first_x_layer_fan_speed	回転速度
+first_x_layer_optional_fan_speed	回転速度
+first_x_layer_part_fan_speed	回転速度
+flush_into_infill	インフィルにフラッシュ	フラッシュオプション
+flush_into_objects	このオブジェクトにフラッシュする	フラッシュオプション
+flush_into_support	サポートにフラッシュ	フラッシュオプション
+flush_volumes_matrix	フラッシュ量
+full_fan_speed_layer	最大回転速度の積層
+fuzzy_skin	ファジースキン	その他	|輪郭||輪郭と穴|すべての壁|無効化
+fuzzy_skin_first_layer	一層目にファジースキンを適用	その他
+fuzzy_skin_layers_between_ripple_offset		その他
+fuzzy_skin_mode	ファジースキンの生成モード	その他	変位|押出|複合
+fuzzy_skin_noise_type	ファジースキンのノイズタイプ	その他	クラシック|Perlin|Billow|リッジドマルチフラクタル|Voronoi|
+fuzzy_skin_octaves	ファジー壁面のノイズオクターブ	その他
+fuzzy_skin_persistence	ファジースキンのノイズ減衰率	その他
+fuzzy_skin_point_distance	ポイント距離	その他
+fuzzy_skin_ripple_offset		その他
+fuzzy_skin_ripples_per_layer		その他
+fuzzy_skin_scale	ファジースキンの特徴サイズ	その他
+fuzzy_skin_thickness	厚さ	その他
+gap_fill_flow_ratio	ギャップフィルフロー率	高度な設定
+gap_fill_target	ギャップフィルを適用	強度	どこでも|上面と底面|なし
+gap_infill_speed	隙間インフィル	速度
+gcode_add_line_number	行番号を追加
+gcode_comments	コメント付きGコード
+gcode_flavor	G-codeスタイル
+gcode_label_objects	オブジェクトにラベルを付ける
+grab_length	取り込み長さ
+gyroid_optimized		強度
+high_current_on_filament_swap	フィラメント交換時の高いエクストルーダー電流
+hole_coef_1	穴係数 1
+hole_coef_2	穴係数 2
+hole_coef_3	穴係数 3
+hole_limit_max	穴制限最大
+hole_limit_min	穴制限最小
+hole_to_polyhole	穴をポリホールに変換	品質
+hole_to_polyhole_max_edges		品質
+hole_to_polyhole_threshold	ポリホール検出マージン	品質
+hole_to_polyhole_twisted	ポリホールのねじり	品質
+host_type	ホストタイプ
+hot_plate_temp	ベッド温度
+hot_plate_temp_initial_layer	1層目ベッド温度
+idle_temperature	アイドリング温度
+imex_viz_theme			標準|||
+impact_strength_z	積層間衝撃強度 - Z 方向
+independent_support_layer_height	独立サポート層ピッチ	サポート
+infill_anchor	スパース インフィルのアンカー長さ	強度	0（開いているアンカーなし）|||||1000 (無制限)
+infill_anchor_max	最長インフィルアンカー	強度
+infill_combination	インフィル マージ	強度
+infill_combination_max_layer_height	インフィル結合 - 最大積層ピッチ	強度
+infill_complete_top		強度
+infill_direction	スパース インフィルの方向	強度
+infill_instead_top_bottom_surfaces	上下面の代わりにインフィルを使用
+infill_jerk	インフィル	速度
+infill_lock_depth	インフィルの固定深さ	強度
+infill_overhang_angle	インフィルオーバーハング角度	強度
+infill_rotate_step	インフィル回転ステップ
+infill_shift_step	インフィルシフトステップ	強度
+infill_wall_overlap	インフィル/壁面 オーバーラップ	強度
+initial_layer_acceleration	1層目	速度
+initial_layer_flow_ratio	一層目の流量比	品質
+initial_layer_infill_line_width	1層目のインフィル	品質
+initial_layer_infill_speed	1層目インフィル
+initial_layer_jerk	1層目	速度
+initial_layer_line_width	1層目	品質
+initial_layer_min_bead_width	1層目の最小壁幅	品質
+initial_layer_print_height	1層目の高さ	品質
+initial_layer_speed	1層目
+initial_layer_travel_speed	1層目の移動速度	速度
+inner_wall_acceleration	内壁	速度
+inner_wall_filament_id	内壁	押出機
+inner_wall_flow_ratio	内壁フロー率	高度な設定
+inner_wall_jerk	内壁	速度
+inner_wall_line_width	内壁	品質
+inner_wall_speed	内壁	速度
+interface_shells	インターフェースシェル	品質
+interlocking_beam	梁のインターロックを使用	高度な設定
+interlocking_beam_layer_count	かみ合わせビームレイヤー	高度な設定
+interlocking_beam_width	かみ合わせビーム幅	高度な設定
+interlocking_boundary_avoidance	かみ合わせ境界回避	高度な設定
+interlocking_depth	かみ合わせ深さ	高度な設定
+interlocking_orientation	かみ合わせ方向	高度な設定
+internal_bridge_angle	内部ブリッジインフィル方向	強度
+internal_bridge_density	内部ブリッジ密度	強度
+internal_bridge_fan_speed	内部ブリッジのファン速度
+internal_bridge_flow	内部ブリッジフロー率	品質
+internal_bridge_speed	内部ストレージ	速度
+internal_bridge_support_thickness	内部ブリッジサポート厚さ
+internal_solid_filament_id	内部ソリッド インフィル	押出機
+internal_solid_infill_acceleration	内部ソリッド インフィル	速度
+internal_solid_infill_flow_ratio	内部ソリッドインフィルフロー率	高度な設定
+internal_solid_infill_line_width	内部ソリッド インフィル	品質
+internal_solid_infill_pattern	内部ソリッドインフィルパターン	強度
+internal_solid_infill_speed	内部ソリッド インフィル	速度
+ironing_angle	アイロニング角度オフセット	品質
+ironing_angle_fixed		品質
+ironing_direction	アイロニング方向	品質
+ironing_expansion		品質
+ironing_fan_speed	アイロニング時のファン速度
+ironing_flow	アイロン時の流量比率	品質
+ironing_inset	アイロニングインセット	品質
+ironing_pattern	アイロニングパターン	品質	直線|同心
+ironing_spacing	アイロン時にライン間隔	品質
+ironing_speed	アイロン時の移動速度	品質
+ironing_type	アイロン面	品質	しない|||全てのソリッド積層
+is_infill_first	最初にインフィルを印刷する	品質
+lateral_lattice_angle_1	ラテラルラティスの角度1	強度
+lateral_lattice_angle_2	ラテラルラティスの角度2	強度
+lattice_angle_1	ラティス角度 1
+lattice_angle_2	ラティス角度 2
+layer_change_gcode	積層変更時のG-code
+layer_height	積層ピッチ	品質
+leading_brim_length		サポート
+lightning_overhang_angle		強度
+lightning_prune_angle		強度
+lightning_straightening_angle		強度
+line_width	デフォルト	品質
+locked_skeleton_infill_pattern	スケルトン充填パター		同心|直線|グリッド|直線|キュービック|三角形|六角形|ジャイロイド|ハニカム|整列直線|3D ハニカム|ヒルベルト曲線|アルキメデス螺旋|オクタグラムスパイラル|クロスハッチ|ジグザグ|クロスザグ
+locked_skin_infill_pattern	スキン充填パターン		同心|直線|グリッド|直線|キュービック|三角形|六角形|ジャイロイド|ハニカム|整列直線|3D ハニカム|ヒルベルト曲線|アルキメデス螺旋|オクタグラムスパイラル|クロスハッチ|ジグザグ|クロスザグ
+long_retractions_when_cut	カット時のロングリトラクション (ベータ)
+long_retractions_when_ec	押出機切り替え時のロングリトラクション
+machine_end_gcode	終了G-code
+machine_hotend_change_time	ホットエンド交換時間
+machine_load_filament_time	フィラメントロード時間
+machine_max_acceleration_extruding	押出最大加速度	プリンター制限
+machine_max_acceleration_retracting	リトラクション最大加速度	プリンター制限
+machine_max_acceleration_travel	移動最大加速度	プリンター制限
+machine_max_junction_deviation	最大接合偏差	プリンター制限
+machine_max_printed_mass	印刷可能な最大質量	プリンター制限
+machine_min_extruding_rate	押出最低速度	プリンター制限
+machine_min_travel_rate	最小移動速度	プリンター制限
+machine_pause_gcode	G-codeを一時停止
+machine_start_gcode	スタートG-code
+machine_switch_extruder_time	エクストルーダーの切り替え時間
+machine_tool_change_time	ツール交換時間
+machine_unload_filament_time	フィラメントアンロード時間
+make_overhang_printable	オーバーハングを印刷可能にする	品質
+make_overhang_printable_angle	オーバーハングを印刷可能にする - 最大角度	品質
+make_overhang_printable_hole_size	オーバーハングを印刷可能にする - 穴の面積	品質
+manual_filament_change	手動フィラメント交換
+max_bridge_length	最大ブリッジ長さ	サポート
+max_layer_height	最大
+max_resonance_avoidance_speed	最大
+max_travel_detour_distance	最大迂回距離	品質
+max_volumetric_extrusion_rate_slope	押出レートスムージング
+max_volumetric_extrusion_rate_slope_segment_length	スムージングセグメント長
+min_bead_width	最小壁幅	品質
+min_feature_size	最小サイズ	品質
+min_layer_height	最小
+min_length_factor	最小壁長さ	品質
+min_resonance_avoidance_speed	最小
+min_skirt_length	スカートの最小押出長さ
+min_width_top_surface	1壁しきい値	品質
+minimum_sparse_infill_area	スパース インフィルの下閾値	強度
+mmu_segmented_region_interlocking_depth	分割領域のかみ合わせ深さ	高度な設定
+mmu_segmented_region_max_width	分割領域の最大幅	高度な設定
+modifier_ignore_infill	モディファイアがインフィル設定を無視します
+monotonic_travel_into_wall	モノトニックラインの移動距離拡張
+no_slow_down_for_cooling_on_outwalls	外周壁の速度を低下させない
+notes	設定上の注意
+nozzle_diameter	ノズル直径
+nozzle_height	ノズルの高さ
+nozzle_hrc	ノズルHRC
+nozzle_temperature	ノズル温度
+nozzle_temperature_range_high	最大
+nozzle_temperature_range_low	最小
+nozzle_type	ノズルタイプ		未定義|焼入れスチール|ステンレススチール||真鍮
+nozzle_volume	内腔容積
+nozzle_volume_type	ノズル容量タイプ
+only_one_wall_first_layer	1層目に壁面が1つだけ	品質
+only_one_wall_top	トップ面に1層	品質
+ooze_prevention	有効化
+optional_cooling_fan_speed	回転速度
+optional_fan_full_speed_layer	最大回転速度の積層
+other_layers_print_sequence	その他の層の印刷順序
+outer_wall_acceleration	外壁	速度
+outer_wall_filament_id	外壁	押出機
+outer_wall_flow_ratio	外壁フロー率	高度な設定
+outer_wall_jerk	外壁	速度
+outer_wall_line_width	外壁	品質
+outer_wall_speed	外壁	速度
+overhang_1_4_speed		速度
+overhang_2_4_speed		速度
+overhang_3_4_speed		速度
+overhang_4_4_speed		速度
+overhang_fan_speed	オーバーハングと外部ブリッジのファン速度
+overhang_fan_threshold	オーバーハング冷却の作動しきい値
+overhang_flow_ratio	オーバーハングフロー率	高度な設定
+overhang_reverse	オーバーハング反転	品質
+overhang_reverse_internal_only	内部外周のみ反転	品質
+overhang_reverse_threshold	オーバーハング反転しきい値	品質
+overhang_threshold_participating_cooling	冷却に参加するためのオーバーハングしきい値		|||||100％
+overhang_totally_speed	100％	速度
+override_filament_scarf_seam_setting	フィラメントのスカーフ継ぎ目設定を上書き	品質
+override_process_overhang_speed	オーバーハング速度を上書きする
+parking_pos_retraction	フィラメント待避ポジション
+pellet_flow_coefficient	ペレット流量係数
+pellet_modded_printer	ペレット改造プリンター
+periodic_modifier	周期的モディファイア
+periodic_modifier_apply_layers	周期的モディファイアの適用レイヤー
+periodic_modifier_skip_layers	周期的モディファイアのスキップレイヤー
+post_process	後処理スクリプト
+pre_start_fan_time	プリスタートファン時間
+precise_outer_wall	精密ウォール	品質
+precise_z_height	正確なZの高さ	品質
+preferred_orientation	推奨方向
+preheat_steps	予熱ステップ数
+preheat_time	予熱時間
+pressure_advance	圧力進行
+prime_tower_acceleration	加速度
+prime_tower_brim_width	ブリム幅		自動
+prime_tower_enable_framework	内部リブ
+prime_tower_extra_rib_length	追加リブ長さ
+prime_tower_feedrate_factor	プライムタワーの送り速度係数
+prime_tower_fillet_wall	丸み付き壁
+prime_tower_infill_gap	インフィルの隙間
+prime_tower_ironing_speed	アイロン時の移動速度
+prime_tower_line_ironing	ラインアイロニング
+prime_tower_line_width	線幅
+prime_tower_max_speed	最高速度
+prime_tower_ramming_line_width	ラミング線幅
+prime_tower_rib_wall	リブ壁
+prime_tower_rib_width	リブ幅
+prime_tower_side_scrape	ツール交換後のサイドスクレイプ
+prime_tower_side_scrape_along_length	サイドスクレイプの壁沿い長さ
+prime_tower_side_scrape_face	サイドスクレイプの壁		左と右|前と後
+prime_tower_side_scrape_height	サイドスクレイプのリフト高さ
+prime_tower_side_scrape_length	サイドスクレイプ長さ
+prime_tower_side_scrape_point_spacing	サイドスクレイプ点間隔
+prime_tower_side_scrape_speed	サイドスクレイプ速度
+prime_tower_side_scrape_wall_gap	サイドスクレイプの壁隙間
+prime_tower_skip_points	ポイントをスキップ
+prime_tower_tail_slowdown_volume	テール減速量
+prime_tower_tail_speed_factor	テール速度係数
+prime_tower_width	幅
+prime_tower_wipe_distance	ワイプ距離
+prime_tower_wipe_speed	拭き上げ速度
+prime_volume	プライム量
+print_flow_ratio	流量比	品質
+print_host	Hostname、IPまたはURL
+print_host_webui	デバイスUI
+print_in_clockwise	ループを時計回りで造形
+print_order	レイヤー内の順序		デフォルト|オブジェクトリスト順||
+print_sequence	造形シーケンス		積層順|オブジェクト順
+printable_area	造形可能領域
+printable_height	造形可能高さ
+printer_model	プリンタータイプ
+printer_notes	プリンターメモ
+printer_structure	プリンタ構造		未定義|CoreXY|I3|Hbot|Delta
+printer_technology	プリント方式
+printer_variant	プリンターバリエーション
+printhost_apikey	APIキー/パスワード
+printhost_authorization_type	認証タイプ		|HTTP digest
+printhost_cafile	CA証書ファイル
+printhost_password	パスワード
+printhost_port	プリンター
+printhost_ssl_ignore_revoke	HTTPS証書失効を無視
+printhost_user	ユーザ
+printing_by_object_gcode	オブジェクト間G-code
+process_notes	プロセスノート
+purge_in_prime_tower	プライムタワーでフラッシュ
+raft_contact_distance	ラフト接触面Z間隔	サポート
+raft_expansion	ラフト拡張	サポート
+raft_first_layer_density	1層目の密度	サポート
+raft_first_layer_expansion	1層目拡張	サポート
+raft_layers	ラフト	サポート
+reduce_crossing_wall	壁上の移動を迂回	品質
+reduce_fan_stop_start_freq	ファン常時ON
+reduce_infill_retraction	ｲﾝﾌｨﾙのﾘﾄﾗｸｼｮﾝ低減
+reduce_infill_retraction_mode	ｲﾝﾌｨﾙのﾘﾄﾗｸｼｮﾝ低減		無効化|自動|有効
+relative_bridge_angle		強度
+resolution	分解能
+resonance_avoidance	共振回避
+retract_before_wipe	拭き上げ前のリトラクション量
+retract_length_toolchange	リトラクション量 (ツール交換)
+retract_lift_above	Zホップの下限
+retract_lift_below	Zホップの上限
+retract_lift_enforce	対象の面		すべての面|上面のみ|底面のみ|上面と底面
+retract_restart_extra	再開時の追加長さ
+retract_restart_extra_toolchange	再開時の追加長さ (ツール交換)
+retract_when_changing_layer	積層変更時のリトラクション
+retraction_distances_when_cut	カット時の後退距離
+retraction_distances_when_ec	押出機切替時のリトラクション距離
+retraction_length	引き込み長さ
+retraction_minimum_travel	移動距離閾値
+retraction_speed	リトラクション速度
+role_base_wipe_speed	ロール別拭き上げ速度	品質
+role_based_wipe_speed		速度
+scan_first_layer	1層目を検査
+scarf_angle_threshold	Conditional angle threshold	品質
+scarf_joint_flow_ratio	スカーフ継ぎ目の流量比	品質
+scarf_joint_speed	スカーフ継ぎ目の速度	品質
+scarf_overhang_threshold	条件付きオーバーハングしきい値	品質
+seam_embedded_headroom		品質
+seam_gap	継ぎ目ギャップ	品質
+seam_placement_away_from_overhangs	継ぎ目をオーバーハングから離して配置（実験的）	品質
+seam_position	継ぎ目位置	品質	最寄り|整列|背面に揃える|背面|ランダム
+seam_slope_conditional	Conditional scarf joint	品質
+seam_slope_entire_loop	壁全体にスカーフを巻く	品質
+seam_slope_gap	スカーフ斜面ギャップ	品質
+seam_slope_inner_walls	内壁用のスカーフ継ぎ目	品質
+seam_slope_min_length	スカーフの長さ	品質
+seam_slope_start_height	スカーフ開始高さ	品質
+seam_slope_steps	スカーフのステップ	品質
+seam_slope_type	スカーフ継ぎ目 (ベータ)	品質	無し|輪郭|輪郭と穴
+separated_infills		強度
+set_other_flow_ratios	他のフロー率を設定	高度な設定
+silent_mode	サイレントモード対応
+single_extruder_multi_material	シングルエクストルーダー・マルチマテリアル
+single_extruder_multi_material_priming	全てのエクストルーダーでプライムを実施
+single_loop_draft_shield	1層目以降は1周のみ
+skeleton_infill_density	スケルトンインフィル密度	強度
+skeleton_infill_line_width	スケルトンの線幅	強度
+skin_infill_density	スキンインフィル密度	強度
+skin_infill_depth	スキンインフィル深さ	強度
+skin_infill_line_width	スキン線幅	強度
+skirt_distance	スカート距離
+skirt_height	スカートの高さ
+skirt_loops	スカートのループ数
+skirt_per_object	オブジェクトごとにスカートを生成
+skirt_speed	スカートの速度
+skirt_start_angle	スカートの開始点	サポート
+skirt_type	スカートのタイプ		複合|オブジェクト順
+slice_closing_radius	隙間充填半径	品質
+slicing_mode	スライシングモード	その他	デフォルト|Even-odd|穴を閉じる
+slow_down_for_layer_cooling	冷却の為減速
+slow_down_layer_time	積層時間
+slow_down_layers	低速で印刷する層数	速度
+slow_down_min_speed	最小造形速度
+slowdown_end_acc	終了高さでの加速度	速度
+slowdown_end_height	終了高さ	速度
+slowdown_end_speed	終了高さでの速度	速度
+slowdown_for_curled_perimeters	カールした外周のスローダウン	速度
+slowdown_start_acc	開始高さでの加速度	速度
+slowdown_start_height	開始高さ	速度
+slowdown_start_speed	開始高さでの速度	速度
+small_area_infill_flow_compensation	小面積の流量補正 (ベータ)	品質
+small_area_infill_flow_compensation_model	流量補正モデル
+small_perimeter_speed	小さな周囲	速度
+small_perimeter_threshold	小さな外周のしきい値	速度
+small_support_perimeter_speed		速度
+small_support_perimeter_threshold		速度
+smooth_coefficient	平滑係数	品質
+smooth_speed_discontinuity_area	滑らかな速度不連続領域	品質
+solid_infill_direction	ソリッドインフィルの方向	強度
+solid_infill_filament		押出機
+solid_infill_rotate_template	ソリッドインフィル回転テンプレート	強度
+sparse_infill_acceleration	スパース インフィル	速度
+sparse_infill_anchor	スパースインフィルアンカーの長さ		0（開いているアンカーなし）|||||1000 (無制限)
+sparse_infill_anchor_max	スパースインフィルアンカーの最大長さ		0 (アンカーなし)|||||1000 (無制限)
+sparse_infill_density	充填密度	強度
+sparse_infill_filament	スパースインフィル用フィラメント	押出機
+sparse_infill_filament_id	インフィル	押出機
+sparse_infill_flow_ratio	スパースインフィルフロー率	高度な設定
+sparse_infill_lattice_angle_1	ラティス角度 1
+sparse_infill_lattice_angle_2	ラティス角度 2
+sparse_infill_line_width	スパース インフィル	品質
+sparse_infill_pattern	充填パターン	強度	直線|整列直線|ジグザグ|クロスザグ|ロックされたザグ|直線|グリッド|三角形|六角形|キュービック|アダプティブ キュービック|クォーターキュービック|キュービックサポート|ライトニング|ハニカム|3D ハニカム|ラテラルハニカム|ラテラルラティス|クロスハッチ|TPMS-D|TPMS-FK|ジャイロイド|同心|ヒルベルト曲線|アルキメデス螺旋|オクタグラムスパイラル
+sparse_infill_rotate_template	スパースインフィル回転テンプレート	強度
+sparse_infill_smooth_factor		強度
+sparse_infill_speed	スパース インフィル	速度
+spiral_finishing_flow_ratio	スパイラルの終了流量比
+spiral_mode	スパイラル
+spiral_mode_max_xy_smoothing	最大XYスムージング
+spiral_mode_smooth	スムーススパイラル
+spiral_starting_flow_ratio	スパイラルの開始流量比
+staggered_inner_seams	ジグザグ状のインナーシーム	品質
+standby_temperature_delta	軟化温度
+start_end_points	終始点
+sub_top_surface_pattern	サブトップサーフェスパターン
+supertack_plate_temp	ベッド温度
+supertack_plate_temp_initial_layer	1層目ベッド温度
+support_air_filtration	Support air filtration
+support_angle	パターン角度	サポート
+support_base_pattern	基本パターン	サポート	デフォルト|直線|直線グリッド|ハニカム|ライトニング|中空
+support_base_pattern_spacing	基本パターン間隔	サポート
+support_bottom_interface_spacing	底部接触面間隔	サポート
+support_bottom_z_distance	底面とのZ間隔	サポート
+support_chamber_temp_control	チャンバー温度の制御サポート
+support_critical_regions_only	必須領域のみ	サポート
+support_expansion	通常サポート拡大	サポート
+support_fast_purge_mode	高速パージモードに対応
+support_filament	サポート/ラフトベース	サポート
+support_flow_ratio	サポートフロー率	高度な設定
+support_interface_bottom_layers	底部接触面層数	サポート	トップと同じ
+support_interface_filament	サポート/ラフトインターフェース	サポート
+support_interface_flow_ratio	サポートインターフェースフロー率	高度な設定
+support_interface_loop_pattern	接触面は同心パターンにする	サポート
+support_interface_not_for_body	ベース用のインターフェイスフィラメントを回避	サポート
+support_interface_pattern	接触面パターン	サポート	デフォルト|直線|同心||直線インターレース|グリッド
+support_interface_spacing	トップ接触面間隔	サポート
+support_interface_speed	サポート接触面	速度
+support_interface_top_layers	トップ接触面の層数	サポート	0|||
+support_ironing	アイロニングサポートインターフェース	サポート
+support_ironing_direction	サポートアイロニング方向	サポート
+support_ironing_flow	サポートアイロニングフロー	サポート
+support_ironing_inset	サポートアイロニングのインセット	サポート
+support_ironing_pattern	サポートアイロニングパターン	サポート	直線|同心
+support_ironing_spacing	サポートアイロニングライン間隔	サポート
+support_ironing_speed	サポートアイロニング速度	サポート
+support_line_width	サポート	品質
+support_material_interface_fan_speed	サポートインターフェースのファン速度
+support_multi_bed_types	複数のベッドタイプに対応
+support_object_first_layer_gap	サポート／オブジェクト一層目のギャップ	サポート
+support_object_xy_distance	水平間隔	サポート
+support_on_build_plate_only	ビルドプレートのみ	サポート
+support_remove_small_overhang	小さなオーバーハングを無視	サポート
+support_speed	サポート	速度
+support_style	スタイル	サポート	デフォルト (グリッド/オーガニック)|グリッド|Snug|オーガニック|ツリースリム|ツリーストロング|ツリーハイブリッド
+support_threshold_angle	閾値角度	サポート
+support_threshold_overlap	閾値の重複	サポート
+support_top_z_distance	トップ面とのZ間隔	サポート
+support_type	タイプ	サポート	通常 (自動)|ツリー (自動)|通常 (手動)|ツリー (手動)
+symmetric_infill_y_axis	Y軸対称インフィル	強度
+sync_auxiliary_fan_to_second_fan	補助ファンを2番目のファンに同期
+temperature_vitrification	軟化温度
+template_custom_gcode	カスタム G-code
+textured_cool_plate_temp	ベッド温度
+textured_cool_plate_temp_initial_layer	1層目ベッド温度
+textured_plate_temp	ベッド温度
+textured_plate_temp_initial_layer	1層目ベッド温度
+thick_bridges	厚い外部ブリッジ	品質
+thick_internal_bridges	厚い内部ブリッジ	品質
+thumbnail_size	サムネイルサイズ
+thumbnails	Gコードのサムネイル
+thumbnails_format	Gコードサムネイルのフォーマット
+time_cost	時間コスト
+time_lapse_gcode	タイムラプスG-code
+timelapse_type	タイムラプス		通常|滑らか目
+toolchange_cyclic_first_layer		高度な設定
+toolchange_cyclic_order		高度な設定
+toolchange_ordering		高度な設定	デフォルト|
+top_area_threshold	トップエリアのしきい値
+top_bottom_infill_wall_overlap	上面/底面ソリッドインフィルと壁面の重なり	強度
+top_color_penetration_layers	トップ塗装の浸透層数	強度
+top_layer_direction		強度
+top_one_wall_type	トップ面に1層	品質	適用されていません|トップ面|最上面
+top_shell_layers	トップソリッド層	強度
+top_shell_thickness	トップ面厚さ	強度
+top_solid_infill_flow_ratio	トップ面の流量比率	高度な設定
+top_surface_acceleration	トップ面	速度
+top_surface_density	トップ表面密度	強度
+top_surface_expansion		強度
+top_surface_expansion_direction		強度
+top_surface_expansion_margin		強度
+top_surface_filament_id	トップ面	押出機
+top_surface_fill_order		強度	デフォルト||
+top_surface_jerk	トップ面	速度
+top_surface_line_width	トップ面	品質
+top_surface_pattern	トップ面パターン	強度	単調|単調線|直線|整列直線|同心||ヒルベルト曲線|アルキメデス螺旋|オクタグラムスパイラル
+top_surface_speed	トップ面	速度
+top_z_overrides_xy_distance	Z が X/Y を上書きする	サポート
+travel_acceleration	移動	速度
+travel_jerk	移動	速度
+travel_short_distance_acceleration	短距離移動
+travel_slope	移動角度
+travel_speed	移動
+tree_support_adaptive_layer_height	アダプティブ積層ピッチ	品質
+tree_support_angle_slow	優先の枝アングル	サポート
+tree_support_auto_brim	オートブリム幅	品質
+tree_support_branch_angle	ツリーサポート枝アングル	サポート
+tree_support_branch_angle_organic	ツリーサポート枝アングル	サポート
+tree_support_branch_diameter	ツリーサポート枝直径	サポート
+tree_support_branch_diameter_angle	枝径アングル	サポート
+tree_support_branch_diameter_organic	ツリーサポート枝直径	サポート
+tree_support_branch_distance	ツリーサポート枝間隔	サポート
+tree_support_branch_distance_organic	ツリーサポート枝間隔	サポート
+tree_support_brim_width	ツリーサポートブリム幅	品質
+tree_support_tip_diameter	先端径	サポート
+tree_support_top_rate	枝の密度	サポート
+tree_support_wall_count	サポートウォールループ	サポート
+unsupported_wall_last		品質
+upward_compatible_machine	互換性のあるデバイス
+use_firmware_retraction	ファームウェアリトラクションを使用
+use_relative_e_distances	相対E距離を使用
+vertical_shell_speed	垂直シェル速度	速度
+volumetric_speed_coefficients	最大体積速度の多項式係数
+wall_direction	壁ループ方向	品質	反時計回り|時計回り
+wall_distribution_count	壁面分布カウント	品質
+wall_filament	壁面	押出機
+wall_generator	壁面生成器	品質	クラシック|Arachne
+wall_loops	壁面層数	強度
+wall_maximum_deviation		品質
+wall_maximum_resolution		品質
+wall_sequence	壁の印刷順序	品質	内側/外側|外側/内側|内側/外側/内側
+wall_transition_angle	角度閾値	品質
+wall_transition_filter_deviation	フィルタマージン	品質
+wall_transition_length	壁面遷移長さ	品質
+wipe	リトラクション時に拭き上げ
+wipe_before_external_loop	外周ループ前のワイプ	品質
+wipe_distance	ワイプ距離
+wipe_inward		品質
+wipe_inward_distance		品質
+wipe_on_loops	ループ上でワイプ	品質
+wipe_speed	拭き上げ速度	速度
+wipe_tower_bridging	ブリッジ最大距離
+wipe_tower_cone_angle	スタビライザーコーンの頂角
+wipe_tower_extra_flow	パージ用の余分の量
+wipe_tower_extra_rib_length	追加リブ長さ
+wipe_tower_extra_spacing	ワイプタワーのパージラインの間隔
+wipe_tower_filament	ワイプタワー	押出機
+wipe_tower_fillet_wall	丸み付き壁
+wipe_tower_max_purge_speed	ワイプタワーの最大印刷速度
+wipe_tower_no_sparse_layers	スパース層なし (ベータ)
+wipe_tower_rib_width	リブ幅
+wipe_tower_rotation_angle	ワイプタワーの回転角
+wipe_tower_type	ワイプタワータイプ		タイプ1|タイプ2
+wipe_tower_wall_type	壁タイプ		長方形|コーン|リブ
+wiping_volumes_extruders	パージ量-ロード/アンロード時
+wrapping_detection_gcode	クラミング検出G-code
+wrapping_detection_layers	クラミング検出レイヤー
+wrapping_exclude_area	クラッピング用プロービング除外エリア
+xy_contour_compensation	輪郭補正 X-Y	品質
+xy_hole_compensation	ホール補正 X-Y	品質
+z_direction_outwall_speed_continuous	Z に沿った壁面速度の平滑化(実験的)	品質
+z_hop	Zホップの高さ
+z_hop_types	Zホップのタイプ		自動|普通|スロープ|スパイラル
+z_offset	Zオフセット
+zaa_dont_alternate_fill_direction		品質
+zaa_enabled		品質
+zaa_min_z		品質
+zaa_minimize_perimeter_height		品質

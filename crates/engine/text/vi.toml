@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "Máy tính này chưa cài {program}."
+advice = "Hãy cài {program} từ cửa hàng ứng dụng rồi thử lại."
+[problem.unknown_plate]
+cause = "Tấm in này không còn nữa."
+advice = "Hãy chọn tấm in khác."
+[problem.no_machine]
+cause = "Tấm in này chưa có máy in."
+advice = "Hãy chọn máy in cho tấm in này."
+[problem.other_printer]
+cause = "Cài đặt của tấm in này dành cho {settings}, nhưng sẽ in trên {machine}."
+advice = "Hãy chọn lại máy in để điều chỉnh cài đặt."
+[problem.empty_plate]
+cause = "Tấm in này không có mẫu nào để in."
+advice = "Hãy đặt một mẫu lên tấm in."
+[problem.blank_purge]
+cause = "Chưa tính lượng nhựa xả từ màu {from} sang màu {to}."
+advice = "Hãy tính lượng nhựa xả cho tấm in này."
+[problem.too_many_colors]
+cause = "Tấm in này dùng {colors} màu mà máy in chỉ chứa được {places}."
+advice = "Hãy gộp các màu gần giống nhau hoặc dùng máy in chứa được nhiều màu hơn."
+[problem.broken_mesh]
+cause = "Lưới của mẫu {piece} bị hỏng."
+advice = "Hãy sửa mẫu hoặc nhập lại mô hình."
+[problem.outside_plate]
+cause = "Các mẫu này nằm ngoài bàn in hoặc quá lớn: {pieces}."
+advice = "Hãy di chuyển, xoay hoặc thu nhỏ mẫu cho vừa bàn in."
+[problem.unreachable]
+cause = "Có phần nằm ở chỗ máy in không với tới."
+advice = "Hãy dời các mẫu, cấu trúc đỡ và tháp mồi ra xa mép bàn in."
+[problem.pieces_collide]
+cause = "Có những mẫu quá sát nhau."
+advice = "Hãy dời các mẫu ra xa nhau."
+[problem.tower_collides]
+cause = "Tháp mồi chạm vào một mẫu."
+advice = "Hãy dời tháp hoặc các mẫu."
+[problem.not_enough_memory]
+cause = "Không đủ bộ nhớ trống: cần {needed} GB mà chỉ còn {available} GB."
+advice = "Hãy đóng bớt phần mềm khác rồi thử lại."
+[problem.out_of_memory]
+cause = "Mẫu quá nặng: đã vượt giới hạn {limit} GB bộ nhớ."
+advice = "Hãy đơn giản hóa mô hình hoặc chia ra hai tấm in."
+[problem.timed_out]
+cause = "Cắt lớp quá {minutes} phút nên đã bị dừng."
+advice = "Hãy đơn giản hóa mô hình hoặc dùng lớp dày hơn."
+[problem.busy]
+cause = "Một việc nặng khác vẫn đang dùng máy tính: {other}."
+advice = "Hãy chờ việc đó xong rồi thử lại."
+[problem.cancelled]
+cause = "Đã hủy cắt lớp."
+advice = "Bạn có thể cắt lớp lại bất cứ lúc nào."
+[problem.settings_refused]
+cause = "Phần mềm cắt lớp không chấp nhận một cài đặt của tấm in này: {details}."
+advice = "Hãy đưa cài đặt đó về tiêu chuẩn."
+[problem.temperatures_differ]
+cause = "Các loại nhựa trên tấm in này cần nhiệt độ quá khác nhau."
+advice = "Hãy dùng nhựa cùng loại trên một tấm in."
+[problem.plate_type_unsuitable]
+cause = "Loại nhựa này không hợp với loại bàn in đã chọn."
+advice = "Hãy đổi loại bàn in hoặc đổi nhựa."
+[problem.spiral_impossible]
+cause = "Tấm in này không dùng được chế độ in xoắn ốc kiểu bình."
+advice = "Hãy tắt chế độ này hoặc chỉ để lại một mẫu một màu."
+[problem.layers_need_other_support]
+cause = "Tấm in này có các lớp cao khác nhau, và cấu trúc đỡ dạng cây hữu cơ không dùng được với chúng."
+advice = "Hãy đổi cấu trúc đỡ sang cây lai. Các lớp vẫn giữ nguyên."
+[problem.nothing_in_layers]
+cause = "Có mẫu bị lớp rỗng hoặc lơ lửng: {details}."
+advice = "Hãy đặt mẫu sát bàn in hoặc sửa mô hình."
+[problem.crashed]
+cause = "Phần mềm cắt lớp tự đóng giữa chừng."
+advice = "Hãy thử lại. Nếu lại bị, hãy kiểm tra xem mô hình có lỗi không."
+[problem.failed]
+cause = "Phần mềm cắt lớp không cắt được tấm in này (mã {code})."
+advice = "Hãy kiểm tra các mẫu và cài đặt của tấm in này."
+[problem.bad_result]
+cause = "Tệp cắt lớp không đầy đủ."
+advice = "Hãy cắt lớp lại."
+[problem.no_protection]
+cause = "Không giới hạn được bộ nhớ của phần mềm cắt lớp nên chưa cắt lớp."
+advice = "Hãy khởi động lại máy tính rồi thử lại."
+[problem.disk]
+cause = "Không ghi được các tệp cắt lớp."
+advice = "Hãy kiểm tra xem ổ đĩa còn chỗ trống không."
+[finding.merged_pieces]
+cause = "Các mẫu dính nhau ở lớp đầu tiên: {pieces}."
+advice = "Hãy dời các mẫu này ra xa nhau để khi in xong không dính liền."
+[finding.tower_crosses]
+cause = "Tháp mồi đâm xuyên qua: {pieces}. In như vậy sẽ hỏng mẫu."
+advice = "Hãy dời tháp ra xa mẫu đó rồi cắt lớp lại."
+[finding.pieces_cross]
+cause = "Các mẫu in lồng vào nhau: {pieces}."
+advice = "Hãy dời các mẫu này ra xa nhau rồi cắt lớp lại."
+[finding.tower_in_support]
+cause = "Tháp mồi đâm xuyên qua cấu trúc đỡ. Khi in, cái này có thể làm đổ cái kia."
+advice = "Hãy dời tháp ra xa rồi cắt lớp lại."
+[finding.tower_touches_support]
+cause = "Tháp mồi chạm vào cấu trúc đỡ."
+advice = "Thường vẫn in tốt, nhưng chừa thêm khoảng cách sẽ chắc hơn."
+[finding.head_hits_piece]
+cause = "Khi in từng mẫu một, đầu in sẽ va vào: {pieces}."
+advice = "Hãy dời các mẫu ra xa nhau hoặc in tất cả cùng lúc."
+[finding.tower_outside]
+cause = "Tháp mồi tràn ra ngoài bàn in {over} mm, {side}."
+advice = "Hãy dời tháp vào trong bàn in."
+[finding.support_outside]
+cause = "Cấu trúc đỡ tràn ra ngoài bàn in {over} mm, {side}."
+advice = "Hãy dời mẫu ra xa mép đó."
+[finding.piece_outside]
+cause = "Một phần của mẫu tràn ra ngoài bàn in {over} mm, {side}."
+advice = "Hãy dời mẫu vào trong bàn in."
+[finding.unknown_pieces]
+cause = "Có mẫu không nhận ra được trong tệp cắt lớp, nên có thể thiếu cân nặng của từng mẫu."
+advice = "Hãy xem các lớp trước khi in."
+[finding.drawn_pictures]
+cause = "Hình trong tệp chỉ là bản vẽ đơn giản, nhìn từ trên xuống."
+advice = "Điều này không ảnh hưởng đến bản in."
+[finding.weight_differs]
+cause = "Cân nặng tính ở đây ({ours} g) khác với phần mềm chính hãng ({official} g)."
+advice = "Hãy xem các lớp trước khi in."
+[finding.setting_ignored]
+cause = "Phần mềm chính hãng đã không dùng các cài đặt này của tấm in: {settings}."
+advice = "Đừng in. Hãy cắt lớp lại."
+[finding.unused_color]
+cause = "Các màu này của tấm in không xuất hiện trong bản in: {colors}."
+advice = "Nếu phần tô màu quá mảnh, hãy phóng to hình một chút."
+[finding.roll_not_listed]
+cause = "Anycubic Slicer sẽ không hiện màu {color} trong danh sách cuộn nhựa ở cửa sổ gửi, nhưng đó là màu được in đầu tiên."
+advice = "Trước khi gửi, hãy kiểm tra máy in sẽ dùng cuộn nào cho màu đó."
+[problem.disk_full]
+cause = "Ổ đĩa gần đầy: cần trống {needed} GB mà chỉ còn {available} GB."
+advice = "Hãy xóa các tệp không dùng nữa rồi thử lại."
+[finding.setting_unused]
+cause = "Phần mềm của máy in này không dùng các cài đặt: {settings}."
+advice = "Hãy xem các lớp trước khi in."
+[problem.dangerous]
+cause = "Vì an toàn, tấm in này chưa được cắt lớp. {danger}"
+advice = "Hãy dùng lệnh và nhiệt độ tiêu chuẩn của máy in."
+[finding.layer_change_lost]
+cause = "Tệp yêu cầu đổi màu hoặc chạy một lệnh giữa chừng, nhưng lệnh đó không có trong kết quả. Độ cao: {heights} mm."
+advice = "Đừng in. Hãy cắt lớp lại. Nếu vẫn vậy, phần mềm cắt lớp không làm được thay đổi đó trên mẫu này."
+[finding.own_commands]
+cause = "{commands} Đã dùng lệnh tiêu chuẩn của máy in."
+advice = "Nếu tin tưởng tệp này, bạn có thể chọn dùng lệnh của nó."
+
+[compare]
+absent = "không có"
+setting = "Cài đặt {setting}: bản này {ours}, bản chính hãng {theirs}."
+nozzle = "Nhiệt độ vòi phun: bản này {ours} °C, bản chính hãng {theirs} °C."
+bed = "Nhiệt độ bàn in: bản này {ours} °C, bản chính hãng {theirs} °C."
+purge = "Lượng nhựa xả từ {from} sang {to}: bản này {ours} mm³, bản chính hãng {theirs} mm³."
+changes = "Số lần đổi màu: bản này {ours}, bản chính hãng {theirs}."
+order = "Thứ tự màu khác nhau kể từ lớp {layer}."
+colors = "Số màu đã dùng: bản này {ours}, bản chính hãng {theirs}."
+layers = "Số lớp: bản này {ours}, cao đến {own_height} mm (lớp đầu {own_first} mm); bản chính hãng {theirs}, cao đến {other_height} mm (lớp đầu {other_first} mm)."
+weight = "{kind}, màu {color}: bản này {ours} g, bản chính hãng {theirs} g."
+moved = "Tất cả các mẫu trong bản này đều lệch như nhau: {across} và {along}."
+right = "{distance} mm sang phải"
+left = "{distance} mm sang trái"
+back = "{distance} mm về phía sau"
+front = "{distance} mm về phía trước"
+rearranged = "Các mẫu nằm ở chỗ khác, cách nhau tối đa {distance} mm."
+pieces = "Số mẫu: bản này {ours}, bản chính hãng {theirs}."
+start = "Lệnh mở đầu: {ours} dòng chỉ có ở bản này (như {own_line}), {theirs} dòng chỉ có ở bản chính hãng (như {other_line})."
+end = "Lệnh kết thúc: {ours} dòng chỉ có ở bản này (như {own_line}), {theirs} dòng chỉ có ở bản chính hãng (như {other_line})."
+time = "Thời gian: bản này {ours}, bản chính hãng {theirs}."
+causes = "Có thể do: {settings}."
+more = "Và còn {count} điểm khác nhau nữa về {topic}."
+equal = "Giống nhau ở cả hai: {topics}."
+[compare.topic]
+settings = "cài đặt"
+nozzle = "nhiệt độ vòi phun"
+bed = "nhiệt độ bàn in"
+purge = "lượng nhựa xả mỗi lần đổi màu"
+color_order = "thứ tự màu"
+layers = "các lớp"
+weight = "cân nặng theo màu"
+supports = "cấu trúc đỡ"
+place = "vị trí các mẫu"
+start = "lệnh mở đầu"
+end = "lệnh kết thúc"
+time = "thời gian"
+[compare.kind]
+outer_wall = "Thành ngoài"
+inner_wall = "Thành trong"
+overhang_wall = "Thành nhô ra"
+sparse_infill = "Lấp đầy thưa"
+solid_infill = "Lấp đầy đặc"
+top_surface = "Bề mặt trên"
+bottom_surface = "Bề mặt dưới"
+bridge = "Bắc cầu"
+gap_infill = "Lấp đầy khoảng hở"
+ironing = "Ủi"
+skirt = "Viền ngoài"
+brim = "Vành"
+support = "Cấu trúc đỡ"
+support_interface = "Lớp tiếp xúc cấu trúc đỡ"
+tower = "Tháp mồi"
+start = "Đoạn mở đầu"
+purge = "Nhựa xả"
+other = "Đường in khác"
+
+[problem.unsafe]
+cause = "Lần kiểm tra cuối phát hiện vấn đề trong tệp in. {reasons}"
+advice = "Không thể in như thế này. Hãy kiểm tra cài đặt của tấm in rồi cắt lớp lại."
+[side]
+left = "ở bên trái"
+right = "ở bên phải"
+front = "ở phía trước"
+back = "ở phía sau"
+below = "ở phía dưới"
+above = "ở phía trên"
+[safety]
+hot_nozzle = "Vòi phun lên tới {found} °C ở màu {color}, mà giới hạn của {material} là {wanted} °C."
+cold_nozzle = "Vòi phun in ở {found} °C với màu {color}, mà {material} cần ít nhất {wanted} °C."
+hot_command = "Một lệnh trong tệp yêu cầu vòi phun {found} °C, mà giới hạn của bản in này là {wanted} °C."
+hot_bed = "Bàn in lên tới {found} °C, mà giới hạn là {wanted} °C."
+outside = "{what} tràn ra ngoài bàn in {side}: tới {axis} = {found} mm, mà máy in chỉ tới được {axis} = {wanted} mm. Hãy dời các mẫu ra xa phía đó."
+movement = "Một chuyển động"
+unreadable = "Có một chuyển động bị thiếu số."
+layers = "Tệp có {found} lớp thay vì {wanted}."
+pauses = "Tệp có {found} lần tạm dừng thay vì {wanted}."
+colors = "Tệp dùng {found} màu thay vì {wanted}, hoặc các màu bị lẫn."
+ending = "Thiếu các lệnh kết thúc, là lệnh tắt nhiệt."
+purge = "Bảng nhựa xả của tệp bị thiếu hoặc khác với lượng xả của tấm in này."
+
+color_list = "Danh sách màu của tệp không khớp với các vị trí hiện ở đây: vị trí {color} khác."
+color_place = "Tệp in bằng vị trí {color}, mà tấm in này không có màu nào ở đó."
+color_swapped = "Các màu bị lẫn: phần của vị trí {color} sẽ được in bằng vị trí {found}."
+
+[finding.note_floating]
+cause = "Một phần của mẫu bắt đầu giữa không trung, bên dưới không có gì."
+advice = "Hãy thêm cấu trúc đỡ hoặc xoay mẫu."
+[finding.note_overhang]
+cause = "Một phần lớn của mẫu lơ lửng và có thể bị sập."
+advice = "Hãy thêm cấu trúc đỡ hoặc xoay mẫu."
+[finding.note_only_from_plate]
+cause = "Một phần của mẫu không được đỡ, vì cấu trúc đỡ chỉ được bắt đầu từ bàn in."
+advice = "Hãy cho phép cấu trúc đỡ bắt đầu cả từ mẫu, hoặc xoay mẫu."
+[finding.note_too_close]
+cause = "Có những mẫu quá sát nhau. Vòi phun có thể va vào."
+advice = "Hãy dời các mẫu ra xa nhau."
+[finding.note_keep_out]
+cause = "Có mẫu nằm ở góc bàn in mà máy in cần dùng."
+advice = "Hãy dời mẫu ra khỏi góc đó."
+[finding.note_too_tall]
+cause = "Có mẫu quá cao và máy in có thể va vào."
+advice = "Hãy đặt mẫu nằm xuống hoặc thu nhỏ lại."
+[finding.note_empty_layer]
+cause = "Mẫu có một độ cao không có gì để in."
+advice = "Hãy xoay mẫu hoặc thêm cấu trúc đỡ."
+[finding.note_timelapse]
+cause = "Video quay lúc in có thể bị khác hoặc để lại vết trên mẫu."
+advice = "Nếu bạn không dùng video thì không ảnh hưởng gì."
+[finding.note_clogging]
+cause = "Loại nhựa này mềm ra vì hơi nóng trong máy in và có thể làm tắc vòi phun."
+advice = "Hãy in với cửa mở hoặc bỏ nắp."
+[finding.note_wrong_plate]
+cause = "Bàn in đã chọn không hợp với một trong các loại nhựa."
+advice = "Hãy đổi loại bàn in trong cài đặt."
+[finding.note_tower]
+cause = "Tháp mồi không khớp với một cài đặt của tấm in này."
+advice = "Hãy xem trong các lớp xem tháp có đúng không."
+[finding.note_shrinkage]
+cause = "Loại nhựa này co lại khi nguội. Kích thước có thể thay đổi một chút."
+advice = "Điều này chỉ quan trọng nếu mẫu phải lắp vừa với chi tiết khác."
+[finding.note_unknown]
+cause = "Phần mềm cắt lớp cảnh báo tấm in này có vấn đề."
+advice = "Hãy xem các lớp. Nếu thấy gì lạ, hãy xoay mẫu hoặc thêm cấu trúc đỡ."

@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "{program} non è installato su questo computer."
+advice = "Installa {program} dallo store delle app e riprova."
+[problem.unknown_plate]
+cause = "Questo piatto non esiste più."
+advice = "Scegli un altro piatto."
+[problem.no_machine]
+cause = "Questo piatto non ha ancora una stampante."
+advice = "Scegli la stampante di questo piatto."
+[problem.other_printer]
+cause = "Le impostazioni di questo piatto sono per la {settings}, ma verrà stampato sulla {machine}."
+advice = "Scegli di nuovo la stampante per adattare le impostazioni."
+[problem.empty_plate]
+cause = "Questo piatto non ha pezzi da stampare."
+advice = "Metti un pezzo sul piatto."
+[problem.blank_purge]
+cause = "Lo spurgo dal colore {from} al colore {to} non è stato calcolato."
+advice = "Chiedi di calcolare lo spurgo di questo piatto."
+[problem.too_many_colors]
+cause = "Questo piatto usa {colors} colori e la stampante ne ha solo {places}."
+advice = "Unisci i colori simili o usa la stampante con più colori."
+[problem.broken_mesh]
+cause = "La mesh del pezzo {piece} è danneggiata."
+advice = "Ripara il pezzo o importa di nuovo il modello."
+[problem.outside_plate]
+cause = "Questi pezzi sono fuori dal piatto o troppo grandi: {pieces}."
+advice = "Sposta, gira o rimpicciolisci i pezzi perché stiano sul piatto."
+[problem.unreachable]
+cause = "Una parte della stampa è dove la stampante non arriva."
+advice = "Allontana i pezzi, i supporti e la torre dai bordi del piatto."
+[problem.pieces_collide]
+cause = "Alcuni pezzi sono troppo vicini tra loro."
+advice = "Distanzia i pezzi."
+[problem.tower_collides]
+cause = "La torre di spurgo tocca un pezzo."
+advice = "Sposta la torre o i pezzi."
+[problem.not_enough_memory]
+cause = "Non c'è abbastanza memoria libera: servono {needed} GB e ce ne sono {available} GB."
+advice = "Chiudi altri programmi e riprova."
+[problem.out_of_memory]
+cause = "Il pezzo è troppo pesante da elaborare: ha superato il limite di {limit} GB di memoria."
+advice = "Semplifica il modello o dividilo su due piatti."
+[problem.timed_out]
+cause = "L'elaborazione ha superato i {minutes} minuti ed è stata fermata."
+advice = "Semplifica il modello o usa layer più spessi."
+[problem.busy]
+cause = "Un altro lavoro pesante sta ancora usando il computer: {other}."
+advice = "Aspetta che finisca e riprova."
+[problem.cancelled]
+cause = "L'elaborazione è stata annullata."
+advice = "Elabora di nuovo quando vuoi."
+[problem.settings_refused]
+cause = "Lo slicer ha rifiutato un'impostazione di questo piatto: {details}."
+advice = "Riportala al valore normale."
+[problem.temperatures_differ]
+cause = "I filamenti di questo piatto richiedono temperature molto diverse."
+advice = "Usa filamenti dello stesso tipo su un piatto."
+[problem.plate_type_unsuitable]
+cause = "Questo filamento non è adatto alla superficie di stampa scelta."
+advice = "Cambia la superficie di stampa o il filamento."
+[problem.spiral_impossible]
+cause = "La modalità vaso non funziona con questo piatto."
+advice = "Disattiva la modalità vaso o lascia un solo pezzo di un solo colore."
+[problem.layers_need_other_support]
+cause = "Questo piatto ha layer di altezze diverse, e il supporto ad albero organico non funziona con questi layer."
+advice = "Passa al supporto ad albero ibrido. I layer restano come sono."
+[problem.nothing_in_layers]
+cause = "Un pezzo ha layer vuoti o è sospeso in aria: {details}."
+advice = "Appoggia il pezzo sul piatto o ripara il modello."
+[problem.crashed]
+cause = "Lo slicer si è chiuso da solo a metà del lavoro."
+advice = "Riprova. Se succede ancora, controlla se il modello ha un difetto."
+[problem.failed]
+cause = "Lo slicer non è riuscito a elaborare questo piatto (codice {code})."
+advice = "Controlla i pezzi e le impostazioni di questo piatto."
+[problem.bad_result]
+cause = "Il file elaborato è incompleto."
+advice = "Elabora di nuovo."
+[problem.no_protection]
+cause = "Non riesco a limitare la memoria dello slicer, quindi non ho elaborato."
+advice = "Riavvia il computer e riprova."
+[problem.disk]
+cause = "Non riesco a scrivere i file dell'elaborazione."
+advice = "Controlla se c'è spazio libero su disco."
+[finding.merged_pieces]
+cause = "Pezzi attaccati tra loro nel primo layer: {pieces}."
+advice = "Distanzia questi pezzi perché non escano uniti."
+[finding.tower_crosses]
+cause = "La torre di spurgo attraversa: {pieces}. Stampata così, rovina il pezzo."
+advice = "Allontana la torre da quel pezzo ed elabora di nuovo."
+[finding.pieces_cross]
+cause = "Pezzi stampati uno dentro l'altro: {pieces}."
+advice = "Distanzia questi pezzi ed elabora di nuovo."
+[finding.tower_in_support]
+cause = "La torre di spurgo attraversa il supporto. Uno può far cadere l'altra durante la stampa."
+advice = "Allontana la torre ed elabora di nuovo."
+[finding.tower_touches_support]
+cause = "La torre di spurgo tocca il supporto."
+advice = "Di solito si stampa bene, ma con più spazio è più sicuro."
+[finding.head_hits_piece]
+cause = "Stampando un pezzo alla volta, la testina urta: {pieces}."
+advice = "Distanzia i pezzi o stampali tutti insieme."
+[finding.tower_outside]
+cause = "La torre di spurgo è fuori dal piatto di {over} mm, {side}."
+advice = "Sposta la torre sul piatto."
+[finding.support_outside]
+cause = "Il supporto è fuori dal piatto di {over} mm, {side}."
+advice = "Allontana il pezzo da quel bordo."
+[finding.piece_outside]
+cause = "Una parte del pezzo è fuori dal piatto di {over} mm, {side}."
+advice = "Sposta il pezzo sul piatto."
+[finding.unknown_pieces]
+cause = "Non ho riconosciuto tutti i pezzi nel file elaborato, quindi il peso per pezzo potrebbe mancare."
+advice = "Controlla i layer prima di stampare."
+[finding.drawn_pictures]
+cause = "Le immagini nel file sono un disegno semplice, visto dall'alto."
+advice = "Questo non cambia la stampa."
+[finding.weight_differs]
+cause = "Il peso che ho calcolato ({ours} g) è diverso da quello del programma ufficiale ({official} g)."
+advice = "Controlla i layer prima di stampare."
+[finding.setting_ignored]
+cause = "Il programma ufficiale non ha usato queste impostazioni del piatto: {settings}."
+advice = "Non stampare. Elabora di nuovo."
+[finding.unused_color]
+cause = "Questi colori del piatto non compaiono nella stampa: {colors}."
+advice = "Se la parte colorata è molto sottile, ingrandisci un po' il disegno."
+[finding.roll_not_listed]
+cause = "Anycubic Slicer non mostrerà il colore {color} nell'elenco delle bobine della finestra di invio, ma è il primo a essere stampato."
+advice = "Prima di inviare, controlla quale bobina userà la stampante per quel colore."
+[problem.disk_full]
+cause = "Il disco è quasi pieno: servono {needed} GB liberi e ce ne sono {available} GB."
+advice = "Elimina i file che non usi più e riprova."
+[finding.setting_unused]
+cause = "Il programma di questa stampante non usa queste impostazioni: {settings}."
+advice = "Controlla i layer prima di stampare."
+[problem.dangerous]
+cause = "Per sicurezza non ho elaborato questo piatto. {danger}"
+advice = "Usa i comandi e le temperature normali della stampante."
+[finding.layer_change_lost]
+cause = "Un cambio colore o un comando che il file chiede a metà stampa non è stato ripreso. Altezza: {heights} mm."
+advice = "Non stampare. Elabora di nuovo. Se succede ancora, lo slicer non sa fare quel cambio su questo pezzo."
+[finding.own_commands]
+cause = "{commands} Ho usato i comandi normali della stampante."
+advice = "Se ti fidi del file, puoi scegliere di usare i suoi comandi."
+
+[compare]
+absent = "non esiste"
+setting = "Impostazione {setting}: {ours} nel nostro, {theirs} in quello ufficiale."
+nozzle = "Temperatura dell'ugello: {ours} °C nel nostro, {theirs} °C in quello ufficiale."
+bed = "Temperatura del piatto: {ours} °C nel nostro, {theirs} °C in quello ufficiale."
+purge = "Spurgo da {from} a {to}: {ours} mm³ nel nostro, {theirs} mm³ in quello ufficiale."
+changes = "Cambi colore: {ours} nel nostro, {theirs} in quello ufficiale."
+order = "Dal layer {layer} in poi i colori arrivano in un altro ordine."
+colors = "Colori usati: {ours} nel nostro, {theirs} in quello ufficiale."
+layers = "Layer: {ours} nel nostro fino a {own_height} mm (il primo di {own_first} mm), {theirs} in quello ufficiale fino a {other_height} mm (il primo di {other_first} mm)."
+weight = "{kind} in {color}: {ours} g nel nostro, {theirs} g in quello ufficiale."
+moved = "Nel nostro tutti i pezzi sono spostati allo stesso modo: {across} e {along}."
+right = "{distance} mm a destra"
+left = "{distance} mm a sinistra"
+back = "{distance} mm indietro"
+front = "{distance} mm in avanti"
+rearranged = "I pezzi sono in altri posti, fino a {distance} mm di distanza."
+pieces = "Numero di pezzi: {ours} nel nostro, {theirs} in quello ufficiale."
+start = "Comandi iniziali: {ours} righe solo nel nostro (come {own_line}), {theirs} solo in quello ufficiale (come {other_line})."
+end = "Comandi finali: {ours} righe solo nel nostro (come {own_line}), {theirs} solo in quello ufficiale (come {other_line})."
+time = "Tempo: {ours} nel nostro, {theirs} in quello ufficiale."
+causes = "Può dipendere da: {settings}."
+more = "E altre {count} differenze: {topic}."
+equal = "Uguale in entrambi: {topics}."
+[compare.topic]
+settings = "impostazioni"
+nozzle = "temperatura dell'ugello"
+bed = "temperatura del piatto"
+purge = "spurgo per cambio"
+color_order = "ordine dei colori"
+layers = "layer"
+weight = "peso per colore"
+supports = "supporti"
+place = "posizione dei pezzi"
+start = "comandi iniziali"
+end = "comandi finali"
+time = "tempo"
+[compare.kind]
+outer_wall = "Parete esterna"
+inner_wall = "Parete interna"
+overhang_wall = "Parete a sbalzo"
+sparse_infill = "Riempimento"
+solid_infill = "Riempimento solido"
+top_surface = "Superficie superiore"
+bottom_surface = "Superficie inferiore"
+bridge = "Ponte"
+gap_infill = "Riempimento degli spazi"
+ironing = "Stiratura"
+skirt = "Skirt"
+brim = "Brim"
+support = "Supporto"
+support_interface = "Interfaccia del supporto"
+tower = "Torre di spurgo"
+start = "Inizio"
+purge = "Spurgo"
+other = "Altre linee"
+
+[problem.unsafe]
+cause = "Il controllo finale ha trovato un problema nel file di stampa. {reasons}"
+advice = "Così non lo stampo. Controlla le impostazioni del piatto ed elabora di nuovo."
+[side]
+left = "a sinistra"
+right = "a destra"
+front = "davanti"
+back = "dietro"
+below = "in basso"
+above = "in alto"
+[safety]
+hot_nozzle = "L'ugello arriva a {found} °C nel colore {color}, e il limite del {material} è {wanted} °C."
+cold_nozzle = "L'ugello stampa a {found} °C nel colore {color}, e il {material} ha bisogno di almeno {wanted} °C."
+hot_command = "Un comando nel file chiede {found} °C all'ugello, e il limite di questa stampa è {wanted} °C."
+hot_bed = "Il piatto arriva a {found} °C, e il limite è {wanted} °C."
+outside = "{what} esce dal piatto {side}: arriva a {axis} = {found} mm, e la stampante arriva solo a {axis} = {wanted} mm. Allontana i pezzi da quel lato."
+movement = "Un movimento"
+unreadable = "C'è un movimento senza numero."
+layers = "Il file ha {found} layer invece di {wanted}."
+pauses = "Il file ha {found} pause invece di {wanted}."
+colors = "Il file usa {found} colori invece di {wanted}, oppure colori scambiati."
+ending = "Mancano i comandi finali, quelli che spengono il riscaldamento."
+purge = "La tabella di spurgo del file manca o è diversa dallo spurgo di questo piatto."
+
+color_list = "L'elenco dei colori del file non corrisponde ai posti mostrati qui: il posto {color} è diverso."
+color_place = "Il file stampa con il posto {color}, che non ha nessun colore di questo piatto."
+color_swapped = "I colori sono scambiati: quello che va nel posto {color} verrebbe stampato con il posto {found}."
+
+[finding.note_floating]
+cause = "Una parte del pezzo inizia in aria, senza niente sotto."
+advice = "Aggiungi supporti o gira il pezzo."
+[finding.note_overhang]
+cause = "Una grande parte del pezzo è sospesa in aria e può cadere."
+advice = "Aggiungi supporti o gira il pezzo."
+[finding.note_only_from_plate]
+cause = "Una parte del pezzo non ha supporto, perché i supporti possono partire solo dal piatto."
+advice = "Lascia che i supporti partano anche dal pezzo, oppure gira il pezzo."
+[finding.note_too_close]
+cause = "Alcuni pezzi sono troppo vicini. L'ugello può urtarli."
+advice = "Distanzia i pezzi."
+[finding.note_keep_out]
+cause = "Un pezzo è in un angolo del piatto che serve alla stampante."
+advice = "Allontana il pezzo da quell'angolo."
+[finding.note_too_tall]
+cause = "Un pezzo è troppo alto e la stampante può urtarlo."
+advice = "Sdraia il pezzo o rimpiccioliscilo."
+[finding.note_empty_layer]
+cause = "A una certa altezza il pezzo non ha niente da stampare."
+advice = "Gira il pezzo o aggiungi supporti."
+[finding.note_timelapse]
+cause = "Il video della stampa può venire diverso o lasciare un segno sul pezzo."
+advice = "Se non usi il video, non cambia nulla."
+[finding.note_clogging]
+cause = "Questo filamento si ammorbidisce con il calore dentro la stampante e può intasare l'ugello."
+advice = "Stampa con lo sportello aperto o senza il coperchio."
+[finding.note_wrong_plate]
+cause = "La superficie di stampa scelta non è adatta a uno dei filamenti."
+advice = "Cambia la superficie di stampa nelle impostazioni."
+[finding.note_tower]
+cause = "La torre di spurgo non corrisponde a un'impostazione di questo piatto."
+advice = "Guarda nei layer se la torre è venuta bene."
+[finding.note_shrinkage]
+cause = "Questo filamento si ritira raffreddandosi. La dimensione può cambiare un po'."
+advice = "Conta solo se il pezzo deve incastrarsi in un altro."
+[finding.note_unknown]
+cause = "Lo slicer ha segnalato un problema su questo piatto."
+advice = "Guarda i layer. Se qualcosa ti sembra strano, gira il pezzo o aggiungi supporti."

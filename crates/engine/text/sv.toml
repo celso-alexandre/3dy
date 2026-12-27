@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "{program} är inte installerat på den här datorn."
+advice = "Installera {program} från appbutiken och försök igen."
+[problem.unknown_plate]
+cause = "Plattan finns inte längre."
+advice = "Välj en annan platta."
+[problem.no_machine]
+cause = "Plattan har ingen skrivare än."
+advice = "Välj plattans skrivare."
+[problem.other_printer]
+cause = "Plattans inställningar är för {settings}, men den ska till {machine}."
+advice = "Välj skrivaren igen för att anpassa inställningarna."
+[problem.empty_plate]
+cause = "Det finns inget att skriva ut på plattan."
+advice = "Lägg en del på plattan."
+[problem.blank_purge]
+cause = "Rensningen från färg {from} till färg {to} har inte beräknats."
+advice = "Låt mig beräkna plattans rensning."
+[problem.too_many_colors]
+cause = "Plattan använder {colors} färger och skrivaren har bara {places}."
+advice = "Slå ihop liknande färger eller använd skrivaren med fler färger."
+[problem.broken_mesh]
+cause = "Den här delens mesh är skadad: {piece}."
+advice = "Reparera delen eller importera modellen igen."
+[problem.outside_plate]
+cause = "De här delarna sticker ut utanför plattan eller är för stora: {pieces}."
+advice = "Flytta, vrid eller krymp delarna så att de får plats på plattan."
+[problem.unreachable]
+cause = "Något i utskriften ligger där skrivaren inte når."
+advice = "Flytta delar, stöd och torn bort från plattans kanter."
+[problem.pieces_collide]
+cause = "Några delar ligger för nära varandra."
+advice = "Flytta isär delarna."
+[problem.tower_collides]
+cause = "Rensningstornet nuddar en del."
+advice = "Flytta tornet eller delarna."
+[problem.not_enough_memory]
+cause = "För lite ledigt minne: det behövs {needed} GB och det finns {available} GB."
+advice = "Stäng andra program och försök igen."
+[problem.out_of_memory]
+cause = "Delen är för tung: den gick över gränsen på {limit} GB minne."
+advice = "Förenkla modellen eller dela upp den på två plattor."
+[problem.timed_out]
+cause = "Slicningen tog mer än {minutes} minuter och stoppades."
+advice = "Förenkla modellen eller använd tjockare lager."
+[problem.busy]
+cause = "Ett annat tungt jobb använder fortfarande datorn: {other}."
+advice = "Vänta tills det är klart och försök igen."
+[problem.cancelled]
+cause = "Slicningen avbröts."
+advice = "Slica igen när du vill."
+[problem.settings_refused]
+cause = "Slicern godtog inte en av plattans inställningar: {details}."
+advice = "Ställ tillbaka den till normalt."
+[problem.temperatures_differ]
+cause = "Filamenten på plattan behöver väldigt olika temperaturer."
+advice = "Använd filament av samma typ på en platta."
+[problem.plate_type_unsuitable]
+cause = "Filamentet passar inte den valda typen av byggplatta."
+advice = "Byt typ av byggplatta eller filament."
+[problem.spiral_impossible]
+cause = "Vasläget fungerar inte med den här plattan."
+advice = "Stäng av vasläget eller ha bara en enfärgad del på plattan."
+[problem.layers_need_other_support]
+cause = "Plattan har lager med olika höjd, och organiska trädstöd fungerar inte med det."
+advice = "Byt till hybridträd som stöd. Lagren blir kvar som de är."
+[problem.nothing_in_layers]
+cause = "En del har tomma lager eller hänger i luften: {details}."
+advice = "Ställ delen på plattan eller reparera modellen."
+[problem.crashed]
+cause = "Slicern stängdes av sig själv mitt i jobbet."
+advice = "Försök igen. Händer det igen, kontrollera om det är fel på modellen."
+[problem.failed]
+cause = "Slicern kunde inte slica plattan (kod {code})."
+advice = "Kontrollera plattans delar och inställningar."
+[problem.bad_result]
+cause = "Den slicade filen blev ofullständig."
+advice = "Slica igen."
+[problem.no_protection]
+cause = "Jag kunde inte begränsa slicerns minne, så jag slicade inte."
+advice = "Starta om datorn och försök igen."
+[problem.disk]
+cause = "Jag kunde inte skriva filerna för slicningen."
+advice = "Kontrollera om det finns ledigt diskutrymme."
+[finding.merged_pieces]
+cause = "De här delarna sitter ihop i första lagret: {pieces}."
+advice = "Flytta isär dem så att de inte skrivs ut som en."
+[finding.tower_crosses]
+cause = "Rensningstornet går genom: {pieces}. Skrivs det ut så här förstörs delen."
+advice = "Flytta tornet bort från den delen och slica igen."
+[finding.pieces_cross]
+cause = "De här delarna skrivs ut i varandra: {pieces}."
+advice = "Flytta isär dem och slica igen."
+[finding.tower_in_support]
+cause = "Rensningstornet går genom stödet. Det ena kan välta det andra under utskriften."
+advice = "Flytta undan tornet och slica igen."
+[finding.tower_touches_support]
+cause = "Rensningstornet nuddar stödet."
+advice = "Det brukar gå bra, men mer mellanrum är säkrare."
+[finding.head_hits_piece]
+cause = "När en del skrivs ut i taget slår skrivhuvudet i: {pieces}."
+advice = "Flytta isär delarna eller skriv ut alla samtidigt."
+[finding.tower_outside]
+cause = "Rensningstornet sticker ut {over} mm utanför plattan, {side}."
+advice = "Flytta in tornet på plattan."
+[finding.support_outside]
+cause = "Stödet sticker ut {over} mm utanför plattan, {side}."
+advice = "Flytta delen bort från den kanten."
+[finding.piece_outside]
+cause = "En del sticker ut {over} mm utanför plattan, {side}."
+advice = "Flytta in delen på plattan."
+[finding.unknown_pieces]
+cause = "Jag kände inte igen alla delar i den slicade filen, så vikten per del kan saknas."
+advice = "Kontrollera lagren innan du skriver ut."
+[finding.drawn_pictures]
+cause = "Bilderna i filen är en enkel teckning sedd ovanifrån."
+advice = "Det påverkar inte utskriften."
+[finding.weight_differs]
+cause = "Vikten jag räknade fram ({ours} g) skiljer sig från det officiella programmets ({official} g)."
+advice = "Kontrollera lagren innan du skriver ut."
+[finding.setting_ignored]
+cause = "Det officiella programmet använde inte de här inställningarna från plattan: {settings}."
+advice = "Skriv inte ut. Slica igen."
+[finding.unused_color]
+cause = "De här färgerna på plattan syns inte i utskriften: {colors}."
+advice = "Om det färgade området är väldigt tunt, gör motivet lite större."
+[finding.roll_not_listed]
+cause = "Anycubic Slicer visar inte färgen {color} i rullistan när du skickar, men den skrivs ut först."
+advice = "Kontrollera vilken rulle skrivaren tar för den färgen innan du skickar."
+[problem.disk_full]
+cause = "Disken är nästan full: det behövs {needed} GB ledigt och det finns {available} GB."
+advice = "Ta bort filer du inte längre använder och försök igen."
+[finding.setting_unused]
+cause = "Skrivarens program använder inte de här inställningarna: {settings}."
+advice = "Kontrollera lagren innan du skriver ut."
+[problem.dangerous]
+cause = "För säkerhets skull slicade jag inte plattan. {danger}"
+advice = "Använd skrivarens vanliga kommandon och temperaturer."
+[finding.layer_change_lost]
+cause = "Ett färgbyte eller kommando som filen vill ha mitt i utskriften kom inte med. Höjd: {heights} mm."
+advice = "Skriv inte ut. Slica igen. Händer det igen kan slicern inte göra det bytet på den här delen."
+[finding.own_commands]
+cause = "{commands} Jag använde skrivarens vanliga kommandon."
+advice = "Om du litar på filen kan du välja att använda dess kommandon."
+
+[compare]
+absent = "finns inte"
+setting = "Inställning {setting}: {ours} i vår, {theirs} i den officiella."
+nozzle = "Munstyckets temperatur: {ours} °C i vår, {theirs} °C i den officiella."
+bed = "Bäddens temperatur: {ours} °C i vår, {theirs} °C i den officiella."
+purge = "Rensning från {from} till {to}: {ours} mm³ i vår, {theirs} mm³ i den officiella."
+changes = "Färgbyten: {ours} i vår, {theirs} i den officiella."
+order = "Från lager {layer} kommer färgerna i en annan ordning."
+colors = "Använda färger: {ours} i vår, {theirs} i den officiella."
+layers = "Lager: {ours} i vår upp till {own_height} mm (det första {own_first} mm), {theirs} i den officiella upp till {other_height} mm (det första {other_first} mm)."
+weight = "{kind} i {color}: {ours} g i vår, {theirs} g i den officiella."
+moved = "Alla delar i vår är förskjutna lika mycket: {across} och {along}."
+right = "{distance} mm åt höger"
+left = "{distance} mm åt vänster"
+back = "{distance} mm bakåt"
+front = "{distance} mm framåt"
+rearranged = "Delarna ligger på andra platser, upp till {distance} mm bort."
+pieces = "Antal delar: {ours} i vår, {theirs} i den officiella."
+start = "Startkommandon: {ours} rader bara i vår (som {own_line}), {theirs} bara i den officiella (som {other_line})."
+end = "Slutkommandon: {ours} rader bara i vår (som {own_line}), {theirs} bara i den officiella (som {other_line})."
+time = "Tid: {ours} i vår, {theirs} i den officiella."
+causes = "Det kan bero på: {settings}."
+more = "Och {count} skillnader till i {topic}."
+equal = "Lika i båda: {topics}."
+[compare.topic]
+settings = "inställningar"
+nozzle = "munstyckets temperatur"
+bed = "bäddens temperatur"
+purge = "rensning per byte"
+color_order = "färgordning"
+layers = "lager"
+weight = "vikt per färg"
+supports = "stöd"
+place = "delarnas placering"
+start = "startkommandon"
+end = "slutkommandon"
+time = "tid"
+[compare.kind]
+outer_wall = "Yttervägg"
+inner_wall = "Innervägg"
+overhang_wall = "Överhängande vägg"
+sparse_infill = "Ifyllnad"
+solid_infill = "Solid ifyllnad"
+top_surface = "Ovansida"
+bottom_surface = "Undersida"
+bridge = "Brygga"
+gap_infill = "Mellanrumsfyllnad"
+ironing = "Strykning"
+skirt = "Skirt"
+brim = "Brim"
+support = "Stöd"
+support_interface = "Stödets kontaktlager"
+tower = "Rensningstorn"
+start = "Start"
+purge = "Rensning"
+other = "Andra linjer"
+
+[problem.unsafe]
+cause = "Slutkontrollen hittade ett problem i utskriftsfilen. {reasons}"
+advice = "Jag skriver inte ut den så här. Kontrollera plattans inställningar och slica igen."
+[side]
+left = "till vänster"
+right = "till höger"
+front = "framtill"
+back = "baktill"
+below = "nedtill"
+above = "upptill"
+[safety]
+hot_nozzle = "Munstycket når {found} °C i färgen {color}, och gränsen för {material} är {wanted} °C."
+cold_nozzle = "Munstycket skriver ut med {found} °C i färgen {color}, och {material} behöver minst {wanted} °C."
+hot_command = "Ett kommando i filen vill ha {found} °C i munstycket, och gränsen för den här utskriften är {wanted} °C."
+hot_bed = "Bädden når {found} °C, och gränsen är {wanted} °C."
+outside = "{what} går utanför plattan {side}: till {axis} = {found} mm, och skrivaren når bara till {axis} = {wanted} mm. Flytta delarna bort från den sidan."
+movement = "En rörelse"
+unreadable = "Det finns en rörelse utan siffra."
+layers = "Filen har {found} lager i stället för {wanted}."
+pauses = "Filen har {found} pauser i stället för {wanted}."
+colors = "Filen använder {found} färger i stället för {wanted}, eller så är färgerna förväxlade."
+ending = "Slutkommandona, som stänger av värmen, saknas."
+purge = "Filens rensningstabell saknas eller skiljer sig från plattans rensning."
+
+color_list = "Filens färglista stämmer inte med platserna här: plats {color} är annorlunda."
+color_place = "Filen skriver ut med plats {color}, som inte har någon av plattans färger."
+color_swapped = "Färgerna är förväxlade: det som hör till plats {color} skulle skrivas ut med plats {found}."
+
+[finding.note_floating]
+cause = "Någon punkt på delen börjar i luften, utan något under."
+advice = "Lägg till stöd eller vänd delen."
+[finding.note_overhang]
+cause = "Ett stort område på delen hänger i luften och kan falla ner."
+advice = "Lägg till stöd eller vänd delen."
+[finding.note_only_from_plate]
+cause = "Ett område på delen saknar stöd, eftersom stöd bara får börja från plattan."
+advice = "Låt stödet börja från delen också, eller vänd delen."
+[finding.note_too_close]
+cause = "Några delar ligger för nära. Munstycket kan slå i dem."
+advice = "Flytta isär delarna."
+[finding.note_keep_out]
+cause = "En del ligger i ett hörn av plattan som skrivaren använder."
+advice = "Flytta delen bort från det hörnet."
+[finding.note_too_tall]
+cause = "En del är för hög och skrivaren kan slå i den."
+advice = "Lägg ner delen eller gör den mindre."
+[finding.note_empty_layer]
+cause = "Delen har en höjd där det inte finns något att skriva ut."
+advice = "Vänd delen eller lägg till stöd."
+[finding.note_timelapse]
+cause = "Videon av utskriften kan se annorlunda ut eller lämna ett märke på delen."
+advice = "Om du inte använder videon ändras inget."
+[finding.note_clogging]
+cause = "Filamentet mjuknar av värmen i skrivaren och kan täppa till munstycket."
+advice = "Skriv ut med öppen lucka eller utan lock."
+[finding.note_wrong_plate]
+cause = "Den valda byggplattan passar inte ett av filamenten."
+advice = "Byt typ av byggplatta i inställningarna."
+[finding.note_tower]
+cause = "Rensningstornet stämmer inte med en av plattans inställningar."
+advice = "Se i lagren om tornet blev rätt."
+[finding.note_shrinkage]
+cause = "Filamentet krymper när det svalnar. Storleken kan ändras lite."
+advice = "Det spelar bara roll om delen ska passa i en annan."
+[finding.note_unknown]
+cause = "Slicern varnade för ett problem på plattan."
+advice = "Titta på lagren. Om något ser konstigt ut, vänd delen eller lägg till stöd."

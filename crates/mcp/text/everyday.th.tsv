@@ -1,0 +1,24 @@
+อุณหภูมิ|ความร้อน|ร้อน|ร้อนไป	nozzle_temperature nozzle_temperature_initial_layer @plate_temp @plate_temp_initial_layer
+อุณหภูมิฐานพิมพ์|ฐานพิมพ์|ฐานร้อน|เตียง|อุณหภูมิเตียง|อุณหภูมิแผ่นฐาน|ความร้อนฐาน	@plate_temp @plate_temp_initial_layer
+หัวฉีด|อุณหภูมิหัวฉีด|ความร้อนหัวฉีด|หัวพิมพ์	nozzle_temperature nozzle_temperature_initial_layer
+ไม่ติดฐาน|ไม่ติด|ไม่เกาะ|ยึดเกาะ|การยึดเกาะ|หลุด|หลุดจากฐาน|งอ|ขอบงอ|ยกตัว|บิดงอ	brim_type brim_width @plate_temp_initial_layer @plate_temp initial_layer_speed
+ปีก|ขอบ|บริม	brim_type brim_width brim_object_gap
+ซัพพอร์ต|ซัพพอร์ท|โครงสร้างรองรับ|ตัวรองรับ|ที่ค้ำ	enable_support support_type support_on_build_plate_only support_threshold_angle support_top_z_distance
+แกะซัพพอร์ต|ซัพพอร์ตแกะยาก|ซัพพอร์ตติดแน่น|แกะโครงสร้างรองรับ|ซัพพอร์ตแข็ง	support_top_z_distance support_interface_top_layers support_interface_spacing
+รีดเรียบ|รีดผิว|ผิวเรียบ|เรียบ|ผิวบนเรียบ	ironing_type ironing_flow ironing_spacing ironing_speed
+ความเร็ว|เร็ว|เร็วขึ้น|ช้า|ช้าลง	outer_wall_speed inner_wall_speed sparse_infill_speed top_surface_speed initial_layer_speed travel_speed
+โครงภายใน|อินฟิล|ไส้ใน|ไส้|ข้างใน|กลวง|ตัน	sparse_infill_density sparse_infill_pattern
+แข็งแรง|แข็งแรงขึ้น|ทนทาน|หัก|แตก|เปราะ|ไม่แข็งแรง	wall_loops sparse_infill_density top_shell_layers bottom_shell_layers
+ผนัง|ผนังนอก|ผนังใน|จำนวนผนัง	wall_loops outer_wall_speed outer_wall_line_width wall_generator
+รอยตะเข็บ|ตะเข็บ|รอยต่อ|เส้น|รอยแผล	seam_position seam_slope_type
+ชั้น|เลเยอร์|ความหนาต่อชั้น|ความสูงชั้น|ความหนาชั้น|คุณภาพ|ละเอียด|รายละเอียด	layer_height initial_layer_print_height
+ชั้นแรก|เลเยอร์แรก	initial_layer_print_height initial_layer_speed nozzle_temperature_initial_layer @plate_temp_initial_layer
+พัดลม|ระบายความร้อน|ความเย็น|เป่าลม	fan_max_speed fan_min_speed close_fan_the_first_x_layers overhang_fan_speed
+ทาวเวอร์|ทาวเวอร์สลับสี|ไพรม์ทาวเวอร์|หอไล่สี	enable_prime_tower prime_tower_width prime_tower_brim_width
+ใยแมงมุม|เส้นใย|เป็นใย|ขึ้นใย|เส้นย้อย|พลาสติกไหลย้อย|สตริง	retraction_length filament_retraction_length nozzle_temperature wipe
+การดึงเส้นกลับ|ดึงเส้นกลับ|ดึงเส้น|รีแทรค|รีแทรคชัน	retraction_length retraction_speed filament_retraction_length
+แจกัน|โหมดแจกัน|แจกันเกลียว|เกลียว	spiral_mode
+พื้นผิว|ผิวขรุขระ|ผิวหยาบ|ขรุขระ|ลายผิว	fuzzy_skin fuzzy_skin_thickness fuzzy_skin_point_distance
+สวมไม่เข้า|สวมพอดี|ประกอบไม่เข้า|แน่น|แน่นไป|หลวม|หลวมไป|ช่องว่าง|รู	xy_hole_compensation xy_contour_compensation elefant_foot_compensation
+ด้านบน|ผิวบน|ผิวหน้าด้านบน|ข้างบน|รูด้านบน	top_shell_layers top_surface_pattern top_surface_speed
+เสียงดัง|เสียง|สั่น|สั่นสะเทือน|แรงสั่น	outer_wall_acceleration default_acceleration outer_wall_speed

@@ -1,0 +1,5 @@
+[error]
+nothing_there = "Il n'y a aucune pièce à montrer ici."
+bad_zoom = "Je n'ai pas compris la zone demandée. Utilisez \"z 40..60\" ou \"v12 C4:F7\"."
+view_not_found = "Cette image n'existe plus. Demandez-en une autre."
+no_piece = "Cette pièce n'est sur aucun plateau."

@@ -1,0 +1,21 @@
+[refusal]
+missing = "Di komputer ini tidak ada program untuk membuat model 3D dari foto."
+no_protection = "Program model 3D tidak bisa dibuka dengan perlindungan. Tidak ada yang berubah."
+weak_graphics = "Komputer ini tidak bisa membuat model 3D: kartu grafisnya perlu memori {needed} GB, yang ada {found} GB."
+weak_memory = "Komputer ini tidak bisa membuat model 3D: perlu memori {needed} GB, yang ada {found} GB."
+busy_game = "Ada game yang terbuka. Tutup dulu untuk membuat model 3D."
+busy_graphics = "Program lain sedang memakai kartu grafis: harus ada {needed} GB kosong, sekarang {found} GB."
+busy_memory = "Memori kosong komputer kurang: perlu {needed} GB, yang ada {found} GB. Tutup salah satu program."
+busy_card = "Program lain sedang memakai kartu grafis. Tidak ada yang berubah."
+busy_slicing = "Proses slice sedang memakai memori. Tidak ada yang berubah."
+out_of_graphics = "Kartu grafis kehabisan memori. Tidak ada yang berubah."
+out_of_memory = "Komputer kehabisan memori. Tidak ada yang berubah."
+too_slow = "Pembuatan model 3D terlalu lama dan dihentikan. Tidak ada yang berubah."
+broken = "Program pembuat model 3D berhenti di tengah jalan. Tidak ada yang berubah."
+
+[waiting]
+model = "model 3D lain sedang dibuat"
+card = "program lain sedang memakai kartu grafis"
+graphics = "memori kosong kartu grafis kurang"
+memory = "memori kosong komputer kurang"
+slicing = "proses slice harus selesai dulu, karena memorinya tidak cukup untuk keduanya"

@@ -1,0 +1,776 @@
+accel_to_decel_enable	啟用 accel_to_decel	速度
+accel_to_decel_factor	accel_to_decel	速度
+activate_air_filtration	空氣過濾增強
+activate_air_filtration_during_print	列印過程中
+activate_chamber_temp_control	啟動溫度控制
+adaptive_bed_mesh_margin	網格邊緣距離
+adaptive_infill_gradient		強度
+adaptive_infill_interior_density		強度
+adaptive_infill_mode		強度	關閉|||||||
+adaptive_layer_height	自適應層高	質量
+adaptive_pressure_advance	自適應壓力補償功能（Beta）
+adaptive_pressure_advance_bridges	橋接的靜態 Pressure Advance
+adaptive_pressure_advance_model	自適應壓力補償測量功能（Beta）
+adaptive_pressure_advance_overhangs	在特徵內啟用自適應 Pressure Advance（beta）
+additional_cooling_fan_speed	風扇速度
+additional_fan_full_speed_layer	滿速風扇在
+align_infill_direction_to_model	將方向對齊模型	強度
+alternate_extra_wall	交替額外壁	強度
+ams_filament_load_time_ams	AMS 線材進料時間
+ams_filament_load_time_ams_lite	AMS Lite 線材進料時間
+ams_filament_load_time_n3f_s	N3F/N3S 線材進料時間
+ams_filament_unload_time_ams	AMS 線材退料時間
+ams_filament_unload_time_ams_lite	AMS Lite 線材退料時間
+ams_filament_unload_time_n3f_s	N3F/N3S 線材退料時間
+apply_scarf_seam_on_circles	在補償的圓形上應用斜拼接縫
+aux_fan_independent_control	獨立選用輔助風扇控制
+aux_fan_standard_side	標準輔助風扇側		未定義|左|右|兩者都
+auxiliary_fan	輔助部件冷卻風扇
+avoid_crossing_wall_includes_support	避免跨越外牆-包含支撐	質量
+bbl_calib_mark_logo	顯示雷達校準線
+bbl_use_printhost	啟用第三方列印主機
+bed_custom_model	自定義熱床模型
+bed_custom_texture	自定義熱床紋理
+bed_exclude_area	熱床淨空區域
+bed_mesh_max	熱床網格最大值
+bed_mesh_min	熱床網格最小值
+bed_mesh_probe_distance	探測間距
+bed_temperature_formula	熱床溫度型別		依據首個材料|依據最高溫
+before_layer_change_gcode	換層前G-code
+belt_frame_tilt_angle		可列印區域
+belt_frame_tilt_decouple		可列印區域
+belt_printer		可列印區域
+belt_printer_infinite_y		可列印區域
+belt_purge_tower_object		換料沖刷選項
+belt_purge_tower_width		可列印區域
+belt_slice_rotation		可列印區域
+belt_slice_rotation_angle		可列印區域
+belt_support_floor_offset		可列印區域
+best_object_pos	最佳物件位置
+bottom_color_penetration_layers	底部塗色滲透層數	強度
+bottom_layer_direction		強度
+bottom_shell_layers	底部殼體層數	強度
+bottom_shell_thickness	底部殼體厚度	強度
+bottom_solid_infill_flow_ratio	底部表面流量比例	高階
+bottom_surface_density	底面密度	強度
+bottom_surface_filament_id	底面	擠出機
+bottom_surface_fill_order		強度
+bottom_surface_pattern	底面圖案	強度
+bridge_acceleration	橋接	速度
+bridge_angle	外部橋接結構的填充方向	強度
+bridge_density	外部橋接密度	強度
+bridge_flow	橋接流量	質量
+bridge_line_width	橋接	質量
+bridge_no_support	不支撐橋接	支撐
+bridge_speed	外部	速度
+brim_ears_detection_length	耳狀 Brim 偵測半徑	支撐
+brim_ears_max_angle	耳狀 Brim 最大角度	支撐
+brim_ears_outer_only		支撐
+brim_flow_ratio	邊緣流量比例	支撐
+brim_object_gap	Brim與模型的間隙	支撐
+brim_type	Brim型別	支撐	自動|圓盤|繪製|僅外側|僅內側|內側和外側|無brim|
+brim_use_efc_outline		支撐
+brim_width	Brim寬度	支撐
+build_plate_tilt_x		支撐
+build_plate_tilt_y		支撐
+center_of_surface_pattern		強度
+chamber_temperature	腔體溫度
+chamber_temperatures	腔體溫度
+change_extrusion_role_gcode	變更擠出機任務的 G-code
+change_filament_gcode	耗材絲更換G-code
+circle_compensation_manual_offset	使用者自設定補償
+circle_compensation_speed	圓形補償速度
+close_additional_fan_first_x_layers	在最初的
+close_optional_fan_first_x_layers	在最初的
+combine_brims		支撐
+complete_print_exhaust_fan_speed	風扇速度
+conformal_hub_radius	中心區域半徑
+conformal_infill	共形填充
+conformal_link_flip_layers	共形反向層
+conformal_link_keep_layers	共形正向層
+conformal_pole	徑向中心		每層|軸線|平滑曲線
+conformal_ray_count	徑向線數量
+conformal_stagger	層錯位		關閉|交替
+cool_plate_temp	床溫
+cool_plate_temp_initial_layer	首層床溫
+cooling_filter_enabled	開啟冷卻過濾
+cooling_perimeter_transition_distance	外圍過渡距離
+cooling_slowdown_logic	冷卻減速邏輯		均勻冷卻|表面一致性
+cooling_tube_length	喉管長度
+cooling_tube_retraction	喉管位置
+counter_coef_1	輪廓係數 1
+counter_coef_2	輪廓係數 2
+counter_coef_3	輪廓係數 3
+counter_limit_max	輪廓上限
+counter_limit_min	輪廓下限
+counterbore_hole_bridging	橋接沉頭孔	質量	無|部分橋接|犧牲層
+default_acceleration	普通列印	速度
+default_ams_type	預設 AMS 類型
+default_bed_type	預設列印板類型
+default_filament_colour	預設顏色
+default_filament_profile	預設耗材配置
+default_jerk	預設	速度
+default_junction_deviation	轉折偏移值	速度
+default_print_profile	預設切片配置
+default_wipe_tower_pos	擦拭塔預設位置
+deretraction_speed	裝填速度
+detect_floating_vertical_shell	識別懸空實心填充
+detect_narrow_internal_solid_infill	識別狹窄內部實心填充	強度
+detect_overhang_wall	檢測懸空外牆	質量
+detect_thin_wall	檢查薄壁	強度
+diameter_limit	直徑限制
+disable_m73	停用剩餘列印時間設定
+dont_filter_internal_bridges	忽略過小的內部橋接	質量	過濾|局部篩選|不篩選
+dont_slow_down_outer_wall	不減慢外牆速度
+draft_shield	防風罩		關閉|開啟
+during_print_exhaust_fan_speed	風扇速度
+effect_plate_temp	床溫
+effect_plate_temp_initial_layer	首層床溫
+elefant_foot_compensation	象腳補償	質量
+elefant_foot_compensation_layers	象腳補償層數	質量
+elefant_foot_layers_density		質量
+embedding_wall_into_infill	將牆體嵌入填充中
+emit_machine_limits_to_gcode	將限制參數輸出至 G-code	機器限制
+enable_arc_fitting	圓弧擬合		關閉|開啟|
+enable_belt_purge_tower		多線材
+enable_circle_compensation	自動圓形軸孔補償
+enable_extra_bridge_layer	額外橋接層（Beta 版）	質量	關閉|僅外部橋接|僅內部橋接|應用於所有橋接區域
+enable_filament_ramming	啟用線材尖端成型
+enable_height_slowdown	隨高度降速	速度
+enable_mixed_color_sublayer	混色子層	質量
+enable_order_independent_overlap_carving	順序無關的重疊雕刻
+enable_overhang_bridge_fan	強制冷卻懸垂與橋接結構
+enable_overhang_speed	懸空處降速	速度
+enable_power_loss_recovery			印表機設定|開啟|關閉
+enable_pressure_advance	啟用壓力提前補償
+enable_prime_tower	開啟
+enable_support	開啟支撐	支撐
+enable_support_ironing	啟用支撐介面熨燙	支撐
+enable_tower_interface_features	啟用塔體介面功能
+enable_wrapping_detection	開啟觸碰裹頭檢測
+enforce_support_layers	強制前若干層生成支撐	支撐
+eng_plate_temp	床溫
+eng_plate_temp_initial_layer	首層床溫
+ensure_vertical_shell_thickness	確保垂直外殼厚度	強度	無|僅關鍵部分|適度|所有
+exclude_object	排除物件
+extra_brim_width		支撐
+extra_loading_move	額外進料距離
+extra_perimeters_on_overhangs	懸挑上的額外周長	質量
+extra_solid_infills	插入實心層	強度
+extruder_clearance_dist_to_rod	到滑桿距離
+extruder_clearance_height_to_lid	到頂蓋高度
+extruder_clearance_height_to_rod	到橫杆高度
+extruder_clearance_max_radius	最大半徑
+extruder_clearance_radius	半徑
+extruder_colour	擠出機顏色
+extruder_nozzle_volume_type			標準|高流量|TPU高流量|E3D 高流量|
+extruder_offset	擠出機偏移
+extruder_printable_area	擠出機可列印區域
+extruder_printable_height	擠出機可列印高度
+extruder_type	型別		直接驅動|遠端
+extrusion_rate_smoothing_external_perimeter_only	僅套用於外部結構
+fan_cooling_layer_time	層時間
+fan_direction	風扇方向		未定義|左|右|兩者都
+fan_kickstart	風扇啟動時間
+fan_max_speed	風扇速度
+fan_min_speed	風扇速度
+fan_speedup_time	風扇反應時間
+farthest_point_timelapse	最遠點縮時攝影
+filament_adaptive_volumetric_speed	自適應體積速度
+filament_adhesiveness_category	粘接性類別
+filament_change_length	材料預沖刷長度
+filament_change_length_nc	熱端更換
+filament_colour	顏色
+filament_colour_type	噴嘴硬度要求
+filament_cooling_before_tower	擦料塔冷卻
+filament_cooling_final_speed	最後一次冷卻移動的速度
+filament_cooling_initial_speed	第一次冷卻移動的速度
+filament_cooling_moves	冷卻移動次數
+filament_cost	價格
+filament_density	密度
+filament_diameter	直徑
+filament_end_gcode	結尾G-code
+filament_extruder_compatibility	線材與擠出機相容性
+filament_flow_ratio	流量比例
+filament_flush_temp	沖刷溫度
+filament_flush_temp_fast	沖刷溫度
+filament_flush_volumetric_speed	沖刷體積流量
+filament_idle_travel_cooling_enabled	空移冷卻
+filament_ironing_flow	熨燙流量	質量
+filament_ironing_inset	熨燙內縮	質量
+filament_ironing_spacing	熨燙間距	質量
+filament_ironing_speed	熨燙速度	速度
+filament_is_mixed	是否為混合線材
+filament_is_support	支撐材料
+filament_max_volumetric_speed	最大體積速度
+filament_metal_stickiness	金屬黏性		無|低|中|高
+filament_minimal_purge_on_wipe_tower	擦料塔上的最小清理量
+filament_mixed_components	混合線材組件
+filament_mixed_gradient	混合線材漸層
+filament_mixed_gradient_curve	混合線材漸層曲線
+filament_mixed_gradient_per_part	混合線材各零件漸層
+filament_mixed_gradient_range	混合線材漸層範圍
+filament_mixed_sublayer_ratios	混合線材子層比例
+filament_multitool_ramming	使用多色尖端成形設定
+filament_multitool_ramming_flow	多色尖端成型流量
+filament_multitool_ramming_volume	多色尖端成型體積
+filament_notes	線材備註
+filament_pre_cooling_temperature	擠出機更換
+filament_pre_cooling_temperature_nc	熱端更換
+filament_pre_heating_enabled	換擠出機時預熱
+filament_preheat_temperature_delta	預熱溫度差值
+filament_prime_tower_speed_factor_curve	填充塔速度係數曲線
+filament_prime_volume	耗材絲更換
+filament_prime_volume_nc	熱端更換
+filament_printable	主體耗材可列印性
+filament_ramming_parameters	尖端成型參數
+filament_ramming_travel_time	擠出機更換
+filament_ramming_travel_time_nc	熱端更換
+filament_ramming_volumetric_speed	擠出機更換
+filament_ramming_volumetric_speed_nc	熱端更換
+filament_retract_length_nc	換熱端時回抽量
+filament_scarf_gap	斜拼接縫間隔
+filament_scarf_height	斜拼接縫起始高度
+filament_scarf_length	斜拼接縫長度
+filament_scarf_seam_type	斜拼接縫型別		無|輪廓|輪廓和孔
+filament_shrink	收縮（XY）
+filament_shrinkage_compensation_z	收縮（Z）
+filament_soluble	可溶性材料
+filament_stamping_distance	沖壓距離是以冷卻管的中心作為參考點進行測量
+filament_stamping_loading_speed	沖壓機的載入速度
+filament_start_gcode	起始G-code
+filament_toolchange_delay	退料後延遲
+filament_tower_interface_pre_extrusion_dist	接觸層預擠出距離
+filament_tower_interface_pre_extrusion_length	接觸層預擠出長度
+filament_tower_interface_print_temp	接觸層列印溫度
+filament_tower_interface_purge_volume	擦拭塔沖刷長度
+filament_tower_ironing_area	擦拭塔熨燙麵積
+filament_type	型別
+filament_unloading_speed	退料速度
+filament_unloading_speed_start	退料初始速度
+filament_velocity_adaptation_factor	速度適應係數
+filament_vendor	供應商
+filename_format	檔名格式
+fill_multiline	多線填充	強度
+filter_out_gap_fill	過濾掉微小間隙	層和牆
+fins_extrude_safe_temp	鰭片擠出安全溫度
+first_layer_flow_ratio	首層流量比	高階
+first_layer_print_sequence	首層列印順序
+first_x_layer_fan_speed	風扇速度
+first_x_layer_optional_fan_speed	風扇速度
+first_x_layer_part_fan_speed	風扇速度
+flush_into_infill	沖刷到物件的填充	換料沖刷選項
+flush_into_objects	沖刷到這個物件	換料沖刷選項
+flush_into_support	沖刷到物件的支撐	換料沖刷選項
+flush_volumes_matrix	沖刷體積
+full_fan_speed_layer	滿速風扇在
+fuzzy_skin	絨毛表面	其他	|輪廓||輪廓和孔|所有牆|關閉
+fuzzy_skin_first_layer	將毛邊套用至第一層	其他
+fuzzy_skin_layers_between_ripple_offset		其他
+fuzzy_skin_mode	毛邊產生器模式	其他	位移|擠出|組合
+fuzzy_skin_noise_type	毛邊雜訊類型	其他	經典|柏林|波狀|脊狀多重分形|沃羅諾伊|
+fuzzy_skin_octaves	模糊表面紋理噪聲層級	其他
+fuzzy_skin_persistence	毛邊雜訊持續度	其他
+fuzzy_skin_point_distance	絨毛表面點間距	其他
+fuzzy_skin_ripple_offset		其他
+fuzzy_skin_ripples_per_layer		其他
+fuzzy_skin_scale	毛邊特徵尺寸	其他
+fuzzy_skin_thickness	絨毛表面厚度	其他
+gap_fill_flow_ratio	縫隙填充流量比	高階
+gap_fill_target	套用間隙填充	強度	全部|頂部與底部|無
+gap_infill_speed	填縫	速度
+gcode_add_line_number	標註行號
+gcode_comments	詳細 G-code
+gcode_flavor	G-code風格
+gcode_label_objects	標註物件
+grab_length	抓手長度
+gyroid_optimized		強度
+high_current_on_filament_swap	更換線材擠出機大電流
+hole_coef_1	孔洞係數 1
+hole_coef_2	孔洞係數 2
+hole_coef_3	孔洞係數 3
+hole_limit_max	孔洞上限
+hole_limit_min	孔洞下限
+hole_to_polyhole	將圓孔轉換為多邊形孔	質量
+hole_to_polyhole_max_edges		質量
+hole_to_polyhole_threshold	偵測多邊形孔邊緣	質量
+hole_to_polyhole_twisted	扭曲多邊形孔	質量
+host_type	主機型別
+hot_plate_temp	床溫
+hot_plate_temp_initial_layer	首層床溫
+idle_temperature	閒置溫度
+imex_viz_theme			標準|||
+impact_strength_z	Z向衝擊強度
+independent_support_layer_height	支撐獨立層高	支撐
+infill_anchor	稀疏填充錨線長度	強度	0 (無鉚線)|||||1000（無限制）
+infill_anchor_max	填充錨線的最大長度	強度
+infill_combination	合併填充	強度
+infill_combination_max_layer_height	合併填充 - 最大層高	強度
+infill_complete_top		強度
+infill_direction	稀疏填充方向	強度
+infill_instead_top_bottom_surfaces	使用填充紋理以取代封閉的頂面和底面
+infill_jerk	填充	速度
+infill_lock_depth	填充互鎖深度	強度
+infill_overhang_angle	填充懸空角度	強度
+infill_rotate_step	填充旋轉步長
+infill_shift_step	填充移動步長	強度
+infill_wall_overlap	填充/牆 重疊	強度
+initial_layer_acceleration	首層	速度
+initial_layer_flow_ratio	首層流量比	質量
+initial_layer_infill_line_width	首層填充	質量
+initial_layer_infill_speed	首層填充
+initial_layer_jerk	首層	速度
+initial_layer_line_width	首層	質量
+initial_layer_min_bead_width	首層牆最小線寬	質量
+initial_layer_print_height	首層層高	質量
+initial_layer_speed	首層
+initial_layer_travel_speed	首層空駛速度	速度
+inner_wall_acceleration	內牆	速度
+inner_wall_filament_id	內牆	擠出機
+inner_wall_flow_ratio	內牆流量比	高階
+inner_wall_jerk	內牆	速度
+inner_wall_line_width	內牆	質量
+inner_wall_speed	內牆	速度
+interface_shells	接觸面外殼	質量
+interlocking_beam	啟用互鎖梁	高階
+interlocking_beam_layer_count	互鎖梁層數	高階
+interlocking_beam_width	互鎖梁寬度	高階
+interlocking_boundary_avoidance	邊界留白量	高階
+interlocking_depth	互鎖深度	高階
+interlocking_orientation	互鎖方向	高階
+internal_bridge_angle	內部橋接結構的填充方向	強度
+internal_bridge_density	內部橋接密度	強度
+internal_bridge_fan_speed	內部橋接風扇轉速
+internal_bridge_flow	內部橋接流量	質量
+internal_bridge_speed	內部	速度
+internal_bridge_support_thickness	內部橋接支撐厚度
+internal_solid_filament_id	內部實心填充	擠出機
+internal_solid_infill_acceleration	內部實心填充	速度
+internal_solid_infill_flow_ratio	內部實心填充流量比	高階
+internal_solid_infill_line_width	內部實心填充	質量
+internal_solid_infill_pattern	內部實心填充圖案	強度
+internal_solid_infill_speed	內部實心填充	速度
+ironing_angle	熨燙角度偏移	質量
+ironing_angle_fixed		質量
+ironing_direction	熨燙方向	質量
+ironing_expansion		質量
+ironing_fan_speed	熨燙風扇轉速
+ironing_flow	熨燙流量	質量
+ironing_inset	熨燙內縮	質量
+ironing_pattern	熨燙模式	質量	直線|同心
+ironing_spacing	熨燙間距	質量
+ironing_speed	熨燙速度	質量
+ironing_type	熨燙類型	質量	不熨燙|||所有實心層
+is_infill_first	首先列印填充	質量
+lateral_lattice_angle_1	網格結構角度 1	強度
+lateral_lattice_angle_2	網格結構角度 2	強度
+lattice_angle_1	晶格角度 1
+lattice_angle_2	晶格角度 2
+layer_change_gcode	換層G-code
+layer_height	層高	質量
+leading_brim_length		支撐
+lightning_overhang_angle		強度
+lightning_prune_angle		強度
+lightning_straightening_angle		強度
+line_width	預設	質量
+locked_skeleton_infill_pattern	骨架填充圖案		同心|直線|網格|線|立方體|三角形|內六邊形|螺旋體|蜂窩|直線排列|3D 蜂窩|希爾伯特曲線|阿基米德螺旋|八角螺旋|交叉層疊|鋸齒|交叉鋸齒
+locked_skin_infill_pattern	表皮填充圖案		同心|直線|網格|線|立方體|三角形|內六邊形|螺旋體|蜂窩|直線排列|3D 蜂窩|希爾伯特曲線|阿基米德螺旋|八角螺旋|交叉層疊|鋸齒|交叉鋸齒
+long_retractions_when_cut	切斷時的長回抽（實驗性功能）
+long_retractions_when_ec	切換噴嘴時回抽
+machine_end_gcode	結尾G-code
+machine_hotend_change_time	熱端更換時間
+machine_load_filament_time	載入耗材絲的時間
+machine_max_acceleration_extruding	擠出最大加速度	機器限制
+machine_max_acceleration_retracting	回抽最大加速度	機器限制
+machine_max_acceleration_travel	空駛最大加速度	機器限制
+machine_max_junction_deviation	最大結點偏差	機器限制
+machine_max_printed_mass	允許的最大列印質量	機器限制
+machine_min_extruding_rate	最小擠出速度	機器限制
+machine_min_travel_rate	最小空駛速度	機器限制
+machine_pause_gcode	暫停 G-code
+machine_start_gcode	起始G-code
+machine_switch_extruder_time	擠出機切換時間
+machine_tool_change_time	擠出機替換時間
+machine_unload_filament_time	解除安裝耗材絲的時間
+make_overhang_printable		質量
+make_overhang_printable_angle		質量
+make_overhang_printable_hole_size	最大孔洞面積	質量
+manual_filament_change	手動更換線材
+max_bridge_length	最大橋接長度	支撐
+max_layer_height	最大
+max_resonance_avoidance_speed	最大
+max_travel_detour_distance	避免跨越外牆-最大繞行長度	質量
+max_volumetric_extrusion_rate_slope	平滑擠出率
+max_volumetric_extrusion_rate_slope_segment_length	平滑段長度
+min_bead_width	牆最小線寬	質量
+min_feature_size	最小特徵尺寸	質量
+min_layer_height	最小
+min_length_factor	最短牆長	質量
+min_resonance_avoidance_speed	最小
+min_skirt_length	Skirt 最小擠出長度
+min_width_top_surface	單層牆閾值	質量
+minimum_sparse_infill_area	稀疏填充最小閾值	強度
+mmu_segmented_region_interlocking_depth	分割區域的交錯深度	高階
+mmu_segmented_region_max_width	分段區域的最大寬度	高階
+modifier_ignore_infill	修改器忽略填充設定
+monotonic_travel_into_wall	單調線移動延伸
+no_slow_down_for_cooling_on_outwalls	不減慢外牆速度
+notes	設定備註
+nozzle_diameter	噴嘴直徑
+nozzle_height	噴嘴高度
+nozzle_hrc	噴嘴洛氏硬度
+nozzle_temperature	噴嘴溫度
+nozzle_temperature_range_high	最大
+nozzle_temperature_range_low	最小
+nozzle_type	噴嘴類型		未定義|硬化鋼|不鏽鋼||黃銅
+nozzle_volume	噴嘴內腔體積
+nozzle_volume_type	噴嘴體積型別
+only_one_wall_first_layer	首層僅單層牆	質量
+only_one_wall_top	頂面單層牆	質量
+ooze_prevention	開啟
+optional_cooling_fan_speed	風扇速度
+optional_fan_full_speed_layer	滿速風扇在
+other_layers_print_sequence	其他層列印順序
+outer_wall_acceleration	外牆	速度
+outer_wall_filament_id	外牆	擠出機
+outer_wall_flow_ratio	外牆流量比	高階
+outer_wall_jerk	外牆	速度
+outer_wall_line_width	外牆	質量
+outer_wall_speed	外牆	速度
+overhang_1_4_speed		速度
+overhang_2_4_speed		速度
+overhang_3_4_speed		速度
+overhang_4_4_speed		速度
+overhang_fan_speed	懸垂與外部橋接區域的冷卻風扇速度
+overhang_fan_threshold	懸垂冷卻觸發閾值
+overhang_flow_ratio	懸空流量比	高階
+overhang_reverse		質量
+overhang_reverse_internal_only	僅在內圍輪廓反向	質量
+overhang_reverse_threshold	懸空反轉臨界值	質量
+overhang_threshold_participating_cooling	參與冷卻降速的懸垂閾值		|||||100%
+overhang_totally_speed	100%	速度
+override_filament_scarf_seam_setting	覆蓋材料的斜拼接縫引數	質量
+override_process_overhang_speed	覆寫懸垂速度
+parking_pos_retraction	線材停放位置
+pellet_flow_coefficient	顆粒材料流量係數
+pellet_modded_printer	顆粒改裝列印機
+periodic_modifier	週期性修改器
+periodic_modifier_apply_layers	週期性修改器套用層數
+periodic_modifier_skip_layers	週期性修改器跳過層數
+post_process	後處理指令碼
+pre_start_fan_time	風扇預啟動時間
+precise_outer_wall	精準外牆尺寸	質量
+precise_z_height	精準Z高度	質量
+preferred_orientation	首選方向
+preheat_steps	預熱階段
+preheat_time	預熱時間
+pressure_advance	壓力提升
+prime_tower_acceleration	加速度
+prime_tower_brim_width	Brim寬度		自動
+prime_tower_enable_framework	內支撐肋
+prime_tower_extra_rib_length	斜肋額外的長度
+prime_tower_feedrate_factor	填充塔進給率係數
+prime_tower_fillet_wall	外牆倒圓角
+prime_tower_infill_gap	填充間隙
+prime_tower_ironing_speed	熨燙速度
+prime_tower_line_ironing	線性熨燙
+prime_tower_line_width	線寬
+prime_tower_max_speed	最大速度
+prime_tower_ramming_line_width	衝料線寬
+prime_tower_rib_wall	斜肋外牆
+prime_tower_rib_width	斜肋寬度
+prime_tower_side_scrape	換刀後側刮
+prime_tower_side_scrape_along_length	側刮沿墻長度
+prime_tower_side_scrape_face	側刮牆面		左右側|前後側
+prime_tower_side_scrape_height	側刮抬降高度
+prime_tower_side_scrape_length	側刮長度
+prime_tower_side_scrape_point_spacing	側刮點間距
+prime_tower_side_scrape_speed	側刮速度
+prime_tower_side_scrape_wall_gap	側刮牆面間隙
+prime_tower_skip_points	外牆缺口
+prime_tower_tail_slowdown_volume	尾段減速體積
+prime_tower_tail_speed_factor	尾段速度係數
+prime_tower_width	寬度
+prime_tower_wipe_distance	擦拭距離
+prime_tower_wipe_speed	擦拭速度
+prime_volume	清理量
+print_flow_ratio	流量比例	質量
+print_host	主機名，IP或URL
+print_host_webui	裝置介面
+print_in_clockwise	順時針列印迴圈
+print_order	單層順序		預設|按照物件清單排序||
+print_sequence	列印順序		逐層|逐件
+printable_area	可列印區域
+printable_height	可列印高度
+printer_model	列印設備類型
+printer_notes	印表機注意事項
+printer_structure	印表機結構		未定義|CoreXY|I3|Hbot|Delta
+printer_technology	列印設備技術
+printer_variant	列印機型號
+printhost_apikey	API秘鑰/密碼
+printhost_authorization_type	授權型別		|HTTP摘要
+printhost_cafile	HTTPS CA檔案
+printhost_password	密碼
+printhost_port	印表機
+printhost_ssl_ignore_revoke	忽略HTTPS證書吊銷檢查
+printhost_user	使用者名稱
+printing_by_object_gcode	物件分隔
+process_notes	製程備註
+purge_in_prime_tower	沖刷進換料塔
+raft_contact_distance	筏層Z間距	支撐
+raft_expansion	筏層擴充套件	支撐
+raft_first_layer_density	首層密度	支撐
+raft_first_layer_expansion	首層擴展	支撐
+raft_layers	筏層	支撐
+reduce_crossing_wall	避免跨越外牆	質量
+reduce_fan_stop_start_freq	保持風扇常開
+reduce_infill_retraction	減小填充回抽
+reduce_infill_retraction_mode	減小填充回抽		關閉|自動|開啟
+relative_bridge_angle		強度
+resolution	解析度
+resonance_avoidance	共振規避
+retract_before_wipe	擦拭前的回抽量
+retract_length_toolchange	回抽長度（換工具）
+retract_lift_above	Z 抬升下邊界
+retract_lift_below	Z 抬升上邊界
+retract_lift_enforce	僅在表面		所有表面|僅在頂面|僅在底面|頂面和地面
+retract_restart_extra	額外回填長度
+retract_restart_extra_toolchange	額外回填長度（換工具）
+retract_when_changing_layer	換層時回抽
+retraction_distances_when_cut	切料回抽距離
+retraction_distances_when_ec	切換噴嘴回抽距離
+retraction_length	回抽長度
+retraction_minimum_travel	空駛距離閾值
+retraction_speed	回抽速度
+role_base_wipe_speed	自動擦拭速度	質量
+role_based_wipe_speed		速度
+scan_first_layer	首層掃描
+scarf_angle_threshold	角度閾值條件	質量
+scarf_joint_flow_ratio	斜拼接縫流量比	質量
+scarf_joint_speed	斜拼接縫速度	質量
+scarf_overhang_threshold	懸空閾值條件	質量
+seam_embedded_headroom		質量
+seam_gap	接縫間隔	質量
+seam_placement_away_from_overhangs	接縫遠離懸垂點放置（實驗）	質量
+seam_position	接縫位置	質量	最近|對齊|背部對齊|背面|隨機
+seam_slope_conditional	斜拼接縫條件	質量
+seam_slope_entire_loop	圍繞整個圍牆	質量
+seam_slope_gap	斜拼接縫間隔	質量
+seam_slope_inner_walls	應用斜拼於內牆	質量
+seam_slope_min_length	斜拼接縫長度	質量
+seam_slope_start_height	斜拼接縫起始高度	質量
+seam_slope_steps	斜拼段數	質量
+seam_slope_type	斜拼接縫（Beta）	質量	無|輪廓|輪廓和孔
+separated_infills		強度
+set_other_flow_ratios	設定其他流量比	高階
+silent_mode	支援靜音模式
+single_extruder_multi_material	單擠出機多線材
+single_extruder_multi_material_priming	所有擠出機畫線
+single_loop_draft_shield	首層後單圈
+skeleton_infill_density	骨架填充密度	強度
+skeleton_infill_line_width	骨架線寬	強度
+skin_infill_density	表皮填充密度	強度
+skin_infill_depth	表皮填充深度	強度
+skin_infill_line_width	表皮線寬	強度
+skirt_distance	Skirt距離
+skirt_height	Skirt高度
+skirt_loops	Skirt圈數
+skirt_per_object	每個物件獨立裙邊
+skirt_speed	Skirt 速度
+skirt_start_angle	Skirt 起始位置	支撐
+skirt_type	Skirt 類型		組合|逐件
+slice_closing_radius	切片間隙閉合半徑	質量
+slicing_mode	切片模式	其他	預設|奇偶|閉孔
+slow_down_for_layer_cooling	降低列印速度 以得到更好的冷卻
+slow_down_layer_time	層時間
+slow_down_layers	慢速列印層數	速度
+slow_down_min_speed	最小列印速度
+slowdown_end_acc	結束高度處加速度	速度
+slowdown_end_height	結束高度	速度
+slowdown_end_speed	結束高度處速度	速度
+slowdown_for_curled_perimeters		速度
+slowdown_start_acc	起始高度處加速度	速度
+slowdown_start_height	起始高度	速度
+slowdown_start_speed	起始高度處速度	速度
+small_area_infill_flow_compensation	小面積流量補償（Beta）	質量
+small_area_infill_flow_compensation_model	流量補償模型
+small_perimeter_speed	小輪廓	速度
+small_perimeter_threshold	微小部位周長臨界值	速度
+small_support_perimeter_speed		速度
+small_support_perimeter_threshold		速度
+smooth_coefficient	平滑係數	質量
+smooth_speed_discontinuity_area	平滑速度不連續區域	質量
+solid_infill_direction	實心填充方向	強度
+solid_infill_filament		擠出機
+solid_infill_rotate_template	實心填充旋轉模板	強度
+sparse_infill_acceleration	稀疏填充	速度
+sparse_infill_anchor	稀疏填充鉚線長度		0 (無鉚線)|||||1000（無限制）
+sparse_infill_anchor_max	稀疏填充鉚線最大長度		0（無）|||||1000（無限制）
+sparse_infill_density	稀疏填充密度	強度
+sparse_infill_filament	稀疏填充耗材	擠出機
+sparse_infill_filament_id	填充	擠出機
+sparse_infill_flow_ratio	稀疏填充流量比	高階
+sparse_infill_lattice_angle_1	晶格角度 1
+sparse_infill_lattice_angle_2	晶格角度 2
+sparse_infill_line_width	稀疏填充	質量
+sparse_infill_pattern	稀疏填充圖案	強度	直線|直線排列|鋸齒|交叉鋸齒|鎖定鋸齒|線|網格|三角形|內六邊形|立方體|自適應立方體|四分之一立方|支撐立方體|閃電|蜂窩|3D 蜂窩|側向蜂窩|2D 網格結構|交叉層疊|TPMS-D結構|TPMS-FK結構|螺旋體|同心|希爾伯特曲線|阿基米德螺旋|八角螺旋
+sparse_infill_rotate_template	稀疏填充旋轉模板	強度
+sparse_infill_smooth_factor		強度
+sparse_infill_speed	稀疏填充	速度
+spiral_finishing_flow_ratio	螺旋收尾擠出比率
+spiral_mode	旋轉花瓶
+spiral_mode_max_xy_smoothing	最大XY平滑閾值
+spiral_mode_smooth	平滑旋轉花瓶
+spiral_starting_flow_ratio	螺旋起始擠出比率
+staggered_inner_seams	交錯的內牆接縫	質量
+standby_temperature_delta	軟化溫度
+start_end_points	起始終止點
+sub_top_surface_pattern	次頂層表面圖案
+supertack_plate_temp	床溫
+supertack_plate_temp_initial_layer	首層床溫
+support_air_filtration	支援空氣過濾
+support_angle	模式角度	支撐
+support_base_pattern	支撐主體圖案	支撐	預設|直線|直線網格|蜂窩|閃電|空心
+support_base_pattern_spacing	主體圖案線距	支撐
+support_bottom_interface_spacing	底部接觸面線距	支撐
+support_bottom_z_distance	底部Z距離	支撐
+support_chamber_temp_control	支援控制列印設備內部溫度
+support_critical_regions_only	僅支撐關鍵區域	支撐
+support_expansion	普通支撐延伸	支撐
+support_fast_purge_mode	支援快速清除模式
+support_filament	支撐/筏層主體	支撐
+support_flow_ratio	支撐流量比	高階
+support_interface_bottom_layers	底部接觸面層數	支撐	和頂部相同
+support_interface_filament	支撐/筏層介面	支撐
+support_interface_flow_ratio	支撐界面流量比	高階
+support_interface_loop_pattern	接觸面採用圈形走線	支撐
+support_interface_not_for_body	介面材料不用於主體	支撐
+support_interface_pattern	支撐面圖案	支撐	預設|直線|同心||交疊的直線|網格
+support_interface_spacing	頂部接觸面線距	支撐
+support_interface_speed	支撐面	速度
+support_interface_top_layers	頂部接觸面層數	支撐	0|||
+support_ironing	支撐介面熨燙	支撐
+support_ironing_direction	支撐熨燙方向	支撐
+support_ironing_flow	支撐熨燙流量	支撐
+support_ironing_inset	支撐熨燙內縮	支撐
+support_ironing_pattern	支撐熨燙圖案	支撐	直線|同心
+support_ironing_spacing	支撐熨燙線間距	支撐
+support_ironing_speed	支撐熨燙速度	支撐
+support_line_width	支撐	質量
+support_multi_bed_types	支援多種熱床類型
+support_object_first_layer_gap	支撐/物件首層間距	支撐
+support_object_xy_distance	支撐/模型 XY 間距	支撐
+support_on_build_plate_only	僅在列印板生成	支撐
+support_remove_small_overhang	忽略微小懸空	支撐
+support_speed	支撐	速度
+support_style	樣式	支撐	預設 (網格/有機)|網格|緊貼|有機樹|苗條樹|粗壯樹|混合樹
+support_threshold_angle	閾值角度	支撐
+support_threshold_overlap	閾值疊加比例	支撐
+support_top_z_distance	頂部Z距離	支撐
+support_type	型別	支撐	普通 (自動)|樹狀 (自動)|普通 (手動)|樹狀 (手動)
+symmetric_infill_y_axis	對稱填充Y軸	強度
+sync_auxiliary_fan_to_second_fan	將輔助風扇同步至第二風扇
+temperature_vitrification	軟化溫度
+template_custom_gcode	自定義 G-code
+textured_cool_plate_temp	床溫
+textured_cool_plate_temp_initial_layer	首層床溫
+textured_plate_temp	床溫
+textured_plate_temp_initial_layer	首層床溫
+thick_bridges	增厚外部橋接	質量
+thick_internal_bridges	增厚內部橋接	質量
+thumbnail_size	縮圖大小
+thumbnails_format	G-code 縮圖的格式
+time_cost	時間成本
+time_lapse_gcode	縮時錄影 G-code
+timelapse_type	延時攝影		傳統模式|平滑模式
+toolchange_cyclic_first_layer		高階
+toolchange_cyclic_order		高階
+toolchange_ordering		高階	預設|
+top_area_threshold	頂部區域閾值
+top_bottom_infill_wall_overlap	頂部/底部實心填充部分和周邊重疊區域設定	強度
+top_color_penetration_layers	頂部塗色滲透層數	強度
+top_layer_direction		強度
+top_one_wall_type	頂面單層牆	質量	不使用|頂面|最頂面
+top_shell_layers	頂部殼體層數	強度
+top_shell_thickness	頂部殼體厚度	強度
+top_solid_infill_flow_ratio	頂部表面流量比例	高階
+top_surface_acceleration	頂面	速度
+top_surface_density	頂面密度	強度
+top_surface_expansion		強度
+top_surface_expansion_direction		強度
+top_surface_expansion_margin		強度
+top_surface_filament_id	頂面	擠出機
+top_surface_fill_order		強度	預設||
+top_surface_jerk	頂面	速度
+top_surface_line_width	頂面	質量
+top_surface_pattern	頂面圖案	強度	單調|單調線|直線|直線排列|同心||希爾伯特曲線|阿基米德螺旋|八角螺旋
+top_surface_speed	頂面	速度
+top_z_overrides_xy_distance	Z 覆蓋 X/Y	支撐
+travel_acceleration	空駛	速度
+travel_jerk	空駛	速度
+travel_short_distance_acceleration	短程移動
+travel_slope	移動角度
+travel_speed	空駛
+tree_support_adaptive_layer_height	自適應層高	質量
+tree_support_angle_slow		支撐
+tree_support_auto_brim	自動 Brim 寬度	質量
+tree_support_branch_angle	樹狀支撐分支角度	支撐
+tree_support_branch_angle_organic	樹狀支撐分支角度	支撐
+tree_support_branch_diameter	樹狀支撐分支直徑	支撐
+tree_support_branch_diameter_angle	分支直徑角度	支撐
+tree_support_branch_diameter_organic	樹狀支撐分支直徑	支撐
+tree_support_branch_distance	樹狀支撐分支距離	支撐
+tree_support_branch_distance_organic	樹狀支撐分支距離	支撐
+tree_support_brim_width	樹狀支撐 Brim 寬度	質量
+tree_support_tip_diameter	末端直徑	支撐
+tree_support_top_rate	樹狀分支密度	支撐
+tree_support_wall_count	支撐外牆層數	支撐
+unsupported_wall_last		質量
+upward_compatible_machine	向上相容的機器
+use_firmware_retraction	硬體回抽
+use_relative_e_distances	使用相對E距離
+vertical_shell_speed	斜面填充速度	速度
+volumetric_speed_coefficients	最大體積速度多項式係數
+wall_direction	牆體列印方向	質量	逆時針|順時針
+wall_distribution_count	牆分佈計數	質量
+wall_filament	牆	擠出機
+wall_generator	牆生成器	質量	經典|Arachne
+wall_loops	牆層數	強度
+wall_maximum_deviation		質量
+wall_maximum_resolution		質量
+wall_sequence	牆列印順序	質量	內牆/外牆|外牆/內牆|內牆/外牆/內牆
+wall_transition_angle	牆過渡閾值角度	質量
+wall_transition_filter_deviation	牆過渡過濾間距	質量
+wall_transition_length	牆過渡長度	質量
+wipe	回抽時擦拭
+wipe_before_external_loop	外牆迴圈前的擦拭動作	質量
+wipe_distance	擦拭距離
+wipe_inward		質量
+wipe_inward_distance		質量
+wipe_on_loops	閉環擦拭	質量
+wipe_speed	擦拭速度	速度
+wipe_tower_bridging	最大橋接距離
+wipe_tower_cone_angle	穩定錐形頂角
+wipe_tower_extra_flow	額外換料流量
+wipe_tower_extra_rib_length	斜肋額外的長度
+wipe_tower_extra_spacing	換料塔線距
+wipe_tower_filament	換料塔	擠出機
+wipe_tower_fillet_wall	外牆倒圓角
+wipe_tower_max_purge_speed	換料塔最快列印速度
+wipe_tower_no_sparse_layers	取消稀疏層（Beta）
+wipe_tower_rib_width	斜肋寬度
+wipe_tower_rotation_angle	換料塔旋轉角度
+wipe_tower_type	擦拭塔類型		類型 1|類型 2
+wipe_tower_wall_type	牆體類型		矩形|錐體|肋條
+wrapping_detection_gcode	觸碰裹頭檢測G-code
+wrapping_detection_layers	觸碰裹頭檢測層數
+wrapping_exclude_area	探測排除裹頭檢測區域
+xy_contour_compensation	X-Y 外輪廓尺寸補償	質量
+xy_hole_compensation	X-Y 內輪廓尺寸補償	質量
+z_direction_outwall_speed_continuous	平滑z方向外牆速度（實驗）	質量
+z_hop	Z 抬升高度
+z_hop_types	Z 抬升類型		自動|普通|斜向|螺旋
+zaa_dont_alternate_fill_direction		質量
+zaa_enabled		質量
+zaa_min_z		質量
+zaa_minimize_perimeter_height		質量

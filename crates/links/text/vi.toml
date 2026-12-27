@@ -1,0 +1,69 @@
+[menu]
+open_links = "Mở liên kết MakerWorld bằng 3dy"
+explain = "Khi bạn bấm “Open in Bambu Studio” trên trang web, mô hình sẽ mở ở đây. Tắt mục này thì phần mềm trước đó sẽ mở như cũ."
+
+[download]
+title = "Đang tải {name}"
+from = "từ {host}"
+cancel = "Hủy"
+done = "Đã tải: {name}"
+
+[refusal]
+not_a_link = "Liên kết này không phải của MakerWorld."
+other_site = "Liên kết này không đến từ MakerWorld. 3dy chỉ tải từ đó."
+not_secure = "Liên kết này không an toàn. Hãy mở lại mô hình trên trang web."
+not_a_project = "Liên kết này không dẫn đến tệp 3mf."
+too_many = "Đang có quá nhiều lượt tải. Hãy chờ một lượt tải xong."
+
+[failure]
+no_connection = "Không kết nối được với MakerWorld. Hãy kiểm tra mạng hoặc tường lửa rồi thử lại."
+not_trusted = "Trang web không chứng minh được đó là MakerWorld. Chưa tải gì cả."
+sent_elsewhere = "MakerWorld đã chuyển sang một trang khác. Chưa tải gì cả."
+expired = "Liên kết đã hết hạn. Hãy bấm lại “Open in Bambu Studio” trên trang web."
+refused = "MakerWorld không giao tệp. Hãy thử lại sau."
+too_large = "Tệp quá lớn."
+too_slow = "Tải quá lâu hoặc bị dừng giữa chừng. Hãy thử lại."
+cut_off = "Tệp tải về không đầy đủ. Hãy thử lại."
+damaged = "Tệp tải về không đúng như mong đợi nên đã bị xóa. Hãy thử lại."
+not_a_project = "Thứ tải về không phải tệp 3mf. Không giữ lại gì."
+disk_full = "Ổ đĩa không đủ chỗ cho tệp này."
+disk = "Không lưu được vào thư mục tải xuống."
+cancelled = "Đã hủy tải xuống."
+
+[handler]
+not_installed = "Máy tính này chưa cài 3dy."
+disk = "Không đổi được phần mềm mở các liên kết này."
+overruled = "Hệ thống vẫn mở các liên kết này bằng phần mềm khác ({name})."
+
+[credit]
+question = "Có được bán không?"
+author = "Mô hình của {author}"
+unknown_author = "Không ghi tác giả"
+license = "Giấy phép: {license}"
+no_license = "Không ghi giấy phép"
+original = "Làm từ mô hình của {author}"
+find_page = "Tìm trang trên MakerWorld"
+
+[selling.yes]
+answer = "Bạn được bán"
+reason = "Tác giả cho phép dùng vào mọi mục đích. Nhân vật hoặc thương hiệu nổi tiếng vẫn cần chủ sở hữu cho phép."
+
+[selling.with_credit]
+answer = "Bạn được bán, nhưng phải ghi tên tác giả"
+reason = "Khi bán, hãy ghi tên tác giả và giấy phép. Nhân vật hoặc thương hiệu nổi tiếng vẫn cần chủ sở hữu cho phép."
+
+[selling.check_license]
+answer = "Hãy xem giấy phép"
+reason = "Giấy phép không cho sửa mô hình. Hãy xem trên trang có cho phép bán không."
+
+[selling.needs_author]
+answer = "Không, nếu chưa có giấy phép thương mại của tác giả"
+reason = "Chỉ dành cho mục đích cá nhân. Một số tác giả có bán giấy phép thương mại: hãy xem trang của mô hình."
+
+[selling.no]
+answer = "Bạn không được bán"
+reason = "Giấy phép cấm dùng cho mục đích thương mại."
+
+[selling.unknown]
+answer = "Hãy xem trang trước khi bán"
+reason = "Tệp không ghi giấy phép, hoặc đó không phải giấy phép quen thuộc."

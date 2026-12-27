@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "{program} není v tomto počítači nainstalovaný."
+advice = "Nainstalujte {program} z obchodu s aplikacemi a zkuste to znovu."
+[problem.unknown_plate]
+cause = "Tato podložka už neexistuje."
+advice = "Vyberte jinou podložku."
+[problem.no_machine]
+cause = "Tato podložka ještě nemá tiskárnu."
+advice = "Vyberte pro ni tiskárnu."
+[problem.other_printer]
+cause = "Nastavení této podložky je pro {settings}, ale vybraná tiskárna je {machine}."
+advice = "Vyberte tiskárnu znovu, ať se nastavení přizpůsobí."
+[problem.empty_plate]
+cause = "Na této podložce není co tisknout."
+advice = "Dejte na ni nějaký díl."
+[problem.blank_purge]
+cause = "Proplach z barvy {from} na barvu {to} není spočítaný."
+advice = "Nechte spočítat proplach této podložky."
+[problem.too_many_colors]
+cause = "Počet barev na této podložce je {colors}, ale míst v tiskárně jen {places}."
+advice = "Slučte podobné barvy nebo použijte tiskárnu s více barvami."
+[problem.broken_mesh]
+cause = "Síť dílu {piece} je poškozená."
+advice = "Opravte díl nebo model importujte znovu."
+[problem.outside_plate]
+cause = "Tyto díly jsou mimo podložku nebo jsou moc velké: {pieces}."
+advice = "Posuňte, otočte nebo zmenšete díly, aby se na podložku vešly."
+[problem.unreachable]
+cause = "Část tisku je tam, kam tiskárna nedosáhne."
+advice = "Posuňte díly, podpěry a věž dál od okrajů podložky."
+[problem.pieces_collide]
+cause = "Některé díly jsou moc blízko u sebe."
+advice = "Dejte díly dál od sebe."
+[problem.tower_collides]
+cause = "Čisticí věž se dotýká dílu."
+advice = "Posuňte věž nebo díly."
+[problem.not_enough_memory]
+cause = "Málo volné paměti: je potřeba {needed} GB a k dispozici je {available} GB."
+advice = "Zavřete jiné programy a zkuste to znovu."
+[problem.out_of_memory]
+cause = "Díl je na počítač moc náročný: překročil limit {limit} GB paměti."
+advice = "Zjednodušte model nebo ho rozdělte na dvě podložky."
+[problem.timed_out]
+cause = "Slicování trvalo déle než {minutes} min a bylo zastaveno."
+advice = "Zjednodušte model nebo použijte silnější vrstvy."
+[problem.busy]
+cause = "Počítač je ještě zaměstnaný jinou náročnou prací: {other}."
+advice = "Počkejte, až skončí, a zkuste to znovu."
+[problem.cancelled]
+cause = "Slicování bylo zrušeno."
+advice = "Slicovat znovu můžete kdykoli."
+[problem.settings_refused]
+cause = "Slicer odmítl nastavení této podložky: {details}."
+advice = "Vraťte běžnou hodnotu."
+[problem.temperatures_differ]
+cause = "Filamenty na této podložce potřebují hodně rozdílné teploty."
+advice = "Na jedné podložce používejte filamenty stejného typu."
+[problem.plate_type_unsuitable]
+cause = "Tento filament se nehodí pro vybraný typ tiskové podložky."
+advice = "Změňte typ tiskové podložky nebo filament."
+[problem.spiral_impossible]
+cause = "Režim vázy s touto podložkou nefunguje."
+advice = "Vypněte režim vázy nebo nechte jediný díl v jedné barvě."
+[problem.layers_need_other_support]
+cause = "Tato podložka má různě vysoké vrstvy a organické stromové podpěry s nimi nefungují."
+advice = "Změňte podpěry na hybridní stromové. Vrstvy zůstanou, jak jsou."
+[problem.nothing_in_layers]
+cause = "Některý díl má prázdné vrstvy nebo visí ve vzduchu: {details}."
+advice = "Položte díl na podložku nebo opravte model."
+[problem.crashed]
+cause = "Slicer se uprostřed práce sám zavřel."
+advice = "Zkuste to znovu. Když se to zopakuje, zkontrolujte, jestli model nemá vadu."
+[problem.failed]
+cause = "Slicer tuto podložku nezvládl (kód {code})."
+advice = "Zkontrolujte díly a nastavení této podložky."
+[problem.bad_result]
+cause = "Slicovaný soubor je neúplný."
+advice = "Slicujte znovu."
+[problem.no_protection]
+cause = "Nepodařilo se omezit paměť sliceru, slicování proto nezačalo."
+advice = "Restartujte počítač a zkuste to znovu."
+[problem.disk]
+cause = "Soubory slicování se nepodařilo zapsat."
+advice = "Zkontrolujte, jestli je na disku volné místo."
+[finding.merged_pieces]
+cause = "Díly slepené v první vrstvě: {pieces}."
+advice = "Dejte je dál od sebe, ať se nevytisknou spojené."
+[finding.tower_crosses]
+cause = "Čisticí věž prochází skrz: {pieces}. Takový tisk by se zničil."
+advice = "Posuňte věž dál od tohoto dílu a slicujte znovu."
+[finding.pieces_cross]
+cause = "Díly se tisknou přes sebe: {pieces}."
+advice = "Dejte tyto díly dál od sebe a slicujte znovu."
+[finding.tower_in_support]
+cause = "Čisticí věž prochází podpěrami. Při tisku může jedno shodit druhé."
+advice = "Posuňte věž dál a slicujte znovu."
+[finding.tower_touches_support]
+cause = "Čisticí věž se dotýká podpěr."
+advice = "Většinou se to vytiskne dobře, ale větší mezera je jistější."
+[finding.head_hits_piece]
+cause = "Při tisku po jednom dílu tisková hlava narazí do: {pieces}."
+advice = "Dejte díly dál od sebe nebo je tiskněte všechny najednou."
+[finding.tower_outside]
+cause = "Čisticí věž přesahuje podložku o {over} mm, {side}."
+advice = "Posuňte věž na podložku."
+[finding.support_outside]
+cause = "Podpěra přesahuje podložku o {over} mm, {side}."
+advice = "Posuňte díl dál od tohoto okraje."
+[finding.piece_outside]
+cause = "Část dílu přesahuje podložku o {over} mm, {side}."
+advice = "Posuňte díl na podložku."
+[finding.unknown_pieces]
+cause = "Některé díly ve slicovaném souboru se nepodařilo rozpoznat, takže může chybět hmotnost jednotlivých dílů."
+advice = "Před tiskem zkontrolujte vrstvy."
+[finding.drawn_pictures]
+cause = "Obrázky v souboru jsou jen jednoduchá kresba při pohledu shora."
+advice = "Na tisk to nemá vliv."
+[finding.weight_differs]
+cause = "Hmotnost spočítaná tady ({ours} g) se liší od oficiálního programu ({official} g)."
+advice = "Před tiskem zkontrolujte vrstvy."
+[finding.setting_ignored]
+cause = "Oficiální program nepoužil tato nastavení podložky: {settings}."
+advice = "Netiskněte. Slicujte znovu."
+[finding.unused_color]
+cause = "Tyto barvy podložky v tisku nejsou: {colors}."
+advice = "Jestli je barevné místo hodně tenké, kresbu trochu zvětšete."
+[finding.roll_not_listed]
+cause = "Anycubic Slicer neukáže barvu {color} v seznamu cívek v okně pro odeslání, přitom se s ní začíná tisknout."
+advice = "Před odesláním zkontrolujte, kterou cívku tiskárna pro tuto barvu použije."
+[problem.disk_full]
+cause = "Disk je skoro plný: je potřeba {needed} GB volného místa a k dispozici je {available} GB."
+advice = "Smažte soubory, které už nepotřebujete, a zkuste to znovu."
+[finding.setting_unused]
+cause = "Program této tiskárny tato nastavení nepoužívá: {settings}."
+advice = "Před tiskem zkontrolujte vrstvy."
+[problem.dangerous]
+cause = "Tato podložka se z bezpečnostních důvodů neslicovala. {danger}"
+advice = "Použijte běžné příkazy a teploty tiskárny."
+[finding.layer_change_lost]
+cause = "V tisku chybí změna barvy nebo příkaz, který má podle souboru přijít uprostřed tisku. Výška: {heights} mm."
+advice = "Netiskněte. Slicujte znovu. Když to potrvá, slicer tuto změnu u tohoto dílu neumí."
+[finding.own_commands]
+cause = "{commands} Použily se běžné příkazy tiskárny."
+advice = "Jestli souboru věříte, můžete zvolit jeho příkazy."
+
+[compare]
+absent = "chybí"
+setting = "Nastavení {setting}: u nás {ours}, v oficiálním {theirs}."
+nozzle = "Teplota trysky: u nás {ours} °C, v oficiálním {theirs} °C."
+bed = "Teplota podložky: u nás {ours} °C, v oficiálním {theirs} °C."
+purge = "Proplach z {from} na {to}: u nás {ours} mm³, v oficiálním {theirs} mm³."
+changes = "Změny barvy: u nás {ours}, v oficiálním {theirs}."
+order = "Od vrstvy {layer} jdou barvy v jiném pořadí."
+colors = "Použité barvy: u nás {ours}, v oficiálním {theirs}."
+layers = "Vrstvy: u nás {ours}, do {own_height} mm (první {own_first} mm), v oficiálním {theirs}, do {other_height} mm (první {other_first} mm)."
+weight = "{kind}, {color}: u nás {ours} g, v oficiálním {theirs} g."
+moved = "Všechny díly jsou u nás stejně posunuté: {across} a {along}."
+right = "{distance} mm doprava"
+left = "{distance} mm doleva"
+back = "{distance} mm dozadu"
+front = "{distance} mm dopředu"
+rearranged = "Díly jsou na jiných místech, posunuté až o {distance} mm."
+pieces = "Počet dílů: u nás {ours}, v oficiálním {theirs}."
+start = "Počáteční příkazy: řádky jen u nás: {ours} (např. {own_line}), jen v oficiálním: {theirs} (např. {other_line})."
+end = "Koncové příkazy: řádky jen u nás: {ours} (např. {own_line}), jen v oficiálním: {theirs} (např. {other_line})."
+time = "Čas: u nás {ours}, v oficiálním {theirs}."
+causes = "Možná příčina: {settings}."
+more = "Další rozdíly, {topic}: {count}."
+equal = "Stejné v obou: {topics}."
+[compare.topic]
+settings = "nastavení"
+nozzle = "teplota trysky"
+bed = "teplota podložky"
+purge = "proplach při změnách"
+color_order = "pořadí barev"
+layers = "vrstvy"
+weight = "hmotnost barev"
+supports = "podpěry"
+place = "umístění dílů"
+start = "počáteční příkazy"
+end = "koncové příkazy"
+time = "čas"
+[compare.kind]
+outer_wall = "Vnější stěna"
+inner_wall = "Vnitřní stěna"
+overhang_wall = "Stěna převisu"
+sparse_infill = "Řídká výplň"
+solid_infill = "Plná výplň"
+top_surface = "Horní povrch"
+bottom_surface = "Spodní povrch"
+bridge = "Most"
+gap_infill = "Výplň mezer"
+ironing = "Žehlení"
+skirt = "Obrys"
+brim = "Lem"
+support = "Podpěra"
+support_interface = "Rozhraní podpěry"
+tower = "Čisticí věž"
+start = "Začátek"
+purge = "Proplach"
+other = "Ostatní čáry"
+
+[problem.unsafe]
+cause = "Závěrečná kontrola našla v tiskovém souboru problém. {reasons}"
+advice = "Takhle ho tisknout nejde. Zkontrolujte nastavení podložky a slicujte znovu."
+[side]
+left = "vlevo"
+right = "vpravo"
+front = "vpředu"
+back = "vzadu"
+below = "dole"
+above = "nahoře"
+[safety]
+hot_nozzle = "Tryska má u barvy {color} až {found} °C, ale limit pro {material} je {wanted} °C."
+cold_nozzle = "Tryska tiskne barvu {color} při {found} °C, ale {material} potřebuje aspoň {wanted} °C."
+hot_command = "Příkaz v souboru chce na trysce {found} °C, ale limit tohoto tisku je {wanted} °C."
+hot_bed = "Podložka má až {found} °C, ale limit je {wanted} °C."
+outside = "Mimo podložku, {side}: {what}. Dosahuje na {axis} = {found} mm, ale tiskárna jen na {axis} = {wanted} mm. Posuňte díly dál od této strany."
+movement = "Pohyb hlavy"
+unreadable = "U jednoho pohybu chybí číslo."
+layers = "Počet vrstev v souboru je {found} místo {wanted}."
+pauses = "Počet pauz v souboru je {found} místo {wanted}."
+colors = "Počet barev v souboru je {found} místo {wanted}, nebo jsou barvy prohozené."
+ending = "Chybí koncové příkazy, které vypínají ohřev."
+purge = "Tabulka proplachu v souboru chybí nebo se liší od proplachu této podložky."
+
+color_list = "Seznam barev v souboru neodpovídá místům, která vidíte tady: místo {color} je jiné."
+color_place = "Soubor tiskne z místa {color}, které nemá žádnou barvu této podložky."
+color_swapped = "Barvy se prohodily: co patří na místo {color}, by se vytisklo z místa {found}."
+
+[finding.note_floating]
+cause = "Část dílu začíná ve vzduchu, bez ničeho pod sebou."
+advice = "Přidejte podpěry nebo díl otočte."
+[finding.note_overhang]
+cause = "Velká část dílu visí ve vzduchu a může spadnout."
+advice = "Přidejte podpěry nebo díl otočte."
+[finding.note_only_from_plate]
+cause = "Část dílu je bez podpěr, protože ty smí začínat jen od podložky."
+advice = "Povolte podpěry i od dílu, nebo díl otočte."
+[finding.note_too_close]
+cause = "Některé díly jsou moc blízko u sebe. Tryska do nich může narazit."
+advice = "Dejte díly dál od sebe."
+[finding.note_keep_out]
+cause = "Díl leží v rohu podložky, který používá tiskárna."
+advice = "Posuňte díl dál od tohoto rohu."
+[finding.note_too_tall]
+cause = "Díl je moc vysoký a tiskárna do něj může narazit."
+advice = "Položte díl na bok nebo ho zmenšete."
+[finding.note_empty_layer]
+cause = "V určité výšce dílu není co tisknout."
+advice = "Otočte díl nebo přidejte podpěry."
+[finding.note_timelapse]
+cause = "Video z tisku může vypadat jinak nebo nechat na dílu stopu."
+advice = "Jestli video nepoužíváte, nic se nemění."
+[finding.note_clogging]
+cause = "Tento filament teplem uvnitř tiskárny měkne a může ucpat trysku."
+advice = "Tiskněte s otevřenými dvířky nebo bez víka."
+[finding.note_wrong_plate]
+cause = "Vybraný typ tiskové podložky se nehodí k jednomu z filamentů."
+advice = "Změňte typ tiskové podložky v nastavení."
+[finding.note_tower]
+cause = "Čisticí věž neodpovídá některému nastavení této podložky."
+advice = "Podívejte se ve vrstvách, jestli věž vypadá dobře."
+[finding.note_shrinkage]
+cause = "Tento filament se při chladnutí smršťuje. Velikost se může trochu změnit."
+advice = "Záleží na tom, jen když má díl pasovat do jiného."
+[finding.note_unknown]
+cause = "Slicer upozornil na problém na této podložce."
+advice = "Podívejte se na vrstvy. Jestli něco vypadá divně, otočte díl nebo přidejte podpěry."

@@ -1,0 +1,69 @@
+[menu]
+open_links = "Buka tautan MakerWorld di 3dy"
+explain = "Saat kamu mengeklik \"Open in Bambu Studio\" di situsnya, modelnya terbuka di sini. Kalau dimatikan, kembali ke program sebelumnya."
+
+[download]
+title = "Mengunduh {name}"
+from = "dari {host}"
+cancel = "Batal"
+done = "Terunduh: {name}"
+
+[refusal]
+not_a_link = "Tautan ini bukan dari MakerWorld."
+other_site = "Tautannya tidak berasal dari MakerWorld. 3dy hanya mengunduh dari sana."
+not_secure = "Tautannya tidak aman. Buka lagi modelnya di situs."
+not_a_project = "Tautannya bukan untuk file 3mf."
+too_many = "Unduhan sudah terlalu banyak. Tunggu sampai ada yang selesai."
+
+[failure]
+no_connection = "Tidak bisa menghubungi MakerWorld. Periksa internet atau firewall, lalu coba lagi."
+not_trusted = "Situsnya tidak terbukti sebagai MakerWorld. Tidak ada yang diunduh."
+sent_elsewhere = "MakerWorld mengalihkan ke situs lain. Tidak ada yang diunduh."
+expired = "Tautannya kedaluwarsa. Klik lagi \"Open in Bambu Studio\" di situsnya."
+refused = "MakerWorld tidak memberikan filenya. Coba lagi nanti."
+too_large = "Filenya terlalu besar."
+too_slow = "Unduhan terlalu lama atau berhenti di tengah jalan. Coba lagi."
+cut_off = "File yang diterima tidak lengkap. Coba lagi."
+damaged = "File yang diunduh bukan yang seharusnya dan sudah dihapus. Coba lagi."
+not_a_project = "Yang diterima bukan file 3mf. Tidak ada yang disimpan."
+disk_full = "Tidak ada ruang disk untuk file ini."
+disk = "Tidak bisa menyimpan ke folder unduhan."
+cancelled = "Unduhan dibatalkan."
+
+[handler]
+not_installed = "3dy belum terpasang di komputer ini."
+disk = "Program pembuka tautan tidak bisa diganti."
+overruled = "Sistem masih membuka tautan di program lain ({name})."
+
+[credit]
+question = "Boleh dijual?"
+author = "Model oleh {author}"
+unknown_author = "Pembuat tidak disebutkan"
+license = "Lisensi: {license}"
+no_license = "Lisensi tidak disebutkan"
+original = "Dibuat dari model karya {author}"
+find_page = "Cari halamannya di MakerWorld"
+
+[selling.yes]
+answer = "Boleh dijual"
+reason = "Pembuatnya mengizinkan semua penggunaan. Karakter atau merek terkenal tetap perlu izin pemiliknya."
+
+[selling.with_credit]
+answer = "Boleh dijual, dengan menyebut pembuatnya"
+reason = "Sebutkan pembuat dan lisensinya saat menjual. Karakter atau merek terkenal tetap perlu izin pemiliknya."
+
+[selling.check_license]
+answer = "Periksa lisensinya"
+reason = "Lisensinya tidak mengizinkan modelnya diubah. Lihat di halamannya apakah boleh dijual."
+
+[selling.needs_author]
+answer = "Tidak boleh tanpa lisensi komersial dari pembuatnya"
+reason = "Ini untuk penggunaan pribadi. Sebagian pembuat menjual lisensi komersial: lihat halaman modelnya."
+
+[selling.no]
+answer = "Tidak boleh dijual"
+reason = "Lisensinya melarang penggunaan komersial."
+
+[selling.unknown]
+answer = "Periksa halamannya sebelum menjual"
+reason = "File ini tidak menyebutkan lisensinya, atau lisensinya tidak dikenal."

@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "Nincs telepítve ezen a gépen: {program}."
+advice = "Telepítsd az alkalmazásboltból ({program}), és próbáld újra."
+[problem.unknown_plate]
+cause = "Ez a tálca már nem létezik."
+advice = "Válassz másik tálcát."
+[problem.no_machine]
+cause = "Ennek a tálcának még nincs nyomtatója."
+advice = "Válaszd ki a tálca nyomtatóját."
+[problem.other_printer]
+cause = "A tálca beállításai ehhez valók: {settings}, a kiválasztott nyomtató viszont {machine}."
+advice = "Válaszd ki újra a nyomtatót, hogy a beállítások igazodjanak hozzá."
+[problem.empty_plate]
+cause = "Ezen a tálcán nincs mit nyomtatni."
+advice = "Tegyél egy elemet a tálcára."
+[problem.blank_purge]
+cause = "Nincs kiszámítva az öblítés ezek között: szín {from} és szín {to}."
+advice = "Számíttasd ki a tálca öblítését."
+[problem.too_many_colors]
+cause = "Ezen a tálcán {colors} szín van, a nyomtatóba viszont csak {places} fér."
+advice = "Vond össze a hasonló színeket, vagy válassz több színt kezelő nyomtatót."
+[problem.broken_mesh]
+cause = "Sérült az elem hálója: {piece}."
+advice = "Javítsd meg az elemet, vagy importáld újra a modellt."
+[problem.outside_plate]
+cause = "Ezek az elemek lelógnak a tálcáról, vagy túl nagyok: {pieces}."
+advice = "Mozgasd, forgasd vagy kicsinyítsd az elemeket, hogy elférjenek a tálcán."
+[problem.unreachable]
+cause = "A nyomtatás egy része olyan helyen van, amit a nyomtató nem ér el."
+advice = "Vidd távolabb az elemeket, a támaszokat és a tornyot a tálca szélétől."
+[problem.pieces_collide]
+cause = "Néhány elem túl közel van egymáshoz."
+advice = "Húzd szét az elemeket."
+[problem.tower_collides]
+cause = "A törlőtorony hozzáér egy elemhez."
+advice = "Vidd arrébb a tornyot vagy az elemeket."
+[problem.not_enough_memory]
+cause = "Kevés a szabad memória: {needed} GB kell, és {available} GB van."
+advice = "Zárj be más programokat, és próbáld újra."
+[problem.out_of_memory]
+cause = "Az elem túl nagy falat a gépnek: túllépte a {limit} GB-os memóriakorlátot."
+advice = "Egyszerűsítsd a modellt, vagy oszd el két tálcára."
+[problem.timed_out]
+cause = "A szeletelés {minutes} percnél tovább tartott, ezért leállt."
+advice = "Egyszerűsítsd a modellt, vagy használj vastagabb rétegeket."
+[problem.busy]
+cause = "Egy másik nagy feladat még leköti a gépet: {other}."
+advice = "Várd meg, amíg végez, és próbáld újra."
+[problem.cancelled]
+cause = "A szeletelést megszakították."
+advice = "Bármikor szeletelhetsz újra."
+[problem.settings_refused]
+cause = "A szeletelő elutasította a tálca egyik beállítását: {details}."
+advice = "Állítsd vissza a szokásos értékre."
+[problem.temperatures_differ]
+cause = "A tálcán lévő filamentek nagyon eltérő hőmérsékletet igényelnek."
+advice = "Egy tálcán azonos típusú filamenteket használj."
+[problem.plate_type_unsuitable]
+cause = "Ez a filament nem illik a kiválasztott tálcatípushoz."
+advice = "Módosítsd a tálcatípust vagy a filamentet."
+[problem.spiral_impossible]
+cause = "A váza mód nem működik ezzel a tálcával."
+advice = "Kapcsold ki a váza módot, vagy hagyj a tálcán egyetlen, egyszínű elemet."
+[problem.layers_need_other_support]
+cause = "Ezen a tálcán eltérő magasságú rétegek vannak, és az organikus fa támasz ezekkel nem működik."
+advice = "Válts hibrid fa támaszra. A rétegek változatlanok maradnak."
+[problem.nothing_in_layers]
+cause = "Valamelyik elemben üres rétegek vannak, vagy a levegőben lóg: {details}."
+advice = "Fektesd az elemet a tálcára, vagy javítsd meg a modellt."
+[problem.crashed]
+cause = "A szeletelő munka közben magától bezáródott."
+advice = "Próbáld újra. Ha megint előfordul, nézd meg, nem hibás-e a modell."
+[problem.failed]
+cause = "A szeletelő nem tudta szeletelni ezt a tálcát (kód: {code})."
+advice = "Ellenőrizd a tálca elemeit és beállításait."
+[problem.bad_result]
+cause = "A szeletelt fájl hiányos lett."
+advice = "Szeletelj újra."
+[problem.no_protection]
+cause = "Nem sikerült korlátozni a szeletelő memóriáját, ezért nem szeleteltem."
+advice = "Indítsd újra a gépet, és próbáld újra."
+[problem.disk]
+cause = "Nem sikerült kiírni a szeletelés fájljait."
+advice = "Nézd meg, van-e szabad hely a lemezen."
+[finding.merged_pieces]
+cause = "Az első rétegen összeragadó elemek: {pieces}."
+advice = "Húzd szét ezeket, hogy ne összeérve készüljenek el."
+[finding.tower_crosses]
+cause = "A törlőtorony keresztülmegy ezen: {pieces}. Így nyomtatva tönkremegy az elem."
+advice = "Vidd távolabb a tornyot ettől az elemtől, és szeletelj újra."
+[finding.pieces_cross]
+cause = "Egymásba nyomtatott elemek: {pieces}."
+advice = "Húzd szét ezeket az elemeket, és szeletelj újra."
+[finding.tower_in_support]
+cause = "A törlőtorony keresztülmegy a támaszon. Nyomtatás közben az egyik feldöntheti a másikat."
+advice = "Vidd arrébb a tornyot, és szeletelj újra."
+[finding.tower_touches_support]
+cause = "A törlőtorony hozzáér a támaszhoz."
+advice = "Általában így is jól sikerül, de nagyobb távolsággal biztosabb."
+[finding.head_hits_piece]
+cause = "Elemenkénti nyomtatásnál a fej ennek ütközik: {pieces}."
+advice = "Húzd szét az elemeket, vagy nyomtasd mindet egyszerre."
+[finding.tower_outside]
+cause = "A törlőtorony {over} mm-rel lelóg a tálcáról, {side}."
+advice = "Húzd a tornyot a tálcára."
+[finding.support_outside]
+cause = "A támasz {over} mm-rel lelóg a tálcáról, {side}."
+advice = "Vidd távolabb az elemet ettől a széltől."
+[finding.piece_outside]
+cause = "Az elem egy része {over} mm-rel lelóg a tálcáról, {side}."
+advice = "Húzd az elemet a tálcára."
+[finding.unknown_pieces]
+cause = "Nem ismertem fel minden elemet a szeletelt fájlban, ezért hiányozhat az elemenkénti súly."
+advice = "Nyomtatás előtt nézd át a rétegeket."
+[finding.drawn_pictures]
+cause = "A fájlban lévő képek egyszerű, felülnézeti rajzok."
+advice = "Ez a nyomtatáson nem változtat."
+[finding.weight_differs]
+cause = "Az általam számolt súly ({ours} g) eltér a hivatalos programétól ({official} g)."
+advice = "Nyomtatás előtt nézd át a rétegeket."
+[finding.setting_ignored]
+cause = "A hivatalos program nem használta a tálcának ezeket a beállításait: {settings}."
+advice = "Ne nyomtasd ki. Szeletelj újra."
+[finding.unused_color]
+cause = "A tálcának ezek a színei nem jelennek meg a nyomtatásban: {colors}."
+advice = "Ha a színes rész nagyon vékony, nagyítsd meg kicsit a rajzot."
+[finding.roll_not_listed]
+cause = "Az Anycubic Slicer küldési ablakának tekercslistájában nem fog látszani ez a szín: {color}, pedig ezzel kezdődik a nyomtatás."
+advice = "Küldés előtt ellenőrizd, melyik tekercset használja a nyomtató ehhez a színhez."
+[problem.disk_full]
+cause = "A lemez majdnem tele van: {needed} GB szabad hely kell, és {available} GB van."
+advice = "Töröld a már nem használt fájlokat, és próbáld újra."
+[finding.setting_unused]
+cause = "Ennek a nyomtatónak a programja nem használja ezeket a beállításokat: {settings}."
+advice = "Nyomtatás előtt nézd át a rétegeket."
+[problem.dangerous]
+cause = "Biztonsági okból nem szeleteltem ezt a tálcát. {danger}"
+advice = "Használd a nyomtató szokásos parancsait és hőmérsékleteit."
+[finding.layer_change_lost]
+cause = "Kimaradt egy színváltás vagy parancs, amelyet a fájl a nyomtatás közben kér. Magasság: {heights} mm."
+advice = "Ne nyomtasd ki. Szeletelj újra. Ha továbbra is így van, a szeletelő ennél az elemnél nem tudja ezt a váltást."
+[finding.own_commands]
+cause = "{commands} A nyomtató szokásos parancsait használtam."
+advice = "Ha megbízol a fájlban, választhatod a saját parancsait."
+
+[compare]
+absent = "nincs"
+setting = "Beállítás, {setting}: nálunk {ours}, a hivatalosban {theirs}."
+nozzle = "Fúvóka hőmérséklete: nálunk {ours} °C, a hivatalosban {theirs} °C."
+bed = "Asztal hőmérséklete: nálunk {ours} °C, a hivatalosban {theirs} °C."
+purge = "Öblítés, {from} → {to}: nálunk {ours} mm³, a hivatalosban {theirs} mm³."
+changes = "Színváltások: nálunk {ours}, a hivatalosban {theirs}."
+order = "A színek más sorrendben jönnek ettől a rétegtől: {layer}."
+colors = "Használt színek: nálunk {ours}, a hivatalosban {theirs}."
+layers = "Rétegek: nálunk {ours}, {own_height} mm-ig (az első {own_first} mm), a hivatalosban {theirs}, {other_height} mm-ig (az első {other_first} mm)."
+weight = "{kind}, {color}: nálunk {ours} g, a hivatalosban {theirs} g."
+moved = "Nálunk minden elem egyformán el van tolva: {across} és {along}."
+right = "{distance} mm-rel jobbra"
+left = "{distance} mm-rel balra"
+back = "{distance} mm-rel hátra"
+front = "{distance} mm-rel előre"
+rearranged = "Az elemek máshol vannak, legfeljebb {distance} mm-re."
+pieces = "Elemek száma: nálunk {ours}, a hivatalosban {theirs}."
+start = "Kezdő parancsok: {ours} sor csak nálunk (pl. {own_line}), {theirs} csak a hivatalosban (pl. {other_line})."
+end = "Záró parancsok: {ours} sor csak nálunk (pl. {own_line}), {theirs} csak a hivatalosban (pl. {other_line})."
+time = "Idő: nálunk {ours}, a hivatalosban {theirs}."
+causes = "Lehetséges ok: {settings}."
+more = "És még {count} eltérés, {topic}."
+equal = "Mindkettőben azonos: {topics}."
+[compare.topic]
+settings = "beállítások"
+nozzle = "fúvóka hőmérséklete"
+bed = "asztal hőmérséklete"
+purge = "öblítés váltásonként"
+color_order = "színek sorrendje"
+layers = "rétegek"
+weight = "súly színenként"
+supports = "támaszok"
+place = "elemek helye"
+start = "kezdő parancsok"
+end = "záró parancsok"
+time = "idő"
+[compare.kind]
+outer_wall = "Külső fal"
+inner_wall = "Belső fal"
+overhang_wall = "Túlnyúló fal"
+sparse_infill = "Ritkás kitöltés"
+solid_infill = "Tömör kitöltés"
+top_surface = "Felső felület"
+bottom_surface = "Alsó felület"
+bridge = "Áthidalás"
+gap_infill = "Réskitöltés"
+ironing = "Vasalás"
+skirt = "Szoknya"
+brim = "Perem"
+support = "Támasz"
+support_interface = "Támasz érintkező felülete"
+tower = "Törlőtorony"
+start = "Kezdés"
+purge = "Öblítés"
+other = "Egyéb vonalak"
+
+[problem.unsafe]
+cause = "Az utolsó ellenőrzés hibát talált a nyomtatási fájlban. {reasons}"
+advice = "Így nem nyomtatom ki. Ellenőrizd a tálca beállításait, és szeletelj újra."
+[side]
+left = "bal oldalon"
+right = "jobb oldalon"
+front = "elöl"
+back = "hátul"
+below = "alul"
+above = "felül"
+[safety]
+hot_nozzle = "A fúvóka {found} °C-ra melegszik ennél a színnél: {color}, a határ viszont {wanted} °C ({material})."
+cold_nozzle = "A fúvóka {found} °C-on nyomtat ennél a színnél: {color}, pedig legalább {wanted} °C kell ({material})."
+hot_command = "A fájl egyik parancsa {found} °C-ot kér a fúvókán, ennek a nyomtatásnak a határa viszont {wanted} °C."
+hot_bed = "Az asztal {found} °C-ra melegszik, a határ viszont {wanted} °C."
+outside = "Lelóg a tálcáról, {side}: {what}. Eddig ér: {axis} = {found} mm, a nyomtató viszont csak eddig: {axis} = {wanted} mm. Vidd távolabb az elemeket ettől az oldaltól."
+movement = "Fejmozgás"
+unreadable = "Az egyik mozgásnál hiányzik a szám."
+layers = "A fájlban {wanted} helyett {found} réteg van."
+pauses = "A fájlban {wanted} helyett {found} szünet van."
+colors = "A fájl {wanted} helyett {found} színt használ, vagy felcserélődtek a színek."
+ending = "Hiányoznak a záró parancsok, amelyek kikapcsolják a fűtést."
+purge = "A fájl öblítési táblázata hiányzik, vagy eltér a tálca öblítésétől."
+
+color_list = "A fájl színlistája nem egyezik az itt látható helyekkel: eltérő hely: {color}."
+color_place = "A fájl olyan helyről nyomtat, amelyhez nem tartozik szín ezen a tálcán: {color}."
+color_swapped = "Felcserélődtek a színek: ami ide tartozik: {color}, az innen nyomtatódna: {found}."
+
+[finding.note_floating]
+cause = "Az elem egy része a levegőben kezdődik, nincs alatta semmi."
+advice = "Adj hozzá támaszt, vagy forgasd el az elemet."
+[finding.note_overhang]
+cause = "Az elem nagy része a levegőben lóg, és leeshet."
+advice = "Adj hozzá támaszt, vagy forgasd el az elemet."
+[finding.note_only_from_plate]
+cause = "Az elem egyik részén nincs támasz, mert támasz csak a tálcáról indulhat."
+advice = "Engedd, hogy a támasz az elemről is induljon, vagy forgasd el az elemet."
+[finding.note_too_close]
+cause = "Néhány elem túl közel van egymáshoz. A fúvóka nekik ütközhet."
+advice = "Húzd szét az elemeket."
+[finding.note_keep_out]
+cause = "Az egyik elem a tálcának abban a sarkában van, amelyet a nyomtató használ."
+advice = "Vidd távolabb az elemet attól a saroktól."
+[finding.note_too_tall]
+cause = "Az egyik elem túl magas, és a nyomtató nekiütközhet."
+advice = "Fektesd le az elemet, vagy kicsinyítsd le."
+[finding.note_empty_layer]
+cause = "Az elemnek van olyan magassága, ahol nincs mit nyomtatni."
+advice = "Forgasd el az elemet, vagy adj hozzá támaszt."
+[finding.note_timelapse]
+cause = "A nyomtatásról készült videó más lehet, vagy nyomot hagyhat az elemen."
+advice = "Ha nem használod a videót, semmi sem változik."
+[finding.note_clogging]
+cause = "Ez a filament meglágyul a nyomtató belsejében lévő melegtől, és eltömítheti a fúvókát."
+advice = "Nyitott ajtóval vagy fedél nélkül nyomtass."
+[finding.note_wrong_plate]
+cause = "A kiválasztott tálcatípus nem illik az egyik filamenthez."
+advice = "Módosítsd a tálcatípust a beállításokban."
+[finding.note_tower]
+cause = "A törlőtorony nem egyezik a tálca egyik beállításával."
+advice = "Nézd meg a rétegeknél, hogy jó lett-e a torony."
+[finding.note_shrinkage]
+cause = "Ez a filament hűlés közben zsugorodik. A méret kicsit változhat."
+advice = "Csak akkor számít, ha az elemnek egy másikba kell illeszkednie."
+[finding.note_unknown]
+cause = "A szeletelő problémára figyelmeztetett ezen a tálcán."
+advice = "Nézd át a rétegeket. Ha valami furcsa, forgasd el az elemet, vagy adj hozzá támaszt."

@@ -1,0 +1,69 @@
+[menu]
+open_links = "Otevírat odkazy z MakerWorld v 3dy"
+explain = "Když na webu kliknete na „Open in Bambu Studio“, model se otevře tady. Po vypnutí se vrátí předchozí program."
+
+[download]
+title = "Stahování: {name}"
+from = "z {host}"
+cancel = "Zrušit"
+done = "Staženo: {name}"
+
+[refusal]
+not_a_link = "Tohle není odkaz z MakerWorld."
+other_site = "Odkaz nevede na MakerWorld. 3dy stahuje jen odtamtud."
+not_secure = "Odkaz není bezpečný. Otevřete model na webu znovu."
+not_a_project = "Odkaz nevede na soubor 3mf."
+too_many = "Stahuje se už moc souborů. Počkejte, až se některý dokončí."
+
+[failure]
+no_connection = "K MakerWorld se nepodařilo připojit. Zkontrolujte internet nebo firewall a zkuste to znovu."
+not_trusted = "Web neprokázal, že je to MakerWorld. Nic se nestáhlo."
+sent_elsewhere = "MakerWorld přesměroval na jiný web. Nic se nestáhlo."
+expired = "Platnost odkazu vypršela. Klikněte na webu znovu na „Open in Bambu Studio“."
+refused = "MakerWorld soubor nevydal. Zkuste to později."
+too_large = "Soubor je moc velký."
+too_slow = "Stahování trvalo moc dlouho nebo se v půlce zastavilo. Zkuste to znovu."
+cut_off = "Soubor dorazil neúplný. Zkuste to znovu."
+damaged = "Stažený soubor není ten očekávaný a byl smazán. Zkuste to znovu."
+not_a_project = "To, co dorazilo, není soubor 3mf. Nic se neuložilo."
+disk_full = "Na disku není pro tento soubor místo."
+disk = "Do složky stažených souborů se nepodařilo uložit."
+cancelled = "Stahování zrušeno."
+
+[handler]
+not_installed = "3dy ještě není v tomto počítači nainstalované."
+disk = "Program, který otevírá odkazy, se nepodařilo změnit."
+overruled = "Systém dál otevírá odkazy v jiném programu ({name})."
+
+[credit]
+question = "Smí se to prodávat?"
+author = "Autor modelu: {author}"
+unknown_author = "Autor není uvedený"
+license = "Licence: {license}"
+no_license = "Licence není uvedená"
+original = "Podle modelu, jehož autorem je {author}"
+find_page = "Najít stránku na MakerWorld"
+
+[selling.yes]
+answer = "Můžete prodávat"
+reason = "Autor povoluje jakékoli použití. Známá postava nebo značka i tak vyžaduje svolení majitele práv."
+
+[selling.with_credit]
+answer = "Můžete prodávat, když uvedete autora"
+reason = "Při prodeji uveďte autora a licenci. Známá postava nebo značka i tak vyžaduje svolení majitele práv."
+
+[selling.check_license]
+answer = "Zkontrolujte licenci"
+reason = "Nedovoluje model měnit. Podívejte se na stránce, jestli se smí prodávat."
+
+[selling.needs_author]
+answer = "Bez komerční licence od autora ne"
+reason = "Je jen pro osobní použití. Někteří autoři komerční licenci prodávají: podívejte se na stránku modelu."
+
+[selling.no]
+answer = "Prodávat nesmíte"
+reason = "Licence zakazuje komerční použití."
+
+[selling.unknown]
+answer = "Před prodejem zkontrolujte stránku"
+reason = "Soubor licenci neuvádí, nebo ji neznáme."

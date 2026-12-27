@@ -1,0 +1,24 @@
+teplota|horké|teplo|ohřev|zahřívání	nozzle_temperature nozzle_temperature_initial_layer @plate_temp @plate_temp_initial_layer
+vyhřívaná podložka|teplota podložky|horká podložka	@plate_temp @plate_temp_initial_layer
+tryska|teplota trysky	nozzle_temperature nozzle_temperature_initial_layer
+přilnavost|drží|nedrží|nelepí|odlepuje se|odlepení|kroutí se|kroucení	brim_type brim_width @plate_temp_initial_layer @plate_temp initial_layer_speed
+lem|límec|okraj|brim	brim_type brim_width brim_object_gap
+podpěra|podpěry|podpory	enable_support support_type support_on_build_plate_only support_threshold_angle support_top_z_distance
+odstranění podpěr|podpěry nejdou odstranit|podpěry drží moc|tvrdé podpěry	support_top_z_distance support_interface_top_layers support_interface_spacing
+hladké|hladký|žehlení|hladký povrch|vyhlazení	ironing_type ironing_flow ironing_spacing ironing_speed
+rychlost|rychle|rychleji|pomalu|pomaleji	outer_wall_speed inner_wall_speed sparse_infill_speed top_surface_speed initial_layer_speed travel_speed
+výplň|vyplnění|duté|dutý|uvnitř|plné	sparse_infill_density sparse_infill_pattern
+pevné|pevnost|pevnější|láme se|praská|slabé|křehké	wall_loops sparse_infill_density top_shell_layers bottom_shell_layers
+stěna|stěny|perimetry	wall_loops outer_wall_speed outer_wall_line_width wall_generator
+šev|čára|jizva	seam_position seam_slope_type
+vrstva|výška vrstvy|kvalita|jemnější|detail|detaily|hezčí	layer_height initial_layer_print_height
+první vrstva	initial_layer_print_height initial_layer_speed nozzle_temperature_initial_layer @plate_temp_initial_layer
+ventilátor|větrák|chlazení|ofuk	fan_max_speed fan_min_speed close_fan_the_first_x_layers overhang_fan_speed
+věž|čisticí věž|proplachovací věž	enable_prime_tower prime_tower_width prime_tower_brim_width
+vlasy|vlákna|nitky|stringing|vytékání|pavučiny	retraction_length filament_retraction_length nozzle_temperature wipe
+retrakce|zatažení filamentu	retraction_length retraction_speed filament_retraction_length
+váza|spirála	spiral_mode
+textura|drsné|drsný|hrubý|fuzzy	fuzzy_skin fuzzy_skin_thickness fuzzy_skin_point_distance
+pasování|těsné|volné|vůle|mezera|otvor|díra	xy_hole_compensation xy_contour_compensation elefant_foot_compensation
+vršek|nahoře|horní strana|díra nahoře	top_shell_layers top_surface_pattern top_surface_speed
+hluk|hlučné|vibrace|chvění|třese se	outer_wall_acceleration default_acceleration outer_wall_speed

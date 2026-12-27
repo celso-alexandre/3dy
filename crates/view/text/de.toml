@@ -1,0 +1,5 @@
+[error]
+nothing_there = "Dort gibt es kein Teil zu zeigen."
+bad_zoom = "Ich habe den gewünschten Ausschnitt nicht verstanden. Verwende \"z 40..60\" oder \"v12 C4:F7\"."
+view_not_found = "Dieses Bild gibt es nicht mehr. Fordere ein neues an."
+no_piece = "Dieses Teil liegt auf keiner Platte."

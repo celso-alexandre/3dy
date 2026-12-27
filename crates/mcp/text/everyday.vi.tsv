@@ -1,0 +1,24 @@
+nhiệt độ|nhiet do|nóng|nong|nhiệt	nozzle_temperature nozzle_temperature_initial_layer @plate_temp @plate_temp_initial_layer
+bàn nhiệt|nhiệt độ bàn|nhiệt độ bàn in|nhiet do ban|bàn nóng	@plate_temp @plate_temp_initial_layer
+vòi phun|đầu phun|đầu in|nhiệt độ vòi phun|nhiệt độ đầu phun|nhiet do dau phun	nozzle_temperature nozzle_temperature_initial_layer
+dính|không dính|khong dinh|bám dính|bong|bong ra|cong vênh|cong|vênh	brim_type brim_width @plate_temp_initial_layer @plate_temp initial_layer_speed
+vành|viền|brim|mép	brim_type brim_width brim_object_gap
+cấu trúc đỡ|giá đỡ|chống đỡ|support|đỡ	enable_support support_type support_on_build_plate_only support_threshold_angle support_top_z_distance
+gỡ support|gỡ cấu trúc đỡ|support dính|support khó gỡ|support cứng	support_top_z_distance support_interface_top_layers support_interface_spacing
+mịn|nhẵn|láng|ủi|ủi bề mặt|mặt trên mịn	ironing_type ironing_flow ironing_spacing ironing_speed
+tốc độ|toc do|nhanh|nhanh hơn|chậm|chậm hơn	outer_wall_speed inner_wall_speed sparse_infill_speed top_surface_speed initial_layer_speed travel_speed
+lấp đầy|infill|đổ đầy|rỗng|bên trong|đặc	sparse_infill_density sparse_infill_pattern
+chắc|chắc hơn|bền|cứng|gãy|dễ gãy|yếu	wall_loops sparse_infill_density top_shell_layers bottom_shell_layers
+thành|tường|vách|số lớp thành	wall_loops outer_wall_speed outer_wall_line_width wall_generator
+mối nối|đường nối|seam|vết sẹo|đường chỉ	seam_position seam_slope_type
+lớp|chiều cao lớp|độ dày lớp|chất lượng|chat luong|đẹp|chi tiết	layer_height initial_layer_print_height
+lớp đầu|lớp đầu tiên|lop dau tien	initial_layer_print_height initial_layer_speed nozzle_temperature_initial_layer @plate_temp_initial_layer
+quạt|làm mát|lam mat|nguội	fan_max_speed fan_min_speed close_fan_the_first_x_layers overhang_fan_speed
+tháp|tháp mồi|tháp xả|tháp xả nhựa	enable_prime_tower prime_tower_width prime_tower_brim_width
+kéo sợi|tơ|tơ nhựa|sợi tơ|rỉ nhựa|chảy nhựa	retraction_length filament_retraction_length nozzle_temperature wipe
+rút sợi|rút nhựa|rút sợi nhựa|retraction	retraction_length retraction_speed filament_retraction_length
+bình|bình hoa|lọ hoa|xoắn ốc|vase	spiral_mode
+nhám|sần|bề mặt nhám|vân	fuzzy_skin fuzzy_skin_thickness fuzzy_skin_point_distance
+lắp vừa|chật|lỏng|khe hở|lỗ|dung sai	xy_hole_compensation xy_contour_compensation elefant_foot_compensation
+mặt trên|bề mặt trên|phía trên|lỗ mặt trên	top_shell_layers top_surface_pattern top_surface_speed
+ồn|tiếng ồn|rung|rung lắc	outer_wall_acceleration default_acceleration outer_wall_speed

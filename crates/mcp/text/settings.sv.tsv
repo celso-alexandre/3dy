@@ -1,0 +1,784 @@
+accel_to_decel_enable	Aktivera accel_to_decel	Hastighet
+accel_to_decel_factor	accel_to_decel	Hastighet
+activate_air_filtration	Activate air filtration
+activate_air_filtration_during_print	Under utskrift
+activate_chamber_temp_control	Activate temperature control
+adaptive_bed_mesh_margin	Mesh margin
+adaptive_infill_gradient		Styrka
+adaptive_infill_interior_density		Styrka
+adaptive_infill_mode		Styrka	Inaktiverad|||||||
+adaptive_layer_height	Adaptiv lagerhöjd	Kvalitet
+adaptive_pressure_advance	Enable adaptive pressure advance (beta)
+adaptive_pressure_advance_bridges	Statisk Pressure Advance för bridges
+adaptive_pressure_advance_model	Adaptive pressure advance measurements (beta)
+adaptive_pressure_advance_overhangs	Aktivera adaptiv Pressure Advance inom detaljer (beta)
+additional_cooling_fan_speed	Fläkt hastighet
+additional_fan_full_speed_layer	Full fläkthastighet vid lager
+align_infill_direction_to_model	Rikta in riktningar efter modellen	Styrka
+alternate_extra_wall	Alternativ extra vägg	Styrka
+ams_filament_load_time_ams	AMS-filament inmatningstid
+ams_filament_load_time_ams_lite	AMS Lite filament inmatningstid
+ams_filament_load_time_n3f_s	N3F/N3S filament inmatningstid
+ams_filament_unload_time_ams	AMS-filament utmatningstid
+ams_filament_unload_time_ams_lite	AMS Lite filament utmatningstid
+ams_filament_unload_time_n3f_s	N3F/N3S filament utmatningstid
+apply_scarf_seam_on_circles	Scarf söm på kompensations cirklar
+aux_fan_independent_control	Separat styrning av extra fläkt som finns som tillval
+aux_fan_standard_side	Standardsida för extra fläkt		Oidentifierad|Vänster|Höger|Båda
+auxiliary_fan	Extra del kylnings fläkt
+avoid_crossing_wall_includes_support	Undvik att korsa väggen - Inkluderar stöd	Kvalitet
+bbl_calib_mark_logo	Show auto-calibration marks
+bbl_use_printhost	Use 3rd-party print host
+bed_custom_model	Anpassad byggplattas typ
+bed_custom_texture	Anpassad byggplattas textur
+bed_exclude_area	Utesluten yta av byggplattan
+bed_mesh_max	Bed mesh max
+bed_mesh_min	Bed mesh min
+bed_mesh_probe_distance	Probe point distance
+bed_temperature_formula	Typ av bädd temperatur		Av första filament|Efter högsta temp
+before_layer_change_gcode	Före lagerskifte G-kod
+belt_frame_tilt_angle		Utskriftsbar yta
+belt_frame_tilt_decouple		Utskriftsbar yta
+belt_printer		Utskriftsbar yta
+belt_printer_infinite_y		Utskriftsbar yta
+belt_purge_tower_object		Rensnings alternativ
+belt_purge_tower_width		Utskriftsbar yta
+belt_slice_rotation		Utskriftsbar yta
+belt_slice_rotation_angle		Utskriftsbar yta
+belt_support_floor_offset		Utskriftsbar yta
+best_object_pos	Bästa position för objektet
+bottom_color_penetration_layers	Bottenfärg penetrations lager	Styrka
+bottom_layer_direction		Styrka
+bottom_shell_layers	Botten skal lager	Styrka
+bottom_shell_thickness	Bottenskals tjocklek	Styrka
+bottom_solid_infill_flow_ratio	Bottom surface flow ratio	Avancerat
+bottom_surface_density	Botten ytans densitet	Styrka
+bottom_surface_filament_id	Botten yta	Extruders
+bottom_surface_fill_order		Styrka
+bottom_surface_pattern	Botten ytans mönster	Styrka
+bridge_acceleration	Bridge/bro	Hastighet
+bridge_angle	Ifyllnadsriktning för yttre bridge	Styrka
+bridge_density	External bridge density	Styrka
+bridge_flow	Bridge/Brygg flöde	Kvalitet
+bridge_line_width	Bridge/bro	Kvalitet
+bridge_no_support	Ingen support vid bridges/bryggor	Support
+bridge_speed	Extern	Hastighet
+brim_ears_detection_length	Brim ear detection radius	Support
+brim_ears_max_angle	Brim ear max angle	Support
+brim_ears_outer_only		Support
+brim_flow_ratio	Flödesförhållande för brim	Support
+brim_object_gap	Avstånd mellan brim och modell	Support
+brim_type	Brim typ	Support	Auto|Mouse ear|Målad|Endast yttre brim|Endast inre kant|Yttre och inre brim|Ingen Brim|
+brim_use_efc_outline		Support
+brim_width	Brim bredd	Support
+build_plate_tilt_x		Support
+build_plate_tilt_y		Support
+center_of_surface_pattern		Styrka
+chamber_temperature	Kammarens temperatur
+chamber_temperatures	Kammarens temperatur
+change_extrusion_role_gcode	Change extrusion role G-code
+change_filament_gcode	Byta filament G-kod
+circle_compensation_manual_offset	Användar anpassad Offset
+circle_compensation_speed	Hastighet för cirkelkompensation
+close_additional_fan_first_x_layers	För det första
+close_fan_the_first_x_layers	Ingen kylning vid första
+close_optional_fan_first_x_layers	För det första
+combine_brims		Support
+complete_print_exhaust_fan_speed	Fläkt hastighet
+conformal_hub_radius	Centrumområdets radie
+conformal_infill	Konform utfyllnad
+conformal_link_flip_layers	Konforma omvända lager
+conformal_link_keep_layers	Konforma framåtriktade lager
+conformal_pole	Radiell mittpunkt		Varje lager|Axel|Slät kurva
+conformal_ray_count	Antal radiella linjer
+conformal_stagger	Lagerförskjutning		Av|
+cool_plate_temp	Byggplattans temperatur
+cool_plate_temp_initial_layer	Byggplattans första lager temperatur
+cooling_filter_enabled	Använd kylfilter
+cooling_perimeter_transition_distance	Övergångs avstånd för omkrets
+cooling_slowdown_logic	Kylningens avmattnings logik		Enhetlig kylning|Konsekvent yta
+cooling_tube_length	Cooling tube length
+cooling_tube_retraction	Cooling tube position
+counter_coef_1	Räknare Coef 1
+counter_coef_2	Kontur Coef 2
+counter_coef_3	Kontur Coef 3
+counter_limit_max	Kontur gräns max
+counter_limit_min	Kontur gräns min
+counterbore_hole_bridging	Överbrygga försänkta hål	Kvalitet	Ingen|Delvis överbryggad|Offerlager
+default_acceleration	Normal utskrift	Hastighet
+default_ams_type	Standardtyp för AMS
+default_bed_type	Default bed type
+default_filament_colour	Standardfärg
+default_filament_profile	Standard filament profil
+default_jerk	Standard	Hastighet
+default_junction_deviation	Junction Deviation	Hastighet
+default_print_profile	Standard process profil
+default_wipe_tower_pos	Standardposition för avtorkningstorn
+deretraction_speed	Åter retraktions hastighet
+detect_floating_vertical_shell	Detektera flytande vertikala skal
+detect_narrow_internal_solid_infill	Upptäck tight inre solid ifyllnad	Styrka
+detect_overhang_wall	Upptäck överhängs vägg	Kvalitet
+detect_thin_wall	Upptäck tunna väggar	Styrka
+diameter_limit	Diameter gräns
+disable_m73	Disable set remaining print time
+dont_filter_internal_bridges	Filter out small internal bridges	Kvalitet	Filter|Limited filtering|No filtering
+dont_slow_down_outer_wall	Sakta inte ner ytterväggar
+draft_shield	Draft shield		Inaktiverad|Aktiverad
+during_print_exhaust_fan_speed	Fläkt hastighet
+effect_plate_temp	Byggplattans temperatur
+effect_plate_temp_initial_layer	Byggplattans första lager temperatur
+elefant_foot_compensation	Elefant fots kompensation	Kvalitet
+elefant_foot_compensation_layers	Elephant foot compensation layers	Kvalitet
+elefant_foot_layers_density		Kvalitet
+embedding_wall_into_infill	Bädda in väggen i fyllningen
+emit_machine_limits_to_gcode	Emit limits to G-code	Maskin begränsningar
+enable_arc_fitting	Arc passning		Inaktiverad|Aktiverad|
+enable_belt_purge_tower		Multimaterial
+enable_circle_compensation	Automatisk kompensation för cirkel kontur hål
+enable_extra_bridge_layer	Extra bridge layers (beta)	Kvalitet	Inaktiverad|External bridge only|Internal bridge only|Apply to all
+enable_filament_ramming	Enable filament ramming
+enable_height_slowdown	Sakta ner i höjdled	Hastighet
+enable_mixed_color_sublayer	Blandade färg lager	Kvalitet
+enable_order_independent_overlap_carving	Ordningsoberoende överlappningssnideri
+enable_overhang_bridge_fan	Force cooling for overhangs and bridges
+enable_overhang_speed	Sakta ner vid överhäng	Hastighet
+enable_power_loss_recovery			Printer inställningar|Aktivera|Inaktiverad
+enable_pressure_advance	Aktivera pressure advance
+enable_prime_tower	Aktivera
+enable_support	Aktivera support	Support
+enable_support_ironing	Aktivera strykning av support gränssnittet	Support
+enable_tower_interface_features	Aktivera funktioner för tower gräns snittet
+enable_wrapping_detection	Aktivera klump detektering
+enforce_support_layers		Support
+eng_plate_temp	Byggplattans temperatur
+eng_plate_temp_initial_layer	Byggplattans första lager temperatur
+ensure_vertical_shell_thickness	Säkerställ vertikal skaltjocklek	Styrka	Ingen|Critical Only|Moderate|Allt
+exclude_object	Exkludera objekt
+extra_brim_width		Support
+extra_loading_move	Extra loading distance
+extra_perimeters_on_overhangs	Extra perimeters on overhangs	Kvalitet
+extra_solid_infills	Insert solid layers	Styrka
+extruder_clearance_dist_to_rod	Avstånd till stång
+extruder_clearance_height_to_lid	Höjd till locket
+extruder_clearance_height_to_rod	Höjd till axel
+extruder_clearance_max_radius	Max Radie
+extruder_clearance_radius	Radie
+extruder_colour	Extruder Färg
+extruder_nozzle_volume_type			Standard|Högt flöde|TPU Hög Flöde|E3D Högt flöde|
+extruder_offset	Extruder offset
+extruder_printable_area	Extruder utskrivbart område
+extruder_printable_height	Extruder utskrivbar höjd
+extruder_type	Typ		Direkt drivning|Bowden
+extrusion_rate_smoothing_external_perimeter_only	Apply only on external features
+fan_cooling_layer_time	Lager tid
+fan_direction	Fläktens riktning		Oidentifierad|Vänster|Höger|Båda
+fan_kickstart	Fan kick-start time
+fan_max_speed	Fläkt hastighet
+fan_min_speed	Fläkt hastighet
+fan_speedup_overhangs	Only overhangs
+fan_speedup_time	Fan speed-up time
+farthest_point_timelapse	Timelapse av bortersta punkten
+filament_adaptive_volumetric_speed	Adaptiv volym hastighet
+filament_adhesiveness_category	Kategori för vidhäftningsförmåga
+filament_change_length	Filament pressnings längd
+filament_change_length_nc	Byte av hotend
+filament_colour	Färg
+filament_colour_type	HRC nozzle krävs
+filament_cooling_before_tower	Wipe Tower kylning
+filament_cooling_final_speed	Speed of the last cooling move
+filament_cooling_initial_speed	Speed of the first cooling move
+filament_cooling_moves	Number of cooling moves
+filament_cost	Pris
+filament_density	Densitet
+filament_diameter	Diameter
+filament_end_gcode	Slut G-kod
+filament_extruder_compatibility	Kompatibilitet mellan filament och extruder
+filament_flow_ratio	Flödesförhållande
+filament_flush_temp	Temperatur vid rensning
+filament_flush_temp_fast	Temperatur vid rensning
+filament_flush_volumetric_speed	Volymetrisk hastighet för rensning
+filament_idle_travel_cooling_enabled	Kylning vid tomgångskörning
+filament_ironing_flow	Strykningsflöde	Kvalitet
+filament_ironing_inset	Insats för strykning	Kvalitet
+filament_ironing_spacing	Strykning linjens mellanrum	Kvalitet
+filament_ironing_speed	Stryknings hastighet	Hastighet
+filament_is_mixed	Är blandat filament
+filament_is_support	Support material
+filament_loading_speed	Loading speed
+filament_loading_speed_start	Loading speed at the start
+filament_max_volumetric_speed	Max volymetrisk hastighet
+filament_metal_stickiness	Metallisk vidhäftning		Ingen|Låg|Medel|Hög
+filament_minimal_purge_on_wipe_tower	Minimal purge på wipe torn
+filament_mixed_components	Blandade filament komponenter
+filament_mixed_gradient	Blandad filament gradient
+filament_mixed_gradient_curve	Blandad filamentgradientkurva
+filament_mixed_gradient_per_part	Blandad filament per delgradient
+filament_mixed_gradient_range	Blandat filament gradient område
+filament_mixed_sublayer_ratios	Blandade filament underlager förhållanden
+filament_multitool_ramming	Enable ramming for multi-tool setups
+filament_multitool_ramming_flow	Multi-tool ramming flow
+filament_multitool_ramming_volume	Multi-tool ramming volume
+filament_notes	Filament anteckningar
+filament_pre_cooling_temperature	Extruder byte
+filament_pre_cooling_temperature_nc	Byte av hotend
+filament_pre_heating_enabled	Förvärmning vid extruderbyte
+filament_preheat_temperature_delta	Förvärmningstemperaturdelta
+filament_prime_tower_speed_factor_curve	Kurva för hastighetsfaktor för prime-tornet
+filament_prime_volume	Filament byte
+filament_prime_volume_nc	Byte av hotend
+filament_printable	Utskrivbart filament
+filament_ramming_parameters	Ramming parameters
+filament_ramming_travel_time	Extruder byte
+filament_ramming_travel_time_nc	Byte av hotend
+filament_ramming_volumetric_speed	Extruder byte
+filament_ramming_volumetric_speed_nc	Byte av hotend
+filament_retract_length_nc	längd vid byte av hotend
+filament_scarf_gap	Scarf lutning gap
+filament_scarf_height	Scarf start höjd
+filament_scarf_length	Scarf längd
+filament_scarf_seam_type	Scarf söm typ		Ingen|Kontur|Kontur och hål
+filament_shrink	Shrinkage (XY)
+filament_shrinkage_compensation_z	Shrinkage (Z)
+filament_soluble	Lösligt material
+filament_stamping_distance	Stamping distance measured from the center of the cooling tube
+filament_stamping_loading_speed	Stamping loading speed
+filament_start_gcode	Starta G-kod
+filament_toolchange_delay	Delay after unloading
+filament_tower_interface_pre_extrusion_dist	Gränssnitt lager för-extruderings avstånd
+filament_tower_interface_pre_extrusion_length	Gränssnitt lager för-extruderings längd
+filament_tower_interface_print_temp	Gränssnitts lagrets utskriftstemperatur
+filament_tower_interface_purge_volume	Gränssnitts lagrets rensnings längd
+filament_tower_ironing_area	Prime Tower stryknings område
+filament_type	Typ
+filament_unloading_speed	Unloading speed
+filament_unloading_speed_start	Unloading speed at the start
+filament_velocity_adaptation_factor	Hastighets anpassnings faktor
+filament_vendor	Leverantör
+filename_format	Filnamns format
+fill_multiline	Fill Multiline	Styrka
+filter_out_gap_fill	Filtrera bort små luckor	Lager och perimetrar
+fins_extrude_safe_temp	Säker extruderingstemperatur för kylfläns
+first_layer_flow_ratio	Flödesförhållande för första lagret	Avancerat
+first_layer_print_sequence	Första lagrets utskrifts ordning
+first_x_layer_fan_speed	Fläkt hastighet
+first_x_layer_optional_fan_speed	Fläkt hastighet
+first_x_layer_part_fan_speed	Fläkt hastighet
+flush_into_infill	Rensa in i föremålens ifyllnad	Rensnings alternativ
+flush_into_objects	Rensa in i det här objektet	Rensnings alternativ
+flush_into_support	Rensa in i objektets support	Rensnings alternativ
+flush_volumes_matrix	Rensnings volymer
+full_fan_speed_layer	Full fläkthastighet vid lager
+fuzzy_skin	Ojämn Yta	Andra	|Kontur||Kontur och hål|Alla väggar|Inaktiverad
+fuzzy_skin_first_layer	Applicera fuzzy skin på första lagret	Andra
+fuzzy_skin_layers_between_ripple_offset		Andra
+fuzzy_skin_mode	Fuzzy skin genererings läge	Andra	Förskjutning|Extrudering|Kombinerad
+fuzzy_skin_noise_type	Fuzzy skin brusnings typ	Andra	Klassisk|Perlin|Billow|Ridged Multifractal|Voronoi|
+fuzzy_skin_octaves	Fuzzy Skin Noise Octaves	Andra
+fuzzy_skin_persistence	Fuzzy skin brus beständighet	Andra
+fuzzy_skin_point_distance	Fuzzy skin punktavstånd	Andra
+fuzzy_skin_ripple_offset		Andra
+fuzzy_skin_ripples_per_layer		Andra
+fuzzy_skin_scale	Storleken på fuzzy skin funktioner	Andra
+fuzzy_skin_thickness	Fuzzy skin tjocklek	Andra
+gap_fill_flow_ratio	Flödesförhållande för gap fyllning	Avancerat
+gap_fill_target	Apply gap fill	Styrka	Everywhere|Top and bottom surfaces|Nowhere
+gap_infill_speed	Mellanrums ifyllnad	Hastighet
+gcode_add_line_number	Lägg till rad nummer
+gcode_comments	Verbose G-code
+gcode_flavor	G-kod smak
+gcode_label_objects	Label objects
+grab_length	Grip längd
+gyroid_optimized		Styrka
+high_current_on_filament_swap	High extruder current on filament swap
+hole_coef_1	Hål Coef 1
+hole_coef_2	Hål Coef 2
+hole_coef_3	Hål Coef 3
+hole_limit_max	Hål gräns max
+hole_limit_min	Hål gräns min
+hole_to_polyhole	Convert holes to polyholes	Kvalitet
+hole_to_polyhole_max_edges		Kvalitet
+hole_to_polyhole_threshold	Polyhole detection margin	Kvalitet
+hole_to_polyhole_twisted	Polyhole twist	Kvalitet
+host_type	Värd typ
+hot_plate_temp	Byggplattans temperatur
+hot_plate_temp_initial_layer	Byggplattans första lager temperatur
+idle_temperature	Idle temperature
+imex_viz_theme			Standard|||
+impact_strength_z	Slaghållfasthet Z
+independent_support_layer_height	Oberoende support lagerhöjd	Support
+infill_anchor	Sparse infill anchor length	Styrka	0 (inga öppna ankare)|||||1000 (obegränsat)
+infill_anchor_max	Maximum length of the infill anchor	Styrka
+infill_combination	Ifyllnads kombination	Styrka
+infill_combination_max_layer_height	Infill combination - Max layer height	Styrka
+infill_complete_top		Styrka
+infill_direction	Sparse infill direction	Styrka
+infill_instead_top_bottom_surfaces	Använd utfyllnad istället för övre och nedre ytor
+infill_jerk	Ifyllnad	Hastighet
+infill_lock_depth	Djup för låsning av infill	Styrka
+infill_overhang_angle	Infill overhang angle	Styrka
+infill_rotate_step	Fyllning rotera steg
+infill_shift_step	Fyllnings skift steg	Styrka
+infill_wall_overlap	Ifyllnad/Vägg överlapp	Styrka
+initial_layer_acceleration	Första lager	Hastighet
+initial_layer_flow_ratio	Första lagrets flödesförhållande	Kvalitet
+initial_layer_infill_line_width	Första lager ifyllnad	Kvalitet
+initial_layer_infill_speed	Första lager ifyllnad
+initial_layer_jerk	Första lager	Hastighet
+initial_layer_line_width	Första lager	Kvalitet
+initial_layer_min_bead_width	First layer minimum wall width	Kvalitet
+initial_layer_print_height	Första lagerhöjd	Kvalitet
+initial_layer_speed	Första lager
+initial_layer_travel_speed	Flytthastighet för första lagret	Hastighet
+inner_wall_acceleration	Inre vägg	Hastighet
+inner_wall_filament_id	Innerväggar	Extruders
+inner_wall_flow_ratio	Flödesförhållande för inre vägg	Avancerat
+inner_wall_jerk	Inre vägg	Hastighet
+inner_wall_line_width	Inre vägg	Kvalitet
+inner_wall_speed	Inre vägg	Hastighet
+interface_shells	Gränssnitts skal	Kvalitet
+interlocking_beam	Använd balk förregling	Avancerat
+interlocking_beam_layer_count	Sammankopplande balk lager	Avancerat
+interlocking_beam_width	Sammankopplad balk bredd	Avancerat
+interlocking_boundary_avoidance	Undvikande av sammankopplade gränser	Avancerat
+interlocking_depth	Sammankopplings djup	Avancerat
+interlocking_orientation	Sammankopplings riktning	Avancerat
+internal_bridge_angle	Internal bridge infill direction	Styrka
+internal_bridge_density	Internal bridge density	Styrka
+internal_bridge_fan_speed	Internal bridges fan speed
+internal_bridge_flow	Internal bridge flow ratio	Kvalitet
+internal_bridge_speed	Intern	Hastighet
+internal_bridge_support_thickness	Tjocklek på inre bridge support
+internal_solid_filament_id	Invändig solid fyllnad	Extruders
+internal_solid_infill_acceleration	Invändig solid fyllnad	Hastighet
+internal_solid_infill_flow_ratio	Flödesförhållande för inre solid ifyllnad	Avancerat
+internal_solid_infill_line_width	Invändig solid fyllnad	Kvalitet
+internal_solid_infill_pattern	Invändigt mönster för fyllning av solida ytor	Styrka
+internal_solid_infill_speed	Invändig solid fyllnad	Hastighet
+ironing_angle	Vinkelförskjutning för strykning	Kvalitet
+ironing_angle_fixed		Kvalitet
+ironing_direction	riktning för strykning	Kvalitet
+ironing_expansion		Kvalitet
+ironing_fan_speed	Stryknings fläkt hastighet
+ironing_flow	Strykningsflöde	Kvalitet
+ironing_inset	Insats för strykning	Kvalitet
+ironing_pattern	Mönster för strykning	Kvalitet	Räta linjer|Koncentrisk
+ironing_spacing	Strykning linjens mellanrum	Kvalitet
+ironing_speed	Stryknings hastighet	Kvalitet
+ironing_type	Stryknings typ	Kvalitet	Ingen strykning|||Alla solida lager
+is_infill_first	Printa fyllningen först	Kvalitet
+lateral_lattice_angle_1	Lateral lattice angle 1	Styrka
+lateral_lattice_angle_2	Lateral lattice angle 2	Styrka
+lattice_angle_1	Galler vinkel 1
+lattice_angle_2	Galler vinkel 2
+layer_change_gcode	Lagerskifte G-kod
+layer_height	Lager höjd	Kvalitet
+leading_brim_length		Support
+lightning_overhang_angle		Styrka
+lightning_prune_angle		Styrka
+lightning_straightening_angle		Styrka
+line_width	Standard	Kvalitet
+locked_skeleton_infill_pattern			Koncentrisk|Räta linjer|Grid|Linje|Kubisk|Trianglar|Tri-hexagon|Gyroid|Honeycomb|Justerade Rätlinjig|3D Honeycomb|Hilbert kurvan|Archimedean Chords|Octagram Spiral|Cross Hatch|Zig Zag|Kors Zag
+locked_skin_infill_pattern			Koncentrisk|Räta linjer|Grid|Linje|Kubisk|Trianglar|Tri-hexagon|Gyroid|Honeycomb|Justerade Rätlinjig|3D Honeycomb|Hilbert kurvan|Archimedean Chords|Octagram Spiral|Cross Hatch|Zig Zag|Kors Zag
+long_retractions_when_cut	Long retraction when cut (beta)
+long_retractions_when_ec	Lång retraktion vid byte av extruder
+machine_end_gcode	Slut G-kod
+machine_hotend_change_time	Tid för byte av hotend
+machine_load_filament_time	Inmatningstid för filament
+machine_max_acceleration_extruding	Max acceleration för extrudering	Maskin begränsningar
+machine_max_acceleration_retracting	Max acceleration för retraktion	Maskin begränsningar
+machine_max_acceleration_travel	Max acceleration för förflyttning	Maskin begränsningar
+machine_max_junction_deviation	Maximum Junction Deviation	Maskin begränsningar
+machine_max_printed_mass	Den maximalt tillåtna tryckta massan	Maskin begränsningar
+machine_min_extruding_rate	Min hastighet för extrudering	Maskin begränsningar
+machine_min_travel_rate	Min förflyttnings hastighet	Maskin begränsningar
+machine_pause_gcode	Paus G-kod
+machine_start_gcode	Starta G-kod
+machine_switch_extruder_time	Extruder omkopplingstid
+machine_tool_change_time	Tool change time
+machine_unload_filament_time	Utmatningstid för filament
+make_overhang_printable	Make overhangs printable	Kvalitet
+make_overhang_printable_angle	Make overhangs printable - Maximum angle	Kvalitet
+make_overhang_printable_hole_size	Make overhangs printable - Hole area	Kvalitet
+manual_filament_change	Manual Filament Change
+max_bridge_length	Max bridge/brygg längd	Support
+max_layer_height	Max
+max_resonance_avoidance_speed	Max
+max_travel_detour_distance	Undvik att korsa väggar - Max omvägslängd	Kvalitet
+max_volumetric_extrusion_rate_slope	Extrusion rate smoothing
+max_volumetric_extrusion_rate_slope_segment_length	Smoothing segment length
+min_bead_width	Minsta vägg bredd	Kvalitet
+min_feature_size	Minsta funktions storlek	Kvalitet
+min_layer_height	Min
+min_length_factor	Minimum wall length	Kvalitet
+min_resonance_avoidance_speed	Min
+min_skirt_length	Skirt minimum extrusion length
+min_width_top_surface	One wall threshold	Kvalitet
+minimum_sparse_infill_area	Min sparsam ifyllnads gräns	Styrka
+mmu_segmented_region_interlocking_depth	Sammanhängande djup i en segmenterad region	Avancerat
+mmu_segmented_region_max_width	Maximal bredd för en segmenterad region	Avancerat
+modifier_ignore_infill	Modifieraren ignorerar utfyllnadsinställningar
+monotonic_travel_into_wall	Monoton linjeförlängning
+no_slow_down_for_cooling_on_outwalls	Sakta inte ner ytterväggar
+notes	Configuration notes
+nozzle_diameter	Nozzel diameter
+nozzle_height	Nozzel höjd
+nozzle_hrc	Nozzle HRC
+nozzle_temperature	Nozzel temperatur
+nozzle_temperature_range_high	Max
+nozzle_temperature_range_low	Min
+nozzle_type	Nozzel typ		Oidentifierad|Härdat stål|Rostfritt stål||Mässing
+nozzle_volume	Nozzle volym
+nozzle_volume_type	Nozzle Volym Typ
+only_one_wall_first_layer	Endast en vägg på första lagret	Kvalitet
+only_one_wall_top	Endast en vägg på topp ytan	Kvalitet
+ooze_prevention	Aktivera
+optional_cooling_fan_speed	Fläkt hastighet
+optional_fan_full_speed_layer	Full fläkthastighet vid lager
+other_layers_print_sequence	Utskrifts sekvens för andra lager
+outer_wall_acceleration	Yttre vägg	Hastighet
+outer_wall_filament_id	Ytterväggar	Extruders
+outer_wall_flow_ratio	Flödesförhållande för yttre vägg	Avancerat
+outer_wall_jerk	Yttre vägg	Hastighet
+outer_wall_line_width	Yttre vägg	Kvalitet
+outer_wall_speed	Yttre vägg	Hastighet
+overhang_1_4_speed		Hastighet
+overhang_2_4_speed		Hastighet
+overhang_3_4_speed		Hastighet
+overhang_4_4_speed		Hastighet
+overhang_fan_speed	Overhangs and external bridges fan speed
+overhang_fan_threshold	Overhang cooling activation threshold
+overhang_flow_ratio	Flödesförhållande för överhäng	Avancerat
+overhang_reverse	Overhang reversal	Kvalitet
+overhang_reverse_internal_only	Reverse only internal perimeters	Kvalitet
+overhang_reverse_threshold	Overhang reversal threshold	Kvalitet
+overhang_threshold_participating_cooling	Gränsvärde för överhäng vid deltagande kylning		|||||100%
+overhang_totally_speed	100%	Hastighet
+override_filament_scarf_seam_setting	Åsidosätt inställningen av filament scarf sömmen	Kvalitet
+override_process_overhang_speed	Åsidosätt överhängshastigheten
+parking_pos_retraction	Filament parking position
+pellet_flow_coefficient	Pellet flow coefficient
+pellet_modded_printer	Pellet Modded Printer
+periodic_modifier	Periodisk modifierare
+periodic_modifier_apply_layers	Periodisk modifierare tillämpar lager
+periodic_modifier_skip_layers	Periodisk modifierare hoppar över lager
+post_process	Skript för efterbehandling
+pre_start_fan_time	För start fläkt tid
+precise_outer_wall	Exakt vägg	Kvalitet
+precise_z_height	Exakt Z-höjd	Kvalitet
+preferred_orientation	Preferred orientation
+preheat_steps	Preheat steps
+preheat_time	Preheat time
+pressure_advance	Pressure advance
+prime_tower_acceleration	Acceleration
+prime_tower_brim_width	Brim bredd		Auto
+prime_tower_enable_framework	Invändiga ribbor
+prime_tower_extra_rib_length	Extra ribblängd
+prime_tower_feedrate_factor	Matningshastighetsfaktor för prime-tornet
+prime_tower_fillet_wall	Vägg avrundning
+prime_tower_infill_gap	Fyllnings mellanrum
+prime_tower_ironing_speed	Stryknings hastighet
+prime_tower_line_ironing	Linjestrykning
+prime_tower_line_width	Linjebredd
+prime_tower_max_speed	Max hastighet
+prime_tower_ramming_line_width	Ramningslinjens bredd
+prime_tower_rib_wall	Ribb vägg
+prime_tower_rib_width	Ribb bredd
+prime_tower_side_scrape	Sidoskrapning efter verktygsbyte
+prime_tower_side_scrape_along_length	Sidoskrapningens längd längs väggen
+prime_tower_side_scrape_face	Väggar för sidoskrapning		Vänster och höger|Fram och bak
+prime_tower_side_scrape_height	Lyfthöjd för sidoskrapning
+prime_tower_side_scrape_length	Längd för sidoskrapning
+prime_tower_side_scrape_point_spacing	Avstånd mellan sidoskrappunkter
+prime_tower_side_scrape_speed	Hastighet för sidoskrapning
+prime_tower_side_scrape_wall_gap	Gap till väggen för sidoskrapning
+prime_tower_skip_points	Hoppa över punkter
+prime_tower_tail_slowdown_volume	Volym för inbromsning av slutdelen
+prime_tower_tail_speed_factor	Hastighetsfaktor för slutdelen
+prime_tower_width	Bredd
+prime_tower_wipe_distance	Avskrapningsavstånd
+prime_tower_wipe_speed	Hastighet för avtorkning
+prime_volume	Prime volym (volymen av ut pressat material)
+print_flow_ratio	Flödesförhållande	Kvalitet
+print_host	Värdnamn, IP eller URL
+print_host_webui	Enhetens gränssnitt
+print_in_clockwise	Skriv ut slingor medurs
+print_order	Intra-layer order		Standard|As object list||
+print_sequence	Utskrifts sekvens		Per lager|Per objekt
+printable_area	Utskriftsbar yta
+printable_height	Utskriftsbar höjd
+printer_model	Printer type
+printer_notes	Printer anteckningar
+printer_structure	Printerns struktur		Oidentifierad|CoreXY|I3|Hbot|Delta
+printer_technology	Printer technology
+printer_variant	Printer variant
+printhost_apikey	API Nyckel/Lösenord
+printhost_authorization_type	Auktoriserings Typ		|HTTP sammandrag
+printhost_cafile	HTTPS CA fil
+printhost_password	Lösenord
+printhost_port	Skrivare
+printhost_ssl_ignore_revoke	Ignorera kontroller för återkallande av HTTPS-certifikat
+printhost_user	Användare
+printing_by_object_gcode	Mellan objekt G kod
+process_notes	Process anteckningar
+purge_in_prime_tower	Purge in prime tower
+raft_contact_distance	Raft kontakt Z avstånd	Support
+raft_expansion	Raft expansion	Support
+raft_first_layer_density	Första lager densitet	Support
+raft_first_layer_expansion	Första lager expansion	Support
+raft_layers	Raft lager	Support
+reduce_crossing_wall	Undvik att korsa väggar	Kvalitet
+reduce_fan_stop_start_freq	Behåll alltid fläkten på
+reduce_infill_retraction	Minska ifyllnads retraktionen
+reduce_infill_retraction_mode	Minska ifyllnads retraktionen		Inaktiverad|Auto|Aktiverad
+relative_bridge_angle		Styrka
+resolution	Upplösning
+resonance_avoidance	Resonance avoidance
+retract_before_wipe	Retraktions mängd innan wipe
+retract_length_toolchange	Reduktionslängd (Verktygsbyte)
+retract_lift_above	Z-hopp nedre gräns
+retract_lift_below	Z-hopp övre gräns
+retract_lift_enforce	On surfaces		All Surfaces|Top Only|Bottom Only|Top and Bottom
+retract_restart_extra	Extra längd vid omstart
+retract_restart_extra_toolchange	Extra längd vid omstart (Verktygsbyte)
+retract_when_changing_layer	Retraktera vid lager byte
+retraction_distances_when_cut	Retraktions avstånd vid skärning
+retraction_distances_when_ec	Retraktions avstånd vid byte av extruder
+retraction_length	Retraktions längd
+retraction_minimum_travel	Förflyttningsavståndets gräns
+retraction_speed	Retraktions hastighet
+role_base_wipe_speed	Role-based wipe hastighet	Kvalitet
+role_based_wipe_speed		Hastighet
+scan_first_layer	Skanna första lager
+scarf_angle_threshold	Conditional angle threshold	Kvalitet
+scarf_joint_flow_ratio	Scarf joint flow ratio	Kvalitet
+scarf_joint_speed	Scarf joint speed	Kvalitet
+scarf_overhang_threshold	Conditional overhang threshold	Kvalitet
+seam_embedded_headroom		Kvalitet
+seam_gap	Sömmens mellanrum	Kvalitet
+seam_placement_away_from_overhangs	Placering av söm bort från överhäng (experimentell)	Kvalitet
+seam_position	Söm position	Kvalitet	Närmaste|Linjerad|Aligned back|Bak|Slumpmässig
+seam_slope_conditional	Conditional scarf joint	Kvalitet
+seam_slope_entire_loop	Scarf runt hela väggen	Kvalitet
+seam_slope_gap	Scarf lutning gap	Kvalitet
+seam_slope_inner_walls	Scarf fog för innerväggar	Kvalitet
+seam_slope_min_length	Scarf längd	Kvalitet
+seam_slope_start_height	Scarf start höjd	Kvalitet
+seam_slope_steps	Scarf steg	Kvalitet
+seam_slope_type	Scarf joint seam (beta)	Kvalitet	Ingen|Kontur|Kontur och hål
+separated_infills		Styrka
+set_other_flow_ratios	Ange övriga flödesförhållanden	Avancerat
+silent_mode	Stöder tyst läge
+single_extruder_multi_material	Single Extruder Multi Material
+single_extruder_multi_material_priming	Prime all printing extruders
+single_loop_draft_shield	Single loop after first layer
+skeleton_infill_density	Skelett infill densitet	Styrka
+skeleton_infill_line_width	Skelettets linjebredd	Styrka
+skin_infill_density	Densitet för infill av yta	Styrka
+skin_infill_depth	Djup för infill av yta	Styrka
+skin_infill_line_width	Bredd på ytlinjen	Styrka
+skirt_distance	Skirt avstånd
+skirt_height	Skirt höjd
+skirt_loops	Skirt varv
+skirt_per_object	Kjol per objekt
+skirt_speed	Skirt speed
+skirt_start_angle	Skirt start point	Support
+skirt_type	Skirt type		Kombinerad|Per objekt
+slice_closing_radius	Bered spaltens stängningsradie	Kvalitet
+slicing_mode	Berednings läge	Andra	Standard|Jämnt-udda|Stäng hål
+slow_down_for_layer_cooling	Sakta ner utskrift för bättre kylning av lager
+slow_down_layer_time	Lager tid
+slow_down_layers	Number of slow layers	Hastighet
+slow_down_min_speed	Min utskrifts hastighet
+slowdown_end_acc	Acceleration vid avsluts höjd	Hastighet
+slowdown_end_height	Sluthöjd	Hastighet
+slowdown_end_speed	Hastighet vid sluthöjd	Hastighet
+slowdown_for_curled_perimeters	Slow down for curled perimeters	Hastighet
+slowdown_start_acc	Acceleration vid start höjd	Hastighet
+slowdown_start_height	Starthöjd	Hastighet
+slowdown_start_speed	Hastighet vid starthöjd	Hastighet
+small_area_infill_flow_compensation	Small area flow compensation (beta)	Kvalitet
+small_area_infill_flow_compensation_model	Flow Compensation Model
+small_perimeter_speed	Små perimetrar	Hastighet
+small_perimeter_threshold	Small perimeters threshold	Hastighet
+small_support_perimeter_speed		Hastighet
+small_support_perimeter_threshold		Hastighet
+smooth_coefficient	Jämn koefficient	Kvalitet
+smooth_speed_discontinuity_area	Område med jämt hastighets avbrott	Kvalitet
+solid_infill_direction	Solid infill direction	Styrka
+solid_infill_filament		Extruders
+solid_infill_rotate_template	Solid infill rotation template	Styrka
+sparse_infill_acceleration	Sparsam ifyllnad	Hastighet
+sparse_infill_anchor	Längd på glesa infällda ankare		0 (inga öppna ankare)|||||1000 (obegränsat)
+sparse_infill_anchor_max	Maximal längd för glesa infällda ankare		0 (ej förankrad)|||||1000 (obegränsat)
+sparse_infill_density	Sparsam ifyllnads densitet	Styrka
+sparse_infill_filament	Glest fyllnads filament	Extruders
+sparse_infill_filament_id	Ifyllnad	Extruders
+sparse_infill_flow_ratio	Flödesförhållande för sparsam ifyllnad	Avancerat
+sparse_infill_lattice_angle_1	Galler vinkel 1
+sparse_infill_lattice_angle_2	Galler vinkel 2
+sparse_infill_line_width	Sparsam ifyllnad	Kvalitet
+sparse_infill_pattern	Sparsam ifyllnads mönster	Styrka	Räta linjer|Justerade Rätlinjig|Zig Zag|Kors Zag|Låst Zag|Linje|Grid|Trianglar|Tri-hexagon|Kubisk|Adaptiv Cubic|Quarter Cubic|Kubik Support|Blixt|Honeycomb|3D Honeycomb|Lateral Honeycomb|Lateral Lattice|Cross Hatch|TPMS-D|TPMS-FK|Gyroid|Koncentrisk|Hilbert kurvan|Archimedean Chords|Octagram Spiral
+sparse_infill_rotate_template	Sparse infill rotation template	Styrka
+sparse_infill_smooth_factor		Styrka
+sparse_infill_speed	Sparsam ifyllnad	Hastighet
+spiral_finishing_flow_ratio	Spiral finishing flow ratio
+spiral_mode	Spiral vas
+spiral_mode_max_xy_smoothing	Max XY Utjämning
+spiral_mode_smooth	Slät spiral
+spiral_starting_flow_ratio	Spiral starting flow ratio
+staggered_inner_seams	Staggered inner seams	Kvalitet
+standby_temperature_delta	Temperatur variation
+start_end_points	Start- och slutpunkter
+sub_top_surface_pattern	Mönster på underytan
+supertack_plate_temp	Byggplattans temperatur
+supertack_plate_temp_initial_layer	Byggplattans första lager temperatur
+support_air_filtration	Stödjer luftfiltrering
+support_angle	Mönster vinkel	Support
+support_base_pattern	Botten mönster	Support	Standard|Räta linjer|Rät linjärt nät|Honeycomb|Blixt|Ihålig
+support_base_pattern_spacing	Basens mönster mellanrum	Support
+support_bottom_interface_spacing	Botten gränssnitts mellanrum	Support
+support_bottom_z_distance	Nedre Z-avstånd	Support
+support_chamber_temp_control	Stöd för kontroll av kammarens temperatur
+support_critical_regions_only	Endast support på kritiska områden	Support
+support_expansion	Expansion av normal support	Support
+support_fast_purge_mode	Stöd för snabbt rensningsläge
+support_filament	Support/raft bas	Support
+support_flow_ratio	Flödesförhållande för support	Avancerat
+support_interface_bottom_layers	Botten gränssnitts lager	Support	Samma som toppen
+support_interface_filament	Gränssnitt för support/raft	Support
+support_interface_flow_ratio	Flödesförhållande för supportens kontaktyta	Avancerat
+support_interface_loop_pattern	Loop mönstrets gränssnitt	Support
+support_interface_not_for_body	Undvik gränssnitts filament för basen	Support
+support_interface_pattern	Gränssnitts mönster	Support	Standard|Räta linjer|Koncentrisk||Rätlinjig sammanflätning|Grid
+support_interface_spacing	Topp gränssnitts avstånd	Support
+support_interface_speed	Support kontaktyta	Hastighet
+support_interface_top_layers	Översta gränssnitts lager	Support	0|||
+support_ironing	Ironing Support Interface	Support
+support_ironing_direction	Stöd för stryknings riktning	Support
+support_ironing_flow	Support Ironing flow	Support
+support_ironing_inset	Stöd för stryknings infällning	Support
+support_ironing_pattern	Support Ironing Pattern	Support	Räta linjer|Koncentrisk
+support_ironing_spacing	Support Ironing line spacing	Support
+support_ironing_speed	Stöd för stryknings hastighet	Support
+support_line_width	Support	Kvalitet
+support_material_interface_fan_speed	Support interface fan speed
+support_multi_bed_types	Support multi bed types
+support_object_first_layer_gap	Stöd/objekt första lager mellanrum	Support
+support_object_xy_distance	Support/objekt XY distans	Support
+support_on_build_plate_only	Endast på byggplattan	Support
+support_remove_small_overhang	Ignorera små överhäng	Support
+support_speed	Support	Hastighet
+support_style	Stil	Support	Default (Grid/Organic)|Grid|Tight|Organic|Tree Slim|Tree Stark|Tree Hybrid
+support_threshold_angle	Gräns vinkel	Support
+support_threshold_overlap	Threshold overlap	Support
+support_top_z_distance	Topp Z-distans	Support
+support_type	Typ	Support	normal (auto)|träd(auto)|normal (manuell)|tree (manuell)
+symmetric_infill_y_axis	Symmetric infill Y axis	Styrka
+sync_auxiliary_fan_to_second_fan	Synkronisera extra fläkt till andra fläkt
+temperature_vitrification	Mjuknings temperatur
+template_custom_gcode	Custom G-kod
+textured_cool_plate_temp	Byggplattans temperatur
+textured_cool_plate_temp_initial_layer	Byggplattans första lager temperatur
+textured_plate_temp	Byggplattans temperatur
+textured_plate_temp_initial_layer	Byggplattans första lager temperatur
+thick_bridges	Thick external bridges	Kvalitet
+thick_internal_bridges	Thick internal bridges	Kvalitet
+thumbnail_size	Miniatyr storlek
+thumbnails	G-code thumbnails
+thumbnails_format	Format of G-code thumbnails
+time_cost	Time cost
+time_lapse_gcode	Timelapse G-kod
+timelapse_type	Timelapse		Traditionell|Smooth
+toolchange_cyclic_first_layer		Avancerat
+toolchange_cyclic_order		Avancerat
+toolchange_ordering		Avancerat	Standard|
+top_area_threshold	Övre områdets tröskel
+top_bottom_infill_wall_overlap	Top/Bottom solid infill/wall overlap	Styrka
+top_color_penetration_layers	Topp färgs penetrations lager	Styrka
+top_layer_direction		Styrka
+top_one_wall_type	Endast en vägg på topp ytan	Kvalitet	Ej tillämpligt|Top ytor|Översta ytan
+top_shell_layers	Solida topp lager	Styrka
+top_shell_thickness	Övre skalets tjocklek	Styrka
+top_solid_infill_flow_ratio	Flödesförhållande för övre ytan	Avancerat
+top_surface_acceleration	Topp yta	Hastighet
+top_surface_density	Topp ytans densitet	Styrka
+top_surface_expansion		Styrka
+top_surface_expansion_direction		Styrka
+top_surface_expansion_margin		Styrka
+top_surface_filament_id	Topp yta	Extruders
+top_surface_fill_order		Styrka	Standard||
+top_surface_jerk	Topp yta	Hastighet
+top_surface_line_width	Topp yta	Kvalitet
+top_surface_pattern	Topp ytans mönster	Styrka	Monoton|Monoton linje|Räta linjer|Justerade Rätlinjig|Koncentrisk||Hilbert kurvan|Archimedean Chords|Octagram Spiral
+top_surface_speed	Topp yta	Hastighet
+top_z_overrides_xy_distance	Z åsidosätter X/Y	Support
+travel_acceleration	Flytta	Hastighet
+travel_jerk	Flytta	Hastighet
+travel_short_distance_acceleration	Kort förflyttning
+travel_slope	Traveling angle
+travel_speed	Flytta
+tree_support_adaptive_layer_height	Adaptiv lagerhöjd	Kvalitet
+tree_support_angle_slow	Preferred Branch Angle	Support
+tree_support_auto_brim	Auto brim width	Kvalitet
+tree_support_branch_angle	Tree support grenarnas vinkel	Support
+tree_support_branch_angle_organic	Tree support grenarnas vinkel	Support
+tree_support_branch_diameter	Tree support grenarnas diameter	Support
+tree_support_branch_diameter_angle	Branch Diameter Angle	Support
+tree_support_branch_diameter_organic	Tree support grenarnas diameter	Support
+tree_support_branch_distance	Tree support grenarnas avstånd	Support
+tree_support_branch_distance_organic	Tree support grenarnas avstånd	Support
+tree_support_brim_width	Tree supportens brim bredd	Kvalitet
+tree_support_tip_diameter	Tip Diameter	Support
+tree_support_top_rate	Branch Density	Support
+tree_support_wall_count	Vägg support	Support
+unsupported_wall_last		Kvalitet
+upward_compatible_machine	uppåt kompatibel maskin
+use_firmware_retraction	Använd firmware retraktion
+use_relative_e_distances	Använd relativa E avstånd
+vertical_shell_speed	Vertikal skal hastighet	Hastighet
+volumetric_speed_coefficients	Multiinomiella koefficienter för maximal volym hastighet
+wall_direction	Wall loop direction	Kvalitet	Counter clockwise|Clockwise
+wall_distribution_count	Antal vägg fördelningar	Kvalitet
+wall_filament	Väggar	Extruders
+wall_generator	Vägg generator	Kvalitet	Klassisk|Arachne
+wall_loops	Antal väggar	Styrka
+wall_maximum_deviation		Kvalitet
+wall_maximum_resolution		Kvalitet
+wall_sequence	Walls printing order	Kvalitet	Inner/Outer|Outer/Inner|Inner/Outer/Inner
+wall_transition_angle	Tröskel vinkel för vägg övergång	Kvalitet
+wall_transition_filter_deviation	Vägg övergångs filter marginal	Kvalitet
+wall_transition_length	Längd för vägg övergång	Kvalitet
+wipe	Avskrapa medans retraktering
+wipe_before_external_loop	Wipe before external loop	Kvalitet
+wipe_distance	Avskrapningsavstånd
+wipe_inward		Kvalitet
+wipe_inward_distance		Kvalitet
+wipe_on_loops	Wipe on loops	Kvalitet
+wipe_speed	Hastighet för avtorkning	Hastighet
+wipe_tower_bridging	Maximal bridging distance
+wipe_tower_cone_angle	Stabilization cone apex angle
+wipe_tower_extra_flow	Extra flow for purging
+wipe_tower_extra_rib_length	Extra ribblängd
+wipe_tower_extra_spacing	Wipe tower purge lines spacing
+wipe_tower_filament	Wipe tower	Extruders
+wipe_tower_fillet_wall	Vägg avrundning
+wipe_tower_max_purge_speed	Maximum wipe tower print speed
+wipe_tower_no_sparse_layers	No sparse layers (beta)
+wipe_tower_rib_width	Ribb bredd
+wipe_tower_rotation_angle	Wipe tower rotation angle
+wipe_tower_type	Typ av rengöringstorn		Typ 1|Typ 2
+wipe_tower_wall_type	Wall type		Rektangel|Kon|Ribba
+wiping_volumes_extruders	Purging volumes - load/unload volumes
+wrapping_detection_gcode	Klump detekterings G kod
+wrapping_detection_layers	Klump detekterings lager
+wrapping_exclude_area	Probing uteslutet område för klumpar
+xy_contour_compensation	X-Y kontur kompenstation	Kvalitet
+xy_hole_compensation	X-Y håls kompensation	Kvalitet
+z_direction_outwall_speed_continuous	Utjämning vägg hastighet längs Z(experimentell)	Kvalitet
+z_hop	Z-hop height
+z_hop_types	Z-hop type		Auto|Normal|Lutning|Spiral
+z_offset	Z offset
+zaa_dont_alternate_fill_direction		Kvalitet
+zaa_enabled		Kvalitet
+zaa_min_z		Kvalitet
+zaa_minimize_perimeter_height		Kvalitet

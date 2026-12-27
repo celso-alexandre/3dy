@@ -1,0 +1,784 @@
+accel_to_decel_enable	accel_to_decel 활성화	속도
+accel_to_decel_factor	accel_to_decel	속도
+activate_air_filtration	공기 여과 활성화
+activate_air_filtration_during_print	출력 중
+activate_chamber_temp_control	온도 제어 활성화
+adaptive_bed_mesh_margin	메시 공간
+adaptive_infill_gradient		강도
+adaptive_infill_interior_density		강도
+adaptive_infill_mode		강도	비활성화|||||||
+adaptive_layer_height	적응형 레이어 높이	품질
+adaptive_pressure_advance	적응형 압력 진행 활성화(베타)
+adaptive_pressure_advance_bridges	브릿지용 정적 Pressure Advance
+adaptive_pressure_advance_model	적응형 압력 사전 측정(베타)
+adaptive_pressure_advance_overhangs	기능 내부에서 적응형 Pressure Advance 활성화(베타)
+additional_cooling_fan_speed	팬 속도
+additional_fan_full_speed_layer	레이어에서 최대 팬 속도
+align_infill_direction_to_model	방향을 모델에 정렬	강도
+alternate_extra_wall	대체 추가 외벽	강도
+ams_filament_load_time_ams	AMS 필라멘트 로드 시간
+ams_filament_load_time_ams_lite	AMS Lite 필라멘트 로드 시간
+ams_filament_load_time_n3f_s	N3F/N3S 필라멘트 로드 시간
+ams_filament_unload_time_ams	AMS 필라멘트 언로드 시간
+ams_filament_unload_time_ams_lite	AMS Lite 필라멘트 언로드 시간
+ams_filament_unload_time_n3f_s	N3F/N3S 필라멘트 언로드 시간
+apply_scarf_seam_on_circles	보정 서클의 스카프 솔기
+aux_fan_independent_control	독립적인 옵션 보조 팬 제어 기능
+aux_fan_standard_side	표준 보조 팬 측면		정의되지 않음|왼쪽|오른쪽|둘 다
+auxiliary_fan	보조 부품 냉각 팬
+avoid_crossing_wall_includes_support	벽 가로지르기 회피 - 지지대 포함	품질
+bbl_calib_mark_logo	자동 교정 기호 표시
+bbl_use_printhost	타사 출력 호스트 사용
+bed_custom_model	베드 커스텀 모델
+bed_custom_texture	베드 커스텀 텍스처
+bed_exclude_area	베드 제외 구역
+bed_mesh_max	배드 메시 최대
+bed_mesh_min	배드 메시 최소
+bed_mesh_probe_distance	프로브 포인트 거리
+bed_temperature_formula	베드 온도 유형		By 첫 번째 필라멘트|최고 온도 기준
+before_layer_change_gcode	레이어 변경 전 G 코드
+belt_frame_tilt_angle		출력 가능 공간
+belt_frame_tilt_decouple		출력 가능 공간
+belt_printer		출력 가능 공간
+belt_printer_infinite_y		출력 가능 공간
+belt_purge_tower_object		플러시 옵션
+belt_purge_tower_width		출력 가능 공간
+belt_slice_rotation		출력 가능 공간
+belt_slice_rotation_angle		출력 가능 공간
+belt_support_floor_offset		출력 가능 공간
+best_object_pos	최적의 출력물 위치
+bottom_color_penetration_layers	하단 페인트 침투 레이어	강도
+bottom_layer_direction		강도
+bottom_shell_layers	하단 쉘 레이어	강도
+bottom_shell_thickness	하단 쉘 두께	강도
+bottom_solid_infill_flow_ratio	하단 표면 압출량 비율	고급 설정
+bottom_surface_density	하단 표면 밀도	강도
+bottom_surface_filament_id	하단면	압출기
+bottom_surface_fill_order		강도
+bottom_surface_pattern	바닥 표면 패턴	강도
+bridge_acceleration	브릿지	속도
+bridge_angle	외부 브릿지 채우기 방향	강도
+bridge_density	외부 브지 밀도	강도
+bridge_flow	브릿지 압출량 비율	품질
+bridge_line_width	브릿지	품질
+bridge_no_support	브리지에 서포트 안함	서포트
+bridge_speed	외부	속도
+brim_ears_detection_length	브림 귀 감지 반경	서포트
+brim_ears_max_angle	브림 귀 최대 각도	서포트
+brim_ears_outer_only		서포트
+brim_flow_ratio	브림 압출량 비율	서포트
+brim_object_gap	브림-출력물 간격	서포트
+brim_type	브림 유형	서포트	자동|생쥐 귀|페인트|바깥쪽만|내부 브림만|바깥과 안쪽모두|브림 없음|
+brim_use_efc_outline		서포트
+brim_width	브림 폭	서포트
+build_plate_tilt_x		서포트
+build_plate_tilt_y		서포트
+center_of_surface_pattern		강도
+chamber_temperature	챔버 온도
+chamber_temperatures	챔버 온도
+change_extrusion_role_gcode	압출 역할 Gcode 변경
+change_filament_gcode	필라멘트 변경 G 코드
+circle_compensation_manual_offset	사용자 맞춤형 오프셋
+circle_compensation_speed	원 보정 속도
+close_additional_fan_first_x_layers	첫 몇개의
+close_fan_the_first_x_layers	처음에는 냉각이 적용되지 않습니다
+close_optional_fan_first_x_layers	첫 몇개의
+combine_brims		서포트
+complete_print_exhaust_fan_speed	팬 속도
+conformal_hub_radius	중심 영역 반경
+conformal_infill	등각 채우기
+conformal_link_flip_layers	등각 역방향 레이어
+conformal_link_keep_layers	등각 정방향 레이어
+conformal_pole	방사형 중심		각 레이어|축|스무스화 곡선
+conformal_ray_count	방사형 선 개수
+conformal_stagger	레이어 스태거		끄기|교대
+cool_plate_temp	베드 온도
+cool_plate_temp_initial_layer	초기 레이어 베드 온도
+cooling_filter_enabled	냉각 필터 사용
+cooling_perimeter_transition_distance	외곽 전환 거리
+cooling_slowdown_logic	냉각 속도 감소 로직		균일 냉각|일관된 표면
+cooling_tube_length	냉각 튜브 길이
+cooling_tube_retraction	냉각 튜브 위치
+counter_coef_1	카운터 코프 1
+counter_coef_2	컨투어 코프 2
+counter_coef_3	컨투어 코프 3
+counter_limit_max	윤곽 제한 최대
+counter_limit_min	윤곽선 제한 최소
+counterbore_hole_bridging	카운터보어 홀을 브리지로 연결	품질	설정 안 함|부분적으로 브리지로 연결됨|희생 레이어
+default_acceleration	일반 출력	속도
+default_ams_type	기본 AMS 유형
+default_bed_type	기본 베드 유형
+default_filament_colour	기본 색상
+default_filament_profile	기본 필라멘트 프로파일
+default_jerk	기본값	속도
+default_junction_deviation	Junction Deviation	속도
+default_print_profile	기본 프로세스 프로파일
+default_wipe_tower_pos	기본 와이프 타워 위치
+deretraction_speed	후퇴 복귀 속도
+detect_floating_vertical_shell	공중 부양 수직 껍질 감지
+detect_narrow_internal_solid_infill	좁은 꽉찬 내부 채우기 감지	강도
+detect_overhang_wall	오버행 벽 감지	품질
+detect_thin_wall	얇은 벽 감지	강도
+diameter_limit	직경 제한
+disable_m73	설정된 남은 출력 시간 비활성화
+dont_filter_internal_bridges	작은 내부 브릿지 필터링	품질	필터|제한된 필터링|필터링 없음
+dont_slow_down_outer_wall	외벽 속도를 늦추지 마세요
+draft_shield	드래프트 실드		비활성화|활성화
+during_print_exhaust_fan_speed	팬 속도
+effect_plate_temp	베드 온도
+effect_plate_temp_initial_layer	첫 레이어 베드 온도
+elefant_foot_compensation	코끼리 발 보정	품질
+elefant_foot_compensation_layers	코끼리 발 보정 레이어	품질
+elefant_foot_layers_density		품질
+embedding_wall_into_infill	내부 채움에 벽 내장하기
+emit_machine_limits_to_gcode	G코드에 대한 방출 제한	기계 한계
+enable_arc_fitting	아크 피팅		비활성화|활성화|
+enable_belt_purge_tower		다중 재료
+enable_circle_compensation	자동 원 윤곽선 구멍 보정
+enable_extra_bridge_layer	추가 브릿지 레이어(베타)	품질	비활성화|외부 브릿지 전용|내부 브릿지 전용|모두 적용
+enable_filament_ramming	필라멘트 채워넣기 활성화
+enable_height_slowdown	높이별 감속	속도
+enable_mixed_color_sublayer	혼합 색상 하위 레이어	품질
+enable_order_independent_overlap_carving	순서에 관계없는 중첩 조각
+enable_overhang_bridge_fan	오버행 및 브릿지에 대한 강제 냉각
+enable_overhang_speed	오버행에서 감속	속도
+enable_power_loss_recovery			프린터 설정|활성화|비활성화
+enable_pressure_advance	압력 보정 확성화
+enable_prime_tower	활성화
+enable_support	서포트 활성화	서포트
+enable_support_ironing	다림질 지지대 인터페이스 활성화	서포트
+enable_tower_interface_features	타워 인터페이스 기능 활성화
+enable_wrapping_detection	뭉침 감지 활성화
+enforce_support_layers		서포트
+eng_plate_temp	베드 온도
+eng_plate_temp_initial_layer	초기 레이어 베드 온도
+ensure_vertical_shell_thickness	수직 쉘 두께 확인	강도	설정 안 함|중요한 것만|보통|전체
+exclude_object	객체 제외
+extra_brim_width		서포트
+extra_loading_move	추가 압출 거리
+extra_perimeters_on_overhangs	오버행 추가 둘레	품질
+extra_solid_infills	꽉찬 레이어 삽입	강도
+extruder_clearance_dist_to_rod	막대까지의 거리
+extruder_clearance_height_to_lid	덮개까지 높이
+extruder_clearance_height_to_rod	탄소봉 높이
+extruder_clearance_max_radius	최대 반경
+extruder_clearance_radius	반지름
+extruder_colour	압출기 색상
+extruder_nozzle_volume_type			스탠다드|높은 흐름|TPU 고유량|E3D 고유량|
+extruder_offset	압출기 오프셋
+extruder_printable_area	압출기 출력 가능 영역
+extruder_printable_height	압출기 출력 가능 높이
+extruder_type	유형		직접 드라이브|Bowden
+extrusion_rate_smoothing_external_perimeter_only	외부 기능에만 적용
+fan_cooling_layer_time	레이어 시간
+fan_direction	팬 방향		정의되지 않음|왼쪽|오른쪽|둘 다
+fan_kickstart	팬 시동 시간
+fan_max_speed	팬 속도
+fan_min_speed	팬 속도
+fan_speedup_overhangs	오버행 만
+fan_speedup_time	팬 가속 시간
+farthest_point_timelapse	가장 먼 지점 타임랩스
+filament_adaptive_volumetric_speed	적응형 체적 속도
+filament_adhesiveness_category	접착력 카테고리
+filament_change_length	필라멘트 충돌 길이
+filament_change_length_nc	핫엔드 교체
+filament_colour	색상
+filament_colour_type	필수 노즐 HRC
+filament_cooling_before_tower	와이프 타워 냉각
+filament_cooling_final_speed	마지막 냉각 이동 속도
+filament_cooling_initial_speed	첫 번째 냉각 이동 속도
+filament_cooling_moves	냉각 이동 횟수
+filament_cost	가격
+filament_density	밀도
+filament_diameter	직경
+filament_end_gcode	종료 G-코드
+filament_extruder_compatibility	필라멘트-압출기 호환성
+filament_flow_ratio	유량 비율
+filament_flush_temp	플러시 온도
+filament_flush_temp_fast	플러시 온도
+filament_flush_volumetric_speed	플러시 체적 속도
+filament_idle_travel_cooling_enabled	유휴 이동 냉각
+filament_ironing_flow	다림질 압출량	품질
+filament_ironing_inset	다림질 삽입	품질
+filament_ironing_spacing	다림질 라인 간격	품질
+filament_ironing_speed	다림질 속도	속도
+filament_is_mixed	혼합 필라멘트임
+filament_is_support	서포트 소재
+filament_loading_speed	압출 속도
+filament_loading_speed_start	시작 시 압출 속도
+filament_max_volumetric_speed	최대 체적 속도
+filament_metal_stickiness	금속 점착성		설정 안 함|낮음|중간|높음
+filament_minimal_purge_on_wipe_tower	와이프타워에 최소 짜내기
+filament_mixed_components	혼합 필라멘트 구성 요소
+filament_mixed_gradient	혼합 필라멘트 그라데이션
+filament_mixed_gradient_curve	혼합 필라멘트 그레디언트 곡선
+filament_mixed_gradient_per_part	혼합 필라멘트 파트별 그레이디언트
+filament_mixed_gradient_range	혼합 필라멘트 그라디언트 범위
+filament_mixed_sublayer_ratios	혼합 필라멘트 하위층 비율
+filament_multitool_ramming	다중 압출기 설정을 위한 채워넣기 활성화
+filament_multitool_ramming_flow	다중 압출기 채워넣기 압출량
+filament_multitool_ramming_volume	다중 압출기 채워넣기 부피
+filament_notes	필라멘트 메모
+filament_pre_cooling_temperature	압출기 교체
+filament_pre_cooling_temperature_nc	핫엔드 교체
+filament_pre_heating_enabled	압출기 교체 시 예열
+filament_preheat_temperature_delta	예열 온도 차이
+filament_prime_tower_speed_factor_curve	프라임 타워 속도 계수 곡선
+filament_prime_volume	필라멘트 교체
+filament_prime_volume_nc	핫엔드 교체
+filament_printable	필라멘트 출력 가능
+filament_ramming_parameters	채워넣기 매개변수
+filament_ramming_travel_time	압출기 교체
+filament_ramming_travel_time_nc	핫엔드 교체
+filament_ramming_volumetric_speed	압출기 교체
+filament_ramming_volumetric_speed_nc	핫엔드 교체
+filament_retract_length_nc	핫엔드 교체 시 길이
+filament_scarf_gap	스카프 경사 간격
+filament_scarf_height	스카프 시작 높이
+filament_scarf_length	스카프 길이
+filament_scarf_seam_type	스카프 솔기 유형		설정 안 함|윤곽|윤곽 및 구멍
+filament_shrink	수축(XY)
+filament_shrinkage_compensation_z	수축(Z)
+filament_soluble	수용성 소재
+filament_stamping_distance	냉각 튜브 중심에서 측정한 스탬핑 거리
+filament_stamping_loading_speed	스탬핑 로딩 속도
+filament_start_gcode	시작 G-코드
+filament_toolchange_delay	빼기 후 지연
+filament_tower_interface_pre_extrusion_dist	인터페이스 레이어 사전 압출 거리
+filament_tower_interface_pre_extrusion_length	인터페이스 레이어 사전 압출 길이
+filament_tower_interface_print_temp	인터페이스 레이어 출력 온도
+filament_tower_interface_purge_volume	인터페이스 레이어 퍼지 길이
+filament_tower_ironing_area	타워 다림질 영역
+filament_type	유형
+filament_unloading_speed	언로드 속도
+filament_unloading_speed_start	시작시 언로드 속도
+filament_velocity_adaptation_factor	속도 적응 계수
+filament_vendor	업체: 
+filename_format	파일 이름 형식
+fill_multiline	다중 선 채우기	강도
+filter_out_gap_fill	작은 틈을 걸러내세요	레이어와 윤곽선
+fins_extrude_safe_temp	핀 압출 안전 온도
+first_layer_flow_ratio	초기 레이어 압출량 비율	고급 설정
+first_layer_print_sequence	첫 레이어 출력 순서
+first_x_layer_fan_speed	팬 속도
+first_x_layer_optional_fan_speed	팬 속도
+first_x_layer_part_fan_speed	팬 속도
+flush_into_infill	객체의 내부채움에 플러시	플러시 옵션
+flush_into_objects	이 객체에 플러시	플러시 옵션
+flush_into_support	객체의 서포트에 플러시	플러시 옵션
+flush_volumes_matrix	플러시 양
+full_fan_speed_layer	레이어에서 최대 팬 속도
+fuzzy_skin	솜털 표면	기타	|윤곽||윤곽 및 구멍|모든 벽|비활성화
+fuzzy_skin_first_layer	첫 레이어에 솜털 스킨 적용	기타
+fuzzy_skin_layers_between_ripple_offset		기타
+fuzzy_skin_mode	솜털 스킨 생성기 모드	기타	배수량|압출|결합
+fuzzy_skin_noise_type	솜털 스킨 노이즈 유형	기타	클래식|펄린|빌로우|리지드 멀티프랙탈|보로노이|
+fuzzy_skin_octaves	퍼지 스킨 노이즈 옥타브	기타
+fuzzy_skin_persistence	솜털 스킨 노이즈 지속성	기타
+fuzzy_skin_point_distance	퍼지 스킨 포인트 거리	기타
+fuzzy_skin_ripple_offset		기타
+fuzzy_skin_ripples_per_layer		기타
+fuzzy_skin_scale	솜털 스킨 특징 크기	기타
+fuzzy_skin_thickness	퍼지 스킨 두께	기타
+gap_fill_flow_ratio	간격 채우기 압출량 비율	고급 설정
+gap_fill_target	간격 채우기 적용	강도	모든곳|상단 및 하단 표면|아무데도
+gap_infill_speed	간격 내부채움	속도
+gcode_add_line_number	라인 번호 추가
+gcode_comments	상세한 Gcode
+gcode_flavor	G-코드 형식
+gcode_label_objects	객체 이름표
+grab_length	그랩 길이
+gyroid_optimized		강도
+high_current_on_filament_swap	필라멘트 교체 시 높은 압출기 전류
+hole_coef_1	홀 코프 1
+hole_coef_2	홀 코프 2
+hole_coef_3	홀 코프 3
+hole_limit_max	최대 홀 제한
+hole_limit_min	홀 제한 최소
+hole_to_polyhole	구멍을 폴리홀로 변환	품질
+hole_to_polyhole_max_edges		품질
+hole_to_polyhole_threshold	폴리홀 감지 마진	품질
+hole_to_polyhole_twisted	폴리홀 회전	품질
+host_type	호스트 유형
+hot_plate_temp	베드 온도
+hot_plate_temp_initial_layer	초기 레이어 베드 온도
+idle_temperature	공회전 온도
+imex_viz_theme			스탠다드|||
+impact_strength_z	충격 강도 Z
+independent_support_layer_height	독립 서포트 레이어 높이	서포트
+infill_anchor	드문 채우기 고정점 길이	강도	0 (열린 앵커 없음)|||||1000 (무제한)
+infill_anchor_max	채우기 고정점 최대 길이	강도
+infill_combination	내부채움 결합	강도
+infill_combination_max_layer_height	채우기 조합 - 최대 레이어 높이	강도
+infill_complete_top		강도
+infill_direction	드문 채우기 방향	강도
+infill_instead_top_bottom_surfaces	상단 및 하단 표면 대신 인필 사용
+infill_jerk	내부채움	속도
+infill_lock_depth	채우기 잠금 깊이	강도
+infill_overhang_angle	채우기 오버행 각도	강도
+infill_rotate_step	채우기 회전 단계
+infill_shift_step	인필 시프트 단계	강도
+infill_wall_overlap	채우기/벽 겹치기	강도
+initial_layer_acceleration	첫 레이어	속도
+initial_layer_flow_ratio	첫 레이어 유량 비율	품질
+initial_layer_infill_line_width	첫 레이어 내부채움	품질
+initial_layer_infill_speed	초기 레이어 채우기
+initial_layer_jerk	첫 레이어	속도
+initial_layer_line_width	첫 레이어	품질
+initial_layer_min_bead_width	첫 레이어 최소 벽 너비	품질
+initial_layer_print_height	초기 레이어 높이	품질
+initial_layer_speed	첫 레이어
+initial_layer_travel_speed	초기 레이어 이동 속도	속도
+inner_wall_acceleration	내벽	속도
+inner_wall_filament_id	내벽	압출기
+inner_wall_flow_ratio	내벽 압출량 비율	고급 설정
+inner_wall_jerk	내벽	속도
+inner_wall_line_width	내벽	품질
+inner_wall_speed	내벽	속도
+interface_shells	인터페이스 쉘	품질
+interlocking_beam	빔 연동 사용	고급 설정
+interlocking_beam_layer_count	연동 빔 레이어	고급 설정
+interlocking_beam_width	연동 빔 폭	고급 설정
+interlocking_boundary_avoidance	연동 경계 회피	고급 설정
+interlocking_depth	연동 깊이	고급 설정
+interlocking_orientation	연동 방향	고급 설정
+internal_bridge_angle	내부 브릿지 채우기 방향	강도
+internal_bridge_density	내부 브릿지 밀도	강도
+internal_bridge_fan_speed	내부 브릿지 팬 속도
+internal_bridge_flow	내부 브릿지 압출량 비율	품질
+internal_bridge_speed	내부	속도
+internal_bridge_support_thickness	내부 브릿지 서포트 두께
+internal_solid_filament_id	내부채움	압출기
+internal_solid_infill_acceleration	내부채움	속도
+internal_solid_infill_flow_ratio	꽉찬 내부 채우기 압출량 비율	고급 설정
+internal_solid_infill_line_width	내부채움	품질
+internal_solid_infill_pattern	내부채움 패턴	강도
+internal_solid_infill_speed	내부채움	속도
+ironing_angle	다림질 각도 오프셋	품질
+ironing_angle_fixed		품질
+ironing_direction	다림질 방향	품질
+ironing_expansion		품질
+ironing_fan_speed	다림질 속도
+ironing_flow	다림질 압출량	품질
+ironing_inset	다림질 삽입	품질
+ironing_pattern	다림질 패턴	품질	직선|동심
+ironing_spacing	다림질 라인 간격	품질
+ironing_speed	다림질 속도	품질
+ironing_type	다림질 유형	품질	다림질 안함|||모든 꽉찬 레이어
+is_infill_first	먼저 채우기 출력	품질
+lateral_lattice_angle_1	격자 각도 1	강도
+lateral_lattice_angle_2	격자 각도 2	강도
+lattice_angle_1	격자 각도 1
+lattice_angle_2	격자 각도 2
+layer_change_gcode	레이어 변경 G-코드
+layer_height	레이어 높이	품질
+leading_brim_length		서포트
+lightning_overhang_angle		강도
+lightning_prune_angle		강도
+lightning_straightening_angle		강도
+line_width	기본값	품질
+locked_skeleton_infill_pattern	스켈레톤 채우기 패턴		동심|직선|그리드|라인|큐빅|삼각형|삼육각형|자이로이드|벌집|정렬된 직선|3D 허니컴|힐베르트 곡선|아르키메데스 코드|옥타그램 나선형|크로스 해치|지그재그|크로스 재그
+locked_skin_infill_pattern	표면 채우기 패턴		동심|직선|그리드|라인|큐빅|삼각형|삼육각형|자이로이드|벌집|정렬된 직선|3D 허니컴|힐베르트 곡선|아르키메데스 코드|옥타그램 나선형|크로스 해치|지그재그|크로스 재그
+long_retractions_when_cut	절단 시 긴 후퇴(실험적)
+long_retractions_when_ec	압출기 교체 시 긴 수축
+machine_end_gcode	종료 G-코드
+machine_hotend_change_time	핫엔드 교체 시간
+machine_load_filament_time	필라멘트 로드 시간
+machine_max_acceleration_extruding	압출 시 최대 가속도	기계 한계
+machine_max_acceleration_retracting	리트렉션 최대 가속도	기계 한계
+machine_max_acceleration_travel	이동 최대 가속도	기계 한계
+machine_max_junction_deviation	최대 Junction Deviation	기계 한계
+machine_max_printed_mass	허용되는 최대 출력 질량	기계 한계
+machine_min_extruding_rate	압출을 위한 최소 속도	기계 한계
+machine_min_travel_rate	최소 이동 속도	기계 한계
+machine_pause_gcode	일시정지 G 코드
+machine_start_gcode	시작 G-코드
+machine_switch_extruder_time	압출기 전환 시간
+machine_tool_change_time	툴 체인지 시간
+machine_unload_filament_time	필라멘트 언로드 시간
+make_overhang_printable	오버행 형상 변경	품질
+make_overhang_printable_angle	오버행 형상 변경 최대 각도	품질
+make_overhang_printable_hole_size	오버행 형상 변경 구멍 영역	품질
+manual_filament_change	수동 필라멘트 교체
+max_bridge_length	최대 브릿지 길이	서포트
+max_layer_height	최대
+max_resonance_avoidance_speed	최대
+max_travel_detour_distance	벽 가로지름 방지 - 최대 우회 길이	품질
+max_volumetric_extrusion_rate_slope	유연한 압출 압출량
+max_volumetric_extrusion_rate_slope_segment_length	유연 분할 길이
+min_bead_width	최소 벽 너비	품질
+min_feature_size	최소 기능 크기	품질
+min_layer_height	최소
+min_length_factor	최소 벽 길이	품질
+min_resonance_avoidance_speed	최소
+min_skirt_length	스커트 최소 돌출 길이
+min_width_top_surface	단일 벽 임계값	품질
+minimum_sparse_infill_area	최소 내부채움 임계값	강도
+mmu_segmented_region_interlocking_depth	분할된 영역의 연동 깊이	고급 설정
+mmu_segmented_region_max_width	분할된 영역의 최대 너비	고급 설정
+modifier_ignore_infill	수정자는 채우기 설정을 무시합니다
+monotonic_travel_into_wall	단조로운 선 이동 확장
+no_slow_down_for_cooling_on_outwalls	외벽 속도를 늦추지 마세요
+notes	구성 메모
+nozzle_diameter	노즐 직경
+nozzle_height	노즐 높이
+nozzle_hrc	노즐 HRC
+nozzle_temperature	노즐 온도
+nozzle_temperature_range_high	최대
+nozzle_temperature_range_low	최소
+nozzle_type	노즐 유형		정의되지 않음|경화강|스테인레스 스틸||황동
+nozzle_volume	노즐 볼륨
+nozzle_volume_type	노즐 볼륨 유형
+only_one_wall_first_layer	첫 레이어에 한 겹의 벽만	품질
+only_one_wall_top	상단 표면에 한 겹의 벽만	품질
+ooze_prevention	활성화
+optional_cooling_fan_speed	팬 속도
+optional_fan_full_speed_layer	레이어에서 최대 팬 속도
+other_layers_print_sequence	다른 레이어 출력 순서
+outer_wall_acceleration	외벽	속도
+outer_wall_filament_id	외벽	압출기
+outer_wall_flow_ratio	외벽 압출량 비율	고급 설정
+outer_wall_jerk	외벽	속도
+outer_wall_line_width	외벽	품질
+outer_wall_speed	외벽	속도
+overhang_1_4_speed		속도
+overhang_2_4_speed		속도
+overhang_3_4_speed		속도
+overhang_4_4_speed		속도
+overhang_fan_speed	오버행 및 외부 브릿지 팬 속도
+overhang_fan_threshold	오버행 냉각 활성화 임계값
+overhang_flow_ratio	오버행 압출량 비율	고급 설정
+overhang_reverse	오버행 반전	품질
+overhang_reverse_internal_only	내부 둘레만 반전	품질
+overhang_reverse_threshold	오버행 반전 임계값	품질
+overhang_threshold_participating_cooling	참여 냉각을 위한 오버행 임계값		|||||100%
+overhang_totally_speed	100%	속도
+override_filament_scarf_seam_setting	필라멘트 스카프 솔기 설정 덮어쓰기	품질
+override_process_overhang_speed	오버행 속도 재정의
+parking_pos_retraction	필라멘트 주차 위치
+pellet_flow_coefficient	펠릿 압출량 계수
+pellet_modded_printer	펠릿 프린터
+periodic_modifier	주기적 수정자
+periodic_modifier_apply_layers	주기적 수정자 적용 레이어 수
+periodic_modifier_skip_layers	주기적 수정자 건너뛸 레이어 수
+post_process	후처리 스크립트
+pre_start_fan_time	팬 타임 시작 전
+precise_outer_wall	정밀 벽	품질
+precise_z_height	정확한 Z 높이	품질
+preferred_orientation	선호하는 방향
+preheat_steps	예열 단계
+preheat_time	예열시간
+pressure_advance	압력 사전
+prime_tower_acceleration	가속
+prime_tower_brim_width	브림 폭		자동
+prime_tower_enable_framework	내부 갈비
+prime_tower_extra_rib_length	추가 리브 길이
+prime_tower_feedrate_factor	프라임 타워 공급 속도 계수
+prime_tower_fillet_wall	필렛 벽
+prime_tower_infill_gap	인필 갭
+prime_tower_ironing_speed	다림질 속도
+prime_tower_line_ironing	라인 아이어닝
+prime_tower_line_width	라인 폭
+prime_tower_max_speed	최대 속도
+prime_tower_ramming_line_width	램밍 라인 폭
+prime_tower_rib_wall	리브 월
+prime_tower_rib_width	리브 너비
+prime_tower_side_scrape	툴 교체 후 측면 스크래핑
+prime_tower_side_scrape_along_length	측면 스크래핑 벽면 이동 길이
+prime_tower_side_scrape_face	측면 스크래핑 벽		왼쪽과 오른쪽|앞면과 뒷면
+prime_tower_side_scrape_height	측면 스크래핑 리프트 높이
+prime_tower_side_scrape_length	측면 스크래핑 길이
+prime_tower_side_scrape_point_spacing	측면 스크래핑 지점 간격
+prime_tower_side_scrape_speed	측면 스크래핑 속도
+prime_tower_side_scrape_wall_gap	측면 스크래핑 벽 틈새
+prime_tower_skip_points	포인트 건너뛰기
+prime_tower_tail_slowdown_volume	테일 감속 볼륨
+prime_tower_tail_speed_factor	꼬리 속도 계수
+prime_tower_width	폭
+prime_tower_wipe_distance	와이프 거리
+prime_tower_wipe_speed	삭제 속도
+prime_volume	프라임 부피
+print_flow_ratio	유량 비율	품질
+print_host	호스트 이름, IP 또는 URL
+print_host_webui	디바이스 UI
+print_in_clockwise	시계 방향으로 루프 출력
+print_order	레이어 내 순서		기본값|객체 목록으로||
+print_sequence	출력 순서		레이어별|객체별
+printable_area	출력 가능 영역
+printable_height	출력 가능 높이
+printer_model	프린터 유형
+printer_notes	프린터 노트
+printer_structure	프린터 구조		정의되지 않음|코어XY|I3|Hbot|델타
+printer_technology	프린터 기술
+printer_variant	프린터 변형
+printhost_apikey	API 키 / 비밀번호
+printhost_authorization_type	승인 유형		|HTTP 요약
+printhost_cafile	HTTPS CA 파일
+printhost_password	비밀번호
+printhost_port	프린터
+printhost_ssl_ignore_revoke	HTTPS 인증서 revocation 검사 무시
+printhost_user	사용자
+printing_by_object_gcode	객체 사이의 Gcode
+process_notes	프로세스 노트
+purge_in_prime_tower	프라임 타워에서 청소
+raft_contact_distance	라프트 접촉 Z 거리	서포트
+raft_expansion	라프트 확장	서포트
+raft_first_layer_density	초기 레이어 밀도	서포트
+raft_first_layer_expansion	초기 레이어 확장	서포트
+raft_layers	라프트 레이어	서포트
+reduce_crossing_wall	벽 가로지름 방지	품질
+reduce_fan_stop_start_freq	팬 항상 켜두기
+reduce_infill_retraction	내부채움 리트랙션 감소
+reduce_infill_retraction_mode	내부채움 리트랙션 감소		비활성화|자동|활성화
+relative_bridge_angle		강도
+resolution	해상도
+resonance_avoidance	공진 회피
+retract_before_wipe	닦아내기 전 리트랙션 양
+retract_length_toolchange	후퇴 길이 (툴 체인지)
+retract_lift_above	Z 올리기 하한 경계
+retract_lift_below	Z 올리기 상한 경계
+retract_lift_enforce	표면에서		모든 표면|상단 표면|하단 표면만|상단 및 하단 표면
+retract_restart_extra	재시작시 여분의 길이
+retract_restart_extra_toolchange	재 시작 시 추가 길이 (툴 체인지)
+retract_when_changing_layer	레이어 변경 시 후퇴
+retraction_distances_when_cut	절단 시 후퇴 거리
+retraction_distances_when_ec	압출기 교체 시 수축 거리
+retraction_length	리트랙션 길이
+retraction_minimum_travel	이동 거리 임계값
+retraction_speed	후퇴 속도
+role_base_wipe_speed	역할 기반 삭제 속도	품질
+role_based_wipe_speed		속도
+scan_first_layer	첫레이어 스캔
+scarf_angle_threshold	조건부 각도 임계값	품질
+scarf_joint_flow_ratio	스카프 조인트 압출량 비율	품질
+scarf_joint_speed	스카프 조인트 속도	품질
+scarf_overhang_threshold	조건부 오버행 임계값	품질
+seam_embedded_headroom		품질
+seam_gap	솔기 간격	품질
+seam_placement_away_from_overhangs	돌출부를 피해 솔기 배치 (실험적)	품질
+seam_position	재봉선 위치	품질	Nearest|정렬됨|뒤쪽 정렬|뒤쪽|랜덤
+seam_slope_conditional	조건부 스카프 조인트	품질
+seam_slope_entire_loop	벽 전체를 감싸는 스카프	품질
+seam_slope_gap	스카프 경사 간격	품질
+seam_slope_inner_walls	내벽용 스카프 조인트	품질
+seam_slope_min_length	스카프 길이	품질
+seam_slope_start_height	스카프 시작 높이	품질
+seam_slope_steps	스카프 단계	품질
+seam_slope_type	스카프 조인트 재봉선(베타)	품질	설정 안 함|윤곽|윤곽 및 구멍
+separated_infills		강도
+set_other_flow_ratios	기타 압출량 비율 설정	고급 설정
+silent_mode	무음 모드 지원
+single_extruder_multi_material	단일 압출기 다중 재료
+single_extruder_multi_material_priming	모든 활성화된 압출기 프라이밍
+single_loop_draft_shield	초기 레이어 이후 단일 루프
+skeleton_infill_density	골격 채우기 밀도	강도
+skeleton_infill_line_width	골격 선 폭	강도
+skin_infill_density	표면 채우기 밀도	강도
+skin_infill_depth	표면 채우기 깊이	강도
+skin_infill_line_width	표면 선 폭	강도
+skirt_distance	스커트 거리
+skirt_height	스커트 높이
+skirt_loops	스커트 수
+skirt_per_object	객체별 스커트
+skirt_speed	스커트 속도
+skirt_start_angle	스커트 시작점	서포트
+skirt_type	스커트 유형		결합|객체별
+slice_closing_radius	슬라이스 간격 폐쇄 반경	품질
+slicing_mode	슬라이싱 모드	기타	기본값|짝수 홀수|구멍 닫기
+slow_down_for_layer_cooling	레이어 냉각 효과를 높이기 위해 출력 속도를 늦춥니다.
+slow_down_layer_time	레이어 시간
+slow_down_layers	저속 레이어 수	속도
+slow_down_min_speed	최소 출력 속도
+slowdown_end_acc	종료 높이의 가속도	속도
+slowdown_end_height	종료 높이	속도
+slowdown_end_speed	종료 높이의 속도	속도
+slowdown_for_curled_perimeters	구부러진 둘레에서 감속	속도
+slowdown_start_acc	시작 높이의 가속도	속도
+slowdown_start_height	시작 높이	속도
+slowdown_start_speed	시작 높이의 속도	속도
+small_area_infill_flow_compensation	작은 영역 압출량 보상 (베타)	품질
+small_area_infill_flow_compensation_model	압출량 보상 모델
+small_perimeter_speed	작은 둘레	속도
+small_perimeter_threshold	작은 둘레 임계값	속도
+small_support_perimeter_speed		속도
+small_support_perimeter_threshold		속도
+smooth_coefficient	부드러운 계수	품질
+smooth_speed_discontinuity_area	부드러운 속도 불연속 영역	품질
+solid_infill_direction	꽉찬 채우기 방향	강도
+solid_infill_filament		압출기
+solid_infill_rotate_template	꽉찬 채우기 회전 템플릿	강도
+sparse_infill_acceleration	내부채움	속도
+sparse_infill_anchor	내부채움 앵커 길이		0 (열린 앵커 없음)|||||1000 (무제한)
+sparse_infill_anchor_max	내부채움 앵커의 최대 길이		0 (앵커링되지 않음)|||||1000 (무제한)
+sparse_infill_density	내부채움 밀도	강도
+sparse_infill_filament	드문 채움 필라멘트	압출기
+sparse_infill_filament_id	내부채움	압출기
+sparse_infill_flow_ratio	드문 채우기 압출량 비율	고급 설정
+sparse_infill_lattice_angle_1	격자 각도 1
+sparse_infill_lattice_angle_2	격자 각도 2
+sparse_infill_line_width	내부채움	품질
+sparse_infill_pattern	내부채움 패턴	강도	직선|정렬된 직선|지그재그|크로스 재그|잠긴 재그|라인|그리드|삼각형|삼육각형|큐빅|어댑티브 큐빅|쿼터 큐빅|큐빅 지원|번개|벌집|3D 허니컴|측면 벌집|2D 격자|크로스 해치|TPMS-D|TPMS-FK|자이로이드|동심|힐베르트 곡선|아르키메데스 코드|옥타그램 나선형
+sparse_infill_rotate_template	드문 채우기 회전 템플릿	강도
+sparse_infill_smooth_factor		강도
+sparse_infill_speed	내부채움	속도
+spiral_finishing_flow_ratio	나선형 종료 유량비
+spiral_mode	나선형 꽃병모드
+spiral_mode_max_xy_smoothing	최대 XY 스무딩
+spiral_mode_smooth	부드러운 나선형
+spiral_starting_flow_ratio	나선형 시작 유량비
+staggered_inner_seams	엇갈린 내부 재봉선	품질
+standby_temperature_delta	온도 변화
+start_end_points	시작 끝 점
+sub_top_surface_pattern	상단 표면 하위 패턴
+supertack_plate_temp	베드 온도
+supertack_plate_temp_initial_layer	초기 레이어 베드 온도
+support_air_filtration	공기 여과 지원
+support_angle	패턴 각도	서포트
+support_base_pattern	기본 패턴	서포트	기본값|직선|Rectilinear grid|벌집|번개|구멍
+support_base_pattern_spacing	기본 패턴 간격	서포트
+support_bottom_interface_spacing	하단 인터페이스 간격	서포트
+support_bottom_z_distance	하단 Z 거리	서포트
+support_chamber_temp_control	챔버 온도 제어 지원
+support_critical_regions_only	중요 위치만 서포트	서포트
+support_expansion	일반 서포트 확장	서포트
+support_fast_purge_mode	고속 퍼지 모드 지원
+support_filament	서포트/라프트 베이스	서포트
+support_flow_ratio	서포트 압출량 비율	고급 설정
+support_interface_bottom_layers	하단 인터페이스 레이어	서포트	상단과 동일
+support_interface_filament	서포트/라프트 인터페이스	서포트
+support_interface_flow_ratio	서포트 접점 압출량 비율	고급 설정
+support_interface_loop_pattern	접점에서 루프 패턴 사용	서포트
+support_interface_not_for_body	베이스용 인터페이스 필라멘트 피하기	서포트
+support_interface_pattern	인터페이스 패턴	서포트	기본값|직선|동심||Rectilinear 인터레이스|그리드
+support_interface_spacing	상단 인터페이스 간격	서포트
+support_interface_speed	서포트 접촉면	속도
+support_interface_top_layers	상단 인터페이스 레이어	서포트
+support_ironing	서포트 접점 다림질	서포트
+support_ironing_direction	지지대 다림질 방향	서포트
+support_ironing_flow	서포트 다림질 압출량	서포트
+support_ironing_inset	지지대 다림질 인셋	서포트
+support_ironing_pattern	서포트 다림질 패턴	서포트	직선|동심
+support_ironing_spacing	서포트 다림질 선 간격	서포트
+support_ironing_speed	지지대 다림질 속도	서포트
+support_line_width	서포트	품질
+support_material_interface_fan_speed	서포트 접점 팬 속도
+support_multi_bed_types	멀티 배드 유형 지원
+support_object_first_layer_gap	서포트/객체 첫 번째 레이어 간격	서포트
+support_object_xy_distance	서포트/객체 XY 거리	서포트
+support_on_build_plate_only	빌드 플레이트 위에만	서포트
+support_remove_small_overhang	작은 오버행 무시	서포트
+support_speed	서포트	속도
+support_style	스타일	서포트	기본값(그리드/오가닉|그리드|Snug|유기체|트리 슬림|트리 스트롱|트리 하이브리드
+support_threshold_angle	임계 각도	서포트
+support_threshold_overlap	임계값 중복	서포트
+support_top_z_distance	상단 Z 거리	서포트
+support_type	유형	서포트	일반(자동)|트리(자동)|일반(수동)|트리(수동)
+symmetric_infill_y_axis	Y축 대칭 채우기	강도
+sync_auxiliary_fan_to_second_fan	보조 팬을 두 번째 팬과 동기화
+temperature_vitrification	연화 온도
+template_custom_gcode	커스텀 G 코드
+textured_cool_plate_temp	베드 온도
+textured_cool_plate_temp_initial_layer	초기 레이어 베드 온도
+textured_plate_temp	베드 온도
+textured_plate_temp_initial_layer	초기 레이어 베드 온도
+thick_bridges	두꺼운 외부 브릿지	품질
+thick_internal_bridges	두꺼운 내부 브릿지	품질
+thumbnail_size	썸네일 크기
+thumbnails	Gcode 미리보기
+thumbnails_format	Gcode 미리보기 형식
+time_cost	시간비용
+time_lapse_gcode	타임랩스 Gcode
+timelapse_type	타임랩스		기존|매끄러운
+toolchange_cyclic_first_layer		고급 설정
+toolchange_cyclic_order		고급 설정
+toolchange_ordering		고급 설정	기본값|
+top_area_threshold	최고 면적 임계값
+top_bottom_infill_wall_overlap	상하단 솔리드 채우기/벽 겹침	강도
+top_color_penetration_layers	상단 페인트 침투 레이어	강도
+top_layer_direction		강도
+top_one_wall_type	상단 표면에 한 겹의 벽만	품질	적용되지 않음|상단 표면|최상단 표면
+top_shell_layers	상단레이어	강도
+top_shell_thickness	상단 쉘 두께	강도
+top_solid_infill_flow_ratio	상단 표면 압출량 비율	고급 설정
+top_surface_acceleration	상단면	속도
+top_surface_density	상단 표면 밀도	강도
+top_surface_expansion		강도
+top_surface_expansion_direction		강도
+top_surface_expansion_margin		강도
+top_surface_filament_id	상단면	압출기
+top_surface_fill_order		강도	기본값||
+top_surface_jerk	상단면	속도
+top_surface_line_width	상단면	품질
+top_surface_pattern	상단 표면 패턴	강도	모노토닉|모노토닉 라인|직선|정렬된 직선|동심||힐베르트 곡선|아르키메데스 코드|옥타그램 나선형
+top_surface_speed	상단면	속도
+top_z_overrides_xy_distance	Z는 X/Y를 무시합니다.	서포트
+travel_acceleration	이동	속도
+travel_jerk	이동	속도
+travel_short_distance_acceleration	짧은 이동거리
+travel_slope	이동 각도
+travel_speed	이동
+tree_support_adaptive_layer_height	적응형 레이어 높이	품질
+tree_support_angle_slow	선호하는 가지 각도	서포트
+tree_support_auto_brim	트리 서포트 자동 브림 너비	품질
+tree_support_branch_angle	트리 서포트 가지 각도	서포트
+tree_support_branch_angle_organic	트리 서포트 가지 각도	서포트
+tree_support_branch_diameter	트리 서포트 가지 직경	서포트
+tree_support_branch_diameter_angle	가지 직경 각도	서포트
+tree_support_branch_diameter_organic	트리 서포트 가지 직경	서포트
+tree_support_branch_distance	트리 서포트 가지 거리	서포트
+tree_support_branch_distance_organic	트리 서포트 가지 거리	서포트
+tree_support_brim_width	트리 서포트 브림 너비	품질
+tree_support_tip_diameter	끝 직경	서포트
+tree_support_top_rate	가지 밀도	서포트
+tree_support_wall_count	서포트 벽 루프	서포트
+unsupported_wall_last		품질
+upward_compatible_machine	상위 호환 가능한 기기
+use_firmware_retraction	펌웨어 철회
+use_relative_e_distances	상대적인 E 거리 사용
+vertical_shell_speed	수직 껍질 속도	속도
+volumetric_speed_coefficients	최대 체적 속도 다항 계수
+wall_direction	벽 루프 방향	품질	시계 반대 방향|시계방향
+wall_distribution_count	벽 분포 개수	품질
+wall_filament	벽	압출기
+wall_generator	벽 생성기	품질	클래식|아라크네
+wall_loops	벽 수	강도
+wall_maximum_deviation		품질
+wall_maximum_resolution		품질
+wall_sequence	벽 출력 순서	품질	내벽/외벽|외벽/내벽|내벽/외벽/내벽
+wall_transition_angle	벽 전환 임계값 각도	품질
+wall_transition_filter_deviation	벽 전환 필터 마진	품질
+wall_transition_length	벽 전환 길이	품질
+wipe	리트랙션시 와이프
+wipe_before_external_loop	외부 루프 전 닦아내기	품질
+wipe_distance	와이프 거리
+wipe_inward		품질
+wipe_inward_distance		품질
+wipe_on_loops	루프에서 노즐 청소	품질
+wipe_speed	삭제 속도	속도
+wipe_tower_bridging	최대 브릿지 거리
+wipe_tower_cone_angle	안정화 원뿔 정점 각도
+wipe_tower_extra_flow	퍼지를 위한 추가 흐름
+wipe_tower_extra_rib_length	추가 리브 길이
+wipe_tower_extra_spacing	프라임 타워 청소 선 간격
+wipe_tower_filament	프라임 타워	압출기
+wipe_tower_fillet_wall	필렛 벽
+wipe_tower_max_purge_speed	프라임 타워 최대 속도
+wipe_tower_no_sparse_layers	희소 레이어 없음(베타)
+wipe_tower_rib_width	리브 너비
+wipe_tower_rotation_angle	프라임 타워 회전 각도
+wipe_tower_type	와이프 타워 유형		유형 1|유형 2
+wipe_tower_wall_type	벽 유형		사각형|원뿔|리브
+wiping_volumes_extruders	제거 부피 - 넣기/빼기 부피
+wrapping_detection_gcode	뭉침 감지 G-code
+wrapping_detection_layers	뭉침 감지 레이어
+wrapping_exclude_area	뭉침 영역 프로빙 제외
+xy_contour_compensation	X-Y 수평확장	품질
+xy_hole_compensation	X-Y 구멍 수평확장	품질
+z_direction_outwall_speed_continuous	Z를 따라 벽 속도 평활화(실험적)	품질
+z_hop	Z올리기 높이
+z_hop_types	Z올리기 유형		자동|일반|경사|나선
+z_offset	Z 옵셋
+zaa_dont_alternate_fill_direction		품질
+zaa_enabled		품질
+zaa_min_z		품질
+zaa_minimize_perimeter_height		품질

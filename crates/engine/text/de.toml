@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "{program} ist auf diesem Computer nicht installiert."
+advice = "Installiere {program} aus dem App-Store und versuche es noch mal."
+[problem.unknown_plate]
+cause = "Diese Platte gibt es nicht mehr."
+advice = "Wähle eine andere Platte."
+[problem.no_machine]
+cause = "Diese Platte hat noch keinen Drucker."
+advice = "Wähle den Drucker für diese Platte."
+[problem.other_printer]
+cause = "Die Einstellungen dieser Platte sind für den {settings}, sie soll aber auf den {machine}."
+advice = "Wähle den Drucker noch einmal, um die Einstellungen anzupassen."
+[problem.empty_plate]
+cause = "Auf dieser Platte liegt nichts zum Drucken."
+advice = "Lege ein Teil auf die Platte."
+[problem.blank_purge]
+cause = "Die Spülmenge von Farbe {from} zu Farbe {to} wurde nicht berechnet."
+advice = "Lass die Spülmenge dieser Platte berechnen."
+[problem.too_many_colors]
+cause = "Diese Platte braucht {colors} Farben, der Drucker hat nur {places}."
+advice = "Lege ähnliche Farben zusammen oder nimm den Drucker mit mehr Farben."
+[problem.broken_mesh]
+cause = "Das Netz dieses Teils ist beschädigt: {piece}."
+advice = "Repariere das Teil oder importiere das Modell noch einmal."
+[problem.outside_plate]
+cause = "Diese Teile ragen über die Platte hinaus oder sind zu groß: {pieces}."
+advice = "Verschiebe, drehe oder verkleinere die Teile, bis sie auf die Platte passen."
+[problem.unreachable]
+cause = "Ein Stück des Drucks liegt dort, wo der Drucker nicht hinkommt."
+advice = "Rücke Teile, Stützen und Turm vom Rand der Platte weg."
+[problem.pieces_collide]
+cause = "Einige Teile liegen zu dicht beieinander."
+advice = "Rücke die Teile auseinander."
+[problem.tower_collides]
+cause = "Der Reinigungsturm berührt ein Teil."
+advice = "Verschiebe den Turm oder die Teile."
+[problem.not_enough_memory]
+cause = "Zu wenig freier Speicher: {needed} GB sind nötig, {available} GB sind da."
+advice = "Schließe andere Programme und versuche es noch mal."
+[problem.out_of_memory]
+cause = "Das Teil ist zu aufwendig: Es hat die Grenze von {limit} GB Speicher überschritten."
+advice = "Vereinfache das Modell oder verteile es auf zwei Platten."
+[problem.timed_out]
+cause = "Das Slicen hat länger als {minutes} Minuten gedauert und wurde gestoppt."
+advice = "Vereinfache das Modell oder nimm dickere Schichten."
+[problem.busy]
+cause = "Eine andere große Aufgabe beschäftigt den Computer noch: {other}."
+advice = "Warte, bis sie fertig ist, und versuche es noch mal."
+[problem.cancelled]
+cause = "Das Slicen wurde abgebrochen."
+advice = "Slice noch mal, wann du willst."
+[problem.settings_refused]
+cause = "Der Slicer hat eine Einstellung dieser Platte abgelehnt: {details}."
+advice = "Setze sie zurück auf normal."
+[problem.temperatures_differ]
+cause = "Die Filamente auf dieser Platte brauchen sehr verschiedene Temperaturen."
+advice = "Nimm auf einer Platte Filamente vom gleichen Typ."
+[problem.plate_type_unsuitable]
+cause = "Dieses Filament passt nicht zum gewählten Druckplattentyp."
+advice = "Ändere den Druckplattentyp oder das Filament."
+[problem.spiral_impossible]
+cause = "Der Vasenmodus funktioniert mit dieser Platte nicht."
+advice = "Schalte den Vasenmodus aus oder lass nur ein einfarbiges Teil auf der Platte."
+[problem.layers_need_other_support]
+cause = "Diese Platte hat unterschiedlich hohe Schichten, und damit funktionieren organische Baumstützen nicht."
+advice = "Stelle die Stützen auf Hybrid-Baum um. Die Schichten bleiben, wie sie sind."
+[problem.nothing_in_layers]
+cause = "Ein Teil hat leere Schichten oder hängt in der Luft: {details}."
+advice = "Setze das Teil auf die Platte oder repariere das Modell."
+[problem.crashed]
+cause = "Der Slicer hat sich mitten in der Arbeit von selbst geschlossen."
+advice = "Versuche es noch mal. Passiert es wieder, prüfe, ob das Modell einen Fehler hat."
+[problem.failed]
+cause = "Der Slicer konnte diese Platte nicht slicen (Code {code})."
+advice = "Prüfe die Teile und Einstellungen dieser Platte."
+[problem.bad_result]
+cause = "Die geslicte Datei ist unvollständig."
+advice = "Slice noch mal."
+[problem.no_protection]
+cause = "Ich konnte den Speicher des Slicers nicht begrenzen, deshalb habe ich nicht geslict."
+advice = "Starte den Computer neu und versuche es noch mal."
+[problem.disk]
+cause = "Ich konnte die Dateien zum Slicen nicht schreiben."
+advice = "Prüfe, ob auf der Festplatte noch Platz ist."
+[finding.merged_pieces]
+cause = "Diese Teile kleben in der ersten Schicht zusammen: {pieces}."
+advice = "Rücke sie auseinander, damit sie nicht verbunden herauskommen."
+[finding.tower_crosses]
+cause = "Der Reinigungsturm geht durch: {pieces}. So gedruckt ist das Teil ruiniert."
+advice = "Rücke den Turm von diesem Teil weg und slice noch mal."
+[finding.pieces_cross]
+cause = "Diese Teile würden ineinander gedruckt: {pieces}."
+advice = "Rücke sie auseinander und slice noch mal."
+[finding.tower_in_support]
+cause = "Der Reinigungsturm geht durch die Stützen. Beim Drucken kann eins das andere umwerfen."
+advice = "Rücke den Turm weg und slice noch mal."
+[finding.tower_touches_support]
+cause = "Der Reinigungsturm berührt die Stützen."
+advice = "Das klappt meistens, aber mehr Abstand ist sicherer."
+[finding.head_hits_piece]
+cause = "Beim Drucken Teil für Teil stößt der Druckkopf an: {pieces}."
+advice = "Rücke die Teile auseinander oder drucke alle gleichzeitig."
+[finding.tower_outside]
+cause = "Der Reinigungsturm ragt {side} {over} mm über die Platte hinaus."
+advice = "Schiebe den Turm auf die Platte."
+[finding.support_outside]
+cause = "Die Stützen ragen {side} {over} mm über die Platte hinaus."
+advice = "Rücke das Teil von diesem Rand weg."
+[finding.piece_outside]
+cause = "Ein Teil ragt {side} {over} mm über die Platte hinaus."
+advice = "Schiebe das Teil auf die Platte."
+[finding.unknown_pieces]
+cause = "Ich habe in der geslicten Datei nicht alle Teile erkannt, deshalb kann das Gewicht pro Teil fehlen."
+advice = "Prüfe die Schichten vor dem Drucken."
+[finding.drawn_pictures]
+cause = "Die Bilder in der Datei sind eine einfache Zeichnung von oben."
+advice = "Am Druck ändert das nichts."
+[finding.weight_differs]
+cause = "Das von mir berechnete Gewicht ({ours} g) weicht vom offiziellen Programm ab ({official} g)."
+advice = "Prüfe die Schichten vor dem Drucken."
+[finding.setting_ignored]
+cause = "Das offizielle Programm hat diese Einstellungen der Platte nicht verwendet: {settings}."
+advice = "Nicht drucken. Slice noch mal."
+[finding.unused_color]
+cause = "Diese Farben der Platte kommen im Druck nicht vor: {colors}."
+advice = "Wenn die farbige Stelle sehr dünn ist, mach das Motiv etwas größer."
+[finding.roll_not_listed]
+cause = "Anycubic Slicer zeigt die Farbe {color} im Sendefenster nicht in der Spulenliste, sie wird aber als Erste gedruckt."
+advice = "Prüfe vor dem Senden, welche Spule der Drucker für diese Farbe nimmt."
+[problem.disk_full]
+cause = "Die Festplatte ist fast voll: {needed} GB müssen frei sein, {available} GB sind es."
+advice = "Lösche Dateien, die du nicht mehr brauchst, und versuche es noch mal."
+[finding.setting_unused]
+cause = "Das Programm dieses Druckers verwendet diese Einstellungen nicht: {settings}."
+advice = "Prüfe die Schichten vor dem Drucken."
+[problem.dangerous]
+cause = "Zur Sicherheit habe ich diese Platte nicht geslict. {danger}"
+advice = "Verwende die normalen Befehle und Temperaturen des Druckers."
+[finding.layer_change_lost]
+cause = "Ein Farbwechsel oder Befehl, den die Datei mitten im Druck verlangt, fehlt im Ergebnis. Höhe: {heights} mm."
+advice = "Nicht drucken. Slice noch mal. Bleibt es so, kann der Slicer diesen Wechsel bei diesem Teil nicht."
+[finding.own_commands]
+cause = "{commands} Ich habe die normalen Befehle des Druckers verwendet."
+advice = "Wenn du der Datei vertraust, kannst du ihre Befehle auswählen."
+
+[compare]
+absent = "gibt es nicht"
+setting = "Einstellung {setting}: {ours} bei uns, {theirs} im offiziellen."
+nozzle = "Düsentemperatur: {ours} °C bei uns, {theirs} °C im offiziellen."
+bed = "Druckbetttemperatur: {ours} °C bei uns, {theirs} °C im offiziellen."
+purge = "Spülmenge von {from} zu {to}: {ours} mm³ bei uns, {theirs} mm³ im offiziellen."
+changes = "Farbwechsel: {ours} bei uns, {theirs} im offiziellen."
+order = "Ab Schicht {layer} kommen die Farben in anderer Reihenfolge."
+colors = "Verwendete Farben: {ours} bei uns, {theirs} im offiziellen."
+layers = "Schichten: {ours} bei uns bis {own_height} mm (die erste {own_first} mm), {theirs} im offiziellen bis {other_height} mm (die erste {other_first} mm)."
+weight = "{kind} in {color}: {ours} g bei uns, {theirs} g im offiziellen."
+moved = "Bei uns sind alle Teile gleich verschoben: {across} und {along}."
+right = "{distance} mm nach rechts"
+left = "{distance} mm nach links"
+back = "{distance} mm nach hinten"
+front = "{distance} mm nach vorne"
+rearranged = "Die Teile liegen an anderen Stellen, bis zu {distance} mm entfernt."
+pieces = "Anzahl der Teile: {ours} bei uns, {theirs} im offiziellen."
+start = "Startbefehle: {ours} Zeilen nur bei uns (wie {own_line}), {theirs} nur im offiziellen (wie {other_line})."
+end = "Endbefehle: {ours} Zeilen nur bei uns (wie {own_line}), {theirs} nur im offiziellen (wie {other_line})."
+time = "Zeit: {ours} bei uns, {theirs} im offiziellen."
+causes = "Das kann daran liegen: {settings}."
+more = "Und {count} weitere Unterschiede bei: {topic}."
+equal = "Bei beiden gleich: {topics}."
+[compare.topic]
+settings = "Einstellungen"
+nozzle = "Düsentemperatur"
+bed = "Druckbetttemperatur"
+purge = "Spülmenge pro Wechsel"
+color_order = "Farbreihenfolge"
+layers = "Schichten"
+weight = "Gewicht pro Farbe"
+supports = "Stützen"
+place = "Lage der Teile"
+start = "Startbefehle"
+end = "Endbefehle"
+time = "Zeit"
+[compare.kind]
+outer_wall = "Außenwand"
+inner_wall = "Innenwand"
+overhang_wall = "Überhangwand"
+sparse_infill = "Füllung"
+solid_infill = "Massive Füllung"
+top_surface = "Oberseite"
+bottom_surface = "Unterseite"
+bridge = "Brücke"
+gap_infill = "Lückenfüllung"
+ironing = "Glätten"
+skirt = "Saum (Skirt)"
+brim = "Umrandung"
+support = "Stützen"
+support_interface = "Stützen-Kontaktschicht"
+tower = "Reinigungsturm"
+start = "Start"
+purge = "Spülen"
+other = "Andere Linien"
+
+[problem.unsafe]
+cause = "Die letzte Prüfung hat ein Problem in der Druckdatei gefunden. {reasons}"
+advice = "So drucke ich sie nicht. Prüfe die Einstellungen der Platte und slice noch mal."
+[side]
+left = "links"
+right = "rechts"
+front = "vorne"
+back = "hinten"
+below = "unten"
+above = "oben"
+[safety]
+hot_nozzle = "Die Düse erreicht {found} °C bei Farbe {color}, die Grenze für {material} ist {wanted} °C."
+cold_nozzle = "Die Düse druckt mit {found} °C bei Farbe {color}, {material} braucht mindestens {wanted} °C."
+hot_command = "Ein Befehl in der Datei verlangt {found} °C an der Düse, die Grenze für diesen Druck ist {wanted} °C."
+hot_bed = "Das Druckbett erreicht {found} °C, die Grenze ist {wanted} °C."
+outside = "{what} geht {side} über die Platte hinaus: bis {axis} = {found} mm, der Drucker kommt nur bis {axis} = {wanted} mm. Rücke die Teile von dieser Seite weg."
+movement = "Eine Bewegung"
+unreadable = "Eine Bewegung hat keine Zahl."
+layers = "Die Datei hat {found} Schichten statt {wanted}."
+pauses = "Die Datei hat {found} Pausen statt {wanted}."
+colors = "Die Datei verwendet {found} Farben statt {wanted}, oder die Farben sind vertauscht."
+ending = "Die Endbefehle, die die Heizung ausschalten, fehlen."
+purge = "Die Spültabelle der Datei fehlt oder weicht von den Spülmengen dieser Platte ab."
+
+color_list = "Die Farbliste der Datei passt nicht zu den Plätzen hier: Platz {color} ist anders."
+color_place = "Die Datei druckt mit Platz {color}, der keine Farbe dieser Platte hat."
+color_swapped = "Die Farben sind vertauscht: Was zu Platz {color} gehört, würde mit Platz {found} gedruckt."
+
+[finding.note_floating]
+cause = "Eine Stelle des Teils beginnt in der Luft, mit nichts darunter."
+advice = "Füge Stützen hinzu oder drehe das Teil."
+[finding.note_overhang]
+cause = "Ein großer Bereich des Teils hängt in der Luft und könnte absacken."
+advice = "Füge Stützen hinzu oder drehe das Teil."
+[finding.note_only_from_plate]
+cause = "Eine Stelle des Teils wird nicht gestützt, weil Stützen nur auf der Platte beginnen dürfen."
+advice = "Erlaube Stützen auch auf dem Teil oder drehe das Teil."
+[finding.note_too_close]
+cause = "Einige Teile liegen zu dicht. Die Düse könnte daran stoßen."
+advice = "Rücke die Teile auseinander."
+[finding.note_keep_out]
+cause = "Ein Teil liegt in einer Ecke der Platte, die der Drucker braucht."
+advice = "Rücke das Teil von dieser Ecke weg."
+[finding.note_too_tall]
+cause = "Ein Teil ist zu hoch, der Drucker könnte daran stoßen."
+advice = "Lege das Teil hin oder mach es kleiner."
+[finding.note_empty_layer]
+cause = "Auf einer Höhe des Teils gibt es nichts zu drucken."
+advice = "Drehe das Teil oder füge Stützen hinzu."
+[finding.note_timelapse]
+cause = "Das Video vom Druck kann anders aussehen oder eine Spur am Teil hinterlassen."
+advice = "Wenn du das Video nicht nutzt, ändert sich nichts."
+[finding.note_clogging]
+cause = "Dieses Filament wird durch die Wärme im Drucker weich und kann die Düse verstopfen."
+advice = "Drucke mit offener Tür oder ohne Deckel."
+[finding.note_wrong_plate]
+cause = "Die gewählte Druckplatte passt nicht zu einem der Filamente."
+advice = "Ändere den Druckplattentyp in den Einstellungen."
+[finding.note_tower]
+cause = "Der Reinigungsturm passt nicht zu einer Einstellung dieser Platte."
+advice = "Sieh in den Schichten nach, ob der Turm richtig aussieht."
+[finding.note_shrinkage]
+cause = "Dieses Filament schrumpft beim Abkühlen. Die Größe kann sich etwas ändern."
+advice = "Das ist nur wichtig, wenn das Teil in ein anderes passen muss."
+[finding.note_unknown]
+cause = "Der Slicer hat vor einem Problem auf dieser Platte gewarnt."
+advice = "Sieh dir die Schichten an. Wenn etwas seltsam aussieht, drehe das Teil oder füge Stützen hinzu."

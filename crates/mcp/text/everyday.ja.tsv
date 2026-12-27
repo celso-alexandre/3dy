@@ -1,0 +1,24 @@
+温度|印刷温度|熱|熱い|熱すぎる	nozzle_temperature nozzle_temperature_initial_layer @plate_temp @plate_temp_initial_layer
+ベッド|ベッド温度|ヒートベッド|プレート温度|プレートの温度	@plate_temp @plate_temp_initial_layer
+ノズル|ノズル温度|ノズルの温度	nozzle_temperature nozzle_temperature_initial_layer
+くっつかない|付かない|定着|定着しない|食いつき|剥がれる|はがれる|外れる|反り|反る|浮く	brim_type brim_width @plate_temp_initial_layer @plate_temp initial_layer_speed
+ブリム|縁|ふち	brim_type brim_width brim_object_gap
+サポート|サポート材|支え	enable_support support_type support_on_build_plate_only support_threshold_angle support_top_z_distance
+サポートが取れない|サポートが外れない|サポートが剥がれない|サポートを外す|サポート除去|サポートが固い	support_top_z_distance support_interface_top_layers support_interface_spacing
+アイロン|アイロニング|なめらか|滑らか|つるつる|上面をきれいに	ironing_type ironing_flow ironing_spacing ironing_speed
+速度|スピード|速い|速く|早く|遅い|遅く|ゆっくり	outer_wall_speed inner_wall_speed sparse_infill_speed top_surface_speed initial_layer_speed travel_speed
+インフィル|充填|充填率|中身|中空|空洞|内部	sparse_infill_density sparse_infill_pattern
+丈夫|頑丈|強度|強く|壊れる|折れる|割れる|弱い|もろい	wall_loops sparse_infill_density top_shell_layers bottom_shell_layers
+壁|外壁|内壁|壁の数	wall_loops outer_wall_speed outer_wall_line_width wall_generator
+継ぎ目|シーム|縦線|線|跡	seam_position seam_slope_type
+レイヤー|積層|積層ピッチ|レイヤー高さ|品質|画質|きれい|細かく|細かい	layer_height initial_layer_print_height
+一層目|1層目|初層|最初の層|最初のレイヤー|ファーストレイヤー	initial_layer_print_height initial_layer_speed nozzle_temperature_initial_layer @plate_temp_initial_layer
+ファン|冷却|冷やす|風	fan_max_speed fan_min_speed close_fan_the_first_x_layers overhang_fan_speed
+タワー|プライムタワー|パージタワー|ワイプタワー	enable_prime_tower prime_tower_width prime_tower_brim_width
+糸引き|糸|糸を引く|ひげ|垂れ	retraction_length filament_retraction_length nozzle_temperature wipe
+リトラクション|引き戻し|引き込み	retraction_length retraction_speed filament_retraction_length
+花瓶|花瓶モード|スパイラル|ベースモード	spiral_mode
+質感|ざらざら|ザラザラ|ファジースキン|テクスチャ	fuzzy_skin fuzzy_skin_thickness fuzzy_skin_point_distance
+はめ合い|はめあい|はまらない|きつい|ゆるい|緩い|隙間|すき間|穴	xy_hole_compensation xy_contour_compensation elefant_foot_compensation
+上面|天面|上|上に穴|上面の穴	top_shell_layers top_surface_pattern top_surface_speed
+騒音|音|うるさい|振動|揺れ|揺れる	outer_wall_acceleration default_acceleration outer_wall_speed

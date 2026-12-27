@@ -1,0 +1,664 @@
+accel_to_decel_enable	Увімкнути прискорення до уповільнення	Швидкість
+accel_to_decel_factor	прискорення до уповільнення	Швидкість
+activate_air_filtration	Активувати повітряну фільтрацію
+activate_air_filtration_during_print	Під час друку
+activate_chamber_temp_control	Увімкнути контроль температури
+adaptive_bed_mesh_margin	Поле сітки
+adaptive_infill_gradient		Міцність
+adaptive_infill_interior_density		Міцність
+adaptive_infill_mode		Міцність	Вимкнено|||||||
+adaptive_layer_height	Адаптивна ширина шару	Якість
+adaptive_pressure_advance	Увімкнути адаптивне випередження тиску (бета)
+adaptive_pressure_advance_bridges	Статичний Pressure Advance для мостів
+adaptive_pressure_advance_model	Виміри адаптивного випередження тиску (бета)
+adaptive_pressure_advance_overhangs	Увімкнути адаптивний Pressure Advance всередині елементів (бета)
+additional_cooling_fan_speed	Швидкість вентилятора
+additional_fan_full_speed_layer	Повна швидкість вентилятора на шарі
+align_infill_direction_to_model	Напрямки вирівнювання моделі	Міцність
+alternate_extra_wall	Чергувати додаткову стінку	Міцність
+aux_fan_standard_side			Не визначено|Ліво|Право|
+auxiliary_fan	Додатковий вентилятор охолодження деталі
+avoid_crossing_wall_includes_support		Якість
+bbl_calib_mark_logo	Показати мітки автоматичного калібрування
+bbl_use_printhost	Використовувати сторонній хост для друку
+bed_custom_model	Стіл індивідуальної моделі
+bed_custom_texture	Текстура користувача столу
+bed_exclude_area	Площа виключення столу
+bed_mesh_max	Сітка столу макс
+bed_mesh_min	Сітка для стола min
+bed_mesh_probe_distance	Відстань до зонда
+bed_temperature_formula	Тип температури стола		За першим філаментом|За вищою температурою
+before_layer_change_gcode	G-код перед зміною шару
+belt_frame_tilt_angle		Місце для друку
+belt_frame_tilt_decouple		Місце для друку
+belt_printer		Місце для друку
+belt_printer_infinite_y		Місце для друку
+belt_purge_tower_object		Варіанти скидання
+belt_purge_tower_width		Місце для друку
+belt_slice_rotation		Місце для друку
+belt_slice_rotation_angle		Місце для друку
+belt_support_floor_offset		Місце для друку
+best_object_pos	Найкраще положення об’єкта
+bottom_color_penetration_layers		Міцність
+bottom_layer_direction		Міцність
+bottom_shell_layers	Суцільних шарів знизу	Міцність
+bottom_shell_thickness	Товщина нижньої частини оболонки	Міцність
+bottom_solid_infill_flow_ratio	Коефіцієнт потоку нижньої поверхні	Додатково
+bottom_surface_density	Щільність нижньої поверхні	Міцність
+bottom_surface_filament_id	Нижня поверхня	Екструдери
+bottom_surface_fill_order		Міцність
+bottom_surface_pattern	Малюнок нижньої поверхні	Міцність
+bridge_acceleration	Міст	Швидкість
+bridge_angle	Напрямок заповнення зовнішніх мостів	Міцність
+bridge_density	Щільність зовнішніх мостів	Міцність
+bridge_flow	Коефіцієнт потоку мостів	Якість
+bridge_line_width	Міст	Якість
+bridge_no_support	Мости без опор	Підтримки
+bridge_speed	Зовнішні	Швидкість
+brim_ears_detection_length	Радіус виявлення вушка кайма	Підтримки
+brim_ears_max_angle	Максимальний кут вушка кайми	Підтримки
+brim_ears_outer_only		Підтримки
+brim_flow_ratio	Коефіцієнт потоку кайми	Підтримки
+brim_object_gap	Зазор між каймою та об'єктом	Підтримки
+brim_type	Тип кайми	Підтримки	Авто|Мишаче вушко|Пофарбовано|Кайма зовні|Кайма всередині|Зовні та всередині|Без кайми|
+brim_use_efc_outline		Підтримки
+brim_width	Ширина кайми	Підтримки
+build_plate_tilt_x		Підтримки
+build_plate_tilt_y		Підтримки
+center_of_surface_pattern		Міцність
+chamber_temperature	Температура в камері
+chamber_temperatures	Температура в камері
+change_extrusion_role_gcode	Змінити роль екструзії G-код
+change_filament_gcode	G-code Зміни філаменту
+close_fan_the_first_x_layers	Не охолоджувати перші
+combine_brims		Підтримки
+complete_print_exhaust_fan_speed	Швидкість вентилятора
+conformal_stagger			Вимк.|
+cool_plate_temp	Температура столу
+cool_plate_temp_initial_layer	Температура першого шару
+cooling_tube_length	Довжина охолоджувальної трубки
+cooling_tube_retraction	Позиція охолоджувальної трубки
+counterbore_hole_bridging	Мости на цекованих отворах	Якість	Відсутній|Частково перекрито|Жертовний пласт
+default_acceleration	Звичайний друк	Швидкість
+default_bed_type	Типовий тип столу
+default_filament_colour	Колір за замовчуванням
+default_filament_profile	Профіль стандартного філаменту
+default_jerk	За замовчуванням	Швидкість
+default_junction_deviation	Junction Deviation	Швидкість
+default_print_profile	Профіль за промовчанням
+deretraction_speed	Швидкість компенсуючого ретракту
+detect_narrow_internal_solid_infill	Виявлення вузького внутрішнього суцільного заповнення	Міцність
+detect_overhang_wall	Виявлення стінок що нависають	Якість
+detect_thin_wall	Виявлення тонкої стінки	Міцність
+disable_m73	Вимкнути опцію Час друку що залишився
+dont_filter_internal_bridges	Відфільтровувати маленькі внутрішні мости	Якість	Фільтрувати|Обмежене фільтрування|Без фільтрування
+dont_slow_down_outer_wall	Не сповільнюватись на зовнішніх стінках
+draft_shield	Захисний екран		Вимкнено|Увімкнуто
+during_print_exhaust_fan_speed	Швидкість вентилятора
+effect_plate_temp	Температура столу
+effect_plate_temp_initial_layer	Температура першого шару
+elefant_foot_compensation	Компенсація слонової ноги	Якість
+elefant_foot_compensation_layers	Шари компенсації слонової стопи	Якість
+elefant_foot_layers_density		Якість
+emit_machine_limits_to_gcode	Обмеження на емітацію G-коду	Обмеження машини
+enable_arc_fitting	Дуговий фітинг		Вимкнено|Увімкнуто|
+enable_belt_purge_tower		Мультиматеріал
+enable_extra_bridge_layer	Додаткові шари мостів (бета)	Якість	Вимкнено|Тільки зовнішні мости|Тільки внутрішні мости|Застосовувати до всіх
+enable_filament_ramming	Увімкнути накат нитки
+enable_height_slowdown		Швидкість
+enable_mixed_color_sublayer	Підшар змішаного кольору	Якість
+enable_overhang_bridge_fan	Примусове охолодження нависань та мостів
+enable_overhang_speed	Сповільнюватись для нависань	Швидкість
+enable_power_loss_recovery			Налаштування принтера|Увімкнення|Вимкнено
+enable_pressure_advance	Увімкнути випередження тиску PA
+enable_prime_tower	Увімкнення
+enable_support	Увімкнути підтримку	Підтримки
+enable_support_ironing		Підтримки
+enforce_support_layers		Підтримки
+eng_plate_temp	Температура столу
+eng_plate_temp_initial_layer	Температура першого шару
+ensure_vertical_shell_thickness	Забезпечення вертикальної товщини оболонки	Міцність	Відсутній|Тільки критичні|Помірно|Всі
+exclude_object	Виключити об'єкт
+extra_brim_width		Підтримки
+extra_loading_move	Додаткова відстань заведення
+extra_perimeters_on_overhangs	Додаткові периметри для нависань	Якість
+extra_solid_infills	Вставляти суцільні шари	Міцність
+extruder_clearance_height_to_lid	Висота до кришки
+extruder_clearance_height_to_rod	Висота до сопла
+extruder_clearance_max_radius	Максимальний радіус
+extruder_clearance_radius	Радіус
+extruder_colour	Колір екструдера
+extruder_nozzle_volume_type			Стандартний|Високий потік|||
+extruder_offset	Зміщення екструдера
+extruder_printable_height	Висота друку екструдера
+extruder_type	Тип		|Боудена
+extrusion_rate_smoothing_external_perimeter_only	Застосовувати лише до зовнішніх особливостей
+fan_cooling_layer_time	Час шару
+fan_direction			Не визначено|Ліво|Право|
+fan_kickstart	Час запуску вентилятора
+fan_max_speed	Швидкість вентилятора
+fan_min_speed	Швидкість вентилятора
+fan_speedup_overhangs	Тільки нависання
+fan_speedup_time	Час розгону вентилятора
+filament_colour	Колір
+filament_colour_type	Необхідна стійкість форсунки
+filament_cooling_final_speed	Швидкість останнього охолоджуючого руху
+filament_cooling_initial_speed	Швидкість першого охолоджуючого руху
+filament_cooling_moves	Кількість охолоджуючих рухів
+filament_cost	Ціна
+filament_density	Щільність
+filament_diameter	Діаметр
+filament_end_gcode	Завершальний G-code
+filament_flow_ratio	Коефіцієнт потоку
+filament_ironing_flow	Потік згладжування	Якість
+filament_ironing_inset	Вставка згладжування	Якість
+filament_ironing_spacing	Крок лінії згладжування	Якість
+filament_ironing_speed	Швидкість згладжування	Швидкість
+filament_is_mixed	Є змішаним філаментом
+filament_is_support	Матеріал підтримки
+filament_loading_speed	Швидкість завантаження
+filament_loading_speed_start	Швидкість завантаження на старті
+filament_max_volumetric_speed	Максимальна об'ємна швидкість
+filament_metal_stickiness			Відсутній|Низький|Середній|Високий
+filament_minimal_purge_on_wipe_tower	Мінімальна очистка на вежу очищення
+filament_mixed_components	Компоненти змішаного філаменту
+filament_mixed_gradient	Градієнт змішаного філаменту
+filament_mixed_gradient_curve	Крива градієнта змішаного філаменту
+filament_mixed_gradient_per_part	Градієнт змішаного філаменту для кожної частини
+filament_mixed_gradient_range	Діапазон градієнта змішаного філаменту
+filament_mixed_sublayer_ratios	Частки підшарів змішаного філаменту
+filament_multitool_ramming	Увімкнути накат для багатоінструментальних установок
+filament_multitool_ramming_flow	Багатоінструментальний потік накату
+filament_multitool_ramming_volume	Об'єм накату багатофункціонального інструменту
+filament_notes	Примітки щодо філаменту
+filament_prime_volume	Зміна філаменту
+filament_ramming_parameters	Параметри раммінгу
+filament_scarf_gap	Зазор нахилу шарфа
+filament_scarf_height	Висота початку шарфу
+filament_scarf_length	Довжина шарфа
+filament_scarf_seam_type	Тип шва шарфа		Відсутній|Контур|Контур та отвір
+filament_shrink	Усадка (XY)
+filament_shrinkage_compensation_z	Усадка (Z)
+filament_soluble	Розчинний філамент
+filament_stamping_distance	Відстань штампування, виміряна від центру охолоджувальної трубки
+filament_stamping_loading_speed	Швидкість завантаження штампування
+filament_start_gcode	Стартовий G-code
+filament_toolchange_delay	Затримка після виведення
+filament_type	Тип
+filament_unloading_speed	Швидкість вивантаження
+filament_unloading_speed_start	Швидкість вивантаження на старті
+filament_vendor	Виробник
+filename_format	Формат імені файлу
+fill_multiline	Багатолінійне заповнення	Міцність
+filter_out_gap_fill	Відфільтрувати крихітні зазори	Шари та периметри
+first_layer_flow_ratio	Коефіцієнт потоку першого шару	Додатково
+first_layer_print_sequence	Послідовність друку першого шару
+first_x_layer_fan_speed	Швидкість вентилятора
+first_x_layer_optional_fan_speed	Швидкість вентилятора
+first_x_layer_part_fan_speed	Швидкість вентилятора
+flush_into_infill	Врівень із заповненням об'єктів	Варіанти скидання
+flush_into_objects	Злити цей об'єкт	Варіанти скидання
+flush_into_support	Порівняння з підтримкою об'єктів	Варіанти скидання
+flush_volumes_matrix	Промивні обсяги
+full_fan_speed_layer	Повна швидкість вентилятора на шарі
+fuzzy_skin	Шорстка Поверхня	Інші	|Контур||Контур та отвір|Всі периметри|Вимкнено
+fuzzy_skin_first_layer	Застосувати Шорстку Поверхню до першого шару	Інші
+fuzzy_skin_layers_between_ripple_offset		Інші
+fuzzy_skin_mode	Режим генератора шорсткої поверхні	Інші	Зміщення|Екструзія|Об'єднана
+fuzzy_skin_noise_type	Тип шуму Шорсткої Поверхні	Інші	Класичний|Перлін|Хвильовий|Гребеневий мультифрактал|Вороного|
+fuzzy_skin_octaves	Октави шуму Шорсткої поверхні	Інші
+fuzzy_skin_persistence	Постійність шуму Шорсткої поверхні	Інші
+fuzzy_skin_point_distance	Нечітка відстань від точки шкіри	Інші
+fuzzy_skin_ripple_offset		Інші
+fuzzy_skin_ripples_per_layer		Інші
+fuzzy_skin_scale	Розмір деталізації Шорсткої Поверхні	Інші
+fuzzy_skin_thickness	Нечітка товщина шкіри	Інші
+gap_fill_flow_ratio	Коефіцієнт потоку заповнення прогалин	Додатково
+gap_fill_target	Застосувати заповнення прогалин	Міцність	Всюди|Верхня та нижня поверхні|Ніде
+gap_infill_speed	Заповнення пропусків	Швидкість
+gcode_add_line_number	Додати номер рядка
+gcode_comments	Докладний G-код
+gcode_flavor	Тип G-коду
+gcode_label_objects	Маркувати об'єкти
+gyroid_optimized		Міцність
+high_current_on_filament_swap	Звищення струму екструдера на заміні філамента
+hole_to_polyhole	Перетворення отворів у поліотвори	Якість
+hole_to_polyhole_max_edges		Якість
+hole_to_polyhole_threshold	Межа виявлення полігону	Якість
+hole_to_polyhole_twisted	Скручування полігонів	Якість
+host_type	Тип хоста
+hot_plate_temp	Температура столу
+hot_plate_temp_initial_layer	Температура першого шару
+idle_temperature	Температура очікування
+imex_viz_theme			Стандартний|||
+independent_support_layer_height	Незалежна висота опорного шару	Підтримки
+infill_anchor	Довжина прив’язки часткового заповнення	Міцність	0 (немає відкритих закріплень)|||||1000 (необмежено)
+infill_anchor_max	Максимальна довжина прив’язки заповнення	Міцність
+infill_combination	Об'єднання заповнення	Міцність
+infill_combination_max_layer_height	Комбінація заповнення - Максимальна висота шару	Міцність
+infill_complete_top		Міцність
+infill_direction	Напрямок часткового заповнення	Міцність
+infill_jerk	Заповнення	Швидкість
+infill_lock_depth	Глибина зчеплення заповнення	Міцність
+infill_overhang_angle	Кут нависання заповнення	Міцність
+infill_shift_step	Крок зсуву заповнення	Міцність
+infill_wall_overlap	Накладання заповнення/стінки	Міцність
+initial_layer_acceleration	Перший шар	Швидкість
+initial_layer_flow_ratio	Коефіцієнт об'єму матеріалу на початковому шарі	Якість
+initial_layer_infill_line_width	Початкове заповнення шару	Якість
+initial_layer_infill_speed	Заповнення першого шару
+initial_layer_jerk	Перший шар	Швидкість
+initial_layer_line_width	Перший шар	Якість
+initial_layer_min_bead_width	Мінімальна ширина стінки першого шару	Якість
+initial_layer_print_height	Висота першого шару	Якість
+initial_layer_speed	Перший шар
+initial_layer_travel_speed	Швидкість переміщення першого шару	Швидкість
+inner_wall_acceleration	Периметри	Швидкість
+inner_wall_filament_id	Внутрішні стінки	Екструдери
+inner_wall_flow_ratio	Коефіцієнт потоку внутрішньої стінки	Додатково
+inner_wall_jerk	Периметри	Швидкість
+inner_wall_line_width	Периметри	Якість
+inner_wall_speed	Периметри	Швидкість
+interface_shells	Оболонки інтерфейсу	Якість
+interlocking_beam	Використовувати зчеплення балками	Додатково
+interlocking_beam_layer_count	Кількість шарів взаємопов'язаних балок	Додатково
+interlocking_beam_width	Ширина зчіпних балок	Додатково
+interlocking_boundary_avoidance	Уникнення зчіпної межі	Додатково
+interlocking_depth	Глибина взаємопов'язаної структури	Додатково
+interlocking_orientation	Напрямок зчеплення	Додатково
+internal_bridge_angle	Напрямок заповнення внутрішніх мостів	Міцність
+internal_bridge_density	Щільність внутрішніх мостів	Міцність
+internal_bridge_fan_speed	Швидкість вентилятора внутрішніх мостів
+internal_bridge_flow	Коефіцієнт потоку внутрішніх мостів	Якість
+internal_bridge_speed	Внутрішні	Швидкість
+internal_bridge_support_thickness	Товщина внутрішньої опори мосту
+internal_solid_filament_id	Внутрішнє суцільне заповнення	Екструдери
+internal_solid_infill_acceleration	Внутрішнє суцільне заповнення	Швидкість
+internal_solid_infill_flow_ratio	Коефіцієнт потоку внутрішнього суцільного заповнення	Додатково
+internal_solid_infill_line_width	Внутрішнє суцільне заповнення	Якість
+internal_solid_infill_pattern	Внутрішній малюнок заповнення суцільними шарами	Міцність
+internal_solid_infill_speed	Внутрішнє суцільне заповнення	Швидкість
+ironing_angle	Зсув кута розгладжування	Якість
+ironing_angle_fixed		Якість
+ironing_direction	напрямок згладжування	Якість
+ironing_expansion		Якість
+ironing_fan_speed	Швидкість вентилятора при розгладжуванні
+ironing_flow	Потік згладжування	Якість
+ironing_inset	Вставка згладжування	Якість
+ironing_pattern	Шаблон згладжування	Якість	Прямолінійний|Концентричний
+ironing_spacing	Крок лінії згладжування	Якість
+ironing_speed	Швидкість згладжування	Якість
+ironing_type	Тип розгладжування	Якість	Без згладжування|||Весь суцільний шар
+is_infill_first	Друкувати заповнення спочатку	Якість
+lateral_lattice_angle_1	Кут решітки 1	Міцність
+lateral_lattice_angle_2	Кут решітки 1	Міцність
+layer_change_gcode	G-код зміни шару
+layer_height	Висота шару	Якість
+leading_brim_length		Підтримки
+lightning_overhang_angle		Міцність
+lightning_prune_angle		Міцність
+lightning_straightening_angle		Міцність
+line_width	За замовчуванням	Якість
+locked_skeleton_infill_pattern			Концентричний|Прямолінійний|Сітка|Лінія|Кібічний|Трикутники|Зірки|Гіроїд|Медові стільники|Вирівняний прямолінійний|3D медові стільники|Крива Гільберта|Хорди архімеду|Спіральна октограма|Перехресний штрих|Зіг-Заг|Перехресний зигзаг
+locked_skin_infill_pattern			Концентричний|Прямолінійний|Сітка|Лінія|Кібічний|Трикутники|Зірки|Гіроїд|Медові стільники|Вирівняний прямолінійний|3D медові стільники|Крива Гільберта|Хорди архімеду|Спіральна октограма|Перехресний штрих|Зіг-Заг|Перехресний зигзаг
+long_retractions_when_cut	Довге втягування при відрізанні (експериментально)
+machine_end_gcode	Завершальний G-code
+machine_load_filament_time	Час завантаження філаменту
+machine_max_acceleration_extruding	Максимальне прискорення для екструдування	Обмеження машини
+machine_max_acceleration_retracting	Максимальне прискорення для відкату	Обмеження машини
+machine_max_acceleration_travel	Максимальне прискорення для переміщення	Обмеження машини
+machine_max_junction_deviation	Максимальне Junction Deviation	Обмеження машини
+machine_max_printed_mass		Обмеження машини
+machine_min_extruding_rate	Мінімальна швидкість екструзії	Обмеження машини
+machine_min_travel_rate	Мінімальна швидкість руху	Обмеження машини
+machine_pause_gcode	G-code Паузи
+machine_start_gcode	Стартовий G-code
+machine_tool_change_time	Час зміни інструмента
+machine_unload_filament_time	Час вивантаження філаменту
+make_overhang_printable	Зробити нависання можливими для друку	Якість
+make_overhang_printable_angle	Зробити нависання можливими для друку - Максимальний кут	Якість
+make_overhang_printable_hole_size	Зробити нависання можливими для друку - Область отворів	Якість
+manual_filament_change	Ручна заміна філаменту
+max_bridge_length	Максимальна довжина мосту	Підтримки
+max_layer_height	Макс
+max_resonance_avoidance_speed	Макс
+max_travel_detour_distance	Уникати перетину стінки - Максимальна довжина об'їзду	Якість
+max_volumetric_extrusion_rate_slope	Вирівнювання швидкості екструзії
+max_volumetric_extrusion_rate_slope_segment_length	Довжина сегмента згладжування
+min_bead_width	Мінімальна ширина периметра	Якість
+min_feature_size	Мінімальний розмір об'єкта	Якість
+min_layer_height	Мін
+min_length_factor	Мінімальна довжина стінок	Якість
+min_resonance_avoidance_speed	Мін
+min_skirt_length	Мінімальна довжина екструзії спідниці
+min_width_top_surface	Поріг в одну стіну	Якість
+minimum_sparse_infill_area	Мінімальний поріг заповнення	Міцність
+mmu_segmented_region_interlocking_depth	Глибина взаємного взаємодії сегментованої області	Додатково
+mmu_segmented_region_max_width	Максимальна ширина сегментованої області	Додатково
+no_slow_down_for_cooling_on_outwalls	Не сповільнюватись на зовнішніх стінках
+notes	Примітки до конфігурації
+nozzle_diameter	Діаметр сопла
+nozzle_height	Висота насадки
+nozzle_hrc	HRC Сопла
+nozzle_temperature	Температура сопла
+nozzle_temperature_range_high	Макс
+nozzle_temperature_range_low	Мін
+nozzle_type	Тип сопла		Не визначено|Гартова сталь|Нержавіюча сталь||Латунь
+nozzle_volume	Об'єм сопла
+only_one_wall_first_layer	Тільки один периметр на першому шарі	Якість
+only_one_wall_top	Лише одна стінка на верхніх поверхнях	Якість
+ooze_prevention	Увімкнення
+optional_cooling_fan_speed	Швидкість вентилятора
+optional_fan_full_speed_layer	Повна швидкість вентилятора на шарі
+other_layers_print_sequence	Послідовність друку інших шарів
+outer_wall_acceleration	Зовнішні периметри	Швидкість
+outer_wall_filament_id	Зовнішні стінки	Екструдери
+outer_wall_flow_ratio	Коефіцієнт потоку зовнішньої стінки	Додатково
+outer_wall_jerk	Зовнішні периметри	Швидкість
+outer_wall_line_width	Зовнішні периметри	Якість
+outer_wall_speed	Зовнішні периметри	Швидкість
+overhang_1_4_speed		Швидкість
+overhang_2_4_speed		Швидкість
+overhang_3_4_speed		Швидкість
+overhang_4_4_speed		Швидкість
+overhang_fan_speed	Швидкість вентилятора нависань та зовнішніх мостів
+overhang_fan_threshold	Поріг активації охолодження нависань
+overhang_flow_ratio	Коефіцієнт потоку нависань	Додатково
+overhang_reverse	Розворот нависань	Якість
+overhang_reverse_internal_only	Реверс тільки внутрішніх периметрах	Якість
+overhang_reverse_threshold	Поріг розвороту нависань	Якість
+overhang_threshold_participating_cooling	Поріг нависання для участі в охолодженні		|||||100%
+overhang_totally_speed	100%	Швидкість
+override_filament_scarf_seam_setting		Якість
+parking_pos_retraction	Позиція паркування філаменту
+pellet_flow_coefficient	Коефіцієнт потоку гранул
+pellet_modded_printer	Принтер модифікований гранулами
+post_process	Сценарії післяобробки
+precise_outer_wall	Точна стінка	Якість
+precise_z_height	Точна висота Z	Якість
+preferred_orientation	Бажана орієнтація
+preheat_steps	Кроки підігріву
+preheat_time	Час підігріву
+pressure_advance	Випередження тиску PA
+prime_tower_acceleration	Прискорення
+prime_tower_brim_width	Ширина кайми		Авто
+prime_tower_extra_rib_length	Довжина додаткових ребер
+prime_tower_fillet_wall	Заокруглена стінка
+prime_tower_ironing_speed	Швидкість згладжування
+prime_tower_line_width	Ширина лінії
+prime_tower_rib_width	Ширина ребра
+prime_tower_width	Ширина
+prime_tower_wipe_distance	Протяжність протирання
+prime_tower_wipe_speed	Швидкість очищення
+prime_volume	Об'єм підготовки
+print_flow_ratio	Коефіцієнт потоку	Якість
+print_host	Ім'я хоста, IP або URL
+print_host_webui	Інтерфейс пристрою
+print_order	Внутрішній порядок шарів		За замовчуванням|За порядком у списку||
+print_sequence	Послідовність друку		За шаром|По об'єкту
+printable_area	Область друку
+printable_height	Висота друку
+printer_model	Тип принтеру
+printer_notes	Примітки щодо принтера
+printer_structure	Структура принтера		Не визначено|CoreXY|І3|Hbot|Delta
+printer_technology	Технологія принтеру
+printer_variant	Варіант принтера
+printhost_apikey	Ключ API / Пароль
+printhost_authorization_type	Тип авторизації		|HTTP-дайджест
+printhost_cafile	Файл HTTPS CA
+printhost_password	Пароль
+printhost_port	Принтер
+printhost_ssl_ignore_revoke	Ігнорування перевірок відкликання сертифікатів HTTPS
+printhost_user	Користувач
+printing_by_object_gcode	Між G-кодами об’єктів
+process_notes	Примітки щодо процесу
+purge_in_prime_tower	Очищати на підготовчій вежі
+raft_contact_distance	Відстань контакту плоту Z	Підтримки
+raft_expansion	Розширення плоту	Підтримки
+raft_first_layer_density	Початкова щільність шару	Підтримки
+raft_first_layer_expansion	Розширення початкового шару	Підтримки
+raft_layers	Кількість шарів підкладки	Підтримки
+reduce_crossing_wall	Уникати перетину стінок	Якість
+reduce_fan_stop_start_freq	Тримайте вентилятор завжди увімкненим
+reduce_infill_retraction	Зменште ретракт заповнення
+reduce_infill_retraction_mode	Зменште ретракт заповнення		Вимкнено|Авто|Увімкнуто
+relative_bridge_angle		Міцність
+resolution	Дозвіл нарізки
+resonance_avoidance	Уникнення резонансу
+retract_before_wipe	Ретракт при розгладжуванні
+retract_length_toolchange	Довжина втягування (Зміна інструменту)
+retract_lift_above	Межа зниження Z-hop
+retract_lift_below	Верхня межа зниження Z
+retract_lift_enforce	На поверхнях		Усі поверхні|Тільки вгорі|Тільки знизу|Зверху та знизу
+retract_restart_extra	Додаткова довжина при перезапуску
+retract_restart_extra_toolchange	Додаткова довжина під час перезавантаження (Зміна інструменту)
+retract_when_changing_layer	Втягування при зміні шару
+retraction_distances_when_cut	Відстань відведення при вирізанні
+retraction_length	Довжина відкату
+retraction_minimum_travel	Поріг відстані в дорозі
+retraction_speed	Швидкість ретракту
+role_base_wipe_speed		Якість
+role_based_wipe_speed		Швидкість
+scan_first_layer	Сканувати перший шар
+scarf_angle_threshold	Умовний поріг кута	Якість
+scarf_joint_flow_ratio	Коефіцієнт потоку шарфового шва	Якість
+scarf_joint_speed	Швидкість шарфового з'єднання	Якість
+scarf_overhang_threshold	Умовний поріг нависань	Якість
+seam_embedded_headroom		Якість
+seam_gap	Зазор шва	Якість
+seam_placement_away_from_overhangs		Якість
+seam_position	Положення шва	Якість	Найближчий|Вирівняний|Вирівняний ззаду|Ззаду|Випадковий
+seam_slope_conditional	Шарфовий шов за потреби	Якість
+seam_slope_entire_loop	Шарф навколо всієї стіни	Якість
+seam_slope_gap	Зазор нахилу шарфа	Якість
+seam_slope_inner_walls	З’єднання з шарфом для внутрішніх стін	Якість
+seam_slope_min_length	Довжина шарфа	Якість
+seam_slope_start_height	Висота початку шарфу	Якість
+seam_slope_steps	Кроки шарфа	Якість
+seam_slope_type	Шарфовий шов (бета)	Якість	Відсутній|Контур|Контур та отвір
+separated_infills		Міцність
+set_other_flow_ratios	Задати інші коефіцієнти потоку	Додатково
+silent_mode	Підтримує безшумний режим
+single_extruder_multi_material	Мульти-матеріальний (ММ) друк з одним екструдером
+single_extruder_multi_material_priming	Підготовка всіх друкуючих екструдерів
+single_loop_draft_shield	Одна петля після першого шару
+skeleton_infill_density	Щільність скелетного заповнення	Міцність
+skeleton_infill_line_width	Ширина лінії скелета	Міцність
+skin_infill_density	Щільність заповнення оболонки	Міцність
+skin_infill_depth	Глибина заповнення оболонки	Міцність
+skin_infill_line_width	Ширина лінії оболонки	Міцність
+skirt_distance	Відстань між спідницею/каймою
+skirt_height	Шари спідниці
+skirt_loops	Спідниця навколо моделі
+skirt_speed	Швидкість спідниці
+skirt_start_angle	Початкова точка спідниці	Підтримки
+skirt_type	Тип спідниці		Об'єднана|По об'єкту
+slice_closing_radius	Радіус закриття пробілів під час нарізування	Якість
+slicing_mode	Режим нарізки	Інші	За замовчуванням|Парний-непарний|Закрити отвори
+slow_down_for_layer_cooling	Повільний друк для кращого охолодження шару
+slow_down_layer_time	Час шару
+slow_down_layers	Кількість повільних шарів	Швидкість
+slow_down_min_speed	Мін. швидкість друку
+slowdown_end_acc		Швидкість
+slowdown_end_height		Швидкість
+slowdown_end_speed		Швидкість
+slowdown_for_curled_perimeters	Уповільнення для нависаючих периметрів	Швидкість
+slowdown_start_acc		Швидкість
+slowdown_start_height		Швидкість
+slowdown_start_speed		Швидкість
+small_area_infill_flow_compensation	Компенсація потоку на малих площах (бета)	Якість
+small_area_infill_flow_compensation_model	Модель компенсації потоку
+small_perimeter_speed	Малі периметри	Швидкість
+small_perimeter_threshold	Поріг малих периметрів	Швидкість
+small_support_perimeter_speed		Швидкість
+small_support_perimeter_threshold		Швидкість
+smooth_coefficient	Коефіцієнт згладжування	Якість
+smooth_speed_discontinuity_area	Згладити область дискретності швидкості	Якість
+solid_infill_direction	Напрямок cуцільного заповнення	Міцність
+solid_infill_filament		Екструдери
+solid_infill_rotate_template	Шаблон обертання суцільного заповнення	Міцність
+sparse_infill_acceleration	Розріджене заповнення	Швидкість
+sparse_infill_anchor	Довжина кріплення розрідженого заповнення		0 (немає відкритих закріплень)|||||1000 (необмежено)
+sparse_infill_anchor_max	Максимальна довжина якоря розрідженого заповнення		0 (не закріплено)|||||1000 (необмежено)
+sparse_infill_density	Щільність заповнення	Міцність
+sparse_infill_filament		Екструдери
+sparse_infill_filament_id	Заповнення	Екструдери
+sparse_infill_flow_ratio	Коефіцієнт потоку часткового заповнення	Додатково
+sparse_infill_line_width	Розріджене заповнення	Якість
+sparse_infill_pattern	Малюнок заповнення	Міцність	Прямолінійний|Вирівняний прямолінійний|Зіг-Заг|Перехресний зигзаг|Зафіксований зигзаг|Лінія|Сітка|Трикутники|Зірки|Кібічний|Адаптивний кубічний|Четверть Куба|Підтримуючий кубічний|Блискавка|Медові стільники|3D медові стільники|Бічні медові стільники|2D Решітка|Перехресний штрих|TPMS-D|TPMS-FK|Гіроїд|Концентричний|Крива Гільберта|Хорди архімеду|Спіральна октограма
+sparse_infill_rotate_template	Шаблон обертання часткового заповнення	Міцність
+sparse_infill_smooth_factor		Міцність
+sparse_infill_speed	Розріджене заповнення	Швидкість
+spiral_finishing_flow_ratio	Коефіцієнт подачі матеріалу для спірального завершення
+spiral_mode	Спіральна ваза
+spiral_mode_max_xy_smoothing	Максимальне згладжування XY
+spiral_mode_smooth	Плавна спіраль
+spiral_starting_flow_ratio	Коефіцієнт початкового потоку для спіралі
+staggered_inner_seams	Зміщувати внутрішній шов	Якість
+standby_temperature_delta	Зміна температури
+start_end_points	Початкові кінцеві точки
+supertack_plate_temp	Температура столу
+supertack_plate_temp_initial_layer	Температура першого шару
+support_air_filtration	Підтримка повітряної фільтрації
+support_angle	Кут шаблону	Підтримки
+support_base_pattern	Базовий шаблон	Підтримки	За замовчуванням|Прямолінійний|Прямолінійна сітка|Медові стільники|Блискавка|Порожній
+support_base_pattern_spacing	Базовий інтервал шаблону	Підтримки
+support_bottom_interface_spacing	Інтервал нижнього шару підтримки	Підтримки
+support_bottom_z_distance	Нижня відстань Z	Підтримки
+support_chamber_temp_control	Керування температурою камери для підтримки
+support_critical_regions_only	Підтримувати лише критичні області	Підтримки
+support_expansion	Нормальне розширення підтримки	Підтримки
+support_filament	Підтримка/основа плоту	Підтримки
+support_flow_ratio	Коефіцієнт потоку підтримок	Додатково
+support_interface_bottom_layers	Нижні шари підтримки	Підтримки	Так само, як вище
+support_interface_filament	Інтерфейс підтримки/плота	Підтримки
+support_interface_flow_ratio	Коефіцієнт потоку інтерфейсу підтримок	Додатково
+support_interface_loop_pattern	Інтерфейс використовує шаблон контуру	Підтримки
+support_interface_not_for_body	Уникати філаменту інтерфейсу для бази	Підтримки
+support_interface_pattern	Шаблон інтерфейсу	Підтримки	За замовчуванням|Прямолінійний|Концентричний||Прямолінійний черезрядковий|Сітка
+support_interface_spacing	Відстань між верхніми інтерфейсами	Підтримки
+support_interface_speed	Інтерфейс підтримки	Швидкість
+support_interface_top_layers	Верхній шар підтримки	Підтримки	0|||
+support_ironing	Інтерфейс підтримки розгладжування	Підтримки
+support_ironing_direction		Підтримки
+support_ironing_flow	Потік розгладжування підтримок	Підтримки
+support_ironing_inset		Підтримки
+support_ironing_pattern	Шаблон розгладжування підтримок	Підтримки	Прямолінійний|Концентричний
+support_ironing_spacing	Інтервал ліній розгладжування підтримок	Підтримки
+support_ironing_speed		Підтримки
+support_line_width	Підтримки	Якість
+support_material_interface_fan_speed	Швидкість вентилятора під час друку підтримки
+support_multi_bed_types	Підтримка різних типів поверхонь стола
+support_object_first_layer_gap	Проміжок між опорою/об’єктом та першим шаром	Підтримки
+support_object_xy_distance	Підтримка/об'єкт XY відстань	Підтримки
+support_on_build_plate_only	Тільки від столу	Підтримки
+support_remove_small_overhang	Ігнорувати малі нависання	Підтримки
+support_speed	Підтримки	Швидкість
+support_style	Стиль	Підтримки	За замовчуванням (Сітка/Органічна)|Сітка|Обережний|Органічні|Стройне дерево|Міцне дерево|Гібридне дерево
+support_threshold_angle	Кут порога	Підтримки
+support_threshold_overlap	Поріг накладання	Підтримки
+support_top_z_distance	Верхня відстань Z	Підтримки
+support_type	Тип	Підтримки	Звичайні (авто)|Дерево (авто)|Звичайні (ручні)|Дерево (ручні)
+symmetric_infill_y_axis	Симетричне заповнення по осі Y	Міцність
+temperature_vitrification	Температура м’якості
+template_custom_gcode	G-код користувача
+textured_cool_plate_temp	Температура столу
+textured_cool_plate_temp_initial_layer	Температура першого шару
+textured_plate_temp	Температура столу
+textured_plate_temp_initial_layer	Температура першого шару
+thick_bridges	Товсті зовнішні мости	Якість
+thick_internal_bridges	Товсті внутрішні мости	Якість
+thumbnail_size	Розмір мініатюри
+thumbnails	Мініатюри G-code
+thumbnails_format	Формат мініатюр G-коду
+time_cost	Вартість часу
+time_lapse_gcode	G-код для часової зйомки
+timelapse_type	Таймлапс		Традиційний|Гладкий
+toolchange_cyclic_first_layer		Додатково
+toolchange_cyclic_order		Додатково
+toolchange_ordering		Додатково	За замовчуванням|
+top_area_threshold	Поріг верхньої області
+top_bottom_infill_wall_overlap	Накладання суцільного заповнення на стінки зверху та знизу	Міцність
+top_color_penetration_layers		Міцність
+top_layer_direction		Міцність
+top_one_wall_type	Лише одна стінка на верхніх поверхнях	Якість	Не застосовувати|Верхові поверхні|Найвища поверхня
+top_shell_layers	Верхні шари фіксації	Міцність
+top_shell_thickness	Товщина верхньої оболонки	Міцність
+top_solid_infill_flow_ratio	Коефіцієнт потоку верхньої поверхні	Додатково
+top_surface_acceleration	Верхній шар	Швидкість
+top_surface_density	Щільність верхньої поверхні	Міцність
+top_surface_expansion		Міцність
+top_surface_expansion_direction		Міцність
+top_surface_expansion_margin		Міцність
+top_surface_filament_id	Верхній шар	Екструдери
+top_surface_fill_order		Міцність	За замовчуванням||
+top_surface_jerk	Верхній шар	Швидкість
+top_surface_line_width	Верхній шар	Якість
+top_surface_pattern	Малюнок верхньої поверхні	Міцність	Монотонний|Монотонний прямолінійний|Прямолінійний|Вирівняний прямолінійний|Концентричний||Крива Гільберта|Хорди архімеду|Спіральна октограма
+top_surface_speed	Верхній шар	Швидкість
+top_z_overrides_xy_distance		Підтримки
+travel_acceleration	Переміщення	Швидкість
+travel_jerk	Переміщення	Швидкість
+travel_slope	Кут переміщення
+travel_speed	Переміщення
+tree_support_adaptive_layer_height	Адаптивна ширина шару	Якість
+tree_support_angle_slow	Бажаний кут повороту гілки	Підтримки
+tree_support_auto_brim	Автоматична ширина кайми	Якість
+tree_support_branch_angle	Кут гілки опори дерева	Підтримки
+tree_support_branch_angle_organic	Кут гілки опори дерева	Підтримки
+tree_support_branch_diameter	Діаметр гілки деревоподібної підтримки	Підтримки
+tree_support_branch_diameter_angle	Діаметр гілки Кут нахилу гілок	Підтримки
+tree_support_branch_diameter_organic	Діаметр гілки деревоподібної підтримки	Підтримки
+tree_support_branch_distance	Адаптивна висота шару	Підтримки
+tree_support_branch_distance_organic	Адаптивна висота шару	Підтримки
+tree_support_brim_width	Ширина кайми деревоподібної підтримки	Якість
+tree_support_tip_diameter	Діаметр кінчика	Підтримки
+tree_support_top_rate	Щільність гілок	Підтримки
+tree_support_wall_count	Опорні стінові петлі	Підтримки
+unsupported_wall_last		Якість
+upward_compatible_machine	висхідна сумісна машина
+use_firmware_retraction	Використовувати відведення, яке виконується апаратно
+use_relative_e_distances	Використовуйте відносні відстані E
+vertical_shell_speed		Швидкість
+wall_direction	Напрямок контуру стінки	Якість	Проти годинникової стрілки|За годинниковою стрілкою
+wall_distribution_count	Лічильник розподілу за периметрами	Якість
+wall_filament	Стінки	Екструдери
+wall_generator	Генератор стінок	Якість	Класичний|Arachne
+wall_loops	Кількість периметрів	Міцність
+wall_maximum_deviation		Якість
+wall_maximum_resolution		Якість
+wall_sequence	Послідовність друку стінок	Якість	Внутрішня/Зовнішня|Зовнішня/Внутрішня|Внутрішня/Зовнішня/Внутрішня
+wall_transition_angle	Пороговий кут переходу між периметрами	Якість
+wall_transition_filter_deviation	Поле фільтра під час переходу між периметрами	Якість
+wall_transition_length	Довжина переходу до периметру	Якість
+wipe	Ретракт при очищенні
+wipe_before_external_loop	Протирати перед зовнішнім контуром	Якість
+wipe_distance	Протяжність протирання
+wipe_inward		Якість
+wipe_inward_distance		Якість
+wipe_on_loops	Протирати на контурах	Якість
+wipe_speed	Швидкість очищення	Швидкість
+wipe_tower_bridging	Максимальна мостова відстань
+wipe_tower_cone_angle	Кут нахилу вершини стабілізаційного конуса
+wipe_tower_extra_flow	Додатковий потік для очищення
+wipe_tower_extra_rib_length	Довжина додаткових ребер
+wipe_tower_extra_spacing	Відстань між лініями очищення на вежі протирання
+wipe_tower_filament	Вежа протирання	Екструдери
+wipe_tower_fillet_wall	Заокруглена стінка
+wipe_tower_max_purge_speed	Максимальна швидкість друку вежі протирання
+wipe_tower_no_sparse_layers	Без розріджених шарів (бета)
+wipe_tower_rib_width	Ширина ребра
+wipe_tower_rotation_angle	Кут повороту вежі протирання
+wipe_tower_type	Тип вежі протирання		Тип 1|Тип 2
+wipe_tower_wall_type	Тип стіни		Прямокутник|Конус|Ребро
+wiping_volumes_extruders	Обсяги очищення - обсяги завантаження/розвантаження
+xy_contour_compensation	Компенсація контуру XY	Якість
+xy_hole_compensation	Компенсація отвору XY	Якість
+z_direction_outwall_speed_continuous	Згладжування швидкості стінки по вісі Z(експериментальне)	Якість
+z_hop	Висота Z-підйому
+z_hop_types	Тип Z-підйому		Авто|Нормальний|Схил|Спіраль
+z_offset	Зміщення Z
+zaa_dont_alternate_fill_direction		Якість
+zaa_enabled		Якість
+zaa_min_z		Якість
+zaa_minimize_perimeter_height		Якість

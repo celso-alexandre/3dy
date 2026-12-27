@@ -26,7 +26,7 @@ pub struct Nickname {
 }
 
 fn words(text: &str) -> Vec<String> {
-    let small = say!("nickname.small_words");
+    let small = plain(&say!("nickname.small_words"));
     let text = plain(text);
     let words = text.split(|letter: char| !letter.is_alphanumeric()).filter(|word| !word.is_empty());
     let kept: Vec<String> = words.clone().filter(|word| small.split(' ').all(|small| small != *word)).map(str::to_owned).collect();

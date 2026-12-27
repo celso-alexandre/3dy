@@ -26,6 +26,8 @@ jobs:
       - run: cargo clippy --locked --workspace --all-targets
       # The sandbox and window tests need a newer kernel and a desktop: they run before each tag, on a PC
       - run: cargo test --locked -p slicer-package -p slicer-model -p slicer-threemf -p slicer-project -p slicer-editor -p slicer-import -p slicer-layout
+      - name: Every language has every text
+        run: cargo test --locked --workspace --lib --bins every_language
 
   generator:
     runs-on: ubuntu-24.04

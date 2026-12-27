@@ -1,0 +1,24 @@
+sıcaklık|ısı|sıcak	nozzle_temperature nozzle_temperature_initial_layer @plate_temp @plate_temp_initial_layer
+yatak sıcaklığı|tabla sıcaklığı|sıcak yatak|ısıtmalı tabla	@plate_temp @plate_temp_initial_layer
+püskürtme ucu|nozul|nozül|nozzle|nozul sıcaklığı|püskürtme ucu sıcaklığı	nozzle_temperature nozzle_temperature_initial_layer
+yapışma|yapışmıyor|tutmuyor|tablaya yapışmıyor|kopuyor|kalkıyor|kalkma|kıvrılma|warping	brim_type brim_width @plate_temp_initial_layer @plate_temp initial_layer_speed
+brim|kenar|kenarlık	brim_type brim_width brim_object_gap
+destek|destekler	enable_support support_type support_on_build_plate_only support_threshold_angle support_top_z_distance
+destek sökme|destek çıkmıyor|destek yapıştı|zor destek	support_top_z_distance support_interface_top_layers support_interface_spacing
+ütüleme|ütü|pürüzsüz|düz üst yüzey	ironing_type ironing_flow ironing_spacing ironing_speed
+hız|hızlı|daha hızlı|yavaş|daha yavaş	outer_wall_speed inner_wall_speed sparse_infill_speed top_surface_speed initial_layer_speed travel_speed
+dolgu|doluluk|içi boş|iç|içi dolu	sparse_infill_density sparse_infill_pattern
+sağlam|daha sağlam|dayanıklı|kırılıyor|kırılma|zayıf|kırılgan	wall_loops sparse_infill_density top_shell_layers bottom_shell_layers
+duvar|duvarlar|duvar sayısı	wall_loops outer_wall_speed outer_wall_line_width wall_generator
+dikiş|dikiş izi|çizgi|iz	seam_position seam_slope_type
+katman|katman yüksekliği|kalite|daha güzel|ince|detay|ayrıntı	layer_height initial_layer_print_height
+ilk katman|birinci katman	initial_layer_print_height initial_layer_speed nozzle_temperature_initial_layer @plate_temp_initial_layer
+fan|soğutma|soğuma	fan_max_speed fan_min_speed close_fan_the_first_x_layers overhang_fan_speed
+kule|tahliye kulesi|prime kulesi|temizleme kulesi	enable_prime_tower prime_tower_width prime_tower_brim_width
+ipliklenme|iplik|ip atma|tel tel|saçaklanma|sızıntı|akıtma	retraction_length filament_retraction_length nozzle_temperature wipe
+geri çekme|retraction	retraction_length retraction_speed filament_retraction_length
+vazo|spiral|vazo modu	spiral_mode
+doku|pürüzlü|tüylü|tüylü yüzey	fuzzy_skin fuzzy_skin_thickness fuzzy_skin_point_distance
+geçme|sıkı|bol|gevşek|boşluk|tolerans|delik	xy_hole_compensation xy_contour_compensation elefant_foot_compensation
+üst|üst yüzey|tepe|üstte delik	top_shell_layers top_surface_pattern top_surface_speed
+gürültü|ses|titreşim|titreme|sallanma	outer_wall_acceleration default_acceleration outer_wall_speed

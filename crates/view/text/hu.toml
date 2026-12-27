@@ -1,0 +1,5 @@
+[error]
+nothing_there = "Ott nincs megmutatható elem."
+bad_zoom = "Nem értettem, melyik részt kéred. Használd így: \"z 40..60\" vagy \"v12 C4:F7\"."
+view_not_found = "Ez a kép már nem létezik. Kérj egy újat."
+no_piece = "Ez az elem egyik tálcán sincs rajta."

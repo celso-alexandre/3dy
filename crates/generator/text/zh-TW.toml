@@ -1,0 +1,21 @@
+[refusal]
+missing = "這台電腦沒有用照片製作 3D 模型的程式。"
+no_protection = "無法在防護下開啟 3D 模型程式。沒有任何變更。"
+weak_graphics = "這台電腦無法製作 3D 模型：顯示卡需要 {needed} GB 記憶體，目前有 {found} GB。"
+weak_memory = "這台電腦無法製作 3D 模型：需要 {needed} GB 記憶體，目前有 {found} GB。"
+busy_game = "有遊戲正在執行。請先關閉遊戲，再製作 3D 模型。"
+busy_graphics = "另一個軟體正在使用顯示卡：需要 {needed} GB 可用記憶體，目前有 {found} GB。"
+busy_memory = "電腦可用記憶體不足：需要 {needed} GB，目前有 {found} GB。請關閉一個軟體。"
+busy_card = "另一個軟體正在使用顯示卡。沒有任何變更。"
+busy_slicing = "切片正在使用記憶體。沒有任何變更。"
+out_of_graphics = "顯示卡記憶體用完了。沒有任何變更。"
+out_of_memory = "電腦記憶體用完了。沒有任何變更。"
+too_slow = "製作 3D 模型花太久，已停止。沒有任何變更。"
+broken = "製作 3D 模型的程式中途停止了。沒有任何變更。"
+
+[waiting]
+model = "正在製作另一個 3D 模型"
+card = "另一個軟體正在使用顯示卡"
+graphics = "顯示卡可用記憶體不足"
+memory = "電腦可用記憶體不足"
+slicing = "要先等切片完成，記憶體不夠兩個一起跑"

@@ -1,0 +1,24 @@
+溫度|熱|太熱|加熱|列印溫度	nozzle_temperature nozzle_temperature_initial_layer @plate_temp @plate_temp_initial_layer
+熱床|熱床溫度|床溫|底板溫度|列印板溫度	@plate_temp @plate_temp_initial_layer
+噴嘴|噴頭|噴嘴溫度|噴頭溫度	nozzle_temperature nozzle_temperature_initial_layer
+黏|黏不住|不黏|沒黏好|附著力|脫落|掉了|翹邊|翹曲|翹起來	brim_type brim_width @plate_temp_initial_layer @plate_temp initial_layer_speed
+brim|裙邊|邊緣|防翹邊	brim_type brim_width brim_object_gap
+支撐|支撐材|加支撐	enable_support support_type support_on_build_plate_only support_threshold_angle support_top_z_distance
+拆支撐|去支撐|支撐難拆|支撐黏住|支撐太硬	support_top_z_distance support_interface_top_layers support_interface_spacing
+光滑|平滑|熨燙|頂面光滑|表面光滑	ironing_type ironing_flow ironing_spacing ironing_speed
+速度|列印速度|快|更快|慢|更慢	outer_wall_speed inner_wall_speed sparse_infill_speed top_surface_speed initial_layer_speed travel_speed
+填充|填充率|填充密度|空心|裡面|內部|實心	sparse_infill_density sparse_infill_pattern
+堅固|更堅固|耐用|強度|斷|容易斷|斷掉|脆|脆弱	wall_loops sparse_infill_density top_shell_layers bottom_shell_layers
+牆|壁|牆層數|壁厚|外牆	wall_loops outer_wall_speed outer_wall_line_width wall_generator
+接縫|縫|線|疤痕|z縫	seam_position seam_slope_type
+層|層高|品質|精細|細節|精度	layer_height initial_layer_print_height
+第一層|首層|底層	initial_layer_print_height initial_layer_speed nozzle_temperature_initial_layer @plate_temp_initial_layer
+風扇|冷卻|散熱|降溫	fan_max_speed fan_min_speed close_fan_the_first_x_layers overhang_fan_speed
+塔|擦料塔|換料塔|洗料塔	enable_prime_tower prime_tower_width prime_tower_brim_width
+牽絲|拉絲|漏料|滲料|毛邊	retraction_length filament_retraction_length nozzle_temperature wipe
+回抽|回抽長度|抽絲	retraction_length retraction_speed filament_retraction_length
+花瓶|花瓶模式|旋轉花瓶|螺旋	spiral_mode
+紋理|粗糙|絨毛|絨毛表面|霧面	fuzzy_skin fuzzy_skin_thickness fuzzy_skin_point_distance
+密合|太緊|太鬆|間隙|公差|孔|孔太小	xy_hole_compensation xy_contour_compensation elefant_foot_compensation
+頂部|頂面|上面|頂面有洞|頂面破洞	top_shell_layers top_surface_pattern top_surface_speed
+噪音|太吵|聲音大|震動|抖動	outer_wall_acceleration default_acceleration outer_wall_speed

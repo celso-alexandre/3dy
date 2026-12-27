@@ -408,7 +408,7 @@ impl App {
         let preferences = Preferences::standard();
         desk.workspace_mut().set_organizes(preferences.organizes());
         let theme = if preferences.theme() == ThemeChoice::Dark { theme::DARK } else { theme::LIGHT };
-        theme::install_fonts(&creation.egui_ctx);
+        theme::install_fonts(&creation.egui_ctx, false);
         theme.apply(&creation.egui_ctx);
         creation.egui_ctx.options_mut(|options| options.input_options.max_click_duration = LONGEST_CLICK);
         let (sender, messages) = channel();
@@ -892,7 +892,7 @@ impl App {
     pub fn speak(&mut self, ctx: &egui::Context, code: &str) {
         let Some(language) = slicer_language::named(code) else { return };
         slicer_language::choose(language);
-        theme::install_fonts(ctx);
+        theme::install_fonts(ctx, false);
         self.preferences.set_language(slicer_language::current().code);
         self.desk.workspace_mut().follow_language();
         ctx.request_repaint();

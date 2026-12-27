@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "{program} n'est pas installé sur cet ordinateur."
+advice = "Installez {program} depuis la logithèque et réessayez."
+[problem.unknown_plate]
+cause = "Ce plateau n'existe plus."
+advice = "Choisissez un autre plateau."
+[problem.no_machine]
+cause = "Ce plateau n'a pas encore d'imprimante."
+advice = "Choisissez l'imprimante de ce plateau."
+[problem.other_printer]
+cause = "Les réglages de ce plateau sont prévus pour la {settings}, mais il va être imprimé sur la {machine}."
+advice = "Choisissez de nouveau l'imprimante pour adapter les réglages."
+[problem.empty_plate]
+cause = "Ce plateau n'a aucune pièce à imprimer."
+advice = "Mettez une pièce sur le plateau."
+[problem.blank_purge]
+cause = "La purge de la couleur {from} à la couleur {to} n'a pas été calculée."
+advice = "Demandez le calcul de la purge de ce plateau."
+[problem.too_many_colors]
+cause = "Ce plateau utilise {colors} couleurs et l'imprimante n'en a que {places}."
+advice = "Fusionnez des couleurs proches ou utilisez l'imprimante qui en accepte le plus."
+[problem.broken_mesh]
+cause = "Le maillage de la pièce {piece} est abîmé."
+advice = "Réparez la pièce ou importez de nouveau le modèle."
+[problem.outside_plate]
+cause = "Ces pièces dépassent du plateau ou sont trop grandes : {pieces}."
+advice = "Déplacez, tournez ou réduisez les pièces pour qu'elles tiennent sur le plateau."
+[problem.unreachable]
+cause = "Une partie de l'impression est hors de portée de l'imprimante."
+advice = "Éloignez les pièces, les supports et la tour des bords du plateau."
+[problem.pieces_collide]
+cause = "Des pièces sont trop proches les unes des autres."
+advice = "Écartez les pièces."
+[problem.tower_collides]
+cause = "La tour de purge touche une pièce."
+advice = "Déplacez la tour ou les pièces."
+[problem.not_enough_memory]
+cause = "Pas assez de mémoire libre : il faut {needed} GB et il y a {available} GB."
+advice = "Fermez d'autres programmes et réessayez."
+[problem.out_of_memory]
+cause = "La pièce est trop lourde à calculer : elle a dépassé la limite de {limit} GB de mémoire."
+advice = "Simplifiez le modèle ou répartissez-le sur deux plateaux."
+[problem.timed_out]
+cause = "Le tranchage a dépassé {minutes} minutes et a été arrêté."
+advice = "Simplifiez le modèle ou utilisez des couches plus épaisses."
+[problem.busy]
+cause = "Une autre tâche lourde occupe encore l'ordinateur : {other}."
+advice = "Attendez qu'elle se termine et réessayez."
+[problem.cancelled]
+cause = "Le tranchage a été annulé."
+advice = "Tranchez de nouveau quand vous voulez."
+[problem.settings_refused]
+cause = "Le slicer a refusé un réglage de ce plateau : {details}."
+advice = "Remettez-le à la normale."
+[problem.temperatures_differ]
+cause = "Les filaments de ce plateau demandent des températures très différentes."
+advice = "Utilisez des filaments du même type sur un plateau."
+[problem.plate_type_unsuitable]
+cause = "Ce filament ne convient pas à la surface d'impression choisie."
+advice = "Changez la surface d'impression ou le filament."
+[problem.spiral_impossible]
+cause = "Le mode vase ne fonctionne pas avec ce plateau."
+advice = "Désactivez le mode vase ou laissez une seule pièce d'une seule couleur."
+[problem.layers_need_other_support]
+cause = "Ce plateau a des couches de hauteurs différentes, et le support arborescent organique ne fonctionne pas avec."
+advice = "Passez au support arborescent hybride. Les couches restent comme elles sont."
+[problem.nothing_in_layers]
+cause = "Une pièce a des couches vides ou flotte en l'air : {details}."
+advice = "Posez la pièce sur le plateau ou réparez le modèle."
+[problem.crashed]
+cause = "Le slicer s'est fermé tout seul en plein travail."
+advice = "Réessayez. Si ça recommence, vérifiez si le modèle a un défaut."
+[problem.failed]
+cause = "Le slicer n'a pas pu trancher ce plateau (code {code})."
+advice = "Vérifiez les pièces et les réglages de ce plateau."
+[problem.bad_result]
+cause = "Le fichier tranché est incomplet."
+advice = "Tranchez de nouveau."
+[problem.no_protection]
+cause = "Je n'ai pas pu limiter la mémoire du slicer, je n'ai donc pas tranché."
+advice = "Redémarrez l'ordinateur et réessayez."
+[problem.disk]
+cause = "Je n'ai pas pu écrire les fichiers du tranchage."
+advice = "Vérifiez s'il reste de l'espace disque."
+[finding.merged_pieces]
+cause = "Pièces collées entre elles sur la première couche : {pieces}."
+advice = "Écartez ces pièces pour qu'elles ne sortent pas soudées."
+[finding.tower_crosses]
+cause = "La tour de purge traverse : {pieces}. Imprimée ainsi, elle abîme la pièce."
+advice = "Éloignez la tour de cette pièce et tranchez de nouveau."
+[finding.pieces_cross]
+cause = "Pièces imprimées l'une dans l'autre : {pieces}."
+advice = "Écartez ces pièces et tranchez de nouveau."
+[finding.tower_in_support]
+cause = "La tour de purge traverse le support. L'un peut faire tomber l'autre pendant l'impression."
+advice = "Éloignez la tour et tranchez de nouveau."
+[finding.tower_touches_support]
+cause = "La tour de purge touche le support."
+advice = "En général ça s'imprime bien, mais un peu plus d'espace est plus sûr."
+[finding.head_hits_piece]
+cause = "En imprimant une pièce à la fois, la tête d'impression heurte : {pieces}."
+advice = "Écartez les pièces ou imprimez-les toutes en même temps."
+[finding.tower_outside]
+cause = "La tour de purge dépasse du plateau de {over} mm, {side}."
+advice = "Remettez la tour sur le plateau."
+[finding.support_outside]
+cause = "Le support dépasse du plateau de {over} mm, {side}."
+advice = "Éloignez la pièce de ce bord."
+[finding.piece_outside]
+cause = "Une partie de la pièce dépasse du plateau de {over} mm, {side}."
+advice = "Remettez la pièce sur le plateau."
+[finding.unknown_pieces]
+cause = "Je n'ai pas reconnu toutes les pièces du fichier tranché, le poids par pièce peut donc manquer."
+advice = "Vérifiez les couches avant d'imprimer."
+[finding.drawn_pictures]
+cause = "Les images du fichier sont un simple dessin, vu de dessus."
+advice = "Ça ne change rien à l'impression."
+[finding.weight_differs]
+cause = "Le poids que j'ai calculé ({ours} g) est différent de celui du programme officiel ({official} g)."
+advice = "Vérifiez les couches avant d'imprimer."
+[finding.setting_ignored]
+cause = "Le programme officiel n'a pas utilisé ces réglages du plateau : {settings}."
+advice = "N'imprimez pas. Tranchez de nouveau."
+[finding.unused_color]
+cause = "Ces couleurs du plateau n'apparaissent pas dans l'impression : {colors}."
+advice = "Si la partie colorée est très fine, agrandissez un peu le dessin."
+[finding.roll_not_listed]
+cause = "Anycubic Slicer n'affichera pas la couleur {color} dans la liste des bobines de sa fenêtre d'envoi, alors que c'est la première imprimée."
+advice = "Avant d'envoyer, vérifiez quelle bobine l'imprimante utilisera pour cette couleur."
+[problem.disk_full]
+cause = "Le disque est presque plein : il faut {needed} GB libres et il y a {available} GB."
+advice = "Supprimez des fichiers dont vous ne vous servez plus et réessayez."
+[finding.setting_unused]
+cause = "Le programme de cette imprimante n'utilise pas ces réglages : {settings}."
+advice = "Vérifiez les couches avant d'imprimer."
+[problem.dangerous]
+cause = "Par sécurité, je n'ai pas tranché ce plateau. {danger}"
+advice = "Utilisez les commandes et les températures normales de l'imprimante."
+[finding.layer_change_lost]
+cause = "Un changement de couleur ou une commande que le fichier demande en cours d'impression n'a pas été repris. Hauteur : {heights} mm."
+advice = "N'imprimez pas. Tranchez de nouveau. Si ça continue, le slicer ne sait pas faire ce changement sur cette pièce."
+[finding.own_commands]
+cause = "{commands} J'ai utilisé les commandes normales de l'imprimante."
+advice = "Si vous faites confiance au fichier, vous pouvez choisir d'utiliser ses commandes."
+
+[compare]
+absent = "n'existe pas"
+setting = "Réglage {setting} : {ours} dans le nôtre, {theirs} dans l'officiel."
+nozzle = "Température de la buse : {ours} °C dans le nôtre, {theirs} °C dans l'officiel."
+bed = "Température du plateau : {ours} °C dans le nôtre, {theirs} °C dans l'officiel."
+purge = "Purge de {from} à {to} : {ours} mm³ dans le nôtre, {theirs} mm³ dans l'officiel."
+changes = "Changements de couleur : {ours} dans le nôtre, {theirs} dans l'officiel."
+order = "Les couleurs viennent dans un autre ordre à partir de la couche {layer}."
+colors = "Couleurs utilisées : {ours} dans le nôtre, {theirs} dans l'officiel."
+layers = "Couches : {ours} dans le nôtre jusqu'à {own_height} mm (la première de {own_first} mm), {theirs} dans l'officiel jusqu'à {other_height} mm (la première de {other_first} mm)."
+weight = "{kind} en {color} : {ours} g dans le nôtre, {theirs} g dans l'officiel."
+moved = "Dans le nôtre, toutes les pièces sont décalées de la même façon : {across} et {along}."
+right = "{distance} mm vers la droite"
+left = "{distance} mm vers la gauche"
+back = "{distance} mm vers l'arrière"
+front = "{distance} mm vers l'avant"
+rearranged = "Les pièces sont à d'autres endroits, jusqu'à {distance} mm plus loin."
+pieces = "Nombre de pièces : {ours} dans le nôtre, {theirs} dans l'officiel."
+start = "Commandes de début : {ours} lignes seulement dans le nôtre (comme {own_line}), {theirs} seulement dans l'officiel (comme {other_line})."
+end = "Commandes de fin : {ours} lignes seulement dans le nôtre (comme {own_line}), {theirs} seulement dans l'officiel (comme {other_line})."
+time = "Durée : {ours} dans le nôtre, {theirs} dans l'officiel."
+causes = "Ça peut venir de : {settings}."
+more = "Et {count} autres différences : {topic}."
+equal = "Identique dans les deux : {topics}."
+[compare.topic]
+settings = "réglages"
+nozzle = "température de la buse"
+bed = "température du plateau"
+purge = "purge par changement"
+color_order = "ordre des couleurs"
+layers = "couches"
+weight = "poids par couleur"
+supports = "supports"
+place = "place des pièces"
+start = "commandes de début"
+end = "commandes de fin"
+time = "durée"
+[compare.kind]
+outer_wall = "Paroi extérieure"
+inner_wall = "Paroi intérieure"
+overhang_wall = "Paroi en surplomb"
+sparse_infill = "Remplissage"
+solid_infill = "Remplissage solide"
+top_surface = "Surface supérieure"
+bottom_surface = "Surface inférieure"
+bridge = "Pont"
+gap_infill = "Remplissage d'espace"
+ironing = "Lissage"
+skirt = "Jupe"
+brim = "Bordure"
+support = "Support"
+support_interface = "Interface de support"
+tower = "Tour de purge"
+start = "Début"
+purge = "Purge"
+other = "Autres lignes"
+
+[problem.unsafe]
+cause = "La vérification finale a trouvé un problème dans le fichier d'impression. {reasons}"
+advice = "Je ne l'imprimerai pas comme ça. Vérifiez les réglages du plateau et tranchez de nouveau."
+[side]
+left = "à gauche"
+right = "à droite"
+front = "à l'avant"
+back = "à l'arrière"
+below = "en bas"
+above = "en haut"
+[safety]
+hot_nozzle = "La buse atteint {found} °C pour la couleur {color}, et la limite du {material} est de {wanted} °C."
+cold_nozzle = "La buse imprime à {found} °C pour la couleur {color}, et le {material} demande au moins {wanted} °C."
+hot_command = "Une commande du fichier demande {found} °C à la buse, et la limite de cette impression est de {wanted} °C."
+hot_bed = "Le plateau atteint {found} °C, et la limite est de {wanted} °C."
+outside = "Ceci dépasse du plateau {side} : {what}. Position {axis} = {found} mm, alors que l'imprimante ne va que jusqu'à {axis} = {wanted} mm. Éloignez les pièces de ce côté."
+movement = "Un mouvement"
+unreadable = "Il y a un mouvement sans nombre."
+layers = "Le fichier a {found} couches au lieu de {wanted}."
+pauses = "Le fichier a {found} pauses au lieu de {wanted}."
+colors = "Le fichier utilise {found} couleurs au lieu de {wanted}, ou des couleurs échangées."
+ending = "Il manque les commandes de fin, qui coupent la chauffe."
+purge = "Le tableau de purge du fichier manque ou ne correspond pas à la purge de ce plateau."
+
+color_list = "La liste des couleurs du fichier ne correspond pas aux emplacements affichés ici : l'emplacement {color} est différent."
+color_place = "Le fichier imprime avec l'emplacement {color}, qui n'a aucune couleur de ce plateau."
+color_swapped = "Les couleurs ont été échangées : ce qui va avec l'emplacement {color} serait imprimé avec l'emplacement {found}."
+
+[finding.note_floating]
+cause = "Une partie de la pièce commence en l'air, sans rien dessous."
+advice = "Ajoutez des supports ou tournez la pièce."
+[finding.note_overhang]
+cause = "Une grande partie de la pièce est dans le vide et risque de tomber."
+advice = "Ajoutez des supports ou tournez la pièce."
+[finding.note_only_from_plate]
+cause = "Une partie de la pièce n'est pas soutenue, car les supports ne peuvent partir que du plateau."
+advice = "Autorisez les supports à partir aussi de la pièce, ou tournez la pièce."
+[finding.note_too_close]
+cause = "Des pièces sont trop proches. La buse risque de les heurter."
+advice = "Écartez les pièces."
+[finding.note_keep_out]
+cause = "Une pièce est dans un coin du plateau dont l'imprimante se sert."
+advice = "Éloignez la pièce de ce coin."
+[finding.note_too_tall]
+cause = "Une pièce est trop haute et l'imprimante risque de la heurter."
+advice = "Couchez la pièce ou réduisez sa taille."
+[finding.note_empty_layer]
+cause = "À une certaine hauteur, la pièce n'a rien à imprimer."
+advice = "Tournez la pièce ou ajoutez des supports."
+[finding.note_timelapse]
+cause = "La vidéo de l'impression peut être différente ou laisser une marque sur la pièce."
+advice = "Si vous n'utilisez pas la vidéo, rien ne change."
+[finding.note_clogging]
+cause = "Ce filament ramollit avec la chaleur dans l'imprimante et peut boucher la buse."
+advice = "Imprimez la porte ouverte ou sans le couvercle."
+[finding.note_wrong_plate]
+cause = "La surface d'impression choisie ne convient pas à l'un des filaments."
+advice = "Changez la surface d'impression dans les réglages."
+[finding.note_tower]
+cause = "La tour de purge ne correspond pas à un réglage de ce plateau."
+advice = "Regardez dans les couches si la tour est correcte."
+[finding.note_shrinkage]
+cause = "Ce filament rétrécit en refroidissant. La taille peut changer un peu."
+advice = "C'est important seulement si la pièce doit s'emboîter dans une autre."
+[finding.note_unknown]
+cause = "Le slicer a signalé un problème sur ce plateau."
+advice = "Regardez les couches. Si quelque chose semble bizarre, tournez la pièce ou ajoutez des supports."

@@ -1,0 +1,69 @@
+[menu]
+open_links = "MakerWorldのリンクを3dyで開く"
+explain = "サイトで「Open in Bambu Studio」をクリックすると、モデルがここで開きます。オフにすると、前に使っていたソフトに戻ります。"
+
+[download]
+title = "{name} をダウンロード中"
+from = "{host} から"
+cancel = "キャンセル"
+done = "ダウンロードしました：{name}"
+
+[refusal]
+not_a_link = "これはMakerWorldのリンクではありません。"
+other_site = "MakerWorld以外のリンクです。3dyがダウンロードするのはMakerWorldからだけです。"
+not_secure = "リンクが安全ではありません。サイトからモデルをもう一度開いてください。"
+not_a_project = "3MFファイルのリンクではありません。"
+too_many = "ダウンロードがすでにたくさんあります。どれかが終わるまでお待ちください。"
+
+[failure]
+no_connection = "MakerWorldに接続できませんでした。インターネットかファイアウォールを確認して、もう一度お試しください。"
+not_trusted = "本物のMakerWorldだと確認できませんでした。何もダウンロードしていません。"
+sent_elsewhere = "MakerWorldから別のサイトへ転送されました。何もダウンロードしていません。"
+expired = "リンクの期限が切れています。サイトで「Open in Bambu Studio」をもう一度クリックしてください。"
+refused = "MakerWorldからファイルを受け取れませんでした。時間をおいてもう一度お試しください。"
+too_large = "ファイルが大きすぎます。"
+too_slow = "ダウンロードに時間がかかりすぎたか、途中で止まりました。もう一度お試しください。"
+cut_off = "ファイルが途中までしか届きませんでした。もう一度お試しください。"
+damaged = "ダウンロードしたファイルが本来のものと違うため、削除しました。もう一度お試しください。"
+not_a_project = "届いたのは3MFファイルではありませんでした。何も保存していません。"
+disk_full = "ディスクに、このファイルを保存する空きがありません。"
+disk = "ダウンロードフォルダに保存できませんでした。"
+cancelled = "ダウンロードをキャンセルしました。"
+
+[handler]
+not_installed = "3dyはまだこのパソコンにインストールされていません。"
+disk = "リンクを開くソフトを変更できませんでした。"
+overruled = "リンクはまだ別のソフト（{name}）で開く設定になっています。"
+
+[credit]
+question = "販売してもいい？"
+author = "モデル作者：{author}"
+unknown_author = "作者の記載なし"
+license = "ライセンス：{license}"
+no_license = "ライセンスの記載なし"
+original = "{author} のモデルをもとに作成"
+find_page = "MakerWorldでページを探す"
+
+[selling.yes]
+answer = "販売できます"
+reason = "作者はどんな使い方も認めています。ただし、有名なキャラクターやブランドには、その権利者の許可が必要です。"
+
+[selling.with_credit]
+answer = "作者名を表示すれば販売できます"
+reason = "販売するときに、作者名とライセンスを書いてください。有名なキャラクターやブランドには、その権利者の許可も必要です。"
+
+[selling.check_license]
+answer = "ライセンスを確認してください"
+reason = "モデルの改変は認められていません。販売できるかどうかは、ページで確認してください。"
+
+[selling.needs_author]
+answer = "作者の商用ライセンスがなければ販売できません"
+reason = "個人で使うためのモデルです。商用ライセンスを販売している作者もいるので、モデルのページを見てください。"
+
+[selling.no]
+answer = "販売できません"
+reason = "ライセンスで商用利用が禁止されています。"
+
+[selling.unknown]
+answer = "販売する前にページを確認してください"
+reason = "ファイルにライセンスの記載がないか、知らないライセンスです。"

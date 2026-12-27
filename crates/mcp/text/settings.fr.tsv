@@ -1,0 +1,782 @@
+accel_to_decel_enable	Activer accel_to_decel	Vitesse
+accel_to_decel_factor	accel_to_decel	Vitesse
+activate_air_filtration	Activate air filtration
+activate_air_filtration_during_print	Pendant l'impression
+activate_chamber_temp_control	Activer le contrôle de la température
+adaptive_bed_mesh_margin	Marge de la maille
+adaptive_infill_gradient		Résistance
+adaptive_infill_interior_density		Résistance
+adaptive_infill_mode		Résistance	Désactivé|||||||
+adaptive_layer_height	Hauteur de couche adaptative	Qualité
+adaptive_pressure_advance	Activer l’avance de pression adaptative (beta)
+adaptive_pressure_advance_bridges	Pressure Advance statique pour les ponts
+adaptive_pressure_advance_model	Mesures adaptatives de l’avance de pression (beta)
+adaptive_pressure_advance_overhangs	Activer le Pressure Advance adaptatif au sein des structures (bêta)
+additional_cooling_fan_speed	Vitesse du ventilateur
+additional_fan_full_speed_layer	Ventilateur à pleine vitesse pour la couche
+align_infill_direction_to_model	Aligner les directions sur le modèle	Résistance
+alternate_extra_wall	Paroi supplémentaire alternée	Résistance
+ams_filament_load_time_ams	Temps de chargement de filament AMS
+ams_filament_load_time_ams_lite	Temps de chargement de filament AMS Lite
+ams_filament_load_time_n3f_s	Temps de chargement de filament N3F/N3S
+ams_filament_unload_time_ams	Temps de déchargement de filament AMS
+ams_filament_unload_time_ams_lite	Temps de déchargement de filament AMS Lite
+ams_filament_unload_time_n3f_s	Temps de déchargement de filament N3F/N3S
+apply_scarf_seam_on_circles	Jointure de l'écharpe sur les cercles de compensation
+aux_fan_independent_control	Commande indépendante du ventilateur auxiliaire optionnel
+aux_fan_standard_side	Côté ventilateur auxiliaire standard		Non défini|Gauche|Droite|Les deux
+auxiliary_fan	Ventilateur auxiliaire
+avoid_crossing_wall_includes_support	Évitez de traverser le mur - Supports Inclus	Qualité
+bbl_calib_mark_logo	Afficher les marques de calibration
+bbl_use_printhost	Utiliser un hôte d’impression tiers
+bed_custom_model	Modèle de plateau personnalisé
+bed_custom_texture	Texture personnalisée du lit
+bed_exclude_area	Zone d'exclusion de plateau
+bed_mesh_max	Maillage du plateau max
+bed_mesh_min	Maillage du plateau min
+bed_mesh_probe_distance	Distance entre les points de mesure
+bed_temperature_formula	Type de température du plateau		Par le 1er filament|Par Température Maximale
+before_layer_change_gcode	G-Code avant changement de couche
+belt_frame_tilt_angle		Espace imprimable
+belt_frame_tilt_decouple		Espace imprimable
+belt_printer		Espace imprimable
+belt_printer_infinite_y		Espace imprimable
+belt_purge_tower_object		Options de purge
+belt_purge_tower_width		Espace imprimable
+belt_slice_rotation		Espace imprimable
+belt_slice_rotation_angle		Espace imprimable
+belt_support_floor_offset		Espace imprimable
+best_object_pos	Meilleure position de l'objet
+bottom_color_penetration_layers	Couches de pénétration de la peinture inférieure	Résistance
+bottom_layer_direction		Résistance
+bottom_shell_layers	Couches inférieures	Résistance
+bottom_shell_thickness	Épaisseur coque inf.	Résistance
+bottom_solid_infill_flow_ratio	Ratio du débit des surfaces inférieures	Avancé
+bottom_surface_density	Densité de la surface inférieure	Résistance
+bottom_surface_filament_id	Surface inférieure	Extrudeurs
+bottom_surface_fill_order		Résistance
+bottom_surface_pattern	Motif couche inférieure	Résistance
+bridge_acceleration	Pont	Vitesse
+bridge_angle	Direction du remplissage du pont extérieur	Résistance
+bridge_density	Densité du pont externe	Résistance
+bridge_flow	Débit des ponts	Qualité
+bridge_line_width	Pont	Qualité
+bridge_no_support	Ne pas supporter les ponts	Supports
+bridge_speed	Externe	Vitesse
+brim_ears_detection_length	Rayon de détection de la bordure à oreilles	Supports
+brim_ears_max_angle	Angle maximum de la bordure à oreilles	Supports
+brim_ears_outer_only		Supports
+brim_flow_ratio	Rapport de débit de la bordure	Supports
+brim_object_gap	Écart bord-objet	Supports
+brim_type	Type de bordure	Supports	Auto|Sur les angles uniquement|Peint|Bordure extérieure uniquement|Bordure intérieure uniquement|Bordure extérieure et intérieure|Sans bord|
+brim_use_efc_outline		Supports
+brim_width	Largeur de la bordure	Supports
+build_plate_tilt_x		Supports
+build_plate_tilt_y		Supports
+center_of_surface_pattern		Résistance
+chamber_temperature	Température de la chambre
+chamber_temperatures	Température de la chambre
+change_extrusion_role_gcode	G-code de changement du rôle de l’extrusion
+change_filament_gcode	Changer le G-code du filament
+circle_compensation_manual_offset	Décalage personnalisé par l'utilisateur
+circle_compensation_speed	Vitesse de Compensation du Cercle
+close_additional_fan_first_x_layers	Pour la première fois
+close_fan_the_first_x_layers	Pas de refroidissement pour
+close_optional_fan_first_x_layers	Pour la première fois
+combine_brims		Supports
+complete_print_exhaust_fan_speed	Vitesse du ventilateur
+conformal_hub_radius	Rayon de la région centrale
+conformal_infill	Remplissage conforme
+conformal_link_flip_layers	Couches inversées conformées
+conformal_link_keep_layers	Couches avant conformées
+conformal_pole	Centre radial		Chaque couche|Axe|Courbe lisse
+conformal_ray_count	Nombre de lignes radiales
+conformal_stagger	Décalage des couches		Arrêté|Alterné
+cool_plate_temp	Température du plateau
+cool_plate_temp_initial_layer	Température du plateau lors de la couche initiale
+cooling_filter_enabled	Utiliser le filtre de refroidissement
+cooling_perimeter_transition_distance	Distance de transition du périmètre
+cooling_slowdown_logic	Logique de ralentissement du refroidissement		Refroidissement uniforme|Surface uniforme
+cooling_tube_length	Longueur du tube de refroidissement
+cooling_tube_retraction	Position du tube de refroidissement
+counter_coef_1	Compteur Coef 1
+counter_limit_max	Limite du contour max
+counter_limit_min	Limite du contour min
+counterbore_hole_bridging	Faire un pont au-dessus des trous lamés	Qualité	Aucun|Pont partiel|Couche sacrificielle
+default_acceleration	Impression normale	Vitesse
+default_ams_type	Type d'AMS par défaut
+default_bed_type	Type de plateau par défaut
+default_filament_colour	Couleur par défaut
+default_filament_profile	Profil de filament par défaut
+default_jerk	Défaut	Vitesse
+default_junction_deviation	Déviation de jonction	Vitesse
+default_print_profile	Profil de traitement par défaut
+default_wipe_tower_pos	Position par défaut de la tour d'essuyage
+deretraction_speed	Vitesse de réinsertion
+detect_floating_vertical_shell	Détecter les murs verticaux flottants
+detect_narrow_internal_solid_infill	Détecter les remplissages solides internes étroits	Résistance
+detect_overhang_wall	Détecter les parois en surplomb	Qualité
+detect_thin_wall	Détecter les parois fines	Résistance
+diameter_limit	Limite de diamètre
+disable_m73	Désactiver le réglage du temps d’impression restant
+dont_filter_internal_bridges	Filtrer les petits ponts internes	Qualité	Filtre|Filtrage limité|Pas de filtrage
+dont_slow_down_outer_wall	Ne pas ralentir les parois externes
+draft_shield	Paravent		Désactivé|Activé
+during_print_exhaust_fan_speed	Vitesse du ventilateur
+effect_plate_temp	Température du plateau
+effect_plate_temp_initial_layer	Température plateau première couche
+elefant_foot_compensation	Compensation de l'effet patte d'éléphant	Qualité
+elefant_foot_compensation_layers	Couches de compensation de la patte d'éléphant	Qualité
+elefant_foot_layers_density		Qualité
+embedding_wall_into_infill	Incrustation de la paroi dans le remplissage
+emit_machine_limits_to_gcode	Emission des limites vers le G-code	Limites de la machine
+enable_arc_fitting	Raccord en arc		Désactivé|Activé|
+enable_belt_purge_tower		Multi-matériaux
+enable_circle_compensation	Compensation automatique du contour du cercle et du trou
+enable_extra_bridge_layer	Couches de pont supplémentaires (beta)	Qualité	Désactivé|Pont externe uniquement|Pont interne uniquement|Appliquer à tous
+enable_filament_ramming	Activer le pilonnage du filament
+enable_height_slowdown	Ralentir en fonction de la hauteur	Vitesse
+enable_mixed_color_sublayer	Sous-couche couleur mélangée	Qualité
+enable_order_independent_overlap_carving	Découpe par chevauchement indépendante de l'ordre
+enable_overhang_bridge_fan	Refroidissement forcé pour les surplombs et les ponts
+enable_overhang_speed	Ralentir pour le surplomb	Vitesse
+enable_power_loss_recovery			Réglage de l'Imprimante|Activer|Désactivé
+enable_pressure_advance	Activer l'avance à la pression
+enable_prime_tower	Activer
+enable_support	Activer les supports	Supports
+enable_support_ironing	Activer lissage de l'interface de support	Supports
+enable_tower_interface_features	Activer les fonctionnalités de l'interface de tour
+enable_wrapping_detection	Activer la détection d'encrassement
+enforce_support_layers		Supports
+eng_plate_temp	Température du plateau
+eng_plate_temp_initial_layer	Température du plateau lors de la couche initiale
+ensure_vertical_shell_thickness	Assurer l'épaisseur verticale de la coque	Résistance	Aucun|Critique seulement|Modéré|Tous
+exclude_object	Exclure objets
+extra_brim_width		Supports
+extra_loading_move	Distance de chargement supplémentaire
+extra_perimeters_on_overhangs	Parois supplémentaires sur les surplombs	Qualité
+extra_solid_infills	Insérer des couches solides	Résistance
+extruder_clearance_dist_to_rod	Distance par rapport à l’axe
+extruder_clearance_height_to_lid	Hauteur au couvercle
+extruder_clearance_height_to_rod	Hauteur à la tige
+extruder_clearance_max_radius	Rayon maximum
+extruder_clearance_radius	Rayon
+extruder_colour	Couleur de l'extrudeur
+extruder_nozzle_volume_type			Standard|Débit Élevé||E3D Haut Débit|
+extruder_offset	Décalage de l'extrudeur
+extruder_printable_area	Zone imprimable de l'extrudeuse
+extruder_printable_height	Hauteur imprimable de l'extrudeuse
+extruder_type	Type		|Bowden
+extrusion_rate_smoothing_external_perimeter_only	Ne s’applique qu’aux parties extérieures
+fan_cooling_layer_time	Temps de couche
+fan_direction	Sens du ventilateur		Non défini|Gauche|Droite|Les deux
+fan_kickstart	Durée de démarrage du ventilateur
+fan_max_speed	Vitesse du ventilateur
+fan_min_speed	Vitesse du ventilateur
+fan_speedup_overhangs	Sur les surplombs uniquement
+fan_speedup_time	Durée d’accélération du ventilateur
+farthest_point_timelapse	Timelapse du point le plus éloigné
+filament_adaptive_volumetric_speed	Vitesse volumétrique adaptative
+filament_adhesiveness_category	Catégorie d’Adhésivité
+filament_change_length	Longueur d'éperonnage du filament
+filament_change_length_nc	Changement de Hotend
+filament_colour	Couleur
+filament_colour_type	Buse HRC requise
+filament_cooling_before_tower	Refroidissement de la tour de purge
+filament_cooling_final_speed	Vitesse du dernier mouvement de refroidissement
+filament_cooling_initial_speed	Vitesse du premier mouvement de refroidissement
+filament_cooling_moves	Nombre de mouvements de refroidissement
+filament_cost	Prix
+filament_density	Densité
+filament_diameter	Diamètre
+filament_end_gcode	G-code de fin
+filament_extruder_compatibility	Compatibilité filament-extrudeur
+filament_flow_ratio	Rapport de débit
+filament_flush_temp	Température de rinçage
+filament_flush_temp_fast	Température de rinçage
+filament_flush_volumetric_speed	Vitesse volumétrique de rinçage
+filament_idle_travel_cooling_enabled	Refroidissement pendant les déplacements à vide
+filament_ironing_flow	Débit de repassage	Qualité
+filament_ironing_inset	Marge de lissage	Qualité
+filament_ironing_spacing	Espacement des lignes de repassage	Qualité
+filament_ironing_speed	Vitesse de repassage	Vitesse
+filament_is_mixed	Filament mélangé
+filament_is_support	Supports
+filament_loading_speed	Vitesse de chargement
+filament_loading_speed_start	Vitesse de chargement au démarrage
+filament_max_volumetric_speed	Vitesse volumétrique maximale
+filament_metal_stickiness	Adhésion au métal		Aucun|Faible|Moyen|Élevé
+filament_minimal_purge_on_wipe_tower	Purge minimale sur la tour d'essuyage
+filament_mixed_components	Composants de filament mélangé
+filament_mixed_gradient	Gradient de filament mélangé
+filament_mixed_gradient_curve	Courbe de dégradé du filament mixte
+filament_mixed_gradient_per_part	Dégradé de mélange de filaments par pièce
+filament_mixed_gradient_range	Plage de gradient de filament mélangé
+filament_mixed_sublayer_ratios	Ratios de sous-couche de filament mélangé
+filament_multitool_ramming	Activer le pilonnage pour les configurations multi-outils
+filament_multitool_ramming_flow	Débit du pilonnage multi-outils
+filament_multitool_ramming_volume	Volume du pilonnage multi-outils
+filament_notes	Notes sur le Filament
+filament_pre_cooling_temperature	Changement d'extrudeur
+filament_pre_cooling_temperature_nc	Changement de Hotend
+filament_pre_heating_enabled	Préchauffage lors du changement d'extrudeur
+filament_preheat_temperature_delta	Écart de température de préchauffage
+filament_prime_tower_speed_factor_curve	Courbe du facteur de vitesse de la tour de purge
+filament_prime_volume	Changement de filament
+filament_prime_volume_nc	Changement de Hotend
+filament_printable	Filament imprimable
+filament_ramming_parameters	Paramètres de pilonnage
+filament_ramming_travel_time	Changement d'extrudeur
+filament_ramming_travel_time_nc	Changement de Hotend
+filament_ramming_volumetric_speed	Changement d'extrudeur
+filament_ramming_volumetric_speed_nc	Changement de Hotend
+filament_retract_length_nc	longueur lors du changement de hotend
+filament_scarf_gap	Fente de l'écharpe
+filament_scarf_height	Hauteur de départ
+filament_scarf_length	Longueur d'écharpe
+filament_scarf_seam_type	Type de jointure de l'écharpe		Aucun|Contour|Contour et trou
+filament_shrink	Rétrécissement (XY)
+filament_shrinkage_compensation_z	Rétrécissement (Z)
+filament_soluble	Matériau soluble
+filament_stamping_distance	Distance de marquage mesurée à partir du centre du tube de refroidissement
+filament_stamping_loading_speed	Vitesse de chargement du marquage
+filament_start_gcode	G-code de début
+filament_toolchange_delay	Délai après déchargement
+filament_tower_interface_pre_extrusion_dist	Distance de pré-extrusion de la couche d'interface
+filament_tower_interface_pre_extrusion_length	Distance de pré-extrusion de la couche d'interface
+filament_tower_interface_print_temp	Température d'impression de la couche d'interface
+filament_tower_interface_purge_volume	Longueur de purge de la couche d'interface
+filament_tower_ironing_area	Zone de repassage de la tour
+filament_type	Type
+filament_unloading_speed	Vitesse de déchargement
+filament_unloading_speed_start	Vitesse de déchargement au démarrage
+filament_velocity_adaptation_factor	Facteur d'Adaptation de la Vitesse
+filament_vendor	Fabricant
+filename_format	Format du nom de fichier
+fill_multiline	Remplissage multiligne	Résistance
+filter_out_gap_fill	Filtrez les petits trous	Couches et Périmètres
+fins_extrude_safe_temp	Température de sécurité pour l'extrusion des ailettes
+first_layer_flow_ratio	Ratio de débit de la première couche	Avancé
+first_layer_print_sequence	Séquence d'impression de la première couche
+first_x_layer_fan_speed	Vitesse du ventilateur
+first_x_layer_optional_fan_speed	Vitesse du ventilateur
+first_x_layer_part_fan_speed	Vitesse du ventilateur
+flush_into_infill	Rincer dans le remplissage d'objet	Options de purge
+flush_into_objects	Rincer dans cet objet	Options de purge
+flush_into_support	Rincer dans les supports de l'objet	Options de purge
+flush_volumes_matrix	Volumes de purge
+full_fan_speed_layer	Ventilateur à pleine vitesse pour la couche
+fuzzy_skin	Surface Irrégulière	Autre	|Contour||Contour et trou|Toutes les parois|Désactivé
+fuzzy_skin_first_layer	Appliquer Surface Irrégulière sur la première couche	Autre
+fuzzy_skin_layers_between_ripple_offset		Autre
+fuzzy_skin_mode	Mode de génération de surface irrégulière	Autre	Déplacement|Extrusion|Combiné
+fuzzy_skin_noise_type	Type de bruit de surface irrégulière	Autre	Classique|Perlin|Billow|Multifractal strié|Voronoi|
+fuzzy_skin_octaves	Octaves de bruits de surface irrégulière	Autre
+fuzzy_skin_persistence	Persistance du bruit de la peau floue	Autre
+fuzzy_skin_point_distance	Distance de point de la surface irrégulière	Autre
+fuzzy_skin_ripple_offset		Autre
+fuzzy_skin_ripples_per_layer		Autre
+fuzzy_skin_scale	Taille des caractéristiques de la surface irrégulière	Autre
+fuzzy_skin_thickness	Épaisseur de la surface Irrégulière	Autre
+gap_fill_flow_ratio	Ratio de débit du remplissage des espaces	Avancé
+gap_fill_target	Remplissage des trous	Résistance	Partout|Surfaces supérieure et inférieure|Nulle part
+gap_infill_speed	Remplissage d'espace	Vitesse
+gcode_add_line_number	Ajouter un numéro de ligne
+gcode_comments	G-code commenté
+gcode_flavor	Version du G-code
+gcode_label_objects	Label Objects
+grab_length	Longueur de la pince
+gyroid_optimized		Résistance
+high_current_on_filament_swap	Courant de l’extrudeur élevé lors du changement de filament
+hole_coef_1	Trou Coef 1
+hole_coef_2	Trou Coef 2
+hole_coef_3	Trou Coef 3
+hole_limit_max	Limite du trou max
+hole_limit_min	Limite du trou min
+hole_to_polyhole	Convertir les trous en trous polygones	Qualité
+hole_to_polyhole_max_edges		Qualité
+hole_to_polyhole_threshold	Marge de détection des trous polygones	Qualité
+hole_to_polyhole_twisted	Torsion des trous polygones	Qualité
+host_type	Type d'hôte
+hot_plate_temp	Température du plateau
+hot_plate_temp_initial_layer	Température du plateau lors de la couche initiale
+idle_temperature	Température au repos
+imex_viz_theme			Standard|||
+impact_strength_z	Résistance aux chocs Z
+independent_support_layer_height	Hauteur de la couche de support indépendante	Supports
+infill_anchor	Longueur de l’ancrage de remplissage interne	Résistance	0 (aucune ancre ouverte)|||||1000 (illimité)
+infill_anchor_max	Longueur maximale de l’ancrage de remplissage	Résistance
+infill_combination	Combinaison de remplissage	Résistance
+infill_combination_max_layer_height	Combinaison de remplissage - Hauteur maximale de la couche	Résistance
+infill_complete_top		Résistance
+infill_direction	Direction du remplissage	Résistance
+infill_instead_top_bottom_surfaces	Utiliser le remplissage au lieu des surfaces supérieures et inférieures
+infill_jerk	Remplissage	Vitesse
+infill_lock_depth	Profondeur de verrouillage de remplissage	Résistance
+infill_overhang_angle	Angle de surplomb du remplissage	Résistance
+infill_rotate_step	Pas de rotation du remplissage
+infill_shift_step	Pas de décalage du remplissage	Résistance
+infill_wall_overlap	Chevauchement de remplissage/paroi	Résistance
+initial_layer_acceleration	Couche initiale	Vitesse
+initial_layer_flow_ratio	Débit de la première couche	Qualité
+initial_layer_infill_line_width	Remplissage première couche	Qualité
+initial_layer_infill_speed	Remplissage de la couche initiale
+initial_layer_jerk	Couche initiale	Vitesse
+initial_layer_line_width	Couche initiale	Qualité
+initial_layer_min_bead_width	Largeur minimale de la paroi de la première couche	Qualité
+initial_layer_print_height	Hauteur de couche initiale	Qualité
+initial_layer_speed	Couche initiale
+initial_layer_travel_speed	Déplacements	Vitesse
+inner_wall_acceleration	Mur intérieur	Vitesse
+inner_wall_filament_id	Parois internes	Extrudeurs
+inner_wall_flow_ratio	Ratio de débit de la paroi intérieure	Avancé
+inner_wall_jerk	Mur intérieur	Vitesse
+inner_wall_line_width	Mur intérieur	Qualité
+inner_wall_speed	Mur intérieur	Vitesse
+interface_shells	Coques d'interface	Qualité
+interlocking_beam	Utiliser l'emboîtement des poutres	Avancé
+interlocking_beam_layer_count	Couches de faisceaux d’emboîtement	Avancé
+interlocking_beam_width	Largeur du faisceau d'emboîtement	Avancé
+interlocking_boundary_avoidance	Éviter les limites d’emboitement	Avancé
+interlocking_depth	Profondeur d'emboîtement	Avancé
+interlocking_orientation	Sens d'emboîtement	Avancé
+internal_bridge_angle	Direction du remplissage du pont interne	Résistance
+internal_bridge_density	Densité du pont interne	Résistance
+internal_bridge_fan_speed	Vitesse du ventilateur des ponts internes
+internal_bridge_flow	Ratio de débit du pont interne	Qualité
+internal_bridge_speed	Interne	Vitesse
+internal_bridge_support_thickness	Épaisseur du support interne du pont
+internal_solid_filament_id	Remplissage solide interne	Extrudeurs
+internal_solid_infill_acceleration	Remplissage solide interne	Vitesse
+internal_solid_infill_flow_ratio	Ratio de débit du remplissage solide interne	Avancé
+internal_solid_infill_line_width	Remplissage solide interne	Qualité
+internal_solid_infill_pattern	Motif de remplissage solide	Résistance
+internal_solid_infill_speed	Remplissage solide interne	Vitesse
+ironing_angle	Décalage de l'angle de lissage	Qualité
+ironing_angle_fixed		Qualité
+ironing_direction	angle de lissage	Qualité
+ironing_expansion		Qualité
+ironing_fan_speed	Vitesse de refroidissement de lissage
+ironing_flow	Débit de repassage	Qualité
+ironing_inset	Marge de lissage	Qualité
+ironing_pattern	Modèle de repassage	Qualité	Rectiligne|Concentrique
+ironing_spacing	Espacement des lignes de repassage	Qualité
+ironing_speed	Vitesse de repassage	Qualité
+ironing_type	Type de lissage	Qualité	Pas de repassage|||Toutes les couches pleines
+is_infill_first	Remplissage en premier	Qualité
+lateral_lattice_angle_1	Angle de treillis 1	Résistance
+lateral_lattice_angle_2	Angle de treillis 2	Résistance
+lattice_angle_1	Angle de réseau 1
+lattice_angle_2	Angle de réseau 2
+layer_change_gcode	G-code de changement de couche
+layer_height	Hauteur de couche	Qualité
+leading_brim_length		Supports
+lightning_overhang_angle		Résistance
+lightning_prune_angle		Résistance
+lightning_straightening_angle		Résistance
+line_width	Défaut	Qualité
+locked_skeleton_infill_pattern	Motif de remplissage du squelette		Concentrique|Rectiligne|Grille|Ligne|Cubique|Triangles|Tri-hexagone|Gyroïde|Nid d'abeille|Rectiligne Aligné|Nid d'abeille 3D|Courbe de Hilbert|Spirale d'Archimède|Spirale Octagramme|Hachures Croisées|Zig Zag|Croix Zag
+locked_skin_infill_pattern	Motif de remplissage pourtour		Concentrique|Rectiligne|Grille|Ligne|Cubique|Triangles|Tri-hexagone|Gyroïde|Nid d'abeille|Rectiligne Aligné|Nid d'abeille 3D|Courbe de Hilbert|Spirale d'Archimède|Spirale Octagramme|Hachures Croisées|Zig Zag|Croix Zag
+long_retractions_when_cut	Longue rétraction lors de la coupe (expérimental)
+long_retractions_when_ec	Longue rétraction lors du changement d’extrudeur
+machine_end_gcode	G-code de fin
+machine_hotend_change_time	Temps de changement du Hotend
+machine_load_filament_time	Temps de chargement du filament
+machine_max_acceleration_extruding	Accélération maximale pour l'extrusion	Limites de la machine
+machine_max_acceleration_retracting	Accélération maximale pour la rétraction	Limites de la machine
+machine_max_acceleration_travel	Accélération maximale pour le déplacement	Limites de la machine
+machine_max_junction_deviation	Déviation de jonction maximale	Limites de la machine
+machine_max_printed_mass	Masse maximale imprimée autorisée	Limites de la machine
+machine_min_extruding_rate	Vitesse minimale d'extrusion	Limites de la machine
+machine_min_travel_rate	Vitesse de déplacement minimale	Limites de la machine
+machine_pause_gcode	G-code de Pause
+machine_start_gcode	G-code de début
+machine_switch_extruder_time	Temps de commutation de l'extrudeuse
+machine_tool_change_time	Délais nécessaire au changement d’outil
+machine_unload_filament_time	Temps de déchargement du filament
+make_overhang_printable	Rendre les surplombs imprimables	Qualité
+make_overhang_printable_angle	Rendre les surplombs imprimables - Angle maximal	Qualité
+make_overhang_printable_hole_size	Rendre les surplombs imprimables - Zone de trous	Qualité
+manual_filament_change	Changement manuel du filament
+max_bridge_length	Longueur max des ponts	Supports
+max_layer_height	Maximum
+max_resonance_avoidance_speed	Maximum
+max_travel_detour_distance	Évitez de traverser les parois - Longueur maximale du détour	Qualité
+max_volumetric_extrusion_rate_slope	Lissage du taux d’extrusion
+max_volumetric_extrusion_rate_slope_segment_length	Longueur du segment de lissage
+min_bead_width	Largeur minimale du mur	Qualité
+min_feature_size	Taille minimale de l'élément	Qualité
+min_layer_height	Minimum
+min_length_factor	Longueur minimale de la paroi	Qualité
+min_resonance_avoidance_speed	Minimum
+min_skirt_length	Longueur minimale d’extrusion de la jupe
+min_width_top_surface	Seuil de paroi unique	Qualité
+minimum_sparse_infill_area	Seuil minimum de remplissage	Résistance
+mmu_segmented_region_interlocking_depth	Profondeur d’emboîtement d’une région segmentée	Avancé
+mmu_segmented_region_max_width	Largeur maximale d’une région segmentée	Avancé
+modifier_ignore_infill	Le modificateur ignore les paramètres de remplissage
+monotonic_travel_into_wall	Extension de la ligne monotonique
+no_slow_down_for_cooling_on_outwalls	Ne pas ralentir les parois externes
+notes	Notes de la configuration
+nozzle_diameter	Diamètre de la buse
+nozzle_height	Hauteur de buse
+nozzle_hrc	Dureté HRC buse
+nozzle_temperature	Température de la buse
+nozzle_temperature_range_high	Maximum
+nozzle_temperature_range_low	Minimum
+nozzle_type	Type de buse		Non défini|Acier trempé|Acier inoxydable||Laiton
+nozzle_volume	Volume de la buse
+nozzle_volume_type	Volume de la buse Type
+only_one_wall_first_layer	Une seule paroi sur la première couche	Qualité
+only_one_wall_top	Un seul mur sur les surfaces supérieures	Qualité
+ooze_prevention	Activer
+optional_cooling_fan_speed	Vitesse du ventilateur
+optional_fan_full_speed_layer	Ventilateur à pleine vitesse pour la couche
+other_layers_print_sequence	Séquence d'impression des autres couches
+outer_wall_acceleration	Mur extérieur	Vitesse
+outer_wall_filament_id	Parois externes	Extrudeurs
+outer_wall_flow_ratio	Ratio de débit de la paroi extérieure	Avancé
+outer_wall_jerk	Mur extérieur	Vitesse
+outer_wall_line_width	Mur extérieur	Qualité
+outer_wall_speed	Mur extérieur	Vitesse
+overhang_1_4_speed		Vitesse
+overhang_2_4_speed		Vitesse
+overhang_3_4_speed		Vitesse
+overhang_4_4_speed		Vitesse
+overhang_fan_speed	Vitesse du ventilateur pour les ponts extérieurs et les surplombs
+overhang_fan_threshold	Seuil d’activation du refroidissement en surplomb
+overhang_flow_ratio	Ratio de débit de surplomb	Avancé
+overhang_reverse	Inversion du surplomb	Qualité
+overhang_reverse_internal_only	Inverser uniquement les périmètres internes	Qualité
+overhang_reverse_threshold	Seuil d’inversion des surplombs	Qualité
+overhang_threshold_participating_cooling	Seuil de dépassement pour le refroidissement actif		|||||100%
+overhang_totally_speed	100%	Vitesse
+override_filament_scarf_seam_setting	Remplacer le réglage de la jointure de l'écharpe de filament	Qualité
+override_process_overhang_speed	Remplacer la vitesse de surplomb
+parking_pos_retraction	Position de stationnement du filament
+pellet_flow_coefficient	Coefficient d’écoulement des pellets
+pellet_modded_printer	Imprimante à pellets
+periodic_modifier	Modificateur périodique
+periodic_modifier_apply_layers	Couches d'application périodique du modificateur
+periodic_modifier_skip_layers	Couches de saut périodique du modificateur
+post_process	Scripts de post-traitement
+pre_start_fan_time	Temps de pré-démarrage du ventilateur
+precise_outer_wall	Mur précis	Qualité
+precise_z_height	Hauteur Z précise	Qualité
+preferred_orientation	Orientation préférée
+preheat_steps	Étapes de préchauffage
+preheat_time	Durée du préchauffage
+pressure_advance	Avance à la pression
+prime_tower_acceleration	Accélération
+prime_tower_brim_width	Largeur de la bordure		Auto
+prime_tower_enable_framework	Nervures internes
+prime_tower_extra_rib_length	Longueur de côte supplémentaire
+prime_tower_feedrate_factor	Facteur de débit d'alimentation de la tour de purge
+prime_tower_fillet_wall	Murs Arrondis
+prime_tower_infill_gap	Remplissage trou
+prime_tower_ironing_speed	Vitesse de repassage
+prime_tower_line_ironing	Repassage en ligne
+prime_tower_line_width	Largeur d'extrusion
+prime_tower_max_speed	Vitesse max
+prime_tower_ramming_line_width	Largeur de ligne de ramming
+prime_tower_rib_wall	Paroi nervurée
+prime_tower_rib_width	Largeur de nervure
+prime_tower_side_scrape	Raclage latéral après changement d'outil
+prime_tower_side_scrape_along_length	Raclage latéral le long de la paroi
+prime_tower_side_scrape_face	Paroi de raclage latéral		Gauche et droite|Avant et arrière
+prime_tower_side_scrape_height	Hauteur de raclage latéral
+prime_tower_side_scrape_length	Longueur de raclage latéral
+prime_tower_side_scrape_point_spacing	Espacement des points de raclage latéral
+prime_tower_side_scrape_speed	Vitesse de raclage latéral
+prime_tower_side_scrape_wall_gap	Écart avec la paroi pour le raclage latéral
+prime_tower_skip_points	Sauter des points
+prime_tower_tail_slowdown_volume	Volume de ralentissement de la section finale
+prime_tower_tail_speed_factor	Facteur de vitesse de la section finale
+prime_tower_width	Largeur
+prime_tower_wipe_distance	Distance d'essuyage
+prime_tower_wipe_speed	Vitesse d'essuyage
+prime_volume	Premier volume
+print_flow_ratio	Rapport de débit	Qualité
+print_host	Nom d'hôte, adresse IP ou URL
+print_host_webui	UI Dispositif
+print_in_clockwise	Imprimez les boucles dans le sens horaire
+print_order	Ordre intra-couche		Défaut|En tant que liste d’objets||
+print_sequence	Séquence d'impression		Par couche|Par objet
+printable_area	Zone imprimable
+printable_height	Hauteur imprimable
+printer_model	Type d’imprimante
+printer_notes	Notes relatives à l'imprimante
+printer_structure	Format Imprimante		Non défini|CoreXY|I3|Hbot|Delta
+printer_technology	Technologie de l'imprimante
+printer_variant	Variante de l’imprimante
+printhost_apikey	Clé API / Mot de passe
+printhost_authorization_type	Type d'Autorisation		|Résumé HTTP
+printhost_cafile	Fichier HTTPS CA
+printhost_password	Mot de passe
+printhost_port	Imprimante
+printhost_ssl_ignore_revoke	Ignorer les contrôles de révocation des certificats HTTPS
+printhost_user	Utilisateur
+printing_by_object_gcode	G-code entre objet
+process_notes	Notes de processus
+purge_in_prime_tower	Purge dans la tour de purge
+raft_contact_distance	Distance Z de contact du raft	Supports
+raft_expansion	Agrandissement du raft	Supports
+raft_first_layer_density	Densité de couche initiale	Supports
+raft_first_layer_expansion	Extension de la couche initiale	Supports
+raft_layers	Couches du radeau	Supports
+reduce_crossing_wall	Évitez de traverser les parois	Qualité
+reduce_fan_stop_start_freq	Ventilation toujours active
+reduce_infill_retraction	Réduire la rétraction du remplissage
+reduce_infill_retraction_mode	Réduire la rétraction du remplissage		Désactivé|Auto|Activé
+relative_bridge_angle		Résistance
+resolution	Résolution
+resonance_avoidance	Évitement de résonance
+retract_before_wipe	Quantité de rétraction avant essuyage
+retract_length_toolchange	Longueur de rétraction (Changement d’outil)
+retract_lift_above	Limite inférieure du saut de Z
+retract_lift_below	Limite supérieure du saut de Z
+retract_lift_enforce	Sur les surfaces		Toutes les surfaces|Supérieures|Inférieures|Supérieures et Inférieures
+retract_restart_extra	Surplus de réinsertion
+retract_restart_extra_toolchange	Longueur supplémentaire à la reprise (Changement d’outil)
+retract_when_changing_layer	Rétracter lors de changement de couche
+retraction_distances_when_cut	Distance de rétraction pour la coupe
+retraction_distances_when_ec	Distance de rétraction lors du changement d'extrudeuse
+retraction_length	Longueur de Rétraction
+retraction_minimum_travel	Seuil de distance parcourue
+retraction_speed	Vitesse de Rétraction
+role_base_wipe_speed	Vitesse d'essuyage automatique	Qualité
+role_based_wipe_speed		Vitesse
+scan_first_layer	Numériser la première couche
+scarf_angle_threshold	Seuil d’angle conditionnel	Qualité
+scarf_joint_flow_ratio	Ratio de débit de la couture en biseau	Qualité
+scarf_joint_speed	Vitesse de la couture en biseau	Qualité
+scarf_overhang_threshold	Seuil de dépassement conditionnel	Qualité
+seam_embedded_headroom		Qualité
+seam_gap	Écart de jointure	Qualité
+seam_placement_away_from_overhangs	Coutures éloignées des surplombs (expérimental)	Qualité
+seam_position	Position de la jointure	Qualité	La plus proche|Alignée|Aligné à l'arrière|Arrière|Aléatoire
+seam_slope_conditional	Couture en biseau conditionnelle	Qualité
+seam_slope_entire_loop	Écharpe sur tout le mur	Qualité
+seam_slope_gap	Fente de l'écharpe	Qualité
+seam_slope_inner_walls	Joint en écharpe pour les murs intérieurs	Qualité
+seam_slope_min_length	Longueur d'écharpe	Qualité
+seam_slope_start_height	Hauteur de départ	Qualité
+seam_slope_steps	Pas d'écharpe	Qualité
+seam_slope_type	Couture en biseau (beta)	Qualité	Aucun|Contour|Contour et trou
+separated_infills		Résistance
+set_other_flow_ratios	Définir d'autres ratios de débit	Avancé
+silent_mode	Supporte le mode silencieux
+single_extruder_multi_material	Multi-matériaux pour extrudeur unique
+single_extruder_multi_material_priming	Amorcer tous les extrudeurs d’impression
+single_loop_draft_shield	Boucle unique après la première couche
+skeleton_infill_density	Densité de remplissage du squelette	Résistance
+skeleton_infill_line_width	Largeur de la ligne du squelette	Résistance
+skin_infill_density	Densité de remplissage de peau	Résistance
+skin_infill_depth	Profondeur de remplissage de la peau	Résistance
+skin_infill_line_width	Largeur de la ligne de peau	Résistance
+skirt_distance	Distance jupe
+skirt_height	Hauteur de la jupe
+skirt_loops	Boucles de jupe
+skirt_per_object	Jupe par objet
+skirt_speed	Vitesse de la jupe
+skirt_start_angle	Point de départ de la jupe	Supports
+skirt_type	Type de jupe		Combiné|Par objet
+slice_closing_radius	Rayon de fermeture du trou	Qualité
+slicing_mode	Mode de tranchage	Autre	Défaut|Pair-impair|Fermez les trous
+slow_down_for_layer_cooling	Ralentir pour laisser refroidir les couches
+slow_down_layer_time	Temps de couche
+slow_down_layers	Nombre de couches lentes	Vitesse
+slow_down_min_speed	Vitesse d'impression minimale
+slowdown_end_acc	Accélération à la hauteur finale	Vitesse
+slowdown_end_height	Hauteur de fin	Vitesse
+slowdown_end_speed	Vitesse à la hauteur de fin	Vitesse
+slowdown_for_curled_perimeters	Ralentir lors des périmètres courbés	Vitesse
+slowdown_start_acc	Accélération à la hauteur de départ	Vitesse
+slowdown_start_height	Hauteur de départ	Vitesse
+slowdown_start_speed	Vitesse à la hauteur de départ	Vitesse
+small_area_infill_flow_compensation	Compensation du débit des petites zones (beta)	Qualité
+small_area_infill_flow_compensation_model	Modèle de compensation de débit
+small_perimeter_speed	Périmètres courts	Vitesse
+small_perimeter_threshold	Seuil des petits périmètres	Vitesse
+small_support_perimeter_speed		Vitesse
+small_support_perimeter_threshold		Vitesse
+smooth_coefficient	Coefficient de lissage	Qualité
+smooth_speed_discontinuity_area	Zone de discontinuité de la vitesse	Qualité
+solid_infill_direction	Direction du remplissage	Résistance
+solid_infill_filament		Extrudeurs
+solid_infill_rotate_template	Modèle de rotation du remplissage solide	Résistance
+sparse_infill_acceleration	Remplissage	Vitesse
+sparse_infill_anchor	Longueur de l'ancre de remplissage		0 (aucune ancre ouverte)|||||1000 (illimité)
+sparse_infill_anchor_max	Longueur maximale de l'ancre de remplissage		0 (non ancré)|||||1000 (illimité)
+sparse_infill_density	Densité de remplissage	Résistance
+sparse_infill_filament	Filament de remplissage interne	Extrudeurs
+sparse_infill_filament_id	Remplissage	Extrudeurs
+sparse_infill_flow_ratio	Ratio de débit du remplissage clairsemé	Avancé
+sparse_infill_lattice_angle_1	Angle de réseau 1
+sparse_infill_lattice_angle_2	Angle de réseau 2
+sparse_infill_line_width	Remplissage	Qualité
+sparse_infill_pattern	Motif de remplissage	Résistance	Rectiligne|Rectiligne Aligné|Zig Zag|Croix Zag|Zag Verrouillé|Ligne|Grille|Triangles|Tri-hexagone|Cubique|Cubique Adaptatif|Quartier Cubique|Support Cubique|Lightning|Nid d'abeille|Nid d'abeille 3D|Nid d'abeille latéral|Treillis 2D|Hachures Croisées|TPMS-D|TPMS-FK|Gyroïde|Concentrique|Courbe de Hilbert|Spirale d'Archimède|Spirale Octagramme
+sparse_infill_rotate_template	Modèle de rotation du remplissage clairsemé	Résistance
+sparse_infill_smooth_factor		Résistance
+sparse_infill_speed	Remplissage	Vitesse
+spiral_finishing_flow_ratio	Taux de débit de la finition en spirale
+spiral_mode	Vase spirale
+spiral_mode_max_xy_smoothing	Lissage Max XY
+spiral_mode_smooth	Spirale lisse
+spiral_starting_flow_ratio	Rapport de débit de départ de la spirale
+staggered_inner_seams	Coutures intérieures décalées	Qualité
+standby_temperature_delta	Variation de température
+start_end_points	Points de départ et d'arrivée
+sub_top_surface_pattern	Motif de la sous-surface supérieure
+supertack_plate_temp	Température du plateau
+supertack_plate_temp_initial_layer	Température du plateau lors de la couche initiale
+support_air_filtration	Filtration de l’air
+support_angle	Angle du motif	Supports
+support_base_pattern	Motif de base	Supports	Défaut|Rectiligne|Grille rectiligne|Nid d'abeille|Lightning|Creux
+support_base_pattern_spacing	Espacement du motif de base	Supports
+support_bottom_interface_spacing	Espacement de l'interface inférieure	Supports
+support_bottom_z_distance	Distance Z inférieure	Supports
+support_chamber_temp_control	Contrôle de température du caisson
+support_critical_regions_only	Ne supporter que les régions critiques	Supports
+support_expansion	Expansion normale du support	Supports
+support_fast_purge_mode	Prise en charge du mode de purge rapide
+support_filament	Support/base du radeau	Supports
+support_flow_ratio	Ratio de débit des supports	Avancé
+support_interface_bottom_layers	Couches d'interface inférieures	Supports	Comme en partie sup.
+support_interface_filament	Support/base d'interface	Supports
+support_interface_flow_ratio	Ratio de débit de l'interface de support	Avancé
+support_interface_loop_pattern	Modèle de boucle d'utilisation d'interface	Supports
+support_interface_not_for_body	Pas de filament d'interface pour la base	Supports
+support_interface_pattern	Motif d'interface	Supports	Défaut|Rectiligne|Concentrique||Rectiligne Entrelacé|Grille
+support_interface_spacing	Espacement de l'interface supérieure	Supports
+support_interface_speed	Interface de support	Vitesse
+support_interface_top_layers	Couches d'interface supérieures	Supports	0|||
+support_ironing	Lissage de l'interface de support	Supports
+support_ironing_direction	Direction du lissage de support	Supports
+support_ironing_flow	Débit de lissage des supports	Supports
+support_ironing_inset	Inset du lissage de support	Supports
+support_ironing_pattern	Motif de lissage des supports	Supports	Rectiligne|Concentrique
+support_ironing_spacing	Espacement des lignes de lissage des supports	Supports
+support_ironing_speed	Vitesse du lissage de support	Supports
+support_line_width	Supports	Qualité
+support_material_interface_fan_speed	Vitesse du ventilateur
+support_multi_bed_types	Prise en charge de plusieurs types de plateaux
+support_object_first_layer_gap	Support/obje écart de première couche	Supports
+support_object_xy_distance	Distance support/objet xy	Supports
+support_on_build_plate_only	Sur plateau uniquement	Supports
+support_remove_small_overhang	Ignorer les petits surplombs	Supports
+support_speed	Supports	Vitesse
+support_style	Style	Supports	Défaut (Grille/Organique)|Grille|Ajusté|Arborescents Organiques|Arborescent Fin|Arborescent Fort|Arborescent Hybride
+support_threshold_angle	Angle de seuil	Supports
+support_threshold_overlap	Chevauchement du seuil	Supports
+support_top_z_distance	Distance Z supérieure	Supports
+support_type	Type	Supports	Normal (auto)|Arbre (auto)|Normal (manuel)|Arbre (manuel)
+symmetric_infill_y_axis	Axe Y de remplissage symétrique	Résistance
+sync_auxiliary_fan_to_second_fan	Synchroniser le ventilateur auxiliaire avec le deuxième ventilateur
+temperature_vitrification	T°C de ramollissement
+template_custom_gcode	G-code personnalisé
+textured_cool_plate_temp	Température du plateau
+textured_cool_plate_temp_initial_layer	Température du plateau lors de la couche initiale
+textured_plate_temp	Température du plateau
+textured_plate_temp_initial_layer	Température du plateau lors de la couche initiale
+thick_bridges	Ponts extérieurs épais	Qualité
+thick_internal_bridges	Ponts internes épais	Qualité
+thumbnail_size	Taille de miniature
+thumbnails	Vignette G-code
+thumbnails_format	Format des vignettes G-code
+time_cost	Coût horaire
+time_lapse_gcode	G-code de Timelapse
+timelapse_type	Timelapse		Traditionnel|Lisse
+toolchange_cyclic_first_layer		Avancé
+toolchange_cyclic_order		Avancé
+toolchange_ordering		Avancé	Défaut|
+top_area_threshold	Seuil de surface supérieure
+top_bottom_infill_wall_overlap	Chevauchement du remplissage ou de la paroi supérieur(e)/inférieur(e)	Résistance
+top_color_penetration_layers	Couches de pénétration de la peinture supérieure	Résistance
+top_layer_direction		Résistance
+top_one_wall_type	Un seul mur sur les surfaces supérieures	Qualité	Désactiver|Surfaces Sup.|Surface la plus haute
+top_shell_layers	Couches supérieures solides	Résistance
+top_shell_thickness	Épaisseur coque sup.	Résistance
+top_solid_infill_flow_ratio	Débit sur la surface supérieure	Avancé
+top_surface_acceleration	Surface supérieure	Vitesse
+top_surface_density	Densité de la surface supérieure	Résistance
+top_surface_expansion		Résistance
+top_surface_expansion_direction		Résistance
+top_surface_expansion_margin		Résistance
+top_surface_filament_id	Surface supérieure	Extrudeurs
+top_surface_fill_order		Résistance	Défaut||
+top_surface_jerk	Surface supérieure	Vitesse
+top_surface_line_width	Surface supérieure	Qualité
+top_surface_pattern	Motif couche supérieure	Résistance	Monotone|Ligne monotone|Rectiligne|Rectiligne Aligné|Concentrique||Courbe de Hilbert|Spirale d'Archimède|Spirale Octagramme
+top_surface_speed	Surface supérieure	Vitesse
+top_z_overrides_xy_distance	Z a la priorité sur X/Y	Supports
+travel_acceleration	Déplacement	Vitesse
+travel_jerk	Déplacement	Vitesse
+travel_short_distance_acceleration	Déplacement court
+travel_slope	Angle de déplacement
+travel_speed	Déplacement
+tree_support_adaptive_layer_height	Hauteur de couche adaptative	Qualité
+tree_support_angle_slow	Angle des branches préféré	Supports
+tree_support_auto_brim	Largeur de la bordure automatique	Qualité
+tree_support_branch_angle	Angle de branche support arborescent	Supports
+tree_support_branch_angle_organic	Angle de branche support arborescent	Supports
+tree_support_branch_diameter	Diamètre de branche de support arborescent	Supports
+tree_support_branch_diameter_angle	Angle du diamètre des branches	Supports
+tree_support_branch_diameter_organic	Diamètre de branche de support arborescent	Supports
+tree_support_branch_distance	Distance de branche de support arborescent	Supports
+tree_support_branch_distance_organic	Distance de branche de support arborescent	Supports
+tree_support_brim_width	Largeur de bordure du support arborescent	Qualité
+tree_support_tip_diameter	Diamètre de la pointe	Supports
+tree_support_top_rate	Densité des branches	Supports
+tree_support_wall_count	Parois des supports	Supports
+unsupported_wall_last		Qualité
+upward_compatible_machine	machine à compatibilité ascendante
+use_firmware_retraction	Utiliser la rétraction du firmware
+use_relative_e_distances	Utiliser des distances E relatives
+vertical_shell_speed	Vitesse verticale de la coquille	Vitesse
+volumetric_speed_coefficients	Coefficients multinomiaux de la vitesse volumétrique maximale
+wall_direction	Direction de la paroi	Qualité	Sens inverse des aiguilles d’une montre|Dans le sens des aiguilles d’une montre
+wall_distribution_count	Nombre de distributions murales	Qualité
+wall_filament	Parois	Extrudeurs
+wall_generator	Générateur de mur	Qualité	Classique|Arachné
+wall_loops	Nombre de parois	Résistance
+wall_maximum_deviation		Qualité
+wall_maximum_resolution		Qualité
+wall_sequence	Ordre d’impression des parois	Qualité	Intérieur/Extérieur|Extérieur/intérieur|Intérieur/Extérieur/Intérieur
+wall_transition_angle	Angle seuil de transition du mur	Qualité
+wall_transition_filter_deviation	Marge filtre de transition de mur	Qualité
+wall_transition_length	Longueur de la transition murale	Qualité
+wipe	Essuyer lors des rétractions
+wipe_before_external_loop	Essuyer avant la boucle externe	Qualité
+wipe_distance	Distance d'essuyage
+wipe_inward		Qualité
+wipe_inward_distance		Qualité
+wipe_on_loops	Essuyer sur les boucles	Qualité
+wipe_speed	Vitesse d'essuyage	Vitesse
+wipe_tower_bridging	Distance de pont maximale
+wipe_tower_cone_angle	Angle au sommet du cône de stabilisation
+wipe_tower_extra_flow	Débit supplémentaire pour purger
+wipe_tower_extra_rib_length	Longueur de côte supplémentaire
+wipe_tower_extra_spacing	Espacement des lignes de purge de la tour d’essuyage
+wipe_tower_filament	Tour d’essuyage	Extrudeurs
+wipe_tower_fillet_wall	Murs Arrondis
+wipe_tower_max_purge_speed	Vitesse maximale d’impression de la tour d’essuyage
+wipe_tower_no_sparse_layers	Pas de couches éparses (beta)
+wipe_tower_rib_width	Largeur de nervure
+wipe_tower_rotation_angle	Angle de rotation de la tour d’essuyage
+wipe_tower_type	Type de tour de purge		Type 1|Type 2
+wipe_tower_wall_type	Type de paroi		Rectangle|Cône|Nervure
+wiping_volumes_extruders	Volumes de purge - Volume de Chargement/Déchargement
+wrapping_detection_gcode	G-code de détection d'encrassement
+wrapping_detection_layers	Couches de détection d'encrassement
+wrapping_exclude_area	Zone d’exclusion de palpage pour la détection d’agglutination
+xy_contour_compensation	Compensation de contour X-Y	Qualité
+xy_hole_compensation	Compensation de trou X-Y	Qualité
+z_direction_outwall_speed_continuous	Lissage de la vitesse de la paroi le long de Z(expérimental)	Qualité
+z_hop	Hauteur du saut en Z
+z_hop_types	Type de saut en Z		Auto|Normal|Pente|Spirale
+z_offset	Décalage Z
+zaa_dont_alternate_fill_direction		Qualité
+zaa_enabled		Qualité
+zaa_min_z		Qualité
+zaa_minimize_perimeter_height		Qualité

@@ -1,0 +1,5 @@
+[error]
+nothing_there = "Daar is geen onderdeel om te laten zien."
+bad_zoom = "Ik begreep niet welk stuk je wilt zien. Gebruik \"z 40..60\" of \"v12 C4:F7\"."
+view_not_found = "Die afbeelding bestaat niet meer. Vraag een nieuwe."
+no_piece = "Dat onderdeel staat op geen enkele plaat."

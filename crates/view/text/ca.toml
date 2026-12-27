@@ -1,0 +1,5 @@
+[error]
+nothing_there = "Aquí no hi ha cap peça per mostrar."
+bad_zoom = "No he entès la part que has demanat. Fes servir \"z 40..60\" o \"v12 C4:F7\"."
+view_not_found = "Aquesta imatge ja no existeix. Demana'n una altra."
+no_piece = "Aquesta peça no és en cap placa."

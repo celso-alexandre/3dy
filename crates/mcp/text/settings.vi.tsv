@@ -1,0 +1,672 @@
+accel_to_decel_enable	Bật gia_tốc_sang_giảm_tốc	Tốc độ
+accel_to_decel_factor	gia_tốc_sang_giảm_tốc	Tốc độ
+activate_air_filtration	Kích hoạt lọc không khí
+activate_air_filtration_during_print	Trong khi in
+adaptive_infill_gradient		Độ bền
+adaptive_infill_interior_density		Độ bền
+adaptive_infill_mode		Độ bền	Đã tắt|||||||
+adaptive_layer_height		Chất lượng
+additional_cooling_fan_speed	Tốc độ quạt
+additional_fan_full_speed_layer	Tốc độ quạt tối đa tại lớp
+align_infill_direction_to_model		Độ bền
+alternate_extra_wall	Thành bổ sung xen kẽ	Độ bền
+ams_filament_load_time_ams	Thời gian nạp sợi nhựa AMS
+ams_filament_load_time_ams_lite	Thời gian nạp sợi nhựa AMS Lite
+ams_filament_load_time_n3f_s	Thời gian nạp sợi nhựa N3F/N3S
+ams_filament_unload_time_ams	Thời gian tháo sợi nhựa AMS
+ams_filament_unload_time_ams_lite	Thời gian tháo sợi nhựa AMS Lite
+ams_filament_unload_time_n3f_s	Thời gian tháo sợi nhựa N3F/N3S
+apply_scarf_seam_on_circles	Mối nối vát trên các vòng tròn bù
+aux_fan_independent_control	Điều khiển độc lập quạt phụ tùy chọn
+aux_fan_standard_side	Vị trí bên của quạt phụ tiêu chuẩn		Không xác định|Trái|Phải|Cả hai
+auxiliary_fan	Quạt làm mát bộ phận phụ
+avoid_crossing_wall_includes_support	Tránh cắt ngang thành - Bao gồm cấu trúc đỡ	Chất lượng
+bed_custom_model	Mô hình tùy chỉnh bàn in
+bed_custom_texture	Họa tiết tùy chỉnh bàn in
+bed_temperature_formula	Kiểu nhiệt độ bàn		Theo sợi nhựa đầu tiên|Theo nhiệt độ cao nhất
+before_layer_change_gcode	Mã G trước khi thay đổi lớp
+belt_frame_tilt_angle		Không gian có thể in
+belt_frame_tilt_decouple		Không gian có thể in
+belt_printer		Không gian có thể in
+belt_printer_infinite_y		Không gian có thể in
+belt_purge_tower_object		Tùy chọn xả
+belt_purge_tower_width		Không gian có thể in
+belt_slice_rotation		Không gian có thể in
+belt_slice_rotation_angle		Không gian có thể in
+belt_support_floor_offset		Không gian có thể in
+best_object_pos	Vị trí vật thể tốt nhất
+bottom_color_penetration_layers	Số lớp thấm màu dưới cùng	Độ bền
+bottom_layer_direction		Độ bền
+bottom_shell_layers	Số lớp vỏ đáy	Độ bền
+bottom_shell_thickness	Độ dày vỏ đáy	Độ bền
+bottom_solid_infill_flow_ratio		Nâng cao
+bottom_surface_density	Mật độ bề mặt dưới	Độ bền
+bottom_surface_filament_id	Bề mặt dưới	Vòi đùn nhựa
+bottom_surface_fill_order		Độ bền
+bottom_surface_pattern	Kiểu bề mặt dưới	Độ bền
+bridge_acceleration	Bắc cầu	Tốc độ
+bridge_angle		Độ bền
+bridge_density		Độ bền
+bridge_flow		Chất lượng
+bridge_line_width	Bắc cầu	Chất lượng
+bridge_no_support	Không tạo cấu trúc đỡ cho phần bắc cầu	Cấu trúc đỡ
+bridge_speed	Bên ngoài	Tốc độ
+brim_ears_detection_length		Cấu trúc đỡ
+brim_ears_max_angle		Cấu trúc đỡ
+brim_ears_outer_only		Cấu trúc đỡ
+brim_flow_ratio		Cấu trúc đỡ
+brim_object_gap	Khoảng cách vành-vật thể	Cấu trúc đỡ
+brim_type	Loại vành	Cấu trúc đỡ	Tự động||Đã tô|Chỉ vành ngoài|Chỉ vành trong|Vành ngoài và vành trong|Không vành|
+brim_use_efc_outline		Cấu trúc đỡ
+brim_width	Chiều rộng vành	Cấu trúc đỡ
+build_plate_tilt_x		Cấu trúc đỡ
+build_plate_tilt_y		Cấu trúc đỡ
+center_of_surface_pattern		Độ bền
+chamber_temperature	Nhiệt độ buồng in
+chamber_temperatures	Nhiệt độ buồng in
+change_filament_gcode	Mã G thay sợi nhựa
+circle_compensation_manual_offset	Độ lệch tùy chỉnh của người dùng
+circle_compensation_speed	Tốc độ bù vòng tròn
+close_additional_fan_first_x_layers	Cho các lớp đầu tiên
+close_optional_fan_first_x_layers	Cho các lớp đầu tiên
+combine_brims		Cấu trúc đỡ
+complete_print_exhaust_fan_speed	Tốc độ quạt
+conformal_hub_radius	Bán kính vùng trung tâm
+conformal_infill	Điền đầy phù hợp
+conformal_link_flip_layers	Lớp đảo ngược phù hợp
+conformal_link_keep_layers	Các lớp hướng về phía trước phù hợp
+conformal_pole	Tâm xuyên tâm		Mỗi lớp|Trục|Đường cong trơn
+conformal_ray_count	Số lượng đường xuyên tâm
+conformal_stagger	Xếp lớp so le		Tắt|Luân phiên
+cool_plate_temp	Nhiệt độ bàn in
+cooling_filter_enabled	Sử dụng bộ lọc làm mát
+cooling_perimeter_transition_distance	Khoảng cách chuyển tiếp đường thành
+cooling_slowdown_logic	Logic giảm tốc độ để làm mát		Làm mát đồng đều|Bề mặt đồng nhất
+counter_coef_1	Hệ số đường bao 1
+counter_coef_2	Hệ số đường bao 2
+counter_coef_3	Hệ số đường bao 3
+counter_limit_max	Giới hạn đường bao tối đa
+counter_limit_min	Giới hạn đường bao tối thiểu
+counterbore_hole_bridging	Bắc cầu lỗ doa lõm	Chất lượng	Không|Bắc cầu một phần|Lớp hy sinh
+default_acceleration	In bình thường	Tốc độ
+default_ams_type	Loại AMS mặc định
+default_filament_colour	Màu mặc định
+default_filament_profile	Hồ sơ sợi nhựa mặc định
+default_jerk	Mặc định	Tốc độ
+default_junction_deviation		Tốc độ
+default_print_profile	Hồ sơ quy trình mặc định
+default_wipe_tower_pos	Vị trí mặc định của tháp làm sạch
+detect_floating_vertical_shell	Phát hiện vỏ dọc nổi
+detect_narrow_internal_solid_infill		Độ bền
+detect_overhang_wall		Chất lượng
+detect_thin_wall		Độ bền
+diameter_limit	Giới hạn đường kính
+dont_filter_internal_bridges		Chất lượng	Bộ lọc||
+dont_slow_down_outer_wall	Không giảm tốc độ thành ngoài
+draft_shield			Đã tắt|Đã bật
+during_print_exhaust_fan_speed	Tốc độ quạt
+effect_plate_temp	Nhiệt độ bàn in
+effect_plate_temp_initial_layer	Nhiệt độ bàn in lớp ban đầu
+elefant_foot_compensation	Bù trừ vết chân voi	Chất lượng
+elefant_foot_compensation_layers		Chất lượng
+elefant_foot_layers_density		Chất lượng
+embedding_wall_into_infill	Nhúng thành vào phần lấp đầy
+emit_machine_limits_to_gcode		Giới hạn máy
+enable_arc_fitting	Khớp cung		Đã tắt|Đã bật|
+enable_circle_compensation	Tự động bù lỗ và đường bao tròn
+enable_extra_bridge_layer		Chất lượng	Đã tắt|||
+enable_height_slowdown	Giảm tốc độ theo chiều cao	Tốc độ
+enable_mixed_color_sublayer	Lớp phụ phối màu	Chất lượng
+enable_order_independent_overlap_carving	Khắc chồng chéo không phụ thuộc thứ tự
+enable_overhang_speed		Tốc độ
+enable_power_loss_recovery			Cài đặt máy in|Bật|Đã tắt
+enable_pressure_advance	Bật bù áp suất
+enable_prime_tower	Bật
+enable_support	Bật cấu trúc đỡ	Cấu trúc đỡ
+enable_support_ironing	Bật ủi lớp tiếp xúc cấu trúc đỡ	Cấu trúc đỡ
+enable_tower_interface_features	Bật tính năng lớp tiếp xúc tháp
+enable_wrapping_detection	Bật phát hiện vón cục
+enforce_support_layers		Cấu trúc đỡ
+eng_plate_temp	Nhiệt độ bàn in
+ensure_vertical_shell_thickness	Đảm bảo độ dày vỏ dọc	Độ bền	Không|||Tất cả
+exclude_object	Loại trừ vật thể
+extra_brim_width		Cấu trúc đỡ
+extra_perimeters_on_overhangs		Chất lượng
+extra_solid_infills		Độ bền
+extruder_clearance_dist_to_rod	Khoảng cách đến thanh trục
+extruder_clearance_height_to_lid	Chiều cao đến nắp
+extruder_clearance_height_to_rod	Chiều cao đến thanh
+extruder_clearance_max_radius	Bán kính tối đa
+extruder_clearance_radius	Bán kính
+extruder_colour	Màu vòi đùn nhựa
+extruder_nozzle_volume_type			Tiêu chuẩn|Lưu lượng cao|TPU lưu lượng cao|E3D lưu lượng cao|
+extruder_offset	Độ lệch vòi đùn nhựa
+extruder_printable_area	Khu vực có thể in của vòi đùn nhựa
+extruder_printable_height	Chiều cao có thể in của vòi đùn nhựa
+extruder_type	Loại		Truyền động trực tiếp|
+fan_cooling_layer_time	Thời gian phủ lớp
+fan_direction	Hướng quạt		Không xác định|Trái|Phải|Cả hai
+fan_max_speed	Tốc độ quạt
+fan_min_speed	Tốc độ quạt
+farthest_point_timelapse	Quay phim Timelapse tại điểm xa nhất
+filament_adaptive_volumetric_speed	Tốc độ thể tích thích ứng
+filament_adhesiveness_category	Danh mục độ bám dính
+filament_change_length	Chiều dài ép sợi nhựa
+filament_change_length_nc	Thay đầu nung
+filament_colour	Màu sắc
+filament_colour_type	HRC yêu cầu của vòi phun
+filament_cooling_before_tower	Làm mát tháp mồi
+filament_cost	Giá
+filament_density	Mật độ
+filament_diameter	Đường kính
+filament_end_gcode	Mã G kết thúc
+filament_extruder_compatibility	Khả năng tương thích giữa sợi nhựa và vòi đùn nhựa
+filament_flow_ratio	Tỷ lệ lưu lượng
+filament_flush_temp	Nhiệt độ xả nhựa
+filament_flush_temp_fast	Nhiệt độ xả nhựa
+filament_flush_volumetric_speed	Tốc độ thể tích xả nhựa
+filament_idle_travel_cooling_enabled	Làm mát khi di chuyển không tải
+filament_ironing_flow	Lưu lượng ủi	Chất lượng
+filament_ironing_inset	Khoảng lùi ủi	Chất lượng
+filament_ironing_spacing	Khoảng cách đường ủi	Chất lượng
+filament_ironing_speed	Tốc độ ủi	Tốc độ
+filament_is_mixed	Là sợi nhựa phối trộn
+filament_is_support	Vật liệu hỗ trợ
+filament_max_volumetric_speed	Tốc độ thể tích tối đa
+filament_metal_stickiness	Độ bám dính kim loại		Không|Thấp|Trung bình|Cao
+filament_minimal_purge_on_wipe_tower	Lượng xả nhựa tối thiểu trên tháp mồi
+filament_mixed_components	Các thành phần sợi nhựa phối trộn
+filament_mixed_gradient	Chuyển màu sợi nhựa phối trộn
+filament_mixed_gradient_curve	Đường cong chuyển màu sợi nhựa phối trộn
+filament_mixed_gradient_per_part	Chuyển màu theo từng phần của sợi nhựa phối trộn
+filament_mixed_gradient_range	Phạm vi chuyển màu sợi nhựa phối trộn
+filament_mixed_sublayer_ratios	Tỷ lệ lớp phụ của sợi nhựa phối trộn
+filament_notes	Ghi chú sợi nhựa
+filament_pre_cooling_temperature	Thay vòi đùn nhựa
+filament_pre_cooling_temperature_nc	Thay đầu nung
+filament_pre_heating_enabled	Làm nóng sơ bộ khi chuyển đổi vòi đùn nhựa
+filament_preheat_temperature_delta	Mức chênh lệch nhiệt độ làm nóng trước
+filament_prime_tower_speed_factor_curve	Đường cong hệ số tốc độ của tháp làm sạch
+filament_prime_volume	Thay sợi nhựa
+filament_prime_volume_nc	Thay đầu nung
+filament_printable	Sợi nhựa có thể in
+filament_ramming_travel_time	Thay vòi đùn nhựa
+filament_ramming_travel_time_nc	Thay đầu nung
+filament_ramming_volumetric_speed	Thay vòi đùn nhựa
+filament_ramming_volumetric_speed_nc	Thay đầu nung
+filament_retract_length_nc	chiều dài khi thay đầu nung
+filament_scarf_gap	Khoảng cách dốc vát
+filament_scarf_height	Chiều cao bắt đầu vát
+filament_scarf_length	Chiều dài vát
+filament_scarf_seam_type	Kiểu mối nối vát		Không|Đường bao|Đường bao và lỗ
+filament_soluble	Vật liệu hòa tan
+filament_start_gcode	Mã G khởi động
+filament_tower_interface_pre_extrusion_dist	Khoảng cách đùn trước lớp tiếp xúc
+filament_tower_interface_pre_extrusion_length	Độ dài đùn trước lớp tiếp xúc
+filament_tower_interface_print_temp	Nhiệt độ in lớp tiếp xúc
+filament_tower_interface_purge_volume	Độ dài xả nhựa lớp tiếp xúc
+filament_tower_ironing_area	Vùng ủi tháp
+filament_type	Loại
+filament_velocity_adaptation_factor	Hệ số thích ứng vận tốc
+filament_vendor	Nhà cung cấp
+filename_format	Định dạng tên tệp
+fill_multiline		Độ bền
+filter_out_gap_fill	Lọc bỏ các khe hở nhỏ
+fins_extrude_safe_temp	Nhiệt độ đùn nhựa an toàn của cánh tản nhiệt
+first_layer_flow_ratio		Nâng cao
+first_layer_print_sequence	Trình tự in lớp đầu
+first_x_layer_fan_speed	Tốc độ quạt
+first_x_layer_optional_fan_speed	Tốc độ quạt
+first_x_layer_part_fan_speed	Tốc độ quạt
+flush_into_infill	Xả vào phần lấp đầy của vật thể	Tùy chọn xả
+flush_into_objects	Xả vào vật thể này	Tùy chọn xả
+flush_into_support	Xả vào phần cấu trúc đỡ của vật thể	Tùy chọn xả
+flush_volumes_matrix	Lượng xả
+full_fan_speed_layer	Tốc độ quạt tối đa tại lớp
+fuzzy_skin	Bề mặt nhám	Khác	|Đường bao||Đường bao và lỗ|Tất cả các thành|Đã tắt
+fuzzy_skin_first_layer	Áp dụng bề mặt nhám lên lớp đầu	Khác
+fuzzy_skin_layers_between_ripple_offset		Khác
+fuzzy_skin_mode	Chế độ tạo bề mặt nhám	Khác	Dịch chuyển|Đùn|Kết hợp
+fuzzy_skin_noise_type	Loại nhiễu bề mặt nhám	Khác	Kinh điển|||||
+fuzzy_skin_octaves		Khác
+fuzzy_skin_persistence	Độ duy trì nhiễu bề mặt nhám	Khác
+fuzzy_skin_point_distance	Khoảng cách điểm bề mặt nhám	Khác
+fuzzy_skin_ripple_offset		Khác
+fuzzy_skin_ripples_per_layer		Khác
+fuzzy_skin_scale	Kích thước đặc trưng của bề mặt nhám	Khác
+fuzzy_skin_thickness	Độ dày bề mặt nhám	Khác
+gap_fill_flow_ratio		Nâng cao
+gap_fill_target		Độ bền
+gap_infill_speed	Lấp đầy khoảng hở	Tốc độ
+gcode_add_line_number	Thêm số dòng
+gcode_flavor	Kiểu Mã G
+grab_length	Chiều dài kẹp
+gyroid_optimized		Độ bền
+hole_coef_1	Hệ số lỗ 1
+hole_coef_2	Hệ số lỗ 2
+hole_coef_3	Hệ số lỗ 3
+hole_limit_max	Giới hạn lỗ tối đa
+hole_limit_min	Giới hạn lỗ tối thiểu
+hole_to_polyhole		Chất lượng
+hole_to_polyhole_max_edges		Chất lượng
+hole_to_polyhole_threshold		Chất lượng
+hole_to_polyhole_twisted		Chất lượng
+host_type	Loại máy chủ
+hot_plate_temp	Nhiệt độ bàn in
+imex_viz_theme			Tiêu chuẩn|||
+impact_strength_z	Độ bền va đập Z
+independent_support_layer_height	Chiều cao lớp cấu trúc đỡ độc lập	Cấu trúc đỡ
+infill_anchor		Độ bền	0 (không có neo mở)|||||1000 (không giới hạn)
+infill_anchor_max		Độ bền
+infill_combination	Phối hợp lấp đầy	Độ bền
+infill_combination_max_layer_height		Độ bền
+infill_complete_top		Độ bền
+infill_direction		Độ bền
+infill_instead_top_bottom_surfaces	Sử dụng phần lấp đầy thay cho bề mặt trên và dưới
+infill_jerk	Lấp đầy	Tốc độ
+infill_lock_depth	Độ sâu khóa lấp đầy	Độ bền
+infill_overhang_angle		Độ bền
+infill_rotate_step	Bước xoay lấp đầy
+infill_shift_step	Bước dịch chuyển lấp đầy	Độ bền
+infill_wall_overlap		Độ bền
+initial_layer_acceleration	Lớp đầu	Tốc độ
+initial_layer_flow_ratio	Tỷ lệ lưu lượng lớp ban đầu	Chất lượng
+initial_layer_infill_line_width	Lấp đầy lớp ban đầu	Chất lượng
+initial_layer_jerk	Lớp đầu	Tốc độ
+initial_layer_line_width	Lớp đầu	Chất lượng
+initial_layer_min_bead_width		Chất lượng
+initial_layer_print_height		Chất lượng
+initial_layer_speed	Lớp đầu
+initial_layer_travel_speed		Tốc độ
+inner_wall_acceleration	Thành trong	Tốc độ
+inner_wall_filament_id		Vòi đùn nhựa
+inner_wall_flow_ratio		Nâng cao
+inner_wall_jerk	Thành trong	Tốc độ
+inner_wall_line_width	Thành trong	Chất lượng
+inner_wall_speed	Thành trong	Tốc độ
+interface_shells	Vỏ lớp tiếp xúc	Chất lượng
+interlocking_beam	Sử dụng thanh liên kết	Nâng cao
+interlocking_beam_layer_count	Số lớp thanh liên kết	Nâng cao
+interlocking_beam_width	Chiều rộng thanh liên kết	Nâng cao
+interlocking_boundary_avoidance	Tránh chồng lấn ranh giới liên kết	Nâng cao
+interlocking_depth	Độ sâu liên kết	Nâng cao
+interlocking_orientation	Hướng liên kết	Nâng cao
+internal_bridge_angle		Độ bền
+internal_bridge_density		Độ bền
+internal_bridge_flow		Chất lượng
+internal_bridge_speed	Bên trong	Tốc độ
+internal_bridge_support_thickness	Độ dày cấu trúc đỡ bắc cầu bên trong
+internal_solid_filament_id	Lấp đầy đặc bên trong	Vòi đùn nhựa
+internal_solid_infill_acceleration	Lấp đầy đặc bên trong	Tốc độ
+internal_solid_infill_flow_ratio		Nâng cao
+internal_solid_infill_line_width	Lấp đầy đặc bên trong	Chất lượng
+internal_solid_infill_pattern	Kiểu lấp đầy đặc bên trong	Độ bền
+internal_solid_infill_speed	Lấp đầy đặc bên trong	Tốc độ
+ironing_angle		Chất lượng
+ironing_angle_fixed		Chất lượng
+ironing_direction	Hướng ủi	Chất lượng
+ironing_expansion		Chất lượng
+ironing_fan_speed	Tốc độ quạt ủi
+ironing_flow	Lưu lượng ủi	Chất lượng
+ironing_inset	Khoảng lùi ủi	Chất lượng
+ironing_pattern	Kiểu ủi	Chất lượng	Đường thẳng|Đồng tâm
+ironing_spacing	Khoảng cách đường ủi	Chất lượng
+ironing_speed	Tốc độ ủi	Chất lượng
+ironing_type		Chất lượng	Không ủi|||
+is_infill_first	In phần lấp đầy trước	Chất lượng
+lateral_lattice_angle_1		Độ bền
+lateral_lattice_angle_2		Độ bền
+lattice_angle_1	Góc mạng tinh thể 1
+lattice_angle_2	Góc mạng tinh thể 2
+layer_change_gcode	Mã G thay đổi lớp
+layer_height	Chiều cao lớp	Chất lượng
+leading_brim_length		Cấu trúc đỡ
+lightning_overhang_angle		Độ bền
+lightning_prune_angle		Độ bền
+lightning_straightening_angle		Độ bền
+line_width	Mặc định	Chất lượng
+locked_skeleton_infill_pattern	Kiểu lấp đầy phần khung		Đồng tâm|Đường thẳng|Lưới|Đường thẳng|Lập phương|Các tam giác|Tam giác-lục giác||Tổ ong|Đường thẳng căn chỉnh|Tổ ong 3D|Đường cong Hilbert|Đường xoắn ốc Archimedes|Xoắn ốc hình sao tám cánh|Kẻ ô chéo||Zig Zag đan chéo
+locked_skin_infill_pattern	Kiểu lấp đầy bề mặt		Đồng tâm|Đường thẳng|Lưới|Đường thẳng|Lập phương|Các tam giác|Tam giác-lục giác||Tổ ong|Đường thẳng căn chỉnh|Tổ ong 3D|Đường cong Hilbert|Đường xoắn ốc Archimedes|Xoắn ốc hình sao tám cánh|Kẻ ô chéo||Zig Zag đan chéo
+long_retractions_when_ec	Rút sợi nhựa dài khi thay vòi đùn nhựa
+machine_end_gcode	Mã G kết thúc
+machine_hotend_change_time	Thời gian thay đầu nung
+machine_load_filament_time	Thời gian nạp sợi nhựa
+machine_max_acceleration_extruding	Gia tốc tối đa khi đùn nhựa	Giới hạn máy
+machine_max_acceleration_retracting	Gia tốc tối đa khi rút sợi nhựa	Giới hạn máy
+machine_max_acceleration_travel	Gia tốc tối đa khi di chuyển	Giới hạn máy
+machine_max_junction_deviation		Giới hạn máy
+machine_max_printed_mass	Khối lượng in tối đa cho phép	Giới hạn máy
+machine_min_extruding_rate	Tốc độ đùn tối thiểu	Giới hạn máy
+machine_min_travel_rate	Tốc độ di chuyển tối thiểu	Giới hạn máy
+machine_pause_gcode	Mã G tạm dừng
+machine_start_gcode	Mã G khởi động
+machine_switch_extruder_time	Thời gian chuyển vòi đùn nhựa
+machine_unload_filament_time	Thời gian tháo sợi nhựa
+make_overhang_printable		Chất lượng
+make_overhang_printable_angle		Chất lượng
+make_overhang_printable_hole_size		Chất lượng
+max_bridge_length	Chiều dài bắc cầu tối đa	Cấu trúc đỡ
+max_layer_height	Tối đa
+max_resonance_avoidance_speed	Tối đa
+max_travel_detour_distance		Chất lượng
+min_bead_width	Chiều rộng thành tối thiểu	Chất lượng
+min_feature_size	Kích thước chi tiết tối thiểu	Chất lượng
+min_layer_height	Tối thiểu
+min_length_factor		Chất lượng
+min_resonance_avoidance_speed	Tối thiểu
+min_width_top_surface		Chất lượng
+minimum_sparse_infill_area	Ngưỡng lấp đầy thưa tối thiểu	Độ bền
+mmu_segmented_region_interlocking_depth	Độ sâu liên kết của vùng phân đoạn	Nâng cao
+mmu_segmented_region_max_width	Chiều rộng tối đa của vùng phân đoạn	Nâng cao
+modifier_ignore_infill	Bộ chỉnh sửa bỏ qua cài đặt điền đầy
+monotonic_travel_into_wall	Kéo dài hành trình đường in đơn điệu
+no_slow_down_for_cooling_on_outwalls	Không giảm tốc độ thành ngoài
+nozzle_diameter	Đường kính vòi phun
+nozzle_height	Chiều cao vòi phun
+nozzle_temperature	Nhiệt độ vòi phun
+nozzle_temperature_range_high	Tối đa
+nozzle_temperature_range_low	Tối thiểu
+nozzle_type			Không xác định||||Đồng thau
+nozzle_volume	Thể tích vòi phun
+nozzle_volume_type	Loại thể tích vòi phun
+only_one_wall_first_layer	Chỉ một lớp thành ở lớp đầu	Chất lượng
+only_one_wall_top	Chỉ một lớp thành ở bề mặt trên cùng	Chất lượng
+ooze_prevention	Bật
+optional_cooling_fan_speed	Tốc độ quạt
+optional_fan_full_speed_layer	Tốc độ quạt tối đa tại lớp
+other_layers_print_sequence	Trình tự in các lớp khác
+outer_wall_acceleration	Thành ngoài	Tốc độ
+outer_wall_filament_id		Vòi đùn nhựa
+outer_wall_flow_ratio		Nâng cao
+outer_wall_jerk	Thành ngoài	Tốc độ
+outer_wall_line_width	Thành ngoài	Chất lượng
+outer_wall_speed	Thành ngoài	Tốc độ
+overhang_1_4_speed		Tốc độ
+overhang_2_4_speed		Tốc độ
+overhang_3_4_speed		Tốc độ
+overhang_4_4_speed		Tốc độ
+overhang_flow_ratio		Nâng cao
+overhang_reverse		Chất lượng
+overhang_reverse_internal_only		Chất lượng
+overhang_reverse_threshold		Chất lượng
+overhang_threshold_participating_cooling	Ngưỡng nhô ra áp dụng chế độ làm mát
+overhang_totally_speed		Tốc độ
+override_filament_scarf_seam_setting	Ghi đè cài đặt mối nối vát sợi nhựa	Chất lượng
+override_process_overhang_speed	Ghi đè tốc độ phần nhô ra
+periodic_modifier	Bộ chỉnh sửa tuần hoàn
+periodic_modifier_apply_layers	Các lớp áp dụng chỉnh sửa tuần hoàn
+periodic_modifier_skip_layers	Bộ chỉnh sửa tuần hoàn bỏ qua các lớp
+post_process	Tập lệnh hậu xử lý
+pre_start_fan_time	Thời gian quạt khởi động trước
+precise_outer_wall	Thành chính xác	Chất lượng
+precise_z_height	Chiều cao Z chính xác	Chất lượng
+pressure_advance	Bù áp suất
+prime_tower_acceleration	Gia tốc
+prime_tower_brim_width	Chiều rộng vành		Tự động
+prime_tower_enable_framework	Gân bên trong
+prime_tower_extra_rib_length	Chiều dài gân bổ sung
+prime_tower_feedrate_factor	Hệ số tốc độ cấp liệu của tháp làm sạch
+prime_tower_fillet_wall	Thành bo tròn
+prime_tower_infill_gap	Khoảng trống lấp đầy
+prime_tower_ironing_speed	Tốc độ ủi
+prime_tower_line_ironing	Ủi theo đường
+prime_tower_line_width	Chiều rộng đường
+prime_tower_max_speed	Tốc độ tối đa
+prime_tower_ramming_line_width	Chiều rộng đường đùn nhựa khi nén
+prime_tower_rib_wall	Thành gân
+prime_tower_rib_width	Chiều rộng gân
+prime_tower_side_scrape	Gạt dọc theo cạnh sau khi thay công cụ
+prime_tower_side_scrape_along_length	Chiều dài di chuyển dọc thành bên khi gạt
+prime_tower_side_scrape_face	Các thành bên dùng để gạt		Trái và phải|Phía trước và phía sau
+prime_tower_side_scrape_height	Chiều cao nâng khi gạt bên
+prime_tower_side_scrape_length	Chiều dài gạt bên
+prime_tower_side_scrape_point_spacing	Khoảng cách giữa các điểm gạt bên
+prime_tower_side_scrape_speed	Tốc độ gạt bên
+prime_tower_side_scrape_wall_gap	Khoảng cách giữa đường gạt bên và thành tháp
+prime_tower_skip_points	Bỏ qua điểm
+prime_tower_tail_slowdown_volume	Thể tích giảm tốc ở đoạn cuối
+prime_tower_tail_speed_factor	Hệ số tốc độ ở đoạn cuối
+prime_tower_width	Chiều rộng
+prime_tower_wipe_distance	Khoảng cách lau
+prime_tower_wipe_speed	Tốc độ lau
+print_flow_ratio	Tỷ lệ lưu lượng	Chất lượng
+print_host	Tên máy chủ, IP hoặc URL
+print_host_webui	Giao diện người dùng thiết bị
+print_in_clockwise	In vòng lặp theo chiều kim đồng hồ
+print_order			Mặc định|||
+print_sequence	Trình tự in		Theo lớp|Theo vật thể
+printable_area	Khu vực có thể in
+printable_height	Chiều cao có thể in
+printer_notes	Ghi chú máy in
+printer_structure	Cấu trúc máy in		Không xác định||||
+printhost_apikey	Khóa API / Mật khẩu
+printhost_authorization_type	Kiểu ủy quyền
+printhost_cafile	Tệp CA HTTPS
+printhost_password	Mật khẩu
+printhost_port	Máy in
+printhost_ssl_ignore_revoke	Bỏ qua kiểm tra thu hồi chứng chỉ HTTPS
+printhost_user	Người dùng
+process_notes	Ghi chú quy trình
+raft_contact_distance	Khoảng cách Z tiếp xúc đế nổi	Cấu trúc đỡ
+raft_expansion	Mở rộng đế nổi	Cấu trúc đỡ
+raft_first_layer_density		Cấu trúc đỡ
+raft_first_layer_expansion		Cấu trúc đỡ
+raft_layers	Các lớp đế nổi	Cấu trúc đỡ
+reduce_crossing_wall		Chất lượng
+reduce_fan_stop_start_freq	Giữ quạt luôn bật
+reduce_infill_retraction	Giảm rút sợi nhựa phần lấp đầy
+reduce_infill_retraction_mode	Giảm rút sợi nhựa phần lấp đầy		Đã tắt|Tự động|Đã bật
+relative_bridge_angle		Độ bền
+resolution	Độ phân giải
+retract_before_wipe	Lượng rút sợi nhựa trước khi lau
+retract_restart_extra	Độ dài bổ sung khi khởi động lại
+retraction_distances_when_cut	Khoảng cách rút sợi nhựa khi cắt
+retraction_distances_when_ec	Khoảng cách rút sợi nhựa khi thay vòi đùn nhựa
+retraction_length	Độ dài rút sợi nhựa
+retraction_minimum_travel	Ngưỡng khoảng cách di chuyển
+role_base_wipe_speed	Tốc độ lau dựa trên vai trò	Chất lượng
+role_based_wipe_speed		Tốc độ
+scan_first_layer	Quét lớp đầu
+scarf_angle_threshold		Chất lượng
+scarf_joint_flow_ratio		Chất lượng
+scarf_joint_speed		Chất lượng
+scarf_overhang_threshold		Chất lượng
+seam_embedded_headroom		Chất lượng
+seam_gap	Khoảng cách mối nối	Chất lượng
+seam_placement_away_from_overhangs	Đặt mối nối tránh khỏi các phần nhô ra (thử nghiệm)	Chất lượng
+seam_position	Vị trí mối nối	Chất lượng	Gần nhất|Căn chỉnh||Phía sau|Ngẫu nhiên
+seam_slope_conditional		Chất lượng
+seam_slope_entire_loop	Nối vát quanh toàn bộ thành	Chất lượng
+seam_slope_gap	Khoảng cách dốc vát	Chất lượng
+seam_slope_inner_walls	Mối nối vát cho các thành trong	Chất lượng
+seam_slope_min_length	Chiều dài vát	Chất lượng
+seam_slope_start_height	Chiều cao bắt đầu vát	Chất lượng
+seam_slope_steps	Các bước nối vát	Chất lượng
+seam_slope_type		Chất lượng	Không|Đường bao|Đường bao và lỗ
+separated_infills		Độ bền
+set_other_flow_ratios		Nâng cao
+silent_mode	Hỗ trợ chế độ im lặng
+skeleton_infill_density	Mật độ lấp đầy phần khung	Độ bền
+skeleton_infill_line_width	Chiều rộng đường phần khung	Độ bền
+skin_infill_density	Mật độ lấp đầy bề mặt	Độ bền
+skin_infill_depth	Độ sâu lấp đầy bề mặt ngoài	Độ bền
+skin_infill_line_width	Chiều rộng đường bề mặt ngoài	Độ bền
+skirt_distance	Khoảng cách viền ngoài
+skirt_height	Chiều cao viền ngoài
+skirt_loops	Số lớp viền ngoài
+skirt_per_object	Viền ngoài theo vật thể
+skirt_start_angle		Cấu trúc đỡ
+skirt_type			Kết hợp|Theo vật thể
+slice_closing_radius	Bán kính đóng khoảng hở cắt lớp	Chất lượng
+slicing_mode	Chế độ cắt lớp	Khác	Mặc định|Chẵn-lẻ|Bịt kín lỗ
+slow_down_for_layer_cooling	Giảm tốc độ in để làm mát lớp tốt hơn
+slow_down_layer_time	Thời gian phủ lớp
+slow_down_layers		Tốc độ
+slow_down_min_speed	Tốc độ in tối thiểu
+slowdown_end_acc	Gia tốc ở chiều cao kết thúc	Tốc độ
+slowdown_end_height	Chiều cao kết thúc	Tốc độ
+slowdown_end_speed	Tốc độ ở chiều cao kết thúc	Tốc độ
+slowdown_for_curled_perimeters		Tốc độ
+slowdown_start_acc	Gia tốc ở chiều cao bắt đầu	Tốc độ
+slowdown_start_height	Chiều cao bắt đầu	Tốc độ
+slowdown_start_speed	Tốc độ ở chiều cao bắt đầu	Tốc độ
+small_area_infill_flow_compensation		Chất lượng
+small_perimeter_speed	Đường thành nhỏ	Tốc độ
+small_perimeter_threshold		Tốc độ
+small_support_perimeter_speed		Tốc độ
+small_support_perimeter_threshold		Tốc độ
+smooth_coefficient	Hệ số làm mượt	Chất lượng
+smooth_speed_discontinuity_area	Làm mượt tốc độ vùng chuyển tiếp	Chất lượng
+solid_infill_direction		Độ bền
+solid_infill_filament		Vòi đùn nhựa
+solid_infill_rotate_template		Độ bền
+sparse_infill_acceleration	Lấp đầy thưa	Tốc độ
+sparse_infill_anchor	Chiều dài neo lấp đầy thưa		0 (không có neo mở)|||||1000 (không giới hạn)
+sparse_infill_anchor_max	Chiều dài tối đa của neo lấp đầy thưa		0 (không neo)|||||1000 (không giới hạn)
+sparse_infill_density	Mật độ lấp đầy thưa	Độ bền
+sparse_infill_filament	Sợi nhựa lấp đầy thưa	Vòi đùn nhựa
+sparse_infill_filament_id	Lấp đầy	Vòi đùn nhựa
+sparse_infill_flow_ratio		Nâng cao
+sparse_infill_lattice_angle_1	Góc mạng tinh thể 1
+sparse_infill_lattice_angle_2	Góc mạng tinh thể 2
+sparse_infill_line_width	Lấp đầy thưa	Chất lượng
+sparse_infill_pattern	Kiểu cấu trúc lấp đầy thưa	Độ bền	Đường thẳng|Đường thẳng căn chỉnh||Zig Zag đan chéo|Zig Zag khóa|Đường thẳng|Lưới|Các tam giác|Tam giác-lục giác|Lập phương|Lập phương thích ứng||Cấu trúc đỡ lập phương|Tia chớp|Tổ ong|Tổ ong 3D|||Kẻ ô chéo||||Đồng tâm|Đường cong Hilbert|Đường xoắn ốc Archimedes|Xoắn ốc hình sao tám cánh
+sparse_infill_rotate_template		Độ bền
+sparse_infill_smooth_factor		Độ bền
+sparse_infill_speed	Lấp đầy thưa	Tốc độ
+spiral_mode	In xoắn ốc kiểu bình
+spiral_mode_max_xy_smoothing	Làm mượt XY tối đa
+spiral_mode_smooth	Xoắn ốc mượt
+staggered_inner_seams		Chất lượng
+standby_temperature_delta	Biến thiên nhiệt độ
+start_end_points	Điểm bắt đầu và kết thúc
+sub_top_surface_pattern	Hoa văn bề mặt dưới lớp trên cùng
+supertack_plate_temp	Nhiệt độ bàn in
+support_angle	Góc kiểu	Cấu trúc đỡ
+support_base_pattern	Kiểu đế	Cấu trúc đỡ	Mặc định|Đường thẳng|Lưới hình chữ nhật|Tổ ong|Tia chớp|Rỗng
+support_base_pattern_spacing	Khoảng cách kiểu đế	Cấu trúc đỡ
+support_bottom_interface_spacing	Khoảng cách lớp tiếp xúc dưới cùng	Cấu trúc đỡ
+support_bottom_z_distance	Khoảng cách Z dưới cùng	Cấu trúc đỡ
+support_critical_regions_only	Chỉ tạo cấu trúc đỡ cho vùng quan trọng	Cấu trúc đỡ
+support_expansion		Cấu trúc đỡ
+support_fast_purge_mode	Hỗ trợ chế độ xả nhựa nhanh
+support_filament	Đế cấu trúc đỡ/đế nổi	Cấu trúc đỡ
+support_flow_ratio		Nâng cao
+support_interface_bottom_layers	Các lớp tiếp xúc dưới cùng	Cấu trúc đỡ	Giống như trên cùng
+support_interface_filament	Lớp tiếp xúc cấu trúc đỡ/đế nổi	Cấu trúc đỡ
+support_interface_flow_ratio		Nâng cao
+support_interface_loop_pattern		Cấu trúc đỡ
+support_interface_not_for_body	Tránh sử dụng sợi nhựa lớp tiếp xúc cho đế	Cấu trúc đỡ
+support_interface_pattern	Kiểu lớp tiếp xúc	Cấu trúc đỡ	Mặc định|Đường thẳng|Đồng tâm||Đan xen hình chữ nhật|Lưới
+support_interface_spacing	Khoảng cách lớp tiếp xúc trên cùng	Cấu trúc đỡ
+support_interface_speed	Lớp tiếp xúc cấu trúc đỡ	Tốc độ
+support_interface_top_layers	Các lớp tiếp xúc trên cùng	Cấu trúc đỡ
+support_ironing		Cấu trúc đỡ
+support_ironing_direction	Hướng ủi cấu trúc đỡ	Cấu trúc đỡ
+support_ironing_flow		Cấu trúc đỡ
+support_ironing_inset	Khoảng lùi ủi cấu trúc đỡ	Cấu trúc đỡ
+support_ironing_pattern		Cấu trúc đỡ	Đường thẳng|Đồng tâm
+support_ironing_spacing		Cấu trúc đỡ
+support_ironing_speed	Tốc độ ủi cấu trúc đỡ	Cấu trúc đỡ
+support_line_width	Cấu trúc đỡ	Chất lượng
+support_object_first_layer_gap	Khoảng hở lớp đầu giữa cấu trúc đỡ/vật thể	Cấu trúc đỡ
+support_object_xy_distance		Cấu trúc đỡ
+support_on_build_plate_only	Chỉ trên bàn in	Cấu trúc đỡ
+support_remove_small_overhang		Cấu trúc đỡ
+support_speed	Cấu trúc đỡ	Tốc độ
+support_style	Kiểu	Cấu trúc đỡ	|Lưới|Bám sát||Cây mỏng|Cây cứng cáp|Cây lai
+support_threshold_angle	Góc ngưỡng giới hạn	Cấu trúc đỡ
+support_threshold_overlap		Cấu trúc đỡ
+support_top_z_distance	Khoảng cách Z trên cùng	Cấu trúc đỡ
+support_type	Loại	Cấu trúc đỡ
+symmetric_infill_y_axis		Độ bền
+sync_auxiliary_fan_to_second_fan	Đồng bộ tốc độ quạt phụ với quạt thứ hai
+temperature_vitrification	Nhiệt độ hóa mềm
+template_custom_gcode	Mã G tùy chỉnh
+textured_cool_plate_temp	Nhiệt độ bàn in
+textured_plate_temp	Nhiệt độ bàn in
+thick_bridges		Chất lượng
+thick_internal_bridges		Chất lượng
+thumbnail_size	Kích thước hình thu nhỏ
+timelapse_type	Quay phim Timelapse		|Làm mịn
+toolchange_cyclic_first_layer		Nâng cao
+toolchange_cyclic_order		Nâng cao
+toolchange_ordering		Nâng cao	Mặc định|
+top_area_threshold	Ngưỡng khu vực trên
+top_bottom_infill_wall_overlap		Độ bền
+top_color_penetration_layers	Số lớp thấm màu trên cùng	Độ bền
+top_layer_direction		Độ bền
+top_one_wall_type	Chỉ một lớp thành ở bề mặt trên cùng	Chất lượng	Không áp dụng|Các bề mặt trên cùng|Bề mặt cao nhất
+top_shell_layers	Số lớp đặc trên cùng	Độ bền
+top_shell_thickness	Độ dày của lớp vỏ trên cùng	Độ bền
+top_solid_infill_flow_ratio	Tỷ lệ lưu lượng bề mặt trên	Nâng cao
+top_surface_acceleration	Bề mặt trên	Tốc độ
+top_surface_density	Mật độ bề mặt trên	Độ bền
+top_surface_expansion		Độ bền
+top_surface_expansion_direction		Độ bền
+top_surface_expansion_margin		Độ bền
+top_surface_filament_id	Bề mặt trên	Vòi đùn nhựa
+top_surface_fill_order		Độ bền	Mặc định||
+top_surface_jerk	Bề mặt trên	Tốc độ
+top_surface_line_width	Bề mặt trên	Chất lượng
+top_surface_pattern	Kiểu bề mặt trên	Độ bền	Đơn điệu|Đường in đơn điệu|Đường thẳng|Đường thẳng căn chỉnh|Đồng tâm||Đường cong Hilbert|Đường xoắn ốc Archimedes|Xoắn ốc hình sao tám cánh
+top_surface_speed	Bề mặt trên	Tốc độ
+top_z_overrides_xy_distance	Trục Z ghi đè lên trục X/Y	Cấu trúc đỡ
+travel_acceleration	Di chuyển	Tốc độ
+travel_jerk	Di chuyển	Tốc độ
+travel_short_distance_acceleration	Di chuyển ngắn
+travel_speed	Di chuyển
+tree_support_adaptive_layer_height		Chất lượng
+tree_support_angle_slow		Cấu trúc đỡ
+tree_support_auto_brim		Chất lượng
+tree_support_branch_angle		Cấu trúc đỡ
+tree_support_branch_angle_organic		Cấu trúc đỡ
+tree_support_branch_diameter		Cấu trúc đỡ
+tree_support_branch_diameter_angle		Cấu trúc đỡ
+tree_support_branch_diameter_organic		Cấu trúc đỡ
+tree_support_branch_distance		Cấu trúc đỡ
+tree_support_branch_distance_organic		Cấu trúc đỡ
+tree_support_brim_width		Chất lượng
+tree_support_tip_diameter		Cấu trúc đỡ
+tree_support_top_rate		Cấu trúc đỡ
+tree_support_wall_count	Số lớp thành cấu trúc đỡ	Cấu trúc đỡ
+unsupported_wall_last		Chất lượng
+upward_compatible_machine	máy tương thích hướng lên
+use_firmware_retraction	Sử dụng rút sợi nhựa firmware
+use_relative_e_distances	Sử dụng khoảng cách E tương đối
+vertical_shell_speed	Tốc độ vỏ dọc	Tốc độ
+volumetric_speed_coefficients	Hệ số đa thức tốc độ thể tích tối đa
+wall_direction		Chất lượng
+wall_distribution_count	Số lượng phân bố thành	Chất lượng
+wall_filament	Thành	Vòi đùn nhựa
+wall_generator	Trình tạo thành	Chất lượng	Kinh điển|
+wall_loops	Số lớp thành	Độ bền
+wall_maximum_deviation		Chất lượng
+wall_maximum_resolution		Chất lượng
+wall_sequence		Chất lượng
+wall_transition_angle	Góc ngưỡng giới hạn chuyển tiếp thành	Chất lượng
+wall_transition_filter_deviation	Biên lọc chuyển tiếp thành	Chất lượng
+wall_transition_length	Chiều dài chuyển tiếp thành	Chất lượng
+wipe	Lau khi rút sợi nhựa
+wipe_before_external_loop		Chất lượng
+wipe_distance	Khoảng cách lau
+wipe_inward		Chất lượng
+wipe_inward_distance		Chất lượng
+wipe_on_loops		Chất lượng
+wipe_speed	Tốc độ lau	Tốc độ
+wipe_tower_extra_rib_length	Chiều dài gân bổ sung
+wipe_tower_filament		Vòi đùn nhựa
+wipe_tower_fillet_wall	Thành bo tròn
+wipe_tower_rib_width	Chiều rộng gân
+wipe_tower_wall_type			Hình chữ nhật|Hình nón|
+wrapping_detection_gcode	Mã G phát hiện vón cục
+wrapping_detection_layers	Số lớp phát hiện vón cục
+wrapping_exclude_area	Loại trừ khu vực vón cục khi thăm dò
+xy_contour_compensation	Bù đường bao X-Y	Chất lượng
+xy_hole_compensation	Bù lỗ X-Y	Chất lượng
+z_direction_outwall_speed_continuous	Làm mượt tốc độ thành dọc trục Z (thử nghiệm)	Chất lượng
+z_hop_types			Tự động|Bình thường|Dạng dốc|Xoắn ốc
+zaa_dont_alternate_fill_direction		Chất lượng
+zaa_enabled		Chất lượng
+zaa_min_z		Chất lượng
+zaa_minimize_perimeter_height		Chất lượng

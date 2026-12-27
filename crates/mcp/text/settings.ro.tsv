@@ -1,0 +1,665 @@
+accel_to_decel_enable	Activează accel_to_decel	Viteză
+accel_to_decel_factor		Viteză
+activate_air_filtration	Activați filtrarea aerului
+activate_air_filtration_during_print	În timpul imprimării
+adaptive_infill_gradient		Rezistență
+adaptive_infill_interior_density		Rezistență
+adaptive_infill_mode		Rezistență	Dezactivat|||||||
+adaptive_layer_height		Calitate
+additional_cooling_fan_speed	Viteză ventilator
+additional_fan_full_speed_layer	Viteza maximă a ventilatorului la strat
+align_infill_direction_to_model		Rezistență
+alternate_extra_wall	Perete suplimentar alternativ	Rezistență
+ams_filament_load_time_ams	Timp de încărcare a filamentului AMS
+ams_filament_load_time_ams_lite	Timp de încărcare a filamentului AMS Lite
+ams_filament_load_time_n3f_s	Timp de încărcare a filamentului N3F/N3S
+ams_filament_unload_time_ams	Timp de descărcare a filamentului AMS
+ams_filament_unload_time_ams_lite	Timp de descărcare a filamentului AMS Lite
+ams_filament_unload_time_n3f_s	Timp de descărcare a filamentului N3F/N3S
+apply_scarf_seam_on_circles	Cusătură eșarfă pe cercuri de compensare
+aux_fan_independent_control	Control independent opțional al ventilatorului auxiliar
+aux_fan_standard_side	Ventilator auxiliar standard pe partea laterală		Nedefinit|Stânga|Dreapta|Ambele
+auxiliary_fan	Ventilator auxiliar de răcire a piesei
+avoid_crossing_wall_includes_support	Evitați traversarea peretelui - Include suport	Calitate
+bed_custom_model	Model personalizat de pat
+bed_custom_texture	Textură personalizată a patului
+bed_temperature_formula	Tipul de temperatură al patului		După primul filament|După cea mai înaltă temperatură
+before_layer_change_gcode	G-code înainte de schimbarea stratului
+belt_frame_tilt_angle		Spațiu imprimabil
+belt_frame_tilt_decouple		Spațiu imprimabil
+belt_printer		Spațiu imprimabil
+belt_printer_infinite_y		Spațiu imprimabil
+belt_purge_tower_object		Opțiuni de purjare
+belt_purge_tower_width		Spațiu imprimabil
+belt_slice_rotation		Spațiu imprimabil
+belt_slice_rotation_angle		Spațiu imprimabil
+belt_support_floor_offset		Spațiu imprimabil
+best_object_pos	Cea mai bună poziție a obiectului
+bottom_color_penetration_layers	Straturi de penetrare inferioară a pictării	Rezistență
+bottom_layer_direction		Rezistență
+bottom_shell_layers	Straturile învelișului inferior	Rezistență
+bottom_shell_thickness	Grosimea învelișului inferior	Rezistență
+bottom_solid_infill_flow_ratio		Avansat
+bottom_surface_density	Densitatea suprafeței inferioare	Rezistență
+bottom_surface_filament_id	Suprafața inferioară	Extrudere
+bottom_surface_fill_order		Rezistență
+bottom_surface_pattern	Modelul suprafeței inferioare	Rezistență
+bridge_acceleration	Punte	Viteză
+bridge_angle		Rezistență
+bridge_density		Rezistență
+bridge_flow		Calitate
+bridge_line_width	Punte	Calitate
+bridge_no_support	Nu generați suport pentru punți	Suport
+bridge_speed	Extern	Viteză
+brim_ears_detection_length		Suport
+brim_ears_max_angle		Suport
+brim_ears_outer_only		Suport
+brim_flow_ratio		Suport
+brim_object_gap	Decalajul dintre margini și obiecte	Suport
+brim_type	Tipul de margine	Suport	||Pictată|Doar marginea exterioară|Doar marginea interioară|Margine exterioară și interioară|Fără margine|
+brim_use_efc_outline		Suport
+brim_width	Lățimea marginii	Suport
+build_plate_tilt_x		Suport
+build_plate_tilt_y		Suport
+center_of_surface_pattern		Rezistență
+chamber_temperature	Temperatură cameră
+chamber_temperatures	Temperatură cameră
+change_filament_gcode	G-code pentru schimbarea filamentului
+circle_compensation_manual_offset	Compensare personalizată de utilizator
+circle_compensation_speed	Viteză de compensare a cercului
+close_additional_fan_first_x_layers	Pentru primele
+close_optional_fan_first_x_layers	Pentru primele
+combine_brims		Suport
+complete_print_exhaust_fan_speed	Viteză ventilator
+conformal_hub_radius	Raza regiunii centrale
+conformal_infill	Umplere conformă
+conformal_link_flip_layers	Straturi conforme inversate
+conformal_link_keep_layers	Straturi conforme înainte
+conformal_pole	Centrul radial		Fiecare strat|Axă|Curbă netedă
+conformal_ray_count	Număr de linii radiale
+conformal_stagger	Eșalonarea straturilor		Oprit|Alternativă
+cool_plate_temp	Temperatură pat
+cooling_filter_enabled	Utilizează filtrul de răcire
+cooling_perimeter_transition_distance	Distanța de tranziție perimetrală
+cooling_slowdown_logic	Logica de încetinire a răcirii		Răcire uniformă|Suprafață consistentă
+counter_coef_1	Coeficient contur 1
+counter_coef_2	Coeficient contur 2
+counter_coef_3	Coeficient contur 3
+counter_limit_max	Limită maximă contur
+counter_limit_min	Limită minimă contur
+counterbore_hole_bridging	Punți pentru găuri contraalezate	Calitate	Niciunul|Parțial legat prin punte|Stratul sacrificial
+default_acceleration	Imprimare normală	Viteză
+default_ams_type	Tip AMS implicit
+default_filament_colour	Culoare implicită
+default_filament_profile	Profilul implicit al filamentului
+default_jerk	Implicit	Viteză
+default_junction_deviation		Viteză
+default_print_profile	Profilul de proces implicit
+default_wipe_tower_pos	Poziția implicită a turnului de ștergere
+detect_floating_vertical_shell	Detectează carcase verticale plutitoare
+detect_narrow_internal_solid_infill		Rezistență
+detect_overhang_wall		Calitate
+detect_thin_wall		Rezistență
+diameter_limit	Limită diametru
+dont_filter_internal_bridges		Calitate	Filtru||
+dont_slow_down_outer_wall	Nu încetiniți pereții exteriori
+draft_shield			Dezactivat|Activat
+during_print_exhaust_fan_speed	Viteză ventilator
+effect_plate_temp	Temperatură pat
+effect_plate_temp_initial_layer	Temperatura patului pentru stratul inițial
+elefant_foot_compensation	Compensarea piciorului de elefant	Calitate
+elefant_foot_compensation_layers		Calitate
+elefant_foot_layers_density		Calitate
+embedding_wall_into_infill	Încorporarea peretelui în umplutură
+emit_machine_limits_to_gcode		Limitele mașinii
+enable_arc_fitting	Ajustare arcuri		Dezactivat|Activat|
+enable_circle_compensation	Compensare automată a conturului cercului și a găurilor
+enable_extra_bridge_layer		Calitate	Dezactivat|||
+enable_height_slowdown	Încetiniți în funcție de înălțime	Viteză
+enable_mixed_color_sublayer	Substrat de culori mixte	Calitate
+enable_order_independent_overlap_carving	Sculptarea suprapunerilor independentă de ordine
+enable_overhang_speed		Viteză
+enable_power_loss_recovery			Setarea imprimantei|Activare|Dezactivat
+enable_pressure_advance	Activează avansul presiunii
+enable_prime_tower	Activare
+enable_support	Activează suportul	Suport
+enable_support_ironing	Activează călcarea interfeței de suport	Suport
+enable_tower_interface_features	Activează funcțiile interfeței turnului
+enable_wrapping_detection	Activează detectarea aglomerărilor
+enforce_support_layers		Suport
+eng_plate_temp	Temperatură pat
+ensure_vertical_shell_thickness	Asigurați grosimea verticală a învelișului	Rezistență	Niciunul|||Toate
+exclude_object	Excludeți obiecte
+extra_brim_width		Suport
+extra_perimeters_on_overhangs		Calitate
+extra_solid_infills		Rezistență
+extruder_clearance_dist_to_rod	Distanța până la tijă
+extruder_clearance_height_to_lid	Înălțimea până la capac
+extruder_clearance_height_to_rod	Înălțimea până la tijă
+extruder_clearance_max_radius	Raza maximă
+extruder_clearance_radius	Rază
+extruder_colour	Culoarea extruderului
+extruder_nozzle_volume_type			|Debit ridicat|TPU cu debit ridicat|Debit ridicat E3D|
+extruder_offset	Decalaj extruder
+extruder_printable_area	Zona imprimabilă a extruderului
+extruder_printable_height	Înălțimea imprimabilă a extruderului
+extruder_type	Tip		Acționare directă|
+fan_cooling_layer_time	Timp de strat
+fan_direction	Direcția ventilatorului		Nedefinit|Stânga|Dreapta|Ambele
+fan_max_speed	Viteză ventilator
+fan_min_speed	Viteză ventilator
+farthest_point_timelapse	Timelapse al celui mai îndepărtat punct
+filament_adaptive_volumetric_speed	Viteză volumetrică adaptivă
+filament_adhesiveness_category	Categorie de aderență
+filament_change_length	Lungimea de împingere a filamentului
+filament_change_length_nc	Schimbarea hotend-ului
+filament_colour	Culoare
+filament_colour_type	Duză HRC necesară
+filament_cooling_before_tower	Răcirea turnului de curățare
+filament_cost	Preț
+filament_density	Densitate
+filament_diameter	Diametru
+filament_end_gcode	G-code de final
+filament_extruder_compatibility	Compatibilitate filament-extruder
+filament_flow_ratio	Raportul de debit
+filament_flush_temp	Temperatură de purjare
+filament_flush_temp_fast	Temperatură de purjare
+filament_flush_volumetric_speed	Viteză volumetrică de purjare
+filament_idle_travel_cooling_enabled	Răcire la mersul în gol
+filament_ironing_flow	Flux de călcare	Calitate
+filament_ironing_inset	Inserție de călcat	Calitate
+filament_ironing_spacing	Spațierea firului de călcat	Calitate
+filament_ironing_speed	Viteză de călcare	Viteză
+filament_is_mixed	Este filament mixt
+filament_is_support	Material de suport
+filament_max_volumetric_speed	Viteză volumetrică maximă
+filament_metal_stickiness	Aderența metalului		Niciunul|Scăzut|Mediu|Ridicat
+filament_minimal_purge_on_wipe_tower	Purjare minimă pe turnul de ștergere
+filament_mixed_components	Componentele filamentului mixt
+filament_mixed_gradient	Gradient de filament mixt
+filament_mixed_gradient_curve	Curbă de gradient cu filament mixt
+filament_mixed_gradient_per_part	Gradient mixt de filament per piesă
+filament_mixed_gradient_range	Gamă de gradient de filament mixt
+filament_mixed_sublayer_ratios	Raporturi ale substraturilor de filament mixt
+filament_notes	Note despre filament
+filament_pre_cooling_temperature	Schimbarea extruderului
+filament_pre_cooling_temperature_nc	Schimbarea hotend-ului
+filament_pre_heating_enabled	Preîncălzire la schimbarea extruderului
+filament_preheat_temperature_delta	Delta temperaturii de preîncălzire
+filament_prime_tower_speed_factor_curve	Curba factorului de viteză al turnului principal
+filament_prime_volume	Schimbarea filamentului
+filament_prime_volume_nc	Schimbarea hotend-ului
+filament_printable	Filament imprimabil
+filament_ramming_travel_time	Schimbarea extruderului
+filament_ramming_travel_time_nc	Schimbarea hotend-ului
+filament_ramming_volumetric_speed	Schimbarea extruderului
+filament_ramming_volumetric_speed_nc	Schimbarea hotend-ului
+filament_retract_length_nc	lungime la schimbarea hotend-ului
+filament_scarf_gap	Decalaj pantă scarf
+filament_scarf_height	Înălțimea de pornire scarf
+filament_scarf_length	Lungime scarf
+filament_scarf_seam_type	Tipul cusăturii tip scarf		Niciunul|Contur|Contur și gaură
+filament_soluble	Material solubil
+filament_start_gcode	G-code de pornire
+filament_tower_interface_pre_extrusion_dist	Distanța de pre-extrudare a stratului de interfață
+filament_tower_interface_pre_extrusion_length	Lungimea de pre-extrudare a stratului de interfață
+filament_tower_interface_print_temp	Temperatura de imprimare a stratului de interfață
+filament_tower_interface_purge_volume	Lungimea de purjare a stratului de interfață
+filament_tower_ironing_area	Zona de călcare a turnului
+filament_type	Tip
+filament_velocity_adaptation_factor	Factorul de adaptare la viteză
+filament_vendor	Furnizor
+filename_format	Formatul numelui de fișier
+fill_multiline		Rezistență
+filter_out_gap_fill	Filtrați micile goluri
+fins_extrude_safe_temp	Temperatura sigură pentru extrudarea aripioarelor
+first_layer_flow_ratio		Avansat
+first_layer_print_sequence	Secvența de imprimare a primului strat
+first_x_layer_fan_speed	Viteză ventilator
+first_x_layer_optional_fan_speed	Viteză ventilator
+first_x_layer_part_fan_speed	Viteză ventilator
+flush_into_infill	Purjare în umplerea obiectelor	Opțiuni de purjare
+flush_into_objects	Purjare în acest obiect	Opțiuni de purjare
+flush_into_support	Purjare în suporturile obiectelor	Opțiuni de purjare
+flush_volumes_matrix	Volume de purjare
+full_fan_speed_layer	Viteza maximă a ventilatorului la strat
+fuzzy_skin	Piele pufoasă	Altele	|Contur||Contur și gaură|Toți pereții|Dezactivat
+fuzzy_skin_first_layer	Aplicați piele pufoasă pe primul strat	Altele
+fuzzy_skin_layers_between_ripple_offset		Altele
+fuzzy_skin_mode	Modul generatorului de piele pufoasă	Altele	Deplasare|Extrudare|Combinate
+fuzzy_skin_noise_type	Tip de zgomot pentru piele pufoasă	Altele	Clasic|||||
+fuzzy_skin_octaves		Altele
+fuzzy_skin_persistence	Persistența zgomotului pentru piele pufoasă	Altele
+fuzzy_skin_point_distance	Distanța dintre punctele pielii pufoase	Altele
+fuzzy_skin_ripple_offset		Altele
+fuzzy_skin_ripples_per_layer		Altele
+fuzzy_skin_scale	Dimensiunea caracteristicii pielii pufoase	Altele
+fuzzy_skin_thickness	Grosimea pielii pufoase	Altele
+gap_fill_flow_ratio		Avansat
+gap_fill_target		Rezistență
+gap_infill_speed	Umplerea golurilor	Viteză
+gcode_add_line_number	Adăugați numărul liniei
+gcode_flavor	Variantă G-code
+grab_length	Lungimea prinderii
+gyroid_optimized		Rezistență
+hole_coef_1	Coeficient gaură 1
+hole_coef_2	Coeficient gaură 2
+hole_coef_3	Coeficient gaură 3
+hole_limit_max	Limită maximă gaură
+hole_limit_min	Limită minimă gaură
+hole_to_polyhole		Calitate
+hole_to_polyhole_max_edges		Calitate
+hole_to_polyhole_threshold		Calitate
+hole_to_polyhole_twisted		Calitate
+host_type	Tipul de gazdă
+hot_plate_temp	Temperatură pat
+impact_strength_z	Rezistența la impact Z
+independent_support_layer_height	Înălțimea independentă a stratului de suport	Suport
+infill_anchor		Rezistență	0 (fără ancore deschise)|||||1000 (nelimitat)
+infill_anchor_max		Rezistență
+infill_combination	Combinație de umplere	Rezistență
+infill_combination_max_layer_height		Rezistență
+infill_complete_top		Rezistență
+infill_direction		Rezistență
+infill_instead_top_bottom_surfaces	Utilizează umplutură în locul suprafețelor superioară și inferioară
+infill_jerk	Umplere	Viteză
+infill_lock_depth	Adâncimea blocării de umplere	Rezistență
+infill_overhang_angle		Rezistență
+infill_rotate_step	Pasul de rotire a umplerii
+infill_shift_step	Pasul de deplasare a umplerii	Rezistență
+infill_wall_overlap		Rezistență
+initial_layer_acceleration	Primul strat	Viteză
+initial_layer_flow_ratio	Raportul de curgere al stratului inițial	Calitate
+initial_layer_infill_line_width	Umplerea stratului inițial	Calitate
+initial_layer_jerk	Primul strat	Viteză
+initial_layer_line_width	Primul strat	Calitate
+initial_layer_min_bead_width		Calitate
+initial_layer_print_height		Calitate
+initial_layer_speed	Primul strat
+initial_layer_travel_speed		Viteză
+inner_wall_acceleration	Peretele interior	Viteză
+inner_wall_filament_id		Extrudere
+inner_wall_flow_ratio		Avansat
+inner_wall_jerk	Peretele interior	Viteză
+inner_wall_line_width	Peretele interior	Calitate
+inner_wall_speed	Peretele interior	Viteză
+interface_shells	Shell-uri de interfață	Calitate
+interlocking_beam	Utilizează interblocarea grinzilor	Avansat
+interlocking_beam_layer_count	Straturile grinzilor de interblocare	Avansat
+interlocking_beam_width	Lățimea grinzilor interconectate	Avansat
+interlocking_boundary_avoidance	Evitarea limitelor de interblocare	Avansat
+interlocking_depth	Adâncime interblocare	Avansat
+interlocking_orientation	Direcția de interblocare	Avansat
+internal_bridge_angle		Rezistență
+internal_bridge_density		Rezistență
+internal_bridge_flow		Calitate
+internal_bridge_speed	Intern	Viteză
+internal_bridge_support_thickness	Grosimea internă a suportului punții
+internal_solid_filament_id	Umplere solidă internă	Extrudere
+internal_solid_infill_acceleration	Umplere solidă internă	Viteză
+internal_solid_infill_flow_ratio		Avansat
+internal_solid_infill_line_width	Umplere solidă internă	Calitate
+internal_solid_infill_pattern	Model de umplere solidă internă	Rezistență
+internal_solid_infill_speed	Umplere solidă internă	Viteză
+ironing_angle		Calitate
+ironing_angle_fixed		Calitate
+ironing_direction	direcția de călcare	Calitate
+ironing_expansion		Calitate
+ironing_fan_speed	Viteza ventilatorului de călcat
+ironing_flow	Flux de călcare	Calitate
+ironing_inset	Inserție de călcat	Calitate
+ironing_pattern	Model de călcare	Calitate	Rectiliniu|
+ironing_spacing	Spațierea firului de călcat	Calitate
+ironing_speed	Viteză de călcare	Calitate
+ironing_type		Calitate	Nu se permite călcarea|||
+is_infill_first	Imprimați mai întâi umplerea	Calitate
+lateral_lattice_angle_1		Rezistență
+lateral_lattice_angle_2		Rezistență
+lattice_angle_1	Unghiul rețelei 1
+lattice_angle_2	Unghiul rețelei 2
+layer_change_gcode	G-code pentru schimbarea stratului
+layer_height	Înălțimea stratului	Calitate
+leading_brim_length		Suport
+lightning_overhang_angle		Rezistență
+lightning_prune_angle		Rezistență
+lightning_straightening_angle		Rezistență
+line_width	Implicit	Calitate
+locked_skeleton_infill_pattern	Model de umplere schelet		|Rectiliniu|Grilă|Linie||Triunghiuri||Giroid|Fagure de miere|Rectiliniu aliniat|Fagure de miere 3D|Curba Hilbert|Corzi arhimediene|Spirală octogramă|Hașură încrucișată|Zig-zag|
+locked_skin_infill_pattern	Model de umplere a pielii		|Rectiliniu|Grilă|Linie||Triunghiuri||Giroid|Fagure de miere|Rectiliniu aliniat|Fagure de miere 3D|Curba Hilbert|Corzi arhimediene|Spirală octogramă|Hașură încrucișată|Zig-zag|
+long_retractions_when_ec	Retragere lungă la schimbarea extruderului
+machine_end_gcode	G-code de final
+machine_hotend_change_time	Timpul de schimbare a hotend-ului
+machine_load_filament_time	Timpul de încărcare a filamentului
+machine_max_acceleration_extruding	Accelerație maximă pentru extrudare	Limitele mașinii
+machine_max_acceleration_retracting	Accelerație maximă pentru retragere	Limitele mașinii
+machine_max_acceleration_travel	Accelerație maximă pentru deplasare	Limitele mașinii
+machine_max_junction_deviation		Limitele mașinii
+machine_max_printed_mass	Masa maximă permisă pentru imprimare	Limitele mașinii
+machine_min_extruding_rate	Viteză minimă pentru extrudare	Limitele mașinii
+machine_min_travel_rate	Viteză minimă de deplasare	Limitele mașinii
+machine_pause_gcode	G-code pentru pauză
+machine_start_gcode	G-code de pornire
+machine_switch_extruder_time	Timpul de comutare al extruderului
+machine_unload_filament_time	Timpul de descărcare a filamentului
+make_overhang_printable		Calitate
+make_overhang_printable_angle		Calitate
+make_overhang_printable_hole_size		Calitate
+max_bridge_length	Lungimea maximă a punții	Suport
+max_travel_detour_distance		Calitate
+min_bead_width	Lățimea minimă a peretelui	Calitate
+min_feature_size	Dimensiunea minimă a elementului	Calitate
+min_length_factor		Calitate
+min_width_top_surface		Calitate
+minimum_sparse_infill_area	Prag minim pentru umplere rară	Rezistență
+mmu_segmented_region_interlocking_depth	Adâncimea de interconectare a unei regiuni segmentate	Avansat
+mmu_segmented_region_max_width	Lățimea maximă a unei regiuni segmentate	Avansat
+modifier_ignore_infill	Modificatorul ignoră setările de umplere
+monotonic_travel_into_wall	Extinderea deplasării liniei monotone
+no_slow_down_for_cooling_on_outwalls	Nu încetiniți pereții exteriori
+nozzle_diameter	Diametru duză
+nozzle_height	Înălțimea duzei
+nozzle_temperature	Temperatura duzei
+nozzle_type			Nedefinit||||Alamă
+nozzle_volume	Volumul duzei
+nozzle_volume_type	Tipul volumului duzei
+only_one_wall_first_layer	Doar un perete pe primul strat	Calitate
+only_one_wall_top	Doar un singur perete pe suprafețele superioare	Calitate
+ooze_prevention	Activare
+optional_cooling_fan_speed	Viteză ventilator
+optional_fan_full_speed_layer	Viteza maximă a ventilatorului la strat
+other_layers_print_sequence	Secvența de imprimare pentru celelalte straturi
+outer_wall_acceleration	Peretele exterior	Viteză
+outer_wall_filament_id		Extrudere
+outer_wall_flow_ratio		Avansat
+outer_wall_jerk	Peretele exterior	Viteză
+outer_wall_line_width	Peretele exterior	Calitate
+outer_wall_speed	Peretele exterior	Viteză
+overhang_1_4_speed		Viteză
+overhang_2_4_speed		Viteză
+overhang_3_4_speed		Viteză
+overhang_4_4_speed		Viteză
+overhang_flow_ratio		Avansat
+overhang_reverse		Calitate
+overhang_reverse_internal_only		Calitate
+overhang_reverse_threshold		Calitate
+overhang_threshold_participating_cooling	Pragul de consolă pentru răcirea participantă
+overhang_totally_speed		Viteză
+override_filament_scarf_seam_setting	Suprascrie setarea filamentului pentru cusătura tip eșarfă	Calitate
+override_process_overhang_speed	Suprascrierea vitezei de surplombă
+periodic_modifier	Modificator periodic
+periodic_modifier_apply_layers	Straturi de aplicare a modificatorului periodic
+periodic_modifier_skip_layers	Modificator periodic care omite straturi
+post_process	Scripturi de post-procesare
+pre_start_fan_time	Timp de prepornire a ventilatorului
+precise_outer_wall	Perete precis	Calitate
+precise_z_height	Înălțime precisă Z	Calitate
+pressure_advance	Avans de presiune
+prime_tower_acceleration	Accelerare
+prime_tower_brim_width	Lățimea marginii
+prime_tower_enable_framework	Nervuri interne
+prime_tower_extra_rib_length	Lungime suplimentară a nervurii
+prime_tower_feedrate_factor	Factorul de avans al turnului de amorsare
+prime_tower_fillet_wall	Perete de racord
+prime_tower_infill_gap	Gol de umplere
+prime_tower_ironing_speed	Viteză de călcare
+prime_tower_line_ironing	Călcatul cu fir
+prime_tower_line_width	Lățimea liniei
+prime_tower_max_speed	Viteză maximă
+prime_tower_ramming_line_width	Lățimea liniei de perforare
+prime_tower_rib_wall	Perete de nervură
+prime_tower_rib_width	Lățimea nervurii
+prime_tower_side_scrape	Răzuire laterală după schimbarea sculei
+prime_tower_side_scrape_along_length	Răzuire laterală de-a lungul peretelui
+prime_tower_side_scrape_face	Pereți pentru răzuire laterală		Stânga și dreapta|Față și spate
+prime_tower_side_scrape_height	Înălțimea de ridicare a răzuirii laterale
+prime_tower_side_scrape_length	Lungimea răzuirii laterale
+prime_tower_side_scrape_point_spacing	Spațierea punctelor de răzuire laterală
+prime_tower_side_scrape_speed	Viteză de răzuire laterală
+prime_tower_side_scrape_wall_gap	Spațiu lateral de răzuire în perete
+prime_tower_skip_points	Puncte de omis
+prime_tower_tail_slowdown_volume	Volumul de încetinire a cozii
+prime_tower_tail_speed_factor	Factorul de viteză a cozii
+prime_tower_width	Lăţime
+prime_tower_wipe_distance	Distanță de ștergere
+prime_tower_wipe_speed	Viteză de ștergere
+print_flow_ratio	Raportul de debit	Calitate
+print_host	Nume gazdă, IP sau URL
+print_host_webui	Interfața dispozitivului
+print_in_clockwise	Imprimă buclele în sensul acelor de ceasornic
+print_order			Implicit|||
+print_sequence	Secvență de imprimare		După strat|După obiect
+printable_area	Zonă imprimabilă
+printable_height	Înălțimea imprimabilă
+printer_notes	Note despre imprimantă
+printer_structure	Structura imprimantei		Nedefinit||||
+printhost_apikey	Cheie API / Parolă
+printhost_authorization_type	Tip de autorizare		|HTTP Digest
+printhost_cafile	Fișier HTTPS CA
+printhost_password	Parolă
+printhost_port	Imprimantă
+printhost_ssl_ignore_revoke	Ignorați verificările de revocare a certificatului HTTPS
+printhost_user	Utilizator
+process_notes	Note de proces
+raft_contact_distance	Distanța Z de contact a plutei	Suport
+raft_expansion	Extinderea plutei	Suport
+raft_first_layer_density		Suport
+raft_first_layer_expansion		Suport
+raft_layers	Straturi de plută	Suport
+reduce_crossing_wall		Calitate
+reduce_fan_stop_start_freq	Mențineți ventilatorul mereu pornit
+reduce_infill_retraction	Reduceți retragerea umplerii
+reduce_infill_retraction_mode	Reduceți retragerea umplerii		Dezactivat||Activat
+relative_bridge_angle		Rezistență
+resolution	Rezoluţie
+retract_before_wipe	Cantitatea de retragere înainte de ștergere
+retract_restart_extra	Lungime suplimentară la repornire
+retraction_distances_when_cut	Distanța de retragere la tăiere
+retraction_distances_when_ec	Distanța de retragere la schimbarea extruderului
+retraction_length	Lungimea de retragere
+retraction_minimum_travel	Pragul distanței de deplasare
+role_base_wipe_speed	Viteză de ștergere bazată pe roluri	Calitate
+role_based_wipe_speed		Viteză
+scan_first_layer	Scanați primul strat
+scarf_angle_threshold		Calitate
+scarf_joint_flow_ratio		Calitate
+scarf_joint_speed		Calitate
+scarf_overhang_threshold		Calitate
+seam_embedded_headroom		Calitate
+seam_gap	Spațiu de cusătură	Calitate
+seam_placement_away_from_overhangs	Plasarea cusăturii departe de console (experimental)	Calitate
+seam_position	Poziția cusăturii	Calitate	Cel mai apropiat|Aliniat||În spate|Aleatoriu
+seam_slope_conditional		Calitate
+seam_slope_entire_loop	Cusătură tip eșarfă în jurul întregului perete	Calitate
+seam_slope_gap	Decalaj pantă scarf	Calitate
+seam_slope_inner_walls	Îmbinare tip eșarfă pentru pereți interiori	Calitate
+seam_slope_min_length	Lungime scarf	Calitate
+seam_slope_start_height	Înălțimea de pornire scarf	Calitate
+seam_slope_steps	Pași pentru cusătura tip eșarfă	Calitate
+seam_slope_type		Calitate	Niciunul|Contur|Contur și gaură
+separated_infills		Rezistență
+set_other_flow_ratios		Avansat
+silent_mode	Acceptă modul silențios
+skeleton_infill_density	Densitatea de umplere a scheletului	Rezistență
+skeleton_infill_line_width	Lățimea liniei scheletului	Rezistență
+skin_infill_density	Densitatea umplerii suprafeței	Rezistență
+skin_infill_depth	Adâncimea umplerii suprafeței	Rezistență
+skin_infill_line_width	Lățimea liniei de suprafață	Rezistență
+skirt_distance	Distanța fustei
+skirt_height	Înălțimea fustei
+skirt_loops	Bucle pentru fustă
+skirt_per_object	Fustă per obiect
+skirt_start_angle		Suport
+skirt_type			Combinate|După obiect
+slice_closing_radius	Raza de închidere a golului de secțiune	Calitate
+slicing_mode	Mod de feliere	Altele	Implicit|Par-impar|Închide găuri
+slow_down_for_layer_cooling	Imprimare lentă pentru o răcire mai bună a straturilor
+slow_down_layer_time	Timp de strat
+slow_down_layers		Viteză
+slow_down_min_speed	Viteză minimă de imprimare
+slowdown_end_acc	Accelerație la înălțimea finală	Viteză
+slowdown_end_height	Înălțimea finală	Viteză
+slowdown_end_speed	Viteză la înălțimea finală	Viteză
+slowdown_for_curled_perimeters		Viteză
+slowdown_start_acc	Accelerația la înălțimea de pornire	Viteză
+slowdown_start_height	Înălțimea de pornire	Viteză
+slowdown_start_speed	Viteza la înălțimea de pornire	Viteză
+small_area_infill_flow_compensation		Calitate
+small_perimeter_speed	Perimetre mici	Viteză
+small_perimeter_threshold		Viteză
+small_support_perimeter_speed		Viteză
+small_support_perimeter_threshold		Viteză
+smooth_coefficient	Coeficient de netezire	Calitate
+smooth_speed_discontinuity_area	Netezire zonă de discontinuitate a vitezei	Calitate
+solid_infill_direction		Rezistență
+solid_infill_filament		Extrudere
+solid_infill_rotate_template		Rezistență
+sparse_infill_acceleration	Umplere rară	Viteză
+sparse_infill_anchor	Lungimea ancorei de umplere rare		0 (fără ancore deschise)|||||1000 (nelimitat)
+sparse_infill_anchor_max	Lungimea maximă a ancorei de umplere rare		0 (neancorat)|||||1000 (nelimitat)
+sparse_infill_density	Densitate umplere rară	Rezistență
+sparse_infill_filament	Filament de umplere rar	Extrudere
+sparse_infill_filament_id	Umplere	Extrudere
+sparse_infill_flow_ratio		Avansat
+sparse_infill_lattice_angle_1	Unghiul rețelei 1
+sparse_infill_lattice_angle_2	Unghiul rețelei 2
+sparse_infill_line_width	Umplere rară	Calitate
+sparse_infill_pattern	Model de umplere rară	Rezistență	Rectiliniu|Rectiliniu aliniat|Zig-zag||Zag blocat|Linie|Grilă|Triunghiuri|||Cubic adaptiv||Suport cubic|Fulger|Fagure de miere|Fagure de miere 3D|||Hașură încrucișată|||Giroid||Curba Hilbert|Corzi arhimediene|Spirală octogramă
+sparse_infill_rotate_template		Rezistență
+sparse_infill_smooth_factor		Rezistență
+sparse_infill_speed	Umplere rară	Viteză
+spiral_mode	Vază spiralată
+spiral_mode_max_xy_smoothing	Netezire XY maximă
+spiral_mode_smooth	Spirală netedă
+staggered_inner_seams		Calitate
+standby_temperature_delta	Variația temperaturii
+start_end_points	Puncte de început și de sfârșit
+sub_top_surface_pattern	Modelul suprafeței de sub partea superioară
+supertack_plate_temp	Temperatură pat
+support_angle	Unghiul modelului	Suport
+support_base_pattern	Model de bază	Suport	Implicit|Rectiliniu|Grilă rectilinie|Fagure de miere|Fulger|Gol
+support_base_pattern_spacing	Spațierea modelului de bază	Suport
+support_bottom_interface_spacing	Spațierea interfeței inferioare	Suport
+support_bottom_z_distance	Distanța Z inferioară	Suport
+support_critical_regions_only	Suport doar pentru regiunile critice	Suport
+support_expansion		Suport
+support_fast_purge_mode	Acceptă modul de purjare rapidă
+support_filament	Bază de susținere/plută	Suport
+support_flow_ratio		Avansat
+support_interface_bottom_layers	Straturile inferioare ale interfeței	Suport	La fel ca partea de sus
+support_interface_filament	Interfață suport/plută	Suport
+support_interface_flow_ratio		Avansat
+support_interface_loop_pattern		Suport
+support_interface_not_for_body	Evitați filamentul de interfață pentru bază	Suport
+support_interface_pattern	Model de interfață	Suport	Implicit|Rectiliniu|||Rectilinie întrețesută|Grilă
+support_interface_spacing	Spațiere interfață superioară	Suport
+support_interface_speed	Interfață de suport	Viteză
+support_interface_top_layers	Straturile superioare ale interfeței	Suport
+support_ironing		Suport
+support_ironing_direction	Direcția pentru călcarea suportului	Suport
+support_ironing_flow		Suport
+support_ironing_inset	Decalajul pentru călcarea suportului	Suport
+support_ironing_pattern		Suport	Rectiliniu|
+support_ironing_spacing		Suport
+support_ironing_speed	Viteza pentru călcarea suportului	Suport
+support_line_width	Suport	Calitate
+support_object_first_layer_gap	Spațiul dintre suport și obiect în primul strat	Suport
+support_object_xy_distance		Suport
+support_on_build_plate_only	Numai pe placa de construcție	Suport
+support_remove_small_overhang		Suport
+support_speed	Suport	Viteză
+support_style	Stil	Suport	|Grilă|Mulat||Arbore subțire|Arbore puternic|Arbore hibrid
+support_threshold_angle	Unghiul de prag	Suport
+support_threshold_overlap		Suport
+support_top_z_distance	Distanța Z superioară	Suport
+support_type	Tip	Suport
+symmetric_infill_y_axis		Rezistență
+sync_auxiliary_fan_to_second_fan	Sincronizați ventilatorul auxiliar cu al doilea ventilator
+temperature_vitrification	Temperatura de înmuiere
+template_custom_gcode	G-code personalizat
+textured_cool_plate_temp	Temperatură pat
+textured_plate_temp	Temperatură pat
+thick_bridges		Calitate
+thick_internal_bridges		Calitate
+thumbnail_size	Dimensiunea miniaturii
+timelapse_type	TimeLapse		|Netezire
+toolchange_cyclic_first_layer		Avansat
+toolchange_cyclic_order		Avansat
+toolchange_ordering		Avansat	Implicit|
+top_area_threshold	Prag suprafață superioară
+top_bottom_infill_wall_overlap		Rezistență
+top_color_penetration_layers	Straturi de penetrare superioară a pictării	Rezistență
+top_layer_direction		Rezistență
+top_one_wall_type	Doar un singur perete pe suprafețele superioare	Calitate	Nu se aplică|Suprafețe superioare|Suprafața cea mai superioară
+top_shell_layers	Straturile solide superioare	Rezistență
+top_shell_thickness	Grosimea carcasei superioare	Rezistență
+top_solid_infill_flow_ratio	Raport debit suprafață superioară	Avansat
+top_surface_acceleration	Suprafața superioară	Viteză
+top_surface_density	Densitatea suprafeței superioare	Rezistență
+top_surface_expansion		Rezistență
+top_surface_expansion_direction		Rezistență
+top_surface_expansion_margin		Rezistență
+top_surface_filament_id	Suprafața superioară	Extrudere
+top_surface_fill_order		Rezistență	Implicit||
+top_surface_jerk	Suprafața superioară	Viteză
+top_surface_line_width	Suprafața superioară	Calitate
+top_surface_pattern	Modelul suprafeței superioare	Rezistență	|Linie monotonică|Rectiliniu|Rectiliniu aliniat|||Curba Hilbert|Corzi arhimediene|Spirală octogramă
+top_surface_speed	Suprafața superioară	Viteză
+top_z_overrides_xy_distance	Z suprascrie X/Y	Suport
+travel_acceleration	Deplasare	Viteză
+travel_jerk	Deplasare	Viteză
+travel_short_distance_acceleration	Deplasare scurtă
+travel_speed	Deplasare
+tree_support_adaptive_layer_height		Calitate
+tree_support_angle_slow		Suport
+tree_support_auto_brim		Calitate
+tree_support_branch_angle		Suport
+tree_support_branch_angle_organic		Suport
+tree_support_branch_diameter		Suport
+tree_support_branch_diameter_angle		Suport
+tree_support_branch_diameter_organic		Suport
+tree_support_branch_distance		Suport
+tree_support_branch_distance_organic		Suport
+tree_support_brim_width		Calitate
+tree_support_tip_diameter		Suport
+tree_support_top_rate		Suport
+tree_support_wall_count	Bucle de susținere pentru perete	Suport
+unsupported_wall_last		Calitate
+upward_compatible_machine	mașină compatibilă cu versiunile superioare
+use_firmware_retraction	Utilizare retragere firmware
+use_relative_e_distances	Folosește distanțe E relative
+vertical_shell_speed	Viteza verticală a carcasei	Viteză
+volumetric_speed_coefficients	Coeficienți multinomiali ai vitezei volumetrice maxime
+wall_direction		Calitate
+wall_distribution_count	Numărul de distribuții pe perete	Calitate
+wall_filament	Pereți	Extrudere
+wall_generator	Generator de perete	Calitate	Clasic|
+wall_loops	Bucle de perete	Rezistență
+wall_maximum_deviation		Calitate
+wall_maximum_resolution		Calitate
+wall_sequence		Calitate
+wall_transition_angle	Unghiul pragului de tranziție al peretelui	Calitate
+wall_transition_filter_deviation	Marginea filtrului de tranziție a peretelui	Calitate
+wall_transition_length	Lungimea de tranziție a peretelui	Calitate
+wipe	Ștergere în timpul retragerii
+wipe_before_external_loop		Calitate
+wipe_distance	Distanță de ștergere
+wipe_inward		Calitate
+wipe_inward_distance		Calitate
+wipe_on_loops		Calitate
+wipe_speed	Viteză de ștergere	Viteză
+wipe_tower_extra_rib_length	Lungime suplimentară a nervurii
+wipe_tower_filament		Extrudere
+wipe_tower_fillet_wall	Perete de racord
+wipe_tower_rib_width	Lățimea nervurii
+wipe_tower_wall_type			Dreptunghi|Con|
+wrapping_detection_gcode	G-code pentru detectarea aglomerării
+wrapping_detection_layers	Straturi de detectare a aglomerării
+wrapping_exclude_area	Sondarea exclude zona de aglomerare
+xy_contour_compensation	Compensarea conturului XY	Calitate
+xy_hole_compensation	Compensarea găurilor XY	Calitate
+z_direction_outwall_speed_continuous	Netezirea vitezei peretelui de-a lungul Z (experimental)	Calitate
+z_hop_types			||Pantă|Spirală
+zaa_dont_alternate_fill_direction		Calitate
+zaa_enabled		Calitate
+zaa_min_z		Calitate
+zaa_minimize_perimeter_height		Calitate

@@ -1,0 +1,24 @@
+temperatur|varm|varmt|värme|grader	nozzle_temperature nozzle_temperature_initial_layer @plate_temp @plate_temp_initial_layer
+bädd|värmebädd|bäddtemperatur|byggplattans temperatur|plattans temperatur	@plate_temp @plate_temp_initial_layer
+munstycke|nozzle|munstyckets temperatur	nozzle_temperature nozzle_temperature_initial_layer
+fäste|fäster inte|fastnar inte|sitter inte fast|lossnar|släpper|lyfter|böjer sig|warping	brim_type brim_width @plate_temp_initial_layer @plate_temp initial_layer_speed
+brim|kant|brätte	brim_type brim_width brim_object_gap
+stöd|support|supports|stödstruktur	enable_support support_type support_on_build_plate_only support_threshold_angle support_top_z_distance
+ta bort stöd|stödet sitter fast|stöden går inte att få bort	support_top_z_distance support_interface_top_layers support_interface_spacing
+slät|strykning|ironing|slät ovansida	ironing_type ironing_flow ironing_spacing ironing_speed
+hastighet|fart|snabb|snabbare|fort|långsam|långsammare	outer_wall_speed inner_wall_speed sparse_infill_speed top_surface_speed initial_layer_speed travel_speed
+ifyllnad|fyllning|infill|ihålig|insida|solid	sparse_infill_density sparse_infill_pattern
+stark|starkare|hållbar|går sönder|går av|svag|skör	wall_loops sparse_infill_density top_shell_layers bottom_shell_layers
+vägg|väggar	wall_loops outer_wall_speed outer_wall_line_width wall_generator
+söm|skarv|linje|ärr	seam_position seam_slope_type
+lager|lagerhöjd|kvalitet|finare|detaljer	layer_height initial_layer_print_height
+första lagret|första lager|bottenlager	initial_layer_print_height initial_layer_speed nozzle_temperature_initial_layer @plate_temp_initial_layer
+fläkt|kylning|kyla	fan_max_speed fan_min_speed close_fan_the_first_x_layers overhang_fan_speed
+torn|rensningstorn|prime torn|prime tower|wipe tower	enable_prime_tower prime_tower_width prime_tower_brim_width
+trådar|strängar|stringing|hår|droppar|läcker	retraction_length filament_retraction_length nozzle_temperature wipe
+retraktion|indragning|reduktion|retraction	retraction_length retraction_speed filament_retraction_length
+vas|vasläge|spiral	spiral_mode
+textur|sträv|grov|struktur|ojämn yta|fuzzy skin	fuzzy_skin fuzzy_skin_thickness fuzzy_skin_point_distance
+passar inte|passform|trång|för trångt|glapp|tolerans|hål	xy_hole_compensation xy_contour_compensation elefant_foot_compensation
+ovansida|ovanpå|toppen|topplager|hål ovanpå	top_shell_layers top_surface_pattern top_surface_speed
+ljud|oväsen|låter|vibration|vibrerar|skakar	outer_wall_acceleration default_acceleration outer_wall_speed

@@ -114,7 +114,7 @@ pub fn entries(document: &Document, plate: usize) -> Vec<Entry> {
     }
     for entry in entries.iter_mut().filter(|entry| seen[&entry.name].len() > 1) {
         if let Some(known) = knowledge.get(&entry.key).filter(|known| !known.category.is_empty()) {
-            entry.name = format!("{} ({})", entry.name, known.category.to_lowercase());
+            entry.name = format!("{} ({})", entry.name, slicer_language::inside_a_sentence(known.category));
         }
     }
     entries.sort_by_cached_key(|entry| (!entry.is_changed, plain(&entry.name), entry.key.clone()));

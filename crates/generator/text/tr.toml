@@ -1,0 +1,21 @@
+[refusal]
+missing = "Bu bilgisayarda fotoğraftan 3D model yapan bir program yok."
+no_protection = "3D model programını korumalı açamadım. Hiçbir şey değişmedi."
+weak_graphics = "Bu bilgisayar 3D model yapamıyor: ekran kartında {needed} GB bellek gerekiyor, {found} GB var."
+weak_memory = "Bu bilgisayar 3D model yapamıyor: {needed} GB bellek gerekiyor, {found} GB var."
+busy_game = "Açık bir oyun var. 3D modeli yapmak için oyunu kapatın."
+busy_graphics = "Başka bir program ekran kartını kullanıyor: {needed} GB boş olmalı, {found} GB boş."
+busy_memory = "Bilgisayarda yeterli boş bellek yok: {needed} GB gerekiyor, {found} GB var. Bir programı kapatın."
+busy_card = "Başka bir program ekran kartını kullanıyor. Hiçbir şey değişmedi."
+busy_slicing = "Dilimleme belleği kullanıyor. Hiçbir şey değişmedi."
+out_of_graphics = "Ekran kartının belleği yetmedi. Hiçbir şey değişmedi."
+out_of_memory = "Bilgisayarın belleği yetmedi. Hiçbir şey değişmedi."
+too_slow = "3D model çok uzun sürdü ve durduruldu. Hiçbir şey değişmedi."
+broken = "3D model yapan program yarıda durdu. Hiçbir şey değişmedi."
+
+[waiting]
+model = "başka bir 3D model yapılıyor"
+card = "başka bir program ekran kartını kullanıyor"
+graphics = "ekran kartında yeterli boş bellek yok"
+memory = "bilgisayarda yeterli boş bellek yok"
+slicing = "önce dilimleme bitmeli, çünkü bellek ikisine birden yetmiyor"

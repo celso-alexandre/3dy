@@ -1,0 +1,672 @@
+accel_to_decel_enable	Ενεργοποίηση accel_to_decel	Ταχύτητα
+accel_to_decel_factor		Ταχύτητα
+activate_air_filtration	Ενεργοποίηση φιλτραρίσματος αέρα
+activate_air_filtration_during_print	Κατά την εκτύπωση
+adaptive_infill_gradient		Δύναμη
+adaptive_infill_interior_density		Δύναμη
+adaptive_infill_mode		Δύναμη	Απενεργοποιημένο|||||||
+adaptive_layer_height		Ποιότητα
+additional_cooling_fan_speed	Ταχύτητα ανεμιστήρα
+additional_fan_full_speed_layer	Πλήρης ταχύτητα ανεμιστήρα στο επίπεδο
+align_infill_direction_to_model		Δύναμη
+alternate_extra_wall	Εναλλακτικός επιπλέον τοίχος	Δύναμη
+ams_filament_load_time_ams	Χρόνος φόρτωσης νήματος AMS
+ams_filament_load_time_ams_lite	Χρόνος φόρτωσης νήματος AMS Lite
+ams_filament_load_time_n3f_s	Χρόνος φόρτωσης νήματος N3F/N3S
+ams_filament_unload_time_ams	Χρόνος εκφόρτωσης νήματος AMS
+ams_filament_unload_time_ams_lite	Χρόνος εκφόρτωσης νήματος AMS Lite
+ams_filament_unload_time_n3f_s	Χρόνος εκφόρτωσης νήματος N3F/N3S
+apply_scarf_seam_on_circles	Ραφή κασκόλ σε κύκλους αντιστάθμισης
+aux_fan_independent_control	Ανεξάρτητος έλεγχος προαιρετικού βοηθητικού ανεμιστήρα
+aux_fan_standard_side	Πλευρά τυπικού βοηθητικού ανεμιστήρα		Απροσδιόριστο|Αριστερά|Δεξιά|Και οι δύο
+auxiliary_fan	Ανεμιστήρας ψύξης βοηθητικού εξαρτήματος
+avoid_crossing_wall_includes_support	Αποφύγετε τη διάσχιση τοίχων - Περιλαμβάνει υποστήριξη	Ποιότητα
+bed_custom_model	Προσαρμοσμένο μοντέλο κλίνης
+bed_custom_texture	Προσαρμοσμένη υφή κλίνης
+bed_temperature_formula	Τύπος θερμοκρασίας κλίνης/επιφάνειας		Ανά πρώτο νήμα|Ανά υψηλότερη θερμοκρασία
+before_layer_change_gcode	Κώδικας G πριν από την αλλαγή επιπέδου
+belt_frame_tilt_angle		Εκτυπώσιμος χώρος
+belt_frame_tilt_decouple		Εκτυπώσιμος χώρος
+belt_printer		Εκτυπώσιμος χώρος
+belt_printer_infinite_y		Εκτυπώσιμος χώρος
+belt_purge_tower_object		Επιλογές έκπλυσης
+belt_purge_tower_width		Εκτυπώσιμος χώρος
+belt_slice_rotation		Εκτυπώσιμος χώρος
+belt_slice_rotation_angle		Εκτυπώσιμος χώρος
+belt_support_floor_offset		Εκτυπώσιμος χώρος
+best_object_pos	Βέλτιστη θέση αντικειμένου
+bottom_color_penetration_layers	Κάτω επίπεδα διείσδυσης χρώματος	Δύναμη
+bottom_layer_direction		Δύναμη
+bottom_shell_layers	Επίπεδα κάτω κέλυφος	Δύναμη
+bottom_shell_thickness	Πάχος κάτω κέλυφος	Δύναμη
+bottom_solid_infill_flow_ratio		Για προχωρημένους
+bottom_surface_density	Πυκνότητα κάτω επιφάνειας	Δύναμη
+bottom_surface_filament_id	Κάτω επιφάνεια	Εξωθητήρες
+bottom_surface_fill_order		Δύναμη
+bottom_surface_pattern	Μοτίβο κάτω επιφάνειας	Δύναμη
+bridge_acceleration	Γέφυρα	Ταχύτητα
+bridge_angle		Δύναμη
+bridge_density		Δύναμη
+bridge_flow		Ποιότητα
+bridge_line_width	Γέφυρα	Ποιότητα
+bridge_no_support	Δεν υποστηρίζονται γέφυρες	Υποστήριξη
+bridge_speed	Εξωτερικό	Ταχύτητα
+brim_ears_detection_length		Υποστήριξη
+brim_ears_max_angle		Υποστήριξη
+brim_ears_outer_only		Υποστήριξη
+brim_flow_ratio		Υποστήριξη
+brim_object_gap	Διάκενο χείλους-αντικειμένου	Υποστήριξη
+brim_type	Τύπος χείλους	Υποστήριξη	Αυτόματο||Βαμμένο|Μόνο εξωτερικό χείλος|Μόνο εσωτερικό χείλος|Εξωτερικό και εσωτερικό χείλος|Χωρίς γείσο|
+brim_use_efc_outline		Υποστήριξη
+brim_width	Πλάτος χείλους	Υποστήριξη
+build_plate_tilt_x		Υποστήριξη
+build_plate_tilt_y		Υποστήριξη
+center_of_surface_pattern		Δύναμη
+chamber_temperature	Θερμοκρασία θαλάμου
+chamber_temperatures	Θερμοκρασία θαλάμου
+change_filament_gcode	Αλλαγή κώδικα G του νήματος
+circle_compensation_manual_offset	Προσαρμοσμένη μετατόπιση από τον χρήστη
+circle_compensation_speed	Ταχύτητα αντιστάθμισης κύκλου
+close_additional_fan_first_x_layers	Για το πρώτο
+close_optional_fan_first_x_layers	Για το πρώτο
+combine_brims		Υποστήριξη
+complete_print_exhaust_fan_speed	Ταχύτητα ανεμιστήρα
+conformal_hub_radius	Ακτίνα κεντρικής περιοχής
+conformal_infill	Σύμμορφη πλήρωση
+conformal_link_flip_layers	Σύμμορφη αντιστροφή επιπέδων
+conformal_link_keep_layers	Συμμορφική προώθηση επιπέδων
+conformal_pole	Ακτινικό κέντρο		Κάθε επίπεδο|Άξονας|Ομαλή καμπύλη
+conformal_ray_count	Αριθμός ακτινικών γραμμών
+conformal_stagger	Κλιμακωτά επίπεδα		Ανενεργό|Εναλλακτική
+cool_plate_temp	Θερμοκρασία κλίνης/επιφάνειας
+cooling_filter_enabled	Χρήση φίλτρου ψύξης
+cooling_perimeter_transition_distance	Απόσταση μετάβασης περιμέτρου
+cooling_slowdown_logic	Λογική επιβράδυνσης ψύξης		Ομοιόμορφη ψύξη|Συνεπής επιφάνεια
+counter_coef_1	Συντελεστής περιγράμματος 1
+counter_coef_2	Συντελεστής περιγράμματος 2
+counter_coef_3	Συντελεστής περιγράμματος 3
+counter_limit_max	Μέγιστο όριο περιγράμματος
+counter_limit_min	Ελάχιστο όριο περιγράμματος
+counterbore_hole_bridging	Οπές τεντώματος γέφυρας	Ποιότητα	Καμία|Μερικώς γεφυρωμένο|Περιττό επίπεδο
+default_acceleration	Κανονική εκτύπωση	Ταχύτητα
+default_ams_type	Προεπιλεγμένος τύπος AMS
+default_filament_colour	Προεπιλεγμένο χρώμα
+default_filament_profile	Προεπιλεγμένο προφίλ νήματος
+default_jerk	Προεπιλογή	Ταχύτητα
+default_junction_deviation		Ταχύτητα
+default_print_profile	Προεπιλεγμένο προφίλ διαδικασίας
+default_wipe_tower_pos	Προεπιλεγμένη θέση πύργου καθαρισμού
+detect_floating_vertical_shell	Ανίχνευση αιωρούμενων κάθετων κελυφών
+detect_narrow_internal_solid_infill		Δύναμη
+detect_overhang_wall		Ποιότητα
+detect_thin_wall		Δύναμη
+diameter_limit	Όριο διαμέτρου
+dont_filter_internal_bridges		Ποιότητα	Φίλτρο||
+dont_slow_down_outer_wall	Μη επιβράδυνση εξωτερικών τοίχων
+draft_shield			Απενεργοποιημένο|Ενεργοποιημένο
+during_print_exhaust_fan_speed	Ταχύτητα ανεμιστήρα
+effect_plate_temp	Θερμοκρασία κλίνης/επιφάνειας
+effect_plate_temp_initial_layer	Θερμοκρασία κλίνης/επιφάνειας αρχικού επιπέδου
+elefant_foot_compensation	Αντιστάθμιση για το πόδι ελέφαντα	Ποιότητα
+elefant_foot_compensation_layers		Ποιότητα
+elefant_foot_layers_density		Ποιότητα
+embedding_wall_into_infill	Ενσωμάτωση του τοίχου στην πλήρωση
+emit_machine_limits_to_gcode		Όρια μηχανήματος
+enable_arc_fitting	Εφαρμογή τόξου		Απενεργοποιημένο|Ενεργοποιημένο|
+enable_circle_compensation	Αυτόματη αντιστάθμιση περιγράμματος-οπών κύκλου
+enable_extra_bridge_layer		Ποιότητα	Απενεργοποιημένο|||
+enable_height_slowdown	Επιβράδυνση κατά ύψος	Ταχύτητα
+enable_mixed_color_sublayer	Υπο-επίπεδο μικτού χρώματος	Ποιότητα
+enable_order_independent_overlap_carving	Χάραξη επικάλυψης ανεξάρτητα από την εντολή
+enable_overhang_speed		Ταχύτητα
+enable_power_loss_recovery			Ρύθμιση εκτυπωτή|Ενεργό|Απενεργοποιημένο
+enable_pressure_advance	Ενεργοποίηση προώθησης πίεσης
+enable_prime_tower	Ενεργό
+enable_support	Ενεργοποίηση υποστήριξης	Υποστήριξη
+enable_support_ironing	Ενεργοποίηση διεπαφής υποστήριξης σιδερώματος	Υποστήριξη
+enable_tower_interface_features	Ενεργοποίηση λειτουργιών διεπαφής πύργου
+enable_wrapping_detection	Ενεργοποίηση ανίχνευσης συσσωμάτωσης
+enforce_support_layers		Υποστήριξη
+eng_plate_temp	Θερμοκρασία κλίνης/επιφάνειας
+ensure_vertical_shell_thickness	Διασφάλιση πάχους κάθετου κελύφους	Δύναμη	Καμία|||Όλα
+exclude_object	Εξαίρεση αντικειμένων
+extra_brim_width		Υποστήριξη
+extra_perimeters_on_overhangs		Ποιότητα
+extra_solid_infills		Δύναμη
+extruder_clearance_dist_to_rod	Απόσταση έως ράβδο
+extruder_clearance_height_to_lid	Ύψος έως καπάκι
+extruder_clearance_height_to_rod	Ύψος έως ράβδο
+extruder_clearance_max_radius	Μέγιστη ακτίνα
+extruder_clearance_radius	Ακτίνα
+extruder_colour	Χρώμα εξωθητήρα
+extruder_nozzle_volume_type			Πρότυπο|Υψηλή ροή|TPU υψηλής ροής|E3D υψηλής ροής|
+extruder_offset	Μετατόπιση εξωθητήρα
+extruder_printable_area	Εκτυπώσιμη περιοχή εξωθητήρα
+extruder_printable_height	Εκτυπώσιμο ύψος εξωθητήρα
+extruder_type	Τύπος		Άμεση κίνηση|
+fan_cooling_layer_time	Χρόνος επιπέδου
+fan_direction	Κατεύθυνση ανεμιστήρα		Απροσδιόριστο|Αριστερά|Δεξιά|Και οι δύο
+fan_max_speed	Ταχύτητα ανεμιστήρα
+fan_min_speed	Ταχύτητα ανεμιστήρα
+farthest_point_timelapse	Χρονική πάροδος (timelapse) στο πιο μακρινό σημείο
+filament_adaptive_volumetric_speed	Προσαρμοστική ογκομετρική ταχύτητα
+filament_adhesiveness_category	Κατηγορία συγκολλητικότητας
+filament_change_length	Μήκος εμβολισμού νήματος
+filament_change_length_nc	Αλλαγή θερμού άκρου
+filament_colour	Χρώμα
+filament_colour_type	Απαιτούμενο ακροφύσιο HRC
+filament_cooling_before_tower	Ψύξη πύργου καθαρισμού
+filament_cost	Τιμή
+filament_density	Πυκνότητα
+filament_diameter	Διάμετρος
+filament_end_gcode	Τελικός κώδικας G
+filament_extruder_compatibility	Συμβατότητα νήματος-εξωθητήρα
+filament_flow_ratio	Αναλογία ροής
+filament_flush_temp	Θερμοκρασία έκπλυσης
+filament_flush_temp_fast	Θερμοκρασία έκπλυσης
+filament_flush_volumetric_speed	Ογκομετρική ταχύτητα έκπλυσης
+filament_idle_travel_cooling_enabled	Ψύξη αδρανούς κίνησης
+filament_ironing_flow	Ροή σιδερώματος	Ποιότητα
+filament_ironing_inset	Ένθετο σιδερώματος	Ποιότητα
+filament_ironing_spacing	Διάστιχο γραμμής σιδερώματος	Ποιότητα
+filament_ironing_speed	Ταχύτητα σιδερώματος	Ταχύτητα
+filament_is_mixed	Είναι μικτό νήμα
+filament_is_support	Υλικό στήριξης
+filament_max_volumetric_speed	Μέγιστη ογκομετρική ταχύτητα
+filament_metal_stickiness	Κολλητικότητα μετάλλου		Καμία|Χαμηλό|Μεσαίο|Υψηλό
+filament_minimal_purge_on_wipe_tower	Ελάχιστος καθαρισμός στον πύργο καθαρισμού
+filament_mixed_components	Συστατικά μικτού νήματος
+filament_mixed_gradient	Διαβάθμιση μικτού νήματος
+filament_mixed_gradient_curve	Καμπύλη διαβάθμισης μικτών νημάτων
+filament_mixed_gradient_per_part	Διαβάθμιση μικτού νήματος ανά τμήμα
+filament_mixed_gradient_range	Εύρος διαβάθμισης μικτών νημάτων
+filament_mixed_sublayer_ratios	Αναλογίες υποστρώματος μικτών νημάτων
+filament_notes	Σημειώσεις νήματος
+filament_pre_cooling_temperature	Αλλαγή εξωθητήρα
+filament_pre_cooling_temperature_nc	Αλλαγή θερμού άκρου
+filament_pre_heating_enabled	Προθέρμανση κατά την αλλαγή του εξωθητήρα
+filament_preheat_temperature_delta	Δέλτα θερμοκρασίας προθέρμανσης
+filament_prime_tower_speed_factor_curve	Καμπύλη συντελεστή ταχύτητας πύργου πλήρωσης
+filament_prime_volume	Αλλαγή νήματος
+filament_prime_volume_nc	Αλλαγή θερμού άκρου
+filament_printable	Εκτυπώσιμο νήμα
+filament_ramming_travel_time	Αλλαγή εξωθητήρα
+filament_ramming_travel_time_nc	Αλλαγή θερμού άκρου
+filament_ramming_volumetric_speed	Αλλαγή εξωθητήρα
+filament_ramming_volumetric_speed_nc	Αλλαγή θερμού άκρου
+filament_retract_length_nc	μήκους κατά την αλλαγή θερμού άκρου
+filament_scarf_gap	Κενό κλίσης κασκόλ
+filament_scarf_height	Ύψος έναρξης κασκόλ
+filament_scarf_length	Μήκος κασκόλ
+filament_scarf_seam_type	Τύπος ραφής κασκόλ		Καμία|Περίγραμμα|Περίγραμμα και οπή
+filament_soluble	Διαλυτό υλικό
+filament_start_gcode	Έναρξη κώδικα G
+filament_tower_interface_pre_extrusion_dist	Απόσταση προ-εξώθησης επιπέδου διεπαφής
+filament_tower_interface_pre_extrusion_length	Μήκος προ-εξώθησης επιπέδου διεπαφής
+filament_tower_interface_print_temp	Θερμοκρασία εκτύπωσης επιπέδου διεπαφής
+filament_tower_interface_purge_volume	Μήκος καθαρισμού επιπέδου διεπαφής
+filament_tower_ironing_area	Χώρος σιδερώματος πύργου
+filament_type	Τύπος
+filament_velocity_adaptation_factor	Συντελεστής προσαρμογής ταχύτητας
+filament_vendor	Προμηθευτής
+filename_format	Μορφή ονόματος αρχείου
+fill_multiline		Δύναμη
+filter_out_gap_fill	Φιλτράρισμα μικρών κενών
+fins_extrude_safe_temp	Ασφαλής θερμοκρασία εξώθησης πτερυγίων
+first_layer_flow_ratio		Για προχωρημένους
+first_layer_print_sequence	Ακολουθία εκτύπωσης πρώτου επιπέδου
+first_x_layer_fan_speed	Ταχύτητα ανεμιστήρα
+first_x_layer_optional_fan_speed	Ταχύτητα ανεμιστήρα
+first_x_layer_part_fan_speed	Ταχύτητα ανεμιστήρα
+flush_into_infill	Έκπλυση σε πλήρωση αντικειμένων	Επιλογές έκπλυσης
+flush_into_objects	Έκπλυση σε αυτό το αντικείμενο	Επιλογές έκπλυσης
+flush_into_support	Έκπλυση σε υποστήριξη αντικειμένων	Επιλογές έκπλυσης
+flush_volumes_matrix	Όγκοι έκπλυσης
+full_fan_speed_layer	Πλήρης ταχύτητα ανεμιστήρα στο επίπεδο
+fuzzy_skin	Ασαφές δέρμα	Άλλα	|Περίγραμμα||Περίγραμμα και οπή|Όλοι οι τοίχοι|Απενεργοποιημένο
+fuzzy_skin_first_layer	Εφαρμογή ασαφούς δέρματος στο πρώτο επίπεδο	Άλλα
+fuzzy_skin_layers_between_ripple_offset		Άλλα
+fuzzy_skin_mode	Λειτουργία γεννήτριας ασαφούς δέρματος	Άλλα	Μετατόπιση|Εξώθηση|Συνδυαστικό
+fuzzy_skin_noise_type	Τύπος θορύβου ασαφούς δέρματος	Άλλα	Κλασικό|||||
+fuzzy_skin_octaves		Άλλα
+fuzzy_skin_persistence	Διατήρηση θορύβου ασαφούς δέρματος	Άλλα
+fuzzy_skin_point_distance	Απόσταση σημείου ασαφούς δέρματος	Άλλα
+fuzzy_skin_ripple_offset		Άλλα
+fuzzy_skin_ripples_per_layer		Άλλα
+fuzzy_skin_scale	Μέγεθος χαρακτηριστικών ασαφούς δέρματος	Άλλα
+fuzzy_skin_thickness	Πάχος ασαφούς δέρματος	Άλλα
+gap_fill_flow_ratio		Για προχωρημένους
+gap_fill_target		Δύναμη
+gap_infill_speed	Πλήρωση κενού	Ταχύτητα
+gcode_add_line_number	Προσθήκη αριθμού γραμμής
+gcode_flavor	Τύπος κώδικας G
+grab_length	Μήκος λαβής
+gyroid_optimized		Δύναμη
+hole_coef_1	Συντελεστής οπών 1
+hole_coef_2	Συντελεστής οπών 2
+hole_coef_3	Συντελεστής οπών 3
+hole_limit_max	Μέγιστο όριο οπών
+hole_limit_min	Ελάχιστο όριο οπών
+hole_to_polyhole		Ποιότητα
+hole_to_polyhole_max_edges		Ποιότητα
+hole_to_polyhole_threshold		Ποιότητα
+hole_to_polyhole_twisted		Ποιότητα
+host_type	Τύπος κεντρικού υπολογιστή
+hot_plate_temp	Θερμοκρασία κλίνης/επιφάνειας
+imex_viz_theme			Πρότυπο|||
+impact_strength_z	Αντοχή σε κρούση Z
+independent_support_layer_height	Ύψος επιπέδου ανεξάρτητης υποστήριξης	Υποστήριξη
+infill_anchor		Δύναμη	0 (χωρίς ανοιχτές αγκυρώσεις)|||||1000 (απεριόριστα)
+infill_anchor_max		Δύναμη
+infill_combination	Συνδυασμός πλήρωσης	Δύναμη
+infill_combination_max_layer_height		Δύναμη
+infill_complete_top		Δύναμη
+infill_direction		Δύναμη
+infill_instead_top_bottom_surfaces	Χρήση πλήρωσης αντί για άνω και κάτω επιφάνειες
+infill_jerk	Συμπλήρωση	Ταχύτητα
+infill_lock_depth	Βάθος κλειδώματος πλήρωσης	Δύναμη
+infill_overhang_angle		Δύναμη
+infill_rotate_step	Βήμα περιστροφής πλήρωσης
+infill_shift_step	Βήμα μετατόπισης πλήρωσης	Δύναμη
+infill_wall_overlap		Δύναμη
+initial_layer_acceleration	Πρώτο επίπεδο	Ταχύτητα
+initial_layer_flow_ratio	Αναλογία ροής αρχικού επιπέδου	Ποιότητα
+initial_layer_infill_line_width	Πλήρωση αρχικού επιπέδου	Ποιότητα
+initial_layer_jerk	Πρώτο επίπεδο	Ταχύτητα
+initial_layer_line_width	Πρώτο επίπεδο	Ποιότητα
+initial_layer_min_bead_width		Ποιότητα
+initial_layer_print_height		Ποιότητα
+initial_layer_speed	Πρώτο επίπεδο
+initial_layer_travel_speed		Ταχύτητα
+inner_wall_acceleration	Εσωτερικός τοίχος	Ταχύτητα
+inner_wall_filament_id		Εξωθητήρες
+inner_wall_flow_ratio		Για προχωρημένους
+inner_wall_jerk	Εσωτερικός τοίχος	Ταχύτητα
+inner_wall_line_width	Εσωτερικός τοίχος	Ποιότητα
+inner_wall_speed	Εσωτερικός τοίχος	Ταχύτητα
+interface_shells	Κελύφη διεπαφής	Ποιότητα
+interlocking_beam	Χρήση δοκών με ενδοασφάλιση	Για προχωρημένους
+interlocking_beam_layer_count	Επίπεδα δοκών με ενδοασφάλιση	Για προχωρημένους
+interlocking_beam_width	Πλάτος δοκού με ενδοασφάλιση	Για προχωρημένους
+interlocking_boundary_avoidance	Αποφυγή ορίων ενδοασφάλισης	Για προχωρημένους
+interlocking_depth	Βάθος ενδοασφάλισης	Για προχωρημένους
+interlocking_orientation	Κατεύθυνση ενδοασφάλισης	Για προχωρημένους
+internal_bridge_angle		Δύναμη
+internal_bridge_density		Δύναμη
+internal_bridge_flow		Ποιότητα
+internal_bridge_speed	Εσωτερικό	Ταχύτητα
+internal_bridge_support_thickness	Εσωτερικό πάχος στήριξης γέφυρας
+internal_solid_filament_id	Εσωτερική συμπαγής πλήρωση	Εξωθητήρες
+internal_solid_infill_acceleration	Εσωτερική συμπαγής πλήρωση	Ταχύτητα
+internal_solid_infill_flow_ratio		Για προχωρημένους
+internal_solid_infill_line_width	Εσωτερική συμπαγής πλήρωση	Ποιότητα
+internal_solid_infill_pattern	Εσωτερικό συμπαγές μοτίβο πλήρωσης	Δύναμη
+internal_solid_infill_speed	Εσωτερική συμπαγής πλήρωση	Ταχύτητα
+ironing_angle		Ποιότητα
+ironing_angle_fixed		Ποιότητα
+ironing_direction	κατεύθυνση σιδερώματος	Ποιότητα
+ironing_expansion		Ποιότητα
+ironing_fan_speed	Ταχύτητα ανεμιστήρα σιδερώματος
+ironing_flow	Ροή σιδερώματος	Ποιότητα
+ironing_inset	Ένθετο σιδερώματος	Ποιότητα
+ironing_pattern	Μοτίβο σιδερώματος	Ποιότητα	Ευθύγραμμο|Ομόκεντρο
+ironing_spacing	Διάστιχο γραμμής σιδερώματος	Ποιότητα
+ironing_speed	Ταχύτητα σιδερώματος	Ποιότητα
+ironing_type		Ποιότητα	Χωρίς σιδέρωμα|||
+is_infill_first	Εκτύπωση πλήρωσης πρώτα	Ποιότητα
+lateral_lattice_angle_1		Δύναμη
+lateral_lattice_angle_2		Δύναμη
+lattice_angle_1	Γωνία πλέγματος 1
+lattice_angle_2	Γωνία πλέγματος 2
+layer_change_gcode	Κώδικας G αλλαγής επιπέδου
+layer_height	Ύψος επιπέδου	Ποιότητα
+leading_brim_length		Υποστήριξη
+lightning_overhang_angle		Δύναμη
+lightning_prune_angle		Δύναμη
+lightning_straightening_angle		Δύναμη
+line_width	Προεπιλογή	Ποιότητα
+locked_skeleton_infill_pattern	Μοτίβο πλήρωσης σκελετού		Ομόκεντρο|Ευθύγραμμο|Πλέγμα|Γραμμή|Κυβικό|Τρίγωνα|Τριγωνικό εξάγωνο|Γυροειδές|Κηρήθρα|Ευθυγραμμισμένο ευθύγραμμο|3D κηρήθρα|Καμπύλη Hilbert|Αρχιμήδειες χορδές|Οκταγραμμική σπείρα|Χιαστί πλέξη|Ζιγκ ζαγκ|Χιαστί ζαγκ
+locked_skin_infill_pattern	Μοτίβο πλήρωσης δέρματος		Ομόκεντρο|Ευθύγραμμο|Πλέγμα|Γραμμή|Κυβικό|Τρίγωνα|Τριγωνικό εξάγωνο|Γυροειδές|Κηρήθρα|Ευθυγραμμισμένο ευθύγραμμο|3D κηρήθρα|Καμπύλη Hilbert|Αρχιμήδειες χορδές|Οκταγραμμική σπείρα|Χιαστί πλέξη|Ζιγκ ζαγκ|Χιαστί ζαγκ
+long_retractions_when_ec	Μακρά ανάκληση κατά την αλλαγή του εξωθητήρα
+machine_end_gcode	Τελικός κώδικας G
+machine_hotend_change_time	Χρόνος αλλαγής θερμού άκρου
+machine_load_filament_time	Χρόνος φόρτωσης νήματος
+machine_max_acceleration_extruding	Μέγιστη επιτάχυνση για εξώθηση	Όρια μηχανήματος
+machine_max_acceleration_retracting	Μέγιστη επιτάχυνση για ανάκληση	Όρια μηχανήματος
+machine_max_acceleration_travel	Μέγιστη επιτάχυνση για διαδρομή	Όρια μηχανήματος
+machine_max_junction_deviation		Όρια μηχανήματος
+machine_max_printed_mass	Η επιτρεπόμενη μέγιστη εκτυπωμένη μάζα	Όρια μηχανήματος
+machine_min_extruding_rate	Ελάχιστη ταχύτητα για εξώθηση	Όρια μηχανήματος
+machine_min_travel_rate	Ελάχιστη ταχύτητα διαδρομής	Όρια μηχανήματος
+machine_pause_gcode	Παύση κώδικα G
+machine_start_gcode	Έναρξη κώδικα G
+machine_switch_extruder_time	Χρόνος εναλλαγής εξωθητήρα
+machine_unload_filament_time	Χρόνος εκφόρτωσης νήματος
+make_overhang_printable		Ποιότητα
+make_overhang_printable_angle		Ποιότητα
+make_overhang_printable_hole_size		Ποιότητα
+max_bridge_length	Μέγιστο μήκος γέφυρας	Υποστήριξη
+max_layer_height	Μέγιστο
+max_resonance_avoidance_speed	Μέγιστο
+max_travel_detour_distance		Ποιότητα
+min_bead_width	Ελάχιστο πλάτος τοίχου	Ποιότητα
+min_feature_size	Ελάχιστο μέγεθος χαρακτηριστικού	Ποιότητα
+min_layer_height	Ελάχ.
+min_length_factor		Ποιότητα
+min_resonance_avoidance_speed	Ελάχ.
+min_width_top_surface		Ποιότητα
+minimum_sparse_infill_area	Ελάχιστο όριο αραιάς πλήρωσης	Δύναμη
+mmu_segmented_region_interlocking_depth	Βάθος αλληλοσύνδεσης μιας τμηματοποιημένης περιοχής	Για προχωρημένους
+mmu_segmented_region_max_width	Μέγιστο πλάτος μιας τμηματοποιημένης περιοχής	Για προχωρημένους
+modifier_ignore_infill	Παράβλεψη ρυθμίσεων πλήρωσης από το τροποποιητικό
+monotonic_travel_into_wall	Επέκταση διαδρομής μονοτονικής γραμμής
+no_slow_down_for_cooling_on_outwalls	Μη επιβράδυνση εξωτερικών τοίχων
+nozzle_diameter	Διάμετρος ακροφυσίου
+nozzle_height	Ύψος ακροφυσίου
+nozzle_temperature	Θερμοκρασία ακροφυσίου
+nozzle_temperature_range_high	Μέγιστο
+nozzle_temperature_range_low	Ελάχ.
+nozzle_type			Απροσδιόριστο||||Ορείχαλκος
+nozzle_volume	Όγκος ακροφυσίου
+nozzle_volume_type	Τύπος όγκου ακροφυσίου
+only_one_wall_first_layer	Μόνο ένας τοίχος στο πρώτο επίπεδο	Ποιότητα
+only_one_wall_top	Μόνο ένας τοίχος στις επάνω επιφάνειες	Ποιότητα
+ooze_prevention	Ενεργό
+optional_cooling_fan_speed	Ταχύτητα ανεμιστήρα
+optional_fan_full_speed_layer	Πλήρης ταχύτητα ανεμιστήρα στο επίπεδο
+other_layers_print_sequence	Ακολουθία εκτύπωσης άλλων επιπέδων
+outer_wall_acceleration	Εξωτερικός τοίχος	Ταχύτητα
+outer_wall_filament_id		Εξωθητήρες
+outer_wall_flow_ratio		Για προχωρημένους
+outer_wall_jerk	Εξωτερικός τοίχος	Ταχύτητα
+outer_wall_line_width	Εξωτερικός τοίχος	Ποιότητα
+outer_wall_speed	Εξωτερικός τοίχος	Ταχύτητα
+overhang_1_4_speed		Ταχύτητα
+overhang_2_4_speed		Ταχύτητα
+overhang_3_4_speed		Ταχύτητα
+overhang_4_4_speed		Ταχύτητα
+overhang_flow_ratio		Για προχωρημένους
+overhang_reverse		Ποιότητα
+overhang_reverse_internal_only		Ποιότητα
+overhang_reverse_threshold		Ποιότητα
+overhang_threshold_participating_cooling	Όριο προεξοχής για τη συμμετοχή στην ψύξη
+overhang_totally_speed		Ταχύτητα
+override_filament_scarf_seam_setting	Παράκαμψη ρύθμισης ραφής κασκόλ νήματος	Ποιότητα
+override_process_overhang_speed	Παράκαμψη ταχύτητας προεξοχής
+periodic_modifier	Περιοδικό τροποποιητικό
+periodic_modifier_apply_layers	Επίπεδα εφαρμογής περιοδικού τροποποιητικού
+periodic_modifier_skip_layers	Παράλειψη επιπέδων περιοδικού τροποποιητικού
+post_process	Σενάρια μετεπεξεργασίας
+pre_start_fan_time	Χρόνος πριν από την εκκίνηση του ανεμιστήρα
+precise_outer_wall	Ακριβής τοίχος	Ποιότητα
+precise_z_height	Ακριβές ύψος Z	Ποιότητα
+pressure_advance	Προώθηση πίεσης
+prime_tower_acceleration	Επιτάχυνση
+prime_tower_brim_width	Πλάτος χείλους		Αυτόματο
+prime_tower_enable_framework	Εσωτερικές ραβδώσεις
+prime_tower_extra_rib_length	Επιπλέον μήκος ραβδώσεων
+prime_tower_feedrate_factor	Συντελεστής ρυθμού τροφοδοσίας πύργου πλήρωσης
+prime_tower_fillet_wall	Φιλετάρισμα τοίχου
+prime_tower_infill_gap	Πλήρωση κενού
+prime_tower_ironing_speed	Ταχύτητα σιδερώματος
+prime_tower_line_ironing	Σιδέρωμα γραμμής
+prime_tower_line_width	Πλάτος γραμμής
+prime_tower_max_speed	Μέγιστη ταχύτητα
+prime_tower_ramming_line_width	Πλάτος γραμμής εμβολισμού
+prime_tower_rib_wall	Τοίχωμα ραβδώσεων
+prime_tower_rib_width	Πλάτος ραβδώσεων
+prime_tower_side_scrape	Πλευρική απόξεση μετά την αλλαγή εργαλείου
+prime_tower_side_scrape_along_length	Πλευρική απόξεση κατά μήκος του τοίχου
+prime_tower_side_scrape_face	Πλευρική απόξεση τοίχων		Αριστερά και δεξιά|Μπροστά και πίσω
+prime_tower_side_scrape_height	Ύψος ανύψωσης πλευρικής απόξεσης
+prime_tower_side_scrape_length	Μήκος πλευρικής απόξεσης
+prime_tower_side_scrape_point_spacing	Απόσταση σημείου πλευρικής απόξεσης
+prime_tower_side_scrape_speed	Ταχύτητα πλευρικής απόξεσης
+prime_tower_side_scrape_wall_gap	Κενό τοίχου πλευρικής απόξεσης
+prime_tower_skip_points	Παράλειψη σημείων
+prime_tower_tail_slowdown_volume	Όγκος επιβράδυνσης ουράς
+prime_tower_tail_speed_factor	Συντελεστής ταχύτητας ουράς
+prime_tower_width	Πλάτος
+prime_tower_wipe_distance	Απόσταση καθαρισμού
+prime_tower_wipe_speed	Ταχύτητα καθαρισμού
+print_flow_ratio	Αναλογία ροής	Ποιότητα
+print_host	Όνομα κεντρικού υπολογιστή, IP ή URL
+print_host_webui	Διεπαφή χρήστη συσκευής
+print_in_clockwise	Εκτύπωση θηλιών δεξιόστροφα
+print_order			Προεπιλογή|||
+print_sequence	Ακολουθία εκτύπωσης		Ανά επίπεδο|Ανά αντικείμενο
+printable_area	Εκτυπώσιμη περιοχή
+printable_height	Εκτυπώσιμο ύψος
+printer_notes	Σημειώσεις εκτυπωτή
+printer_structure	Δομή εκτυπωτή		Απροσδιόριστο||||
+printhost_apikey	Κλειδί API/Κωδικός πρόσβασης
+printhost_authorization_type	Τύπος εξουσιοδότησης		|Σύνοψη HTTP
+printhost_cafile	Αρχείο HTTPS CA
+printhost_password	Κωδικός πρόσβασης
+printhost_port	Εκτυπωτής
+printhost_ssl_ignore_revoke	Παράβλεψη ελέγχων ανάκλησης πιστοποιητικών HTTPS
+printhost_user	Χρήστης
+process_notes	Σημειώσεις διαδικασίας
+raft_contact_distance	Απόσταση Ζ επαφής σχεδίας	Υποστήριξη
+raft_expansion	Επέκταση σχεδίας	Υποστήριξη
+raft_first_layer_density		Υποστήριξη
+raft_first_layer_expansion		Υποστήριξη
+raft_layers	Επίπεδα σχεδίας	Υποστήριξη
+reduce_crossing_wall		Ποιότητα
+reduce_fan_stop_start_freq	Διατήρηση ανεμιστήρα συνεχώς ενεργοποιημένου
+reduce_infill_retraction	Μείωση ανάκλησης πλήρωσης
+reduce_infill_retraction_mode	Μείωση ανάκλησης πλήρωσης		Απενεργοποιημένο|Αυτόματο|Ενεργοποιημένο
+relative_bridge_angle		Δύναμη
+resolution	Ανάλυση
+retract_before_wipe	Ποσότητα ανάκλησης πριν από τον καθαρισμό
+retract_restart_extra	Επιπλέον μήκος κατά την επανεκκίνηση
+retraction_distances_when_cut	Απόσταση ανάκλησης κατά την κοπή
+retraction_distances_when_ec	Απόσταση ανάκλησης κατά την αλλαγή του εξωθητήρα
+retraction_length	Μήκος ανάκλησης
+retraction_minimum_travel	Όριο απόστασης διαδρομής
+role_base_wipe_speed	Ταχύτητα καθαρισμού βάσει ρόλου	Ποιότητα
+role_based_wipe_speed		Ταχύτητα
+scan_first_layer	Σάρωση πρώτου επιπέδου
+scarf_angle_threshold		Ποιότητα
+scarf_joint_flow_ratio		Ποιότητα
+scarf_joint_speed		Ποιότητα
+scarf_overhang_threshold		Ποιότητα
+seam_embedded_headroom		Ποιότητα
+seam_gap	Κενό ραφής	Ποιότητα
+seam_placement_away_from_overhangs	Τοποθέτηση ραφής μακριά από προεξοχές (πειραματικό)	Ποιότητα
+seam_position	Θέση ραφής	Ποιότητα	Πλησιέστερη|Ευθυγραμμισμένη||Πίσω πλευρά|Τυχαία
+seam_slope_conditional		Ποιότητα
+seam_slope_entire_loop	Κασκόλ γύρω από ολόκληρο τον τοίχο	Ποιότητα
+seam_slope_gap	Κενό κλίσης κασκόλ	Ποιότητα
+seam_slope_inner_walls	Σύνδεση κασκόλ για εσωτερικούς τοίχους	Ποιότητα
+seam_slope_min_length	Μήκος κασκόλ	Ποιότητα
+seam_slope_start_height	Ύψος έναρξης κασκόλ	Ποιότητα
+seam_slope_steps	Βήματα κασκόλ	Ποιότητα
+seam_slope_type		Ποιότητα	Καμία|Περίγραμμα|Περίγραμμα και οπή
+separated_infills		Δύναμη
+set_other_flow_ratios		Για προχωρημένους
+silent_mode	Υποστηρίζει αθόρυβη λειτουργία
+skeleton_infill_density	Πυκνότητα πλήρωσης σκελετού	Δύναμη
+skeleton_infill_line_width	Πλάτος γραμμής σκελετού	Δύναμη
+skin_infill_density	Πυκνότητα πλήρωσης δέρματος	Δύναμη
+skin_infill_depth	Βάθος πλήρωσης δέρματος	Δύναμη
+skin_infill_line_width	Πλάτος γραμμής δέρματος	Δύναμη
+skirt_distance	Απόσταση περιγράμματος
+skirt_height	Ύψος περιγράμματος
+skirt_loops	Θηλιές περιγράμματος
+skirt_per_object	Περίγραμμα ανά αντικείμενο
+skirt_start_angle		Υποστήριξη
+skirt_type			Συνδυαστικό|Ανά αντικείμενο
+slice_closing_radius	Ακτίνα κλεισίματος κενού τεμαχισμού	Ποιότητα
+slicing_mode	Λειτουργία τεμαχισμού	Άλλα	Προεπιλογή|Ζυγά-Μονά|Κλείσιμο οπών
+slow_down_for_layer_cooling	Αργή εκτύπωση για καλύτερη ψύξη επιπέδων
+slow_down_layer_time	Χρόνος επιπέδου
+slow_down_layers		Ταχύτητα
+slow_down_min_speed	Ελάχιστη ταχύτητα εκτύπωσης
+slowdown_end_acc	Επιτάχυνση στο τελικό ύψος	Ταχύτητα
+slowdown_end_height	Τελικό ύψος	Ταχύτητα
+slowdown_end_speed	Ταχύτητα στο τελικό ύψος	Ταχύτητα
+slowdown_for_curled_perimeters		Ταχύτητα
+slowdown_start_acc	Επιτάχυνση στο αρχικό ύψος	Ταχύτητα
+slowdown_start_height	Αρχικό ύψος	Ταχύτητα
+slowdown_start_speed	Ταχύτητα στο αρχικό ύψος	Ταχύτητα
+small_area_infill_flow_compensation		Ποιότητα
+small_perimeter_speed	Μικρές περίμετροι	Ταχύτητα
+small_perimeter_threshold		Ταχύτητα
+small_support_perimeter_speed		Ταχύτητα
+small_support_perimeter_threshold		Ταχύτητα
+smooth_coefficient	Συντελεστής ομαλότητας	Ποιότητα
+smooth_speed_discontinuity_area	Περιοχή ασυνέχειας ομαλής ταχύτητας	Ποιότητα
+solid_infill_direction		Δύναμη
+solid_infill_filament		Εξωθητήρες
+solid_infill_rotate_template		Δύναμη
+sparse_infill_acceleration	Αραιή πλήρωση	Ταχύτητα
+sparse_infill_anchor	Μήκος αγκύρωσης αραιής πλήρωσης		0 (χωρίς ανοιχτές αγκυρώσεις)|||||1000 (απεριόριστα)
+sparse_infill_anchor_max	Μέγιστο μήκος αγκύρωσης αραιής πλήρωσης		0 (μη αγκυρωμένο)|||||1000 (απεριόριστα)
+sparse_infill_density	Αραιή πυκνότητα πλήρωσης	Δύναμη
+sparse_infill_filament	Νήμα αραιής πλήρωσης	Εξωθητήρες
+sparse_infill_filament_id	Συμπλήρωση	Εξωθητήρες
+sparse_infill_flow_ratio		Για προχωρημένους
+sparse_infill_lattice_angle_1	Γωνία πλέγματος 1
+sparse_infill_lattice_angle_2	Γωνία πλέγματος 2
+sparse_infill_line_width	Αραιή πλήρωση	Ποιότητα
+sparse_infill_pattern	Αραιό μοτίβο πλήρωσης	Δύναμη	Ευθύγραμμο|Ευθυγραμμισμένο ευθύγραμμο|Ζιγκ ζαγκ|Χιαστί ζαγκ|Κλειδωμένο ζαγκ|Γραμμή|Πλέγμα|Τρίγωνα|Τριγωνικό εξάγωνο|Κυβικό|Προσαρμοστικό κυβικό||Κυβικό στήριξης|Αστραπή|Κηρήθρα|3D κηρήθρα|||Χιαστί πλέξη|||Γυροειδές|Ομόκεντρο|Καμπύλη Hilbert|Αρχιμήδειες χορδές|Οκταγραμμική σπείρα
+sparse_infill_rotate_template		Δύναμη
+sparse_infill_smooth_factor		Δύναμη
+sparse_infill_speed	Αραιή πλήρωση	Ταχύτητα
+spiral_mode	Σπειροειδές βάζο
+spiral_mode_max_xy_smoothing	Μέγιστη εξομάλυνση XY
+spiral_mode_smooth	Ομαλή σπείρα
+staggered_inner_seams		Ποιότητα
+standby_temperature_delta	Διακύμανση θερμοκρασίας
+start_end_points	Σημεία έναρξης και τερματισμού
+sub_top_surface_pattern	Μοτίβο άνω-κάτω επιφάνειας
+supertack_plate_temp	Θερμοκρασία κλίνης/επιφάνειας
+support_angle	Γωνία μοτίβου	Υποστήριξη
+support_base_pattern	Μοτίβο βάσης	Υποστήριξη	Προεπιλογή|Ευθύγραμμο|Ευθύγραμμο πλέγμα|Κηρήθρα|Αστραπή|Κοίλο
+support_base_pattern_spacing	Απόσταση μοτίβου βάσης	Υποστήριξη
+support_bottom_interface_spacing	Απόσταση κάτω διεπαφής	Υποστήριξη
+support_bottom_z_distance	Κάτω απόσταση Z	Υποστήριξη
+support_critical_regions_only	Υποστήριξη μόνο κρίσιμων περιοχών	Υποστήριξη
+support_expansion		Υποστήριξη
+support_fast_purge_mode	Υποστήριξη λειτουργίας γρήγορου καθαρισμού
+support_filament	Βάση υποστήριξης/σχεδίας	Υποστήριξη
+support_flow_ratio		Για προχωρημένους
+support_interface_bottom_layers	Επίπεδα κάτω διεπαφής	Υποστήριξη	Ίδιο με το άνω μέρος
+support_interface_filament	Διεπαφή υποστήριξης/σχεδίας	Υποστήριξη
+support_interface_flow_ratio		Για προχωρημένους
+support_interface_loop_pattern		Υποστήριξη
+support_interface_not_for_body	Αποφύγετε το νήμα διεπαφής για τη βάση	Υποστήριξη
+support_interface_pattern	Μοτίβο διεπαφής	Υποστήριξη	Προεπιλογή|Ευθύγραμμο|Ομόκεντρο||Ευθύγραμμο πεπλεγμένο|Πλέγμα
+support_interface_spacing	Απόσταση άνω διεπαφής	Υποστήριξη
+support_interface_speed	Διεπαφή υποστήριξης	Ταχύτητα
+support_interface_top_layers	Επίπεδα άνω διεπαφής	Υποστήριξη
+support_ironing		Υποστήριξη
+support_ironing_direction	Κατεύθυνση σιδερώματος υποστήριξης	Υποστήριξη
+support_ironing_flow		Υποστήριξη
+support_ironing_inset	Ένθετο σιδερώματος υποστήριξης	Υποστήριξη
+support_ironing_pattern		Υποστήριξη	Ευθύγραμμο|Ομόκεντρο
+support_ironing_spacing		Υποστήριξη
+support_ironing_speed	Ταχύτητα σιδερώματος υποστήριξης	Υποστήριξη
+support_line_width	Υποστήριξη	Ποιότητα
+support_object_first_layer_gap	Κενό πρώτου επιπέδου υποστήριξης/αντικειμένου	Υποστήριξη
+support_object_xy_distance		Υποστήριξη
+support_on_build_plate_only	Μόνο στην πλακέτα κατασκευής	Υποστήριξη
+support_remove_small_overhang		Υποστήριξη
+support_speed	Υποστήριξη	Ταχύτητα
+support_style	Στυλ	Υποστήριξη	|Πλέγμα|Σφιχτό||Λεπτό δέντρο|Δυνατό δέντρο|Υβριδικό δέντρο
+support_threshold_angle	Γωνία κατωφλίου	Υποστήριξη
+support_threshold_overlap		Υποστήριξη
+support_top_z_distance	Άνω απόσταση Z	Υποστήριξη
+support_type	Τύπος	Υποστήριξη
+symmetric_infill_y_axis		Δύναμη
+sync_auxiliary_fan_to_second_fan	Συγχρονισμός βοηθητικού ανεμιστήρα με δεύτερο ανεμιστήρα
+temperature_vitrification	Θερμοκρασία μαλακώματος
+template_custom_gcode	Προσαρμοσμένος κώδικας G
+textured_cool_plate_temp	Θερμοκρασία κλίνης/επιφάνειας
+textured_plate_temp	Θερμοκρασία κλίνης/επιφάνειας
+thick_bridges		Ποιότητα
+thick_internal_bridges		Ποιότητα
+thumbnail_size	Μέγεθος μικρογραφίας
+timelapse_type	Χρονική πάροδος (timelapse)		|Εξομάλυνση
+toolchange_cyclic_first_layer		Για προχωρημένους
+toolchange_cyclic_order		Για προχωρημένους
+toolchange_ordering		Για προχωρημένους	Προεπιλογή|
+top_area_threshold	Όριο άνω περιοχής
+top_bottom_infill_wall_overlap		Δύναμη
+top_color_penetration_layers	Άνω επίπεδα διείσδυσης χρώματος	Δύναμη
+top_layer_direction		Δύναμη
+top_one_wall_type	Μόνο ένας τοίχος στις επάνω επιφάνειες	Ποιότητα	Μη εφαρμογή|Άνω επιφάνειες|Ανώτατη επιφάνεια
+top_shell_layers	Επάνω συμπαγή επίπεδα	Δύναμη
+top_shell_thickness	Πάχος άνω κελύφους	Δύναμη
+top_solid_infill_flow_ratio	Αναλογία ροής άνω επιφάνειας	Για προχωρημένους
+top_surface_acceleration	Άνω επιφάνεια	Ταχύτητα
+top_surface_density	Πυκνότητα άνω επιφάνειας	Δύναμη
+top_surface_expansion		Δύναμη
+top_surface_expansion_direction		Δύναμη
+top_surface_expansion_margin		Δύναμη
+top_surface_filament_id	Άνω επιφάνεια	Εξωθητήρες
+top_surface_fill_order		Δύναμη	Προεπιλογή||
+top_surface_jerk	Άνω επιφάνεια	Ταχύτητα
+top_surface_line_width	Άνω επιφάνεια	Ποιότητα
+top_surface_pattern	Μοτίβο άνω επιφάνειας	Δύναμη	Μονότονο|Μονότονη γραμμή|Ευθύγραμμο|Ευθυγραμμισμένο ευθύγραμμο|Ομόκεντρο||Καμπύλη Hilbert|Αρχιμήδειες χορδές|Οκταγραμμική σπείρα
+top_surface_speed	Άνω επιφάνεια	Ταχύτητα
+top_z_overrides_xy_distance	Το Z παρακάμπτει το X/Y	Υποστήριξη
+travel_acceleration	Διαδρομή	Ταχύτητα
+travel_jerk	Διαδρομή	Ταχύτητα
+travel_short_distance_acceleration	Σύντομη διαδρομή
+travel_speed	Διαδρομή
+tree_support_adaptive_layer_height		Ποιότητα
+tree_support_angle_slow		Υποστήριξη
+tree_support_auto_brim		Ποιότητα
+tree_support_branch_angle		Υποστήριξη
+tree_support_branch_angle_organic		Υποστήριξη
+tree_support_branch_diameter		Υποστήριξη
+tree_support_branch_diameter_angle		Υποστήριξη
+tree_support_branch_diameter_organic		Υποστήριξη
+tree_support_branch_distance		Υποστήριξη
+tree_support_branch_distance_organic		Υποστήριξη
+tree_support_brim_width		Ποιότητα
+tree_support_tip_diameter		Υποστήριξη
+tree_support_top_rate		Υποστήριξη
+tree_support_wall_count	Θηλιές τοίχου υποστήριξης	Υποστήριξη
+unsupported_wall_last		Ποιότητα
+upward_compatible_machine	μηχάνημα συμβατό με νεότερες εκδόσεις
+use_firmware_retraction	Χρήση ανάκλησης υλικολογισμικού
+use_relative_e_distances	Χρήση σχετικών αποστάσεων E
+vertical_shell_speed	Ταχύτητα κάθετου κελύφους	Ταχύτητα
+volumetric_speed_coefficients	Πολυωνυμικοί συντελεστές μέγιστης ογκομετρικής ταχύτητας
+wall_direction		Ποιότητα
+wall_distribution_count	Αριθμός κατανομής τοίχου	Ποιότητα
+wall_filament	Τοίχοι	Εξωθητήρες
+wall_generator	Γεννήτρια τοίχου	Ποιότητα	Κλασικό|
+wall_loops	Θηλιές τοίχου	Δύναμη
+wall_maximum_deviation		Ποιότητα
+wall_maximum_resolution		Ποιότητα
+wall_sequence		Ποιότητα
+wall_transition_angle	Γωνία κατωφλίου μετάβασης τοίχου	Ποιότητα
+wall_transition_filter_deviation	Περιθώριο φίλτρου μετάβασης τοίχου	Ποιότητα
+wall_transition_length	Μήκος μετάβασης τοίχου	Ποιότητα
+wipe	Καθαρισμός κατά την ανάκληση
+wipe_before_external_loop		Ποιότητα
+wipe_distance	Απόσταση καθαρισμού
+wipe_inward		Ποιότητα
+wipe_inward_distance		Ποιότητα
+wipe_on_loops		Ποιότητα
+wipe_speed	Ταχύτητα καθαρισμού	Ταχύτητα
+wipe_tower_extra_rib_length	Επιπλέον μήκος ραβδώσεων
+wipe_tower_filament		Εξωθητήρες
+wipe_tower_fillet_wall	Φιλετάρισμα τοίχου
+wipe_tower_rib_width	Πλάτος ραβδώσεων
+wipe_tower_wall_type			Ορθογώνιο|Κώνος|
+wrapping_detection_gcode	Κώδικας G ανίχνευσης συσσωμάτωσης
+wrapping_detection_layers	Επίπεδα ανίχνευσης συσσωμάτωσης
+wrapping_exclude_area	Η ανίχνευση αποκλείει την περιοχή συσσωμάτωσης
+xy_contour_compensation	Αντιστάθμιση περιγράμματος X-Y	Ποιότητα
+xy_hole_compensation	Αντιστάθμιση οπών X-Y	Ποιότητα
+z_direction_outwall_speed_continuous	Εξομάλυνση της ταχύτητας τοίχου κατά μήκος του Z (πειραματικά)	Ποιότητα
+z_hop_types			Αυτόματο|Κανονική|Κλίση|Σπειροειδής
+zaa_dont_alternate_fill_direction		Ποιότητα
+zaa_enabled		Ποιότητα
+zaa_min_z		Ποιότητα
+zaa_minimize_perimeter_height		Ποιότητα

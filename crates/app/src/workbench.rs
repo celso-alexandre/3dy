@@ -207,6 +207,11 @@ fn millimeters(value: f64) -> String {
     slicer_language::decimal(text.trim_end_matches('0').trim_end_matches('.'))
 }
 
+fn first_number(text: &str) -> Option<usize> {
+    let digits: String = text.chars().skip_while(|letter| !letter.is_ascii_digit()).take_while(char::is_ascii_digit).collect();
+    digits.parse().ok()
+}
+
 impl App {
     pub fn control(&mut self, ui: &Ui, rect: Rect, name: impl Into<String>, enabled: bool, cursor: CursorIcon) -> Response {
         let name = name.into();
@@ -457,7 +462,7 @@ impl App {
     fn tab_strip(&mut self, ui: &mut Ui, rect: Rect) {
         let theme = self.theme;
         ui.painter().rect_filled(rect, 0.0, theme.chrome);
-        let tools = 276.0;
+        let tools = 288.0;
         const LEAST: f32 = 168.0;
         const SIDES: f32 = 30.0;
         let total = rect.width() - tools - 56.0;
@@ -541,6 +546,7 @@ impl App {
         }
         let tongue = self.icon_button(ui, at(1.0), 13.0, "language", Icon::Language, true);
         if tongue.on_hover_text(text("app.language")).clicked() {
+            theme::install_fonts(ui.ctx(), true);
             self.show_popup(Popup::Language { at: at(1.0) + vec2(-196.0, 12.0) });
         }
         let redo = self.icon_button(ui, at(2.0), 13.0, "redo", Icon::Redo, next.is_some());
@@ -578,7 +584,7 @@ impl App {
             self.ui.popup = Some(Popup::FileMenu { at: more.rect.right_bottom() - vec2(170.0, 0.0) });
             self.ui.popup_rect = None;
         }
-        let rect = Rect::from_center_size(right - vec2(60.0, 0.0), vec2(72.0, 26.0));
+        let rect = Rect::from_center_size(right - vec2(66.0, 0.0), vec2(84.0, 26.0));
         let enabled = changed && !saving;
         let response = self.control(ui, rect, "save", enabled, CursorIcon::PointingHand);
         if enabled {
@@ -587,7 +593,7 @@ impl App {
         }
         let label = if saving { text("file.saving") } else { text("file.save") };
         let ink = if enabled { theme.text } else { theme.muted.gamma_multiply(0.7) };
-        theme.text(ui.painter(), rect.center(), Align2::CENTER_CENTER, label, medium(13.0), ink, 72.0);
+        theme.text(ui.painter(), rect.center(), Align2::CENTER_CENTER, label, medium(13.0), ink, 80.0);
         if response.clicked() {
             self.save(ui.ctx());
         }
@@ -1002,7 +1008,7 @@ impl App {
         let left: Vec<Rgb> = view.used.iter().map(|slot| view.rolls[*slot].color).filter(|color| !pairs.iter().any(|(from, _)| from == color)).collect();
         let question = match (&left[..], pairs.is_empty()) {
             (_, true) => text("machine.no_merge").to_owned(),
-            ([only], false) => fill("machine.all_one", &[("color", &color::name(*only).to_lowercase())]),
+            ([only], false) => fill("machine.all_one", &[("color", &slicer_language::inside_a_sentence(color::name(*only)))]),
             _ => text("machine.merge_question").to_owned(),
         };
         let other = (0..self.machines.len()).find(|other| *other != machine && view.fit(&self.machines[*other]) == Fit::Yes);
@@ -1228,7 +1234,7 @@ impl App {
         let (words, swatch, label) = match &offer.what {
             Offered::Color { from, .. } => {
                 let Some(roll) = self.tabs[self.active].view().rolls.get(*from) else { return };
-                (fill("roll.still_there", &[("color", &color::name(roll.color).to_lowercase())]), Some(roll.color), text("roll.change_too"))
+                (fill("roll.still_there", &[("color", &slicer_language::inside_a_sentence(color::name(roll.color)))]), Some(roll.color), text("roll.change_too"))
             }
             Offered::Size { .. } => (text("piece.old_size").to_owned(), None, text("piece.resize_too")),
             Offered::Printer { machine, plates } => (count("machine.others", plates.len()).replace("{machine}", &self.machines[*machine].name), None, text("machine.use")),
@@ -1455,7 +1461,7 @@ impl App {
         }
         let shown = after.map_or(units, |after| after as usize);
         if let Some(text) = self.field(ui, middle_of(1.0), Field::Units, &count("piece.unit", shown), semibold(14.0), egui::Align::Center) {
-            wanted = text.split_whitespace().next().and_then(|n| n.parse().ok()).filter(|n| (1..=500).contains(n));
+            wanted = first_number(&text).filter(|n| (1..=500).contains(n));
         }
         if let Some(wanted) = wanted.filter(|wanted| *wanted != units) {
             let found = edits::set_units_on_plate(self.editor(), &object, &self.tabs[self.active].view().id, wanted);
@@ -2723,5 +2729,15 @@ impl App {
             ctx.memory_mut(|m| m.surrender_focus(Id::unique("price field")));
         }
         keep.then_some(Popup::Roll { place, text: typed, own })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::first_number;
+
+    #[test]
+    fn units_are_read_with_or_without_a_space() {
+        assert_eq!(["12 units", "12個", " 7", "x 3", "none"].map(first_number), [Some(12), Some(12), Some(7), Some(3), None]);
     }
 }

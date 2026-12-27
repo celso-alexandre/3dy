@@ -24,7 +24,7 @@ macro_rules! languages {
     };
 }
 
-languages!("pt-BR", "en", "es");
+languages!("pt-BR", "en", "es", "fr", "de", "it", "nl", "pl", "cs", "hu", "ro", "sv", "tr", "ru", "uk", "el", "ca", "id", "vi", "ja", "ko", "zh-CN", "zh-TW", "th");
 
 type Texts = HashMap<String, String>;
 

@@ -1,0 +1,21 @@
+[refusal]
+missing = "Máy tính này không có phần mềm tạo mô hình 3D từ ảnh."
+no_protection = "Không mở được phần mềm tạo mô hình 3D ở chế độ bảo vệ. Chưa có gì thay đổi."
+weak_graphics = "Máy tính này không tạo được mô hình 3D: card đồ họa cần {needed} GB bộ nhớ mà chỉ có {found} GB."
+weak_memory = "Máy tính này không tạo được mô hình 3D: cần {needed} GB bộ nhớ mà chỉ có {found} GB."
+busy_game = "Đang mở một trò chơi. Hãy đóng nó để tạo mô hình 3D."
+busy_graphics = "Phần mềm khác đang dùng card đồ họa: cần trống {needed} GB mà chỉ còn {found} GB."
+busy_memory = "Máy tính hết bộ nhớ trống: cần {needed} GB mà chỉ còn {found} GB. Hãy đóng bớt một phần mềm."
+busy_card = "Phần mềm khác đang dùng card đồ họa. Chưa có gì thay đổi."
+busy_slicing = "Việc cắt lớp đang dùng bộ nhớ. Chưa có gì thay đổi."
+out_of_graphics = "Card đồ họa đã hết bộ nhớ. Chưa có gì thay đổi."
+out_of_memory = "Máy tính đã hết bộ nhớ. Chưa có gì thay đổi."
+too_slow = "Tạo mô hình 3D mất quá nhiều thời gian nên đã bị dừng. Chưa có gì thay đổi."
+broken = "Phần mềm tạo mô hình 3D đã dừng giữa chừng. Chưa có gì thay đổi."
+
+[waiting]
+model = "đang tạo một mô hình 3D khác"
+card = "phần mềm khác đang dùng card đồ họa"
+graphics = "card đồ họa đang thiếu bộ nhớ trống"
+memory = "máy tính đang thiếu bộ nhớ trống"
+slicing = "phải cắt lớp xong đã, vì không đủ bộ nhớ cho cả hai"

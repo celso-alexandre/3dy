@@ -1,0 +1,773 @@
+accel_to_decel_enable	accel_to_decel engedélyezése	Sebesség
+accel_to_decel_factor	accel_to_decel	Sebesség
+activate_air_filtration	Activate air filtration
+activate_air_filtration_during_print	Nyomtatás közben
+activate_chamber_temp_control	Hőmérséklet-szabályozás aktiválása
+adaptive_bed_mesh_margin	Háló margó
+adaptive_infill_gradient		Szilárdság
+adaptive_infill_interior_density		Szilárdság
+adaptive_infill_mode		Szilárdság	Kikapcsolva|||||||
+adaptive_layer_height	Adaptív rétegmagasság	Minőség
+adaptive_pressure_advance	Adaptív nyomáselőtolás engedélyezése (béta)
+adaptive_pressure_advance_bridges	Statikus Pressure Advance áthidalásokhoz
+adaptive_pressure_advance_model	Adaptív nyomáselőtolás mérései (béta)
+adaptive_pressure_advance_overhangs	Adaptív Pressure Advance engedélyezése a jellemzőkön belül (béta)
+additional_cooling_fan_speed	Ventilátor fordulatszám
+additional_fan_full_speed_layer	Teljes ventilátor fordulatszám ennél a rétegnél
+align_infill_direction_to_model	Irányok igazítása a modellhez	Szilárdság
+alternate_extra_wall	Alternatív extra fal	Szilárdság
+ams_filament_load_time_ams	AMS filament betöltési ideje
+ams_filament_load_time_ams_lite	AMS Lite filament betöltési ideje
+ams_filament_load_time_n3f_s	N3F/N3S filament betöltési ideje
+ams_filament_unload_time_ams	AMS filament kitöltési ideje
+ams_filament_unload_time_ams_lite	AMS Lite filament kitöltési ideje
+ams_filament_unload_time_n3f_s	N3F/N3S filament kitöltési ideje
+apply_scarf_seam_on_circles	Sálvarrat a kompenzált körökön
+aux_fan_independent_control	Független, opcionális kiegészítő ventilátorvezérlés
+aux_fan_standard_side	A szabványos kiegészítő ventilátor oldala		Definiálatlan|Bal|Jobb|Mindkettő
+auxiliary_fan	Kiegészítő tárgyhűtő ventilátor
+avoid_crossing_wall_includes_support	Kerülje a falak keresztezését - támaszoknál is	Minőség
+bbl_calib_mark_logo	Automatikus kalibrációs jelek megjelenítése
+bbl_use_printhost	Külső nyomtatási gazdagép használata
+bed_custom_model	Egyedi tárgyasztal modell
+bed_custom_texture	Egyedi tárgyasztal textúra
+bed_exclude_area	Asztal kizárási terület
+bed_mesh_max	Asztalháló maximuma
+bed_mesh_min	Asztalháló minimuma
+bed_mesh_probe_distance	Szondázási pontok távolsága
+bed_temperature_formula	Asztalhőmérséklet típusa		Az első filament alapján|Legmagasabb hőmérséklet alapján
+before_layer_change_gcode	Rétegváltás előtti G-kód
+belt_frame_tilt_angle		Nyomtatási terület
+belt_frame_tilt_decouple		Nyomtatási terület
+belt_printer		Nyomtatási terület
+belt_printer_infinite_y		Nyomtatási terület
+belt_purge_tower_object		Öblítési lehetőségek
+belt_purge_tower_width		Nyomtatási terület
+belt_slice_rotation		Nyomtatási terület
+belt_slice_rotation_angle		Nyomtatási terület
+belt_support_floor_offset		Nyomtatási terület
+best_object_pos	Legjobb tárgypozíció
+bottom_color_penetration_layers	Alsó festett rétegek mélysége	Szilárdság
+bottom_layer_direction		Szilárdság
+bottom_shell_layers	Alsó héj rétegek	Szilárdság
+bottom_shell_thickness	Alsó héj vastagság	Szilárdság
+bottom_solid_infill_flow_ratio	Alsó felület áramlási aránya	Haladó
+bottom_surface_density	Alsó felület sűrűsége	Szilárdság
+bottom_surface_filament_id	Alsó felület	Extruderek
+bottom_surface_fill_order		Szilárdság
+bottom_surface_pattern	Alsó felület mintázata	Szilárdság
+bridge_acceleration	Áthidalás	Sebesség
+bridge_angle	Külső híd kitöltési iránya	Szilárdság
+bridge_density	Külső híd sűrűsége	Szilárdság
+bridge_flow	Áthidalás áramlási sebessége	Minőség
+bridge_line_width	Áthidalás	Minőség
+bridge_no_support	Ne támassza alá az áthidalásokat	Támasz
+bridge_speed	Külső	Sebesség
+brim_ears_detection_length	Peremfül-észlelési sugár	Támasz
+brim_ears_max_angle	Peremfül maximális szöge	Támasz
+brim_ears_outer_only		Támasz
+brim_flow_ratio	Perem áramlási arány	Támasz
+brim_object_gap	Perem-tárgy közötti rés	Támasz
+brim_type	Perem típusa	Támasz	Auto|Egérfül|Festett|Csak külső perem|Csak belső perem|Külső és belső perem|Nincs perem|
+brim_use_efc_outline		Támasz
+brim_width	Perem szélessége	Támasz
+build_plate_tilt_x		Támasz
+build_plate_tilt_y		Támasz
+center_of_surface_pattern		Szilárdság
+chamber_temperature	Kamra hőmérséklete
+chamber_temperatures	Kamra hőmérséklete
+change_extrusion_role_gcode	Extrudálási szerep váltása G-kód
+change_filament_gcode	Filament csere G-kód
+circle_compensation_manual_offset	Felhasználó által megadott offset
+circle_compensation_speed	Körkompenzáció sebesség
+close_additional_fan_first_x_layers	Az első
+close_fan_the_first_x_layers	Nincs hűtés az első
+close_optional_fan_first_x_layers	Az első
+combine_brims		Támasz
+complete_print_exhaust_fan_speed	Ventilátor fordulatszám
+conformal_hub_radius	Középső régió sugara
+conformal_infill	Konformális kitöltés
+conformal_link_flip_layers	Konformális fordított rétegek
+conformal_link_keep_layers	Konformális előremenő rétegek
+conformal_pole	Radiális középpont		Minden réteg|Tengely|Sima görbe
+conformal_ray_count	Radiális vonalszám
+conformal_stagger	Rétegeltolás		Ki|Váltakozó
+cool_plate_temp	Asztalhőmérséklet
+cool_plate_temp_initial_layer	Első réteg asztalhőmérséklete
+cooling_filter_enabled	Hűtőszűrő használata
+cooling_perimeter_transition_distance	Peremátmenet távolság
+cooling_slowdown_logic	Hűtés lassítási logika		Egyenletes hűtés|Egységes felület
+cooling_tube_length	Hűtőcső hossza
+cooling_tube_retraction	Hűtőcső helyzete
+counterbore_hole_bridging	Süllyesztett furatok áthidalása	Minőség	Sehol|Részben áthidalva|Feláldozható réteg
+default_acceleration	Normál nyomtatás	Sebesség
+default_ams_type	Alapértelmezett AMS típus
+default_bed_type	Alapértelmezett asztaltípus
+default_filament_colour	Alapértelmezett szín
+default_filament_profile	Alapértelmezett filament profil
+default_jerk	Alapértelmezett	Sebesség
+default_junction_deviation	Csomóponti eltérés	Sebesség
+default_print_profile	Alapértelmezett folyamat profil
+default_wipe_tower_pos	A törlőtorony alapértelmezett pozíciója
+deretraction_speed	Betöltési sebesség
+detect_floating_vertical_shell	Lebegő függőleges héjak észlelése
+detect_narrow_internal_solid_infill	Keskeny belső szilárd kitöltések felismerése	Szilárdság
+detect_overhang_wall	Túlnyúló falak felismerése	Minőség
+detect_thin_wall	Vékony falak felismerése	Szilárdság
+diameter_limit	Átmérő határérték
+disable_m73	A hátralévő nyomtatási idő beállításának letiltása
+dont_filter_internal_bridges	Kis belső hidak kiszűrése	Minőség	Szűrő|Korlátozott szűrés|Nincs szűrés
+dont_slow_down_outer_wall	Ne lassítson külső falaknál
+draft_shield	Huzatvédő		Kikapcsolva|Bekapcsolva
+during_print_exhaust_fan_speed	Ventilátor fordulatszám
+effect_plate_temp	Asztalhőmérséklet
+effect_plate_temp_initial_layer	Kezdőréteg asztalhőmérséklete
+elefant_foot_compensation	Elefántláb kompenzáció	Minőség
+elefant_foot_compensation_layers	Elefántláb-kompenzáció rétegei	Minőség
+elefant_foot_layers_density		Minőség
+embedding_wall_into_infill	A fal beágyazása a kitöltésbe
+emit_machine_limits_to_gcode	Korlátok kiírása a G-kódba	Géplimitek
+enable_arc_fitting	Íves illesztés		Kikapcsolva|Bekapcsolva|
+enable_belt_purge_tower		Többanyagú nyomtatás
+enable_circle_compensation	Automatikus kör- és furatkompenzáció
+enable_extra_bridge_layer	Extra hídrétegek (béta)	Minőség	Kikapcsolva|Csak külső híd|Csak belső híd|Alkalmazás mindenre
+enable_filament_ramming	Filament tömörítés engedélyezése
+enable_height_slowdown	Lassítás magasság szerint	Sebesség
+enable_mixed_color_sublayer	Vegyes színű alréteg	Minőség
+enable_order_independent_overlap_carving	Sorrendtől független átfedő faragás
+enable_overhang_bridge_fan	Hűtés kényszerítése túlnyúlásokhoz és hidakhoz
+enable_overhang_speed	Lassítás túlnyúlásoknál	Sebesség
+enable_power_loss_recovery			Nyomtatóbeállítás|Engedélyezve|Kikapcsolva
+enable_pressure_advance	Nyomáselőtolás engedélyezése
+enable_prime_tower	Engedélyezve
+enable_support	Támasz engedélyezése	Támasz
+enable_support_ironing	Érintkező felület vasalásának engedélyezése	Támasz
+enable_tower_interface_features	Torony érintkezőfelület funkciók engedélyezése
+enable_wrapping_detection	Filament fúvókára való tapadásának észlelése
+enforce_support_layers		Támasz
+eng_plate_temp	Asztalhőmérséklet
+eng_plate_temp_initial_layer	Első réteg asztalhőmérséklete
+ensure_vertical_shell_thickness	Függőleges héjvastagság biztosítása	Szilárdság	Sehol|Csak kritikus|Mérsékelt|Összes
+exclude_object	Tárgyak kizárása
+extra_brim_width		Támasz
+extra_loading_move	Extra betöltési hossz
+extra_perimeters_on_overhangs	Extra kerületek túlnyúlásoknál	Minőség
+extra_solid_infills	Tömör rétegek beszúrása	Szilárdság
+extruder_clearance_dist_to_rod	Távolság a rúdtól
+extruder_clearance_height_to_lid	Magasság a fedélig
+extruder_clearance_height_to_rod	Magasság a rúdig
+extruder_clearance_max_radius	Max. sugár
+extruder_clearance_radius	Sugár
+extruder_colour	Extruder szín
+extruder_nozzle_volume_type			Normál|Nagy áramlás|TPU nagy áramlású|Nagy áramlású E3D|
+extruder_offset	Extruder offszet
+extruder_printable_area	Extruder nyomtatható terület
+extruder_printable_height	Extruder nyomtatható magassága
+extruder_type	Típus		Közvetlen hajtás|Bowden
+extrusion_rate_smoothing_external_perimeter_only	Csak külső elemekre alkalmazza
+fan_cooling_layer_time	Rétegidő
+fan_direction	Ventilátor iránya		Definiálatlan|Bal|Jobb|Mindkettő
+fan_kickstart	Ventilátor indítási rásegítési ideje
+fan_max_speed	Ventilátor fordulatszám
+fan_min_speed	Ventilátor fordulatszám
+fan_speedup_overhangs	Csak túlnyúlások
+fan_speedup_time	Ventilátor felfutási ideje
+farthest_point_timelapse	Legtávolabbi pont timelapse
+filament_adaptive_volumetric_speed	Adaptív volumetrikus sebesség
+filament_adhesiveness_category	Tapadás kategória
+filament_change_length	Filament betolási hossza
+filament_change_length_nc	Hotendváltás
+filament_colour	Szín
+filament_colour_type	Szükséges fúvóka HRC-érték
+filament_cooling_before_tower	Törlőtorony hűtés
+filament_cooling_final_speed	Az utolsó hűtési lépés sebessége
+filament_cooling_initial_speed	Az első hűtési lépés sebessége
+filament_cooling_moves	Hűtési lépések száma
+filament_cost	Költség
+filament_density	Sűrűség
+filament_diameter	Átmérő
+filament_end_gcode	Befejező G-kód
+filament_extruder_compatibility	Filament-extruder kompatibilitás
+filament_flow_ratio	Anyagáramlás
+filament_flush_temp	Öblítési hőmérséklet
+filament_flush_temp_fast	Öblítési hőmérséklet
+filament_flush_volumetric_speed	Öblítési térfogatsebesség
+filament_idle_travel_cooling_enabled	Hűtés üresjárati mozgással
+filament_ironing_flow	Vasalás áramlási sebesség	Minőség
+filament_ironing_inset	Vasalás eltolása	Minőség
+filament_ironing_spacing	Vasalási vonalak közötti távolság	Minőség
+filament_ironing_speed	Vasalás sebessége	Sebesség
+filament_is_mixed	Vegyes filament
+filament_is_support	Támaszanyag
+filament_loading_speed	Betöltési sebesség
+filament_loading_speed_start	Betöltési sebesség kezdéskor
+filament_max_volumetric_speed	Max. volumetrikus sebesség
+filament_metal_stickiness	Fémhez tapadás		Sehol|Alacsony|Közepes|Magas
+filament_minimal_purge_on_wipe_tower	Minimális tisztítás a törlőtoronyban
+filament_mixed_components	Vegyes filament komponensek
+filament_mixed_gradient	Vegyes filament átmenet
+filament_mixed_gradient_curve	Vegyes filament gradiensgörbe
+filament_mixed_gradient_per_part	Vegyes filament/alkatrész gradiens
+filament_mixed_gradient_range	Vegyes filament átmenettartomány
+filament_mixed_sublayer_ratios	Vegyes filament alréteg arányok
+filament_multitool_ramming	Tömörítés engedélyezése több szerszámos beállításokhoz
+filament_multitool_ramming_flow	Többszerszámos tömörítési áramlás
+filament_multitool_ramming_volume	Többszerszámos tömörítési térfogat
+filament_notes	Filamentjegyzetek
+filament_pre_cooling_temperature	Extruderváltás
+filament_pre_cooling_temperature_nc	Hotendváltás
+filament_pre_heating_enabled	Előmelegítés extruderváltáskor
+filament_preheat_temperature_delta	Előmelegítési hőmérséklet delta
+filament_prime_tower_speed_factor_curve	A törlőtorony sebességtényező-görbéje
+filament_prime_volume	Filamentcsere
+filament_prime_volume_nc	Hotendváltás
+filament_printable	Nyomtatható filament
+filament_ramming_parameters	Tömörítési paraméterek
+filament_ramming_travel_time	Extruderváltás
+filament_ramming_travel_time_nc	Hotendváltás
+filament_ramming_volumetric_speed	Extruderváltás
+filament_ramming_volumetric_speed_nc	Hotendváltás
+filament_retract_length_nc	hossz hotendcsere esetén
+filament_scarf_gap	Sál lejtős hézag
+filament_scarf_height	Scarf varrat kezdőmagassága
+filament_scarf_length	Scarf varrat hossza
+filament_scarf_seam_type	Sál-varrat típusa		Sehol|Kontúr|Kontúr és furat
+filament_shrink	Zsugorodás (XY)
+filament_shrinkage_compensation_z	Zsugorodás (Z)
+filament_soluble	Oldható anyag
+filament_stamping_distance	A bélyegzési távolság a hűtőcső közepétől mérve
+filament_stamping_loading_speed	Bélyegző betöltési sebesség
+filament_start_gcode	Kezdő G-kód
+filament_toolchange_delay	Várakozás a kiürítés után
+filament_tower_interface_pre_extrusion_dist	Érintkező réteg előextrudálási távolság
+filament_tower_interface_pre_extrusion_length	Érintkező réteg előextrudálási hossz
+filament_tower_interface_print_temp	Érintkező réteg nyomtatási hőmérséklete
+filament_tower_interface_purge_volume	Érintkező réteg tisztítási hossza
+filament_tower_ironing_area	Torony vasalási terület
+filament_type	Típus
+filament_unloading_speed	Kiürítési sebesség
+filament_unloading_speed_start	Kiürítési sebesség kezdéskor
+filament_velocity_adaptation_factor	Sebesség-adaptációs tényező
+filament_vendor	Gyártó
+filename_format	Fájlnév formátum
+fill_multiline	Többvonalas kitöltés	Szilárdság
+filter_out_gap_fill	Apró rések szűrése	Rétegek és peremek
+fins_extrude_safe_temp	Bordák extrudálásának biztonságos hőmérséklete
+first_layer_flow_ratio	Első réteg áramlási aránya	Haladó
+first_layer_print_sequence	Az első réteg nyomtatási sorrendje
+first_x_layer_fan_speed	Ventilátor fordulatszám
+first_x_layer_optional_fan_speed	Ventilátor fordulatszám
+first_x_layer_part_fan_speed	Ventilátor fordulatszám
+flush_into_infill	Öblítés a tárgyak kitöltésébe	Öblítési lehetőségek
+flush_into_objects	Öblítés ebbe a tárgyba	Öblítési lehetőségek
+flush_into_support	Öblítés a tárgyak támaszába	Öblítési lehetőségek
+flush_volumes_matrix	Tisztítási mennyiségek
+full_fan_speed_layer	Teljes ventilátor fordulatszám ennél a rétegnél
+fuzzy_skin	Barázdált felület	Egyéb	|Kontúr||Kontúr és furat|Összes fal|Kikapcsolva
+fuzzy_skin_first_layer	Barázdált felület az első rétegnél	Egyéb
+fuzzy_skin_layers_between_ripple_offset		Egyéb
+fuzzy_skin_mode	Barázdált felület-generálási mód	Egyéb	Elmozdulás|Extrudálás|Kombinált
+fuzzy_skin_noise_type	Barázdált felület zajtípus	Egyéb	Klasszikus|Perlin|Billow|Bordás multifraktális|Voronoi|
+fuzzy_skin_octaves	A bolyhos felület zajának oktávjai	Egyéb
+fuzzy_skin_persistence	Barázdált felület zaj lecsengése	Egyéb
+fuzzy_skin_point_distance	Fuzzy skin pontok távolsága	Egyéb
+fuzzy_skin_ripple_offset		Egyéb
+fuzzy_skin_ripples_per_layer		Egyéb
+fuzzy_skin_scale	Barázdált felület mérete	Egyéb
+fuzzy_skin_thickness	Fuzzy skin vastagsága	Egyéb
+gap_fill_flow_ratio	Réskitöltés áramlási aránya	Haladó
+gap_fill_target	Réskitöltés alkalmazása	Szilárdság	Mindenhol|Felső és alsó felületek|Sehol
+gap_infill_speed	Réskitöltés	Sebesség
+gcode_add_line_number	Vonalszám hozzáadása
+gcode_comments	Bővebb G-kód
+gcode_flavor	G-kód változat
+gcode_label_objects	Objektumok címkézése
+gyroid_optimized		Szilárdság
+high_current_on_filament_swap	Magas extruderáram a szálcserénél
+hole_to_polyhole	Lyukak sokszögesítése	Minőség
+hole_to_polyhole_max_edges		Minőség
+hole_to_polyhole_threshold	Sokszögelt lyuk észlelési tűrése	Minőség
+hole_to_polyhole_twisted	Sokszögelt lyuk elforgatása	Minőség
+host_type	Host típusa
+hot_plate_temp	Asztalhőmérséklet
+hot_plate_temp_initial_layer	Első réteg asztalhőmérséklete
+idle_temperature	Üresjárati hőmérséklet
+imex_viz_theme			Normál|||
+impact_strength_z	Z-ütésállóság
+independent_support_layer_height	Független támasz rétegmagassága	Támasz
+infill_anchor	Ritka kitöltés horgonyhossza	Szilárdság	0 (nincs nyitott horgony)|||||1000 (korlátlan)
+infill_anchor_max	A kitöltőhorgony maximális hossza	Szilárdság
+infill_combination	Kitöltés összevonása	Szilárdság
+infill_combination_max_layer_height	Kitöltés összevonása - maximális rétegmagasság	Szilárdság
+infill_complete_top		Szilárdság
+infill_direction	Ritka kitöltés iránya	Szilárdság
+infill_instead_top_bottom_surfaces	Kitöltés használata a felső és alsó felület helyett
+infill_jerk	Kitöltés	Sebesség
+infill_lock_depth	Kitöltés zárási mélység	Szilárdság
+infill_overhang_angle	Kitöltés túlnyúlási szöge	Szilárdság
+infill_rotate_step	Kitöltés forgatási lépésköz
+infill_shift_step	Kitöltés eltolási lépésköz	Szilárdság
+infill_wall_overlap	Kitöltés/fal átfedés	Szilárdság
+initial_layer_acceleration	Kezdőréteg	Sebesség
+initial_layer_flow_ratio	Kezdőréteg anyagáramlása	Minőség
+initial_layer_infill_line_width	Kezdőréteg kitöltése	Minőség
+initial_layer_infill_speed	Kezdőréteg kitöltése
+initial_layer_jerk	Kezdőréteg	Sebesség
+initial_layer_line_width	Kezdőréteg	Minőség
+initial_layer_min_bead_width	Első réteg minimális falszélessége	Minőség
+initial_layer_print_height	Kezdő rétegmagasság	Minőség
+initial_layer_speed	Kezdőréteg
+initial_layer_travel_speed	Első réteg mozgási sebessége	Sebesség
+inner_wall_acceleration	Belső fal	Sebesség
+inner_wall_filament_id	Belső falak	Extruderek
+inner_wall_flow_ratio	Belső fal áramlási aránya	Haladó
+inner_wall_jerk	Belső fal	Sebesség
+inner_wall_line_width	Belső fal	Minőség
+inner_wall_speed	Belső fal	Sebesség
+interface_shells	Érintkező réteg héjak	Minőség
+interlocking_beam	Összekapcsolt gerendák használata	Haladó
+interlocking_beam_layer_count	Összekapcsolt gerenda rétegei	Haladó
+interlocking_beam_width	Összekapcsolt gerenda szélessége	Haladó
+interlocking_boundary_avoidance	Összekapcsolódás határok elkerülése	Haladó
+interlocking_depth	Összekapcsolási mélység	Haladó
+interlocking_orientation	Összekapcsolódás iránya	Haladó
+internal_bridge_angle	Belső híd kitöltési iránya	Szilárdság
+internal_bridge_density	Belső híd sűrűsége	Szilárdság
+internal_bridge_fan_speed	Belső hidak ventilátorsebessége
+internal_bridge_flow	Belső híd áramlási aránya	Minőség
+internal_bridge_speed	Belső	Sebesség
+internal_bridge_support_thickness	Belső áthidalások támaszának vastagsága
+internal_solid_filament_id	Belső szilárd kitöltés	Extruderek
+internal_solid_infill_acceleration	Belső szilárd kitöltés	Sebesség
+internal_solid_infill_flow_ratio	Belső tömör kitöltés áramlási aránya	Haladó
+internal_solid_infill_line_width	Belső szilárd kitöltés	Minőség
+internal_solid_infill_pattern	Belső tömör kitöltés mintája	Szilárdság
+internal_solid_infill_speed	Belső szilárd kitöltés	Sebesség
+ironing_angle	Vasalási szögeltolás	Minőség
+ironing_angle_fixed		Minőség
+ironing_direction	vasalás iránya	Minőség
+ironing_expansion		Minőség
+ironing_fan_speed	Vasalás ventilátorsebessége
+ironing_flow	Vasalás áramlási sebesség	Minőség
+ironing_inset	Vasalás eltolása	Minőség
+ironing_pattern	Vasalási minta	Minőség	Vonalak|Koncentrikus
+ironing_spacing	Vasalási vonalak közötti távolság	Minőség
+ironing_speed	Vasalás sebessége	Minőség
+ironing_type	Vasalás típusa	Minőség	Nincs vasalás|||Összes szilárd réteg
+is_infill_first	Kitöltés a falak előtt	Minőség
+lateral_lattice_angle_1	Oldalsó rács 1. szöge	Szilárdság
+lateral_lattice_angle_2	Oldalsó rács 2. szöge	Szilárdság
+lattice_angle_1	Rácsszög 1
+lattice_angle_2	Rácsszög 2
+layer_change_gcode	Rétegváltás G-kód
+layer_height	Rétegmagasság	Minőség
+leading_brim_length		Támasz
+lightning_overhang_angle		Szilárdság
+lightning_prune_angle		Szilárdság
+lightning_straightening_angle		Szilárdság
+line_width	Alapértelmezett	Minőség
+locked_skeleton_infill_pattern	Csontváz kitöltési minta		Koncentrikus|Vonalak|Rács|Vonal|Kockás|Háromszögek|Háromszögletű|Gyroid|Méhsejt|Igazított vonal|3D-méhsejt|Hilbert-görbe|Archimédeszi vonalak|Nyolcágú spirál|Cross Hatch|Cikcakk|Kereszt cikkcakk
+locked_skin_infill_pattern	Bőr kitöltési mintája		Koncentrikus|Vonalak|Rács|Vonal|Kockás|Háromszögek|Háromszögletű|Gyroid|Méhsejt|Igazított vonal|3D-méhsejt|Hilbert-görbe|Archimédeszi vonalak|Nyolcágú spirál|Cross Hatch|Cikcakk|Kereszt cikkcakk
+long_retractions_when_cut	Hosszú visszahúzás vágáskor (béta)
+long_retractions_when_ec	Hosszú visszahúzás az extruder cseréjekor
+machine_end_gcode	Befejező G-kód
+machine_hotend_change_time	Hotendváltás ideje
+machine_load_filament_time	Filament betöltési idő
+machine_max_acceleration_extruding	Maximális gyorsulás extrudáláshoz	Géplimitek
+machine_max_acceleration_retracting	Maximális gyorsulás a visszahúzáshoz	Géplimitek
+machine_max_acceleration_travel	Maximális gyorsulás a mozgáshoz	Géplimitek
+machine_max_junction_deviation	Maximális csomóponti eltérés	Géplimitek
+machine_max_printed_mass	A megengedett maximális nyomtatott tömeg	Géplimitek
+machine_min_extruding_rate	Extrudálás minimális sebessége	Géplimitek
+machine_min_travel_rate	Minimum mozgási sebesség	Géplimitek
+machine_pause_gcode	Szünet G-kód
+machine_start_gcode	Kezdő G-kód
+machine_switch_extruder_time	Extruderváltási idő
+machine_tool_change_time	Szerszámváltási idő
+machine_unload_filament_time	Filament kitöltési idő
+make_overhang_printable	Túlnyúlások nyomtathatóvá tétele	Minőség
+make_overhang_printable_angle	Túlnyúlások nyomtathatóvá tétele - maximális szög	Minőség
+make_overhang_printable_hole_size	Túlnyúlások nyomtathatóvá tétele - lyuk területe	Minőség
+manual_filament_change	Manuális filamentcsere
+max_bridge_length	Maximum áthidalás hossza	Támasz
+max_layer_height	Max
+max_resonance_avoidance_speed	Max
+max_travel_detour_distance	Kerülje a falak keresztezését - Max kitérő hossza	Minőség
+max_volumetric_extrusion_rate_slope	Extrudálási sebesség simítása
+max_volumetric_extrusion_rate_slope_segment_length	Simítási szegmenshossz
+min_bead_width	Minimális falszélesség	Minőség
+min_feature_size	Minimális méret	Minőség
+min_layer_height	Min
+min_length_factor	Minimális falhossz	Minőség
+min_resonance_avoidance_speed	Min
+min_skirt_length	Szoknya minimális extrudálási hossza
+min_width_top_surface	Egyfalas küszöbérték	Minőség
+minimum_sparse_infill_area	Ritkás kitöltés küszöbértéke	Szilárdság
+mmu_segmented_region_interlocking_depth	Szegmentált régió összekapcsolódási mélysége	Haladó
+mmu_segmented_region_max_width	Szegmentált régió maximális szélessége	Haladó
+modifier_ignore_infill	A módosító figyelmen kívül hagyja a kitöltési beállításokat
+monotonic_travel_into_wall	Monoton vonalú mozgás meghosszabbítása
+no_slow_down_for_cooling_on_outwalls	Ne lassítson külső falaknál
+notes	Konfiguráció megjegyzések
+nozzle_diameter	Fúvóka átmérője
+nozzle_height	Fúvóka magassága
+nozzle_hrc	Fúvóka HRC értéke
+nozzle_temperature	Fúvóka hőmérséklet
+nozzle_temperature_range_high	Max
+nozzle_temperature_range_low	Min
+nozzle_type	Fúvóka típus		Definiálatlan|Edzett acél|Rozsdamentes acél||Sárgaréz
+nozzle_volume	Fúvóka térfogata
+nozzle_volume_type	Fúvóka térfogattípus
+only_one_wall_first_layer	Csak egy fal az első rétegen	Minőség
+only_one_wall_top	Csak egy fal a felső felületeken	Minőség
+ooze_prevention	Engedélyezve
+optional_cooling_fan_speed	Ventilátor fordulatszám
+optional_fan_full_speed_layer	Teljes ventilátor fordulatszám ennél a rétegnél
+other_layers_print_sequence	Más rétegek nyomtatási sorrendje
+outer_wall_acceleration	Külső fal	Sebesség
+outer_wall_filament_id	Külső falak	Extruderek
+outer_wall_flow_ratio	Külső fal áramlási aránya	Haladó
+outer_wall_jerk	Külső fal	Sebesség
+outer_wall_line_width	Külső fal	Minőség
+outer_wall_speed	Külső fal	Sebesség
+overhang_1_4_speed		Sebesség
+overhang_2_4_speed		Sebesség
+overhang_3_4_speed		Sebesség
+overhang_4_4_speed		Sebesség
+overhang_fan_speed	Túlnyúlások és külső hidak ventilátorsebessége
+overhang_fan_threshold	Túlnyúlás-hűtés aktiválási küszöbértéke
+overhang_flow_ratio	Túlnyúlás áramlási aránya	Haladó
+overhang_reverse	Túlnyúlás megfordítása	Minőség
+overhang_reverse_internal_only	Csak a belső kerületek megfordítása	Minőség
+overhang_reverse_threshold	Túlnyúlás-megfordítási küszöb	Minőség
+overhang_threshold_participating_cooling	Túlnyúlás hűtésének küszöbértéke		|||||100%
+overhang_totally_speed	100%	Sebesség
+override_filament_scarf_seam_setting	Filament sál típusú varratbeállítás felülbírálása	Minőség
+override_process_overhang_speed	Túlnyúlási sebesség felülbírálása
+parking_pos_retraction	Filament parkolási pozíció
+pellet_flow_coefficient	Granulátum áramlási együttható
+pellet_modded_printer	Granulátumos módosított nyomtató
+periodic_modifier	Periodikus módosító
+periodic_modifier_apply_layers	Periodikus módosító alkalmazott rétegei
+periodic_modifier_skip_layers	Periodikus módosító kihagyott rétegei
+post_process	Utófeldolgozási szkriptek
+pre_start_fan_time	Ventilátor korai elindításának ideje
+precise_outer_wall	Pontos fal	Minőség
+precise_z_height	Pontos Z-magasság	Minőség
+preferred_orientation	Előnyben részesített orientáció
+preheat_steps	Előmelegítési lépések
+preheat_time	Előmelegítési idő
+pressure_advance	Nyomáselőtolás (PA)
+prime_tower_acceleration	Gyorsulás
+prime_tower_brim_width	Perem szélessége		Auto
+prime_tower_enable_framework	Belső bordák
+prime_tower_extra_rib_length	Extra bordahossz
+prime_tower_feedrate_factor	A törlőtorony előtolási sebességének szorzótényezője
+prime_tower_fillet_wall	Fal lekerekítése
+prime_tower_infill_gap	Kitöltési rés
+prime_tower_ironing_speed	Vasalás sebessége
+prime_tower_line_ironing	Vonalvasalás
+prime_tower_line_width	Nyomtatott vonal szélessége
+prime_tower_max_speed	Max. sebesség
+prime_tower_ramming_line_width	Tömörítési vonalszélesség
+prime_tower_rib_wall	Bordafal
+prime_tower_rib_width	Bordaszélesség
+prime_tower_side_scrape	Oldalsó kaparás szerszámcsere után
+prime_tower_side_scrape_along_length	Oldalsó kaparás fal menti hossza
+prime_tower_side_scrape_face	Az oldalsó kaparáshoz használt falak		Bal és jobb|Elülső és hátsó
+prime_tower_side_scrape_height	Az oldalsó kaparás emelési magassága
+prime_tower_side_scrape_length	Oldalsó kaparás hossza
+prime_tower_side_scrape_point_spacing	Oldalsó kaparás kezdőpontjainak távolsága
+prime_tower_side_scrape_speed	Oldalsó kaparás sebessége
+prime_tower_side_scrape_wall_gap	Az oldalsó kaparás és a fal közötti rés
+prime_tower_skip_points	Pontok kihagyása
+prime_tower_tail_slowdown_volume	Zárószakasz lassítási térfogata
+prime_tower_tail_speed_factor	Zárószakasz sebességtényezője
+prime_tower_width	Szélesség
+prime_tower_wipe_distance	Törlési távolság
+prime_tower_wipe_speed	Törlés sebessége
+prime_volume	Tisztítási mennyiség
+print_flow_ratio	Anyagáramlás	Minőség
+print_host	Hosztnév, IP vagy URL
+print_host_webui	Eszköz UI
+print_in_clockwise	Óramutató járásával megegyező nyomtatás
+print_order	Rétegen belüli sorrend		Alapértelmezett|Objektumlista szerint||
+print_sequence	Nyomtatás sorrendje		Rétegenként|Tárgyanként
+printable_area	Nyomtatható terület
+printable_height	Nyomtatási magasság
+printer_model	Nyomtató típusa
+printer_notes	Nyomtatójegyzetek
+printer_structure	Nyomtató szerkezete		Definiálatlan|CoreXY|I3|Hbot|Delta
+printer_technology	Nyomtató technológia
+printer_variant	Nyomtató változat
+printhost_apikey	API kulcs / jelszó
+printhost_authorization_type	Hitelesítés típusa		|HTTP digest
+printhost_cafile	HTTPS CA fájl
+printhost_password	Jelszó
+printhost_port	Nyomtató
+printhost_ssl_ignore_revoke	A HTTPS-tanúsítvány visszavonás ellenőrzésének figyelmen kívül hagyása
+printhost_user	Felhasználó
+printing_by_object_gcode	Objektumok közötti G-kód
+process_notes	Folyamatjegyzetek
+purge_in_prime_tower	Kiürítés a törlőtoronyban
+raft_contact_distance	Tutaj érintkezés Z távolság	Támasz
+raft_expansion	Tutaj kibővítése	Támasz
+raft_first_layer_density	Első réteg sűrűsége	Támasz
+raft_first_layer_expansion	Első réteg kiterjesztése	Támasz
+raft_layers	Tutaj rétegek	Támasz
+reduce_crossing_wall	Kerülje a falak keresztezését	Minőség
+reduce_fan_stop_start_freq	Ventilátor mindig bekapcsolva
+reduce_infill_retraction	Csökkentett visszahúzás kitöltésnél
+reduce_infill_retraction_mode	Csökkentett visszahúzás kitöltésnél		Kikapcsolva|Auto|Bekapcsolva
+relative_bridge_angle		Szilárdság
+resolution	Felbontás
+resonance_avoidance	Rezonancia elkerülése
+retract_before_wipe	Visszahúzott mennyiség törlés előtt
+retract_length_toolchange	Visszahúzás hossza (Eszközváltás)
+retract_lift_above	Z-emelés alsó határa
+retract_lift_below	Z-emelés felső határa
+retract_lift_enforce	Felületeken		Minden felület|Csak felül|Csak alul|Felül és alul
+retract_restart_extra	Extra hossz újraindításkor
+retract_restart_extra_toolchange	Extra hossz újraindításkor (Eszközváltás)
+retract_when_changing_layer	Visszahúzás rétegváltáskor
+retraction_distances_when_cut	Visszahúzási távolság vágáskor
+retraction_distances_when_ec	Visszahúzási távolság extruder cseréjekor
+retraction_length	Visszahúzás hossza
+retraction_minimum_travel	Mozgás távolságának küszöbértéke
+retraction_speed	Visszahúzás sebessége
+role_base_wipe_speed	Feladatalapú törlési sebesség	Minőség
+role_based_wipe_speed		Sebesség
+scan_first_layer	Az első réteg szkennelése
+scarf_angle_threshold	Feltételes szögküszöb	Minőség
+scarf_joint_flow_ratio	Átlapolt varrat áramlási aránya	Minőség
+scarf_joint_speed	Átlapolt varrat sebessége	Minőség
+scarf_overhang_threshold	Feltételes túlnyúlási küszöb	Minőség
+seam_embedded_headroom		Minőség
+seam_gap	Varrat hézag	Minőség
+seam_placement_away_from_overhangs	Varratok elhelyezése túlnyúlásoktól távol (kísérleti)	Minőség
+seam_position	Varrat pozíció	Minőség	Legközelebbi|Igazított|Hátulra igazítva|Hátul|Véletlenszerű
+seam_slope_conditional	Feltételes átlapolt illesztés	Minőség
+seam_slope_entire_loop	Scarf varrat a teljes falon	Minőség
+seam_slope_gap	Sál lejtős hézag	Minőség
+seam_slope_inner_walls	Scarf varrat a belső falakon	Minőség
+seam_slope_min_length	Scarf varrat hossza	Minőség
+seam_slope_start_height	Scarf varrat kezdőmagassága	Minőség
+seam_slope_steps	Scarf varrat lépcső	Minőség
+seam_slope_type	Átlapolt varrat (béta)	Minőség	Sehol|Kontúr|Kontúr és furat
+separated_infills		Szilárdság
+set_other_flow_ratios	Egyéb áramlási arányok beállítása	Haladó
+silent_mode	Támogatott csendes mód
+single_extruder_multi_material	Egyetlen Extruder Többféle Anyag
+single_extruder_multi_material_priming	Az összes nyomtató extruder előkészítése
+single_loop_draft_shield	Egyetlen hurok az első réteg után
+skeleton_infill_density	Csontváz kitöltési sűrűség	Szilárdság
+skeleton_infill_line_width	Csontváz vonalvastagság	Szilárdság
+skin_infill_density	Bőr kitöltési sűrűsége	Szilárdság
+skin_infill_depth	Bőrkitöltés mélysége	Szilárdság
+skin_infill_line_width	Bőrvonal szélessége	Szilárdság
+skirt_distance	Szoknya távolsága
+skirt_height	Szoknya magassága
+skirt_loops	Szoknya hurkok száma
+skirt_per_object	Szoknya objektumonként
+skirt_speed	Szoknya sebessége
+skirt_start_angle	Szoknya kezdőpontja	Támasz
+skirt_type	Szoknya típusa		Kombinált|Tárgyanként
+slice_closing_radius	Szeletelési hézag lezárási sugara	Minőség
+slicing_mode	Szeletelési mód	Egyéb	Alapértelmezett|Páros-páratlan|Hézagok lezárása
+slow_down_for_layer_cooling	Nyomtatás lelassítása a jobb hűtés érdekében
+slow_down_layer_time	Rétegidő
+slow_down_layers	Lassú rétegek száma	Sebesség
+slow_down_min_speed	Min. nyomtatási sebesség
+slowdown_end_acc	Gyorsulás a befejező magasságon	Sebesség
+slowdown_end_height	Befejezési magasság	Sebesség
+slowdown_end_speed	Sebesség a befejező magasságon	Sebesség
+slowdown_for_curled_perimeters	Lassítás felkunkorodó kerületeknél	Sebesség
+slowdown_start_acc	Gyorsulás a kezdőmagasságon	Sebesség
+slowdown_start_height	Kezdőmagasság	Sebesség
+slowdown_start_speed	Sebesség a kezdőmagasságon	Sebesség
+small_area_infill_flow_compensation	Kis területű áramláskompenzáció (béta)	Minőség
+small_area_infill_flow_compensation_model	Áramláskompenzációs modell
+small_perimeter_speed	Kis peremek	Sebesség
+small_perimeter_threshold	Kis kerületek küszöbértéke	Sebesség
+small_support_perimeter_speed		Sebesség
+small_support_perimeter_threshold		Sebesség
+smooth_coefficient	Simítási együttható	Minőség
+smooth_speed_discontinuity_area	Sebesség simítása megszakított területnél	Minőség
+solid_infill_direction	Tömör kitöltés iránya	Szilárdság
+solid_infill_filament		Extruderek
+solid_infill_rotate_template	Tömör kitöltés forgatási sablonja	Szilárdság
+sparse_infill_acceleration	Kitöltés	Sebesség
+sparse_infill_anchor	Ritkás kitöltés horgony hossza		0 (nincs nyitott horgony)|||||1000 (korlátlan)
+sparse_infill_anchor_max	Ritkás kitöltés lehorgonyzásának hossza		0 (nincs lehorgonyozva)|||||1000 (korlátlan)
+sparse_infill_density	Kitöltés sűrűsége	Szilárdság
+sparse_infill_filament	Ritkás kitöltés filament	Extruderek
+sparse_infill_filament_id	Kitöltés	Extruderek
+sparse_infill_flow_ratio	Ritka kitöltés áramlási aránya	Haladó
+sparse_infill_lattice_angle_1	Rácsszög 1
+sparse_infill_lattice_angle_2	Rácsszög 2
+sparse_infill_line_width	Kitöltés	Minőség
+sparse_infill_pattern	Kitöltési mintázat	Szilárdság	Vonalak|Igazított vonal|Cikcakk|Kereszt cikkcakk|Zárt cakkozás|Vonal|Rács|Háromszögek|Háromszögletű|Kockás|Adaptív kocka|Negyed kocka|Támasz kocka|Villám|Méhsejt|3D-méhsejt|Oldalsó méhsejt|Oldalsó rács|Cross Hatch|TPMS-D|TPMS-FK|Gyroid|Koncentrikus|Hilbert-görbe|Archimédeszi vonalak|Nyolcágú spirál
+sparse_infill_rotate_template	Ritka kitöltés forgatási sablonja	Szilárdság
+sparse_infill_smooth_factor		Szilárdság
+sparse_infill_speed	Kitöltés	Sebesség
+spiral_finishing_flow_ratio	Spirál befejező áramlási aránya
+spiral_mode	Spirál (váza)
+spiral_mode_max_xy_smoothing	Max XY simítás
+spiral_mode_smooth	Sima spirál
+spiral_starting_flow_ratio	Spirál kezdő áramlási aránya
+staggered_inner_seams	Eltolt belső varratok	Minőség
+standby_temperature_delta	Hőmérséklet változás
+start_end_points	Kezdő- és végpontok
+sub_top_surface_pattern	Felső alatti felületi mintázat
+supertack_plate_temp	Asztalhőmérséklet
+supertack_plate_temp_initial_layer	Első réteg asztalhőmérséklete
+support_air_filtration	Légszűrés támogatása
+support_angle	Mintázat szöge	Támasz
+support_base_pattern	Alap mintázata	Támasz	Alapértelmezett|Vonalak|Vonalrács|Méhsejt|Villám|Üreges
+support_base_pattern_spacing	Alap mintázatának térköze	Támasz
+support_bottom_interface_spacing	Alső érintkező réteg térköz	Támasz
+support_bottom_z_distance	Alsó Z távolság	Támasz
+support_chamber_temp_control	Kamrahőmérséklet-szabályozás engedélyezése
+support_critical_regions_only	Csak a kritikus területek alátámasztása	Támasz
+support_expansion	Normál támasz kibővítése	Támasz
+support_fast_purge_mode	Támogatja a gyors tisztítási módot
+support_filament	Támasz/tutaj alapja	Támasz
+support_flow_ratio	Támasz áramlási aránya	Haladó
+support_interface_bottom_layers	Alsó érintkezőrétegek	Támasz	Ugyanaz, mint a felső
+support_interface_filament	Támasz/tutaj érintkezőréteg	Támasz
+support_interface_flow_ratio	Támasz érintkező felület áramlási aránya	Haladó
+support_interface_loop_pattern	Hurokminta felület	Támasz
+support_interface_not_for_body	Kerülje a támaszanyag használatát az alaphoz	Támasz
+support_interface_pattern	Érintkező felület mintázata	Támasz	Alapértelmezett|Vonalak|Koncentrikus||Váltottsoros vonal|Rács
+support_interface_spacing	Felső érintkező felület térköze	Támasz
+support_interface_speed	Támasz érintkező felület	Sebesség
+support_interface_top_layers	Felső érintkezőrétegek	Támasz	0|||
+support_ironing	Támaszérintkező felület vasalása	Támasz
+support_ironing_direction	Támasz vasalási irány	Támasz
+support_ironing_flow	Támaszvasalás áramlása	Támasz
+support_ironing_inset	Támaszvasalás eltolása	Támasz
+support_ironing_pattern	Támaszvasalás mintázata	Támasz	Vonalak|Koncentrikus
+support_ironing_spacing	Támaszvasalás vonaltávolsága	Támasz
+support_ironing_speed	Támasz vasalási sebesség	Támasz
+support_line_width	Támasz	Minőség
+support_material_interface_fan_speed	Támasz érintkező felület ventilátorsebessége
+support_multi_bed_types	Több asztaltípus támogatása
+support_object_first_layer_gap	Támasz/kezdőréteg hézag	Támasz
+support_object_xy_distance	Támasz/tárgy XY távolság	Támasz
+support_on_build_plate_only	Csak a tárgyasztaltól	Támasz
+support_remove_small_overhang	Kis túlnyúlások mellőzése	Támasz
+support_speed	Támasz	Sebesség
+support_style	Stílus	Támasz	Alapértelmezett (rács/organikus)|Rács|Szoros|Organikus|Karcsú fa|Erős fa|Hibrid fa
+support_threshold_angle	Dőlésszög küszöbértéke	Támasz
+support_threshold_overlap	Átfedési küszöbérték	Támasz
+support_top_z_distance	Z távolság	Támasz
+support_type	Típus	Támasz	normál (auto)|fa (auto)|normál (manuális)|fa (manuális)
+symmetric_infill_y_axis	Szimmetrikus kitöltés Y tengely	Szilárdság
+sync_auxiliary_fan_to_second_fan	Kiegészítő ventilátor szinkronizálása a második ventilátorral
+temperature_vitrification	Lágyulási hőmérséklet
+template_custom_gcode	Egyedi G-kód
+textured_cool_plate_temp	Asztalhőmérséklet
+textured_cool_plate_temp_initial_layer	Első réteg asztalhőmérséklete
+textured_plate_temp	Asztalhőmérséklet
+textured_plate_temp_initial_layer	Első réteg asztalhőmérséklete
+thick_bridges	Vastag külső hidak	Minőség
+thick_internal_bridges	Vastag belső hidak	Minőség
+thumbnail_size	Bélyegkép mérete
+thumbnails	G-kód miniatűrök
+thumbnails_format	A G-kód miniatűrjeinek formátuma
+time_cost	Időköltség
+time_lapse_gcode	Időfelvétel G-kód
+timelapse_type	Timelapse		Hagyományos|Sima
+toolchange_cyclic_first_layer		Haladó
+toolchange_cyclic_order		Haladó
+toolchange_ordering		Haladó	Alapértelmezett|
+top_area_threshold	Felső terület küszöbértéke
+top_bottom_infill_wall_overlap	Felső/alsó tömör kitöltés és fal átfedése	Szilárdság
+top_color_penetration_layers	Felső festett rétegek mélysége	Szilárdság
+top_layer_direction		Szilárdság
+top_one_wall_type	Csak egy fal a felső felületeken	Minőség	Ne használja|Felső felületek|Legfelső felület
+top_shell_layers	Felső tömör rétegek	Szilárdság
+top_shell_thickness	Felső héj vastagság	Szilárdság
+top_solid_infill_flow_ratio	Felső felület anyagáramlása	Haladó
+top_surface_acceleration	Felső felület	Sebesség
+top_surface_density	Felső felület sűrűsége	Szilárdság
+top_surface_expansion		Szilárdság
+top_surface_expansion_direction		Szilárdság
+top_surface_expansion_margin		Szilárdság
+top_surface_filament_id	Felső felület	Extruderek
+top_surface_fill_order		Szilárdság	Alapértelmezett||
+top_surface_jerk	Felső felület	Sebesség
+top_surface_line_width	Felső felület	Minőség
+top_surface_pattern	Felső felület mintázata	Szilárdság	Monotonikus|Monotonikus vonal|Vonalak|Igazított vonal|Koncentrikus||Hilbert-görbe|Archimédeszi vonalak|Nyolcágú spirál
+top_surface_speed	Felső felület	Sebesség
+top_z_overrides_xy_distance	Z felülbírálja X/Y-t	Támasz
+travel_acceleration	Mozgás	Sebesség
+travel_jerk	Mozgás	Sebesség
+travel_short_distance_acceleration	Rövid mozgás
+travel_slope	Mozgási szög
+travel_speed	Mozgás
+tree_support_adaptive_layer_height	Adaptív rétegmagasság	Minőség
+tree_support_angle_slow	Előnyben részesített ágszög	Támasz
+tree_support_auto_brim	Automatikus karimaszélesség	Minőség
+tree_support_branch_angle	Fa típusú támasz ágainak szöge	Támasz
+tree_support_branch_angle_organic	Fa típusú támasz ágainak szöge	Támasz
+tree_support_branch_diameter	Fa támasz ágának átmérője	Támasz
+tree_support_branch_diameter_angle	Ágátmérő szöge	Támasz
+tree_support_branch_diameter_organic	Fa támasz ágának átmérője	Támasz
+tree_support_branch_distance	Fa támasz ágainak távolsága	Támasz
+tree_support_branch_distance_organic	Fa támasz ágainak távolsága	Támasz
+tree_support_brim_width	Fa támasz karimaszélessége	Minőség
+tree_support_tip_diameter	Csúcsátmérő	Támasz
+tree_support_top_rate	Ágsűrűség	Támasz
+tree_support_wall_count	Támaszfalak száma	Támasz
+unsupported_wall_last		Minőség
+upward_compatible_machine	felfelé kompatibilis gép
+use_firmware_retraction	Firmware-ben megadott visszahúzás használata
+use_relative_e_distances	Relatív E távolságok használata
+vertical_shell_speed	Függőleges héjsebesség	Sebesség
+volumetric_speed_coefficients	Maximális térfogati sebesség multinomiális együtthatói
+wall_direction	Falhurkok iránya	Minőség	Óramutató járásával ellentétes|Óramutató járásával megegyező
+wall_distribution_count	Falak elosztása	Minőség
+wall_filament	Falak	Extruderek
+wall_generator	Falgenerátor	Minőség	Klasszikus|Arachne
+wall_loops	Falak száma	Szilárdság
+wall_maximum_deviation		Minőség
+wall_maximum_resolution		Minőség
+wall_sequence	Falak nyomtatási sorrendje	Minőség	Belső/Külső|Külső/Belső|Belső/Külső/Belső
+wall_transition_angle	Falátmenet szögének küszöbértéke	Minőség
+wall_transition_filter_deviation	Falátmenet szűrésének értéke	Minőség
+wall_transition_length	Falátmenet hossza	Minőség
+wipe	Törlés visszahúzás közben
+wipe_before_external_loop	Törlés a külső hurok előtt	Minőség
+wipe_distance	Törlési távolság
+wipe_inward		Minőség
+wipe_inward_distance		Minőség
+wipe_on_loops	Törlés hurkokon	Minőség
+wipe_speed	Törlés sebessége	Sebesség
+wipe_tower_bridging	Maximális áthidalási távolság
+wipe_tower_cone_angle	Stabilizáló kúp csúcsszöge
+wipe_tower_extra_flow	Többletáramlás a kiürítéshez
+wipe_tower_extra_rib_length	Extra bordahossz
+wipe_tower_extra_spacing	A törlőtorony kiürítési vonalainak távolsága
+wipe_tower_filament	Törlőtorony	Extruderek
+wipe_tower_fillet_wall	Fal lekerekítése
+wipe_tower_max_purge_speed	A törlőtorony maximális nyomtatási sebessége
+wipe_tower_no_sparse_layers	Nincsenek ritka rétegek (béta)
+wipe_tower_rib_width	Bordaszélesség
+wipe_tower_rotation_angle	Törlőtorony forgatási szöge
+wipe_tower_type	Törlőtorony típusa		1. típus|2. típus
+wipe_tower_wall_type	Fal típusa		Négyzet|Kúp|Borda
+wiping_volumes_extruders	Kiürítési mennyiségek - betöltési/kirakodási mennyiségek
+wrapping_detection_gcode	Filament feltapadásészlelés G-kódja
+wrapping_detection_layers	Feltapadásészlelési rétegek
+wrapping_exclude_area	Feltapadás tapintással való érzékelésének területe
+xy_contour_compensation	X-Y körvonal kompenzáció	Minőség
+xy_hole_compensation	X-Y furatkompenzáció	Minőség
+z_direction_outwall_speed_continuous	Falnyomtatás sebességének simítása (kísérleti)	Minőség
+z_hop	Z-emelés magassága
+z_hop_types	Z-emelés típusa		Auto|Normál|Lejtő|Spirál
+z_offset	Z ofszet
+zaa_dont_alternate_fill_direction		Minőség
+zaa_enabled		Minőség
+zaa_min_z		Minőség
+zaa_minimize_perimeter_height		Minőség

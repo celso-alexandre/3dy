@@ -1,0 +1,21 @@
+[refusal]
+missing = "Na tym komputerze nie ma programu do robienia modeli 3D ze zdjęć."
+no_protection = "Nie udało się bezpiecznie uruchomić programu do modeli 3D. Nic się nie zmieniło."
+weak_graphics = "Ten komputer nie zrobi modeli 3D: karta graficzna musi mieć {needed} GB pamięci, a ma {found} GB."
+weak_memory = "Ten komputer nie zrobi modeli 3D: potrzeba {needed} GB pamięci, a jest {found} GB."
+busy_game = "Gra jest otwarta. Zamknij ją, żeby zrobić model 3D."
+busy_graphics = "Inny program używa karty graficznej: potrzeba {needed} GB wolnej pamięci, a jest {found} GB."
+busy_memory = "Komputer ma za mało wolnej pamięci: potrzeba {needed} GB, a jest {found} GB. Zamknij jakiś program."
+busy_card = "Inny program używa karty graficznej. Nic się nie zmieniło."
+busy_slicing = "Cięcie zajmuje pamięć. Nic się nie zmieniło."
+out_of_graphics = "Karcie graficznej zabrakło pamięci. Nic się nie zmieniło."
+out_of_memory = "Komputerowi zabrakło pamięci. Nic się nie zmieniło."
+too_slow = "Model 3D powstawał zbyt długo i praca została przerwana. Nic się nie zmieniło."
+broken = "Program do modeli 3D zatrzymał się w połowie. Nic się nie zmieniło."
+
+[waiting]
+model = "powstaje inny model 3D"
+card = "inny program używa karty graficznej"
+graphics = "karta graficzna ma za mało wolnej pamięci"
+memory = "komputer ma za mało wolnej pamięci"
+slicing = "najpierw musi skończyć się cięcie, bo na oba zadania nie starczy pamięci"

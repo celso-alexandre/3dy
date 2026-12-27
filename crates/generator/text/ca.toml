@@ -1,0 +1,21 @@
+[refusal]
+missing = "En aquest ordinador no hi ha cap programa per fer models 3D a partir de fotos."
+no_protection = "No he pogut obrir amb protecció el programa de models 3D. No ha canviat res."
+weak_graphics = "Aquest ordinador no pot fer models 3D: la targeta gràfica necessita {needed} GB de memòria i en té {found} GB."
+weak_memory = "Aquest ordinador no pot fer models 3D: necessita {needed} GB de memòria i en té {found} GB."
+busy_game = "Hi ha un joc obert. Tanca'l per fer el model 3D."
+busy_graphics = "Un altre programa fa servir la targeta gràfica: calen {needed} GB lliures i n'hi ha {found} GB."
+busy_memory = "L'ordinador no té prou memòria lliure: calen {needed} GB i n'hi ha {found} GB. Tanca algun programa."
+busy_card = "Un altre programa fa servir la targeta gràfica. No ha canviat res."
+busy_slicing = "El laminat està ocupant la memòria. No ha canviat res."
+out_of_graphics = "La targeta gràfica s'ha quedat sense memòria. No ha canviat res."
+out_of_memory = "L'ordinador s'ha quedat sense memòria. No ha canviat res."
+too_slow = "El model 3D trigava massa i s'ha aturat. No ha canviat res."
+broken = "El programa que fa els models 3D s'ha aturat a mig fer. No ha canviat res."
+
+[waiting]
+model = "s'està fent un altre model 3D"
+card = "un altre programa fa servir la targeta gràfica"
+graphics = "falta memòria lliure a la targeta gràfica"
+memory = "falta memòria lliure a l'ordinador"
+slicing = "ha d'acabar el laminat, perquè no hi ha memòria per a tots dos"

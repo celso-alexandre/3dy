@@ -1,0 +1,24 @@
+온도|출력 온도|열|뜨거움|뜨거워	nozzle_temperature nozzle_temperature_initial_layer @plate_temp @plate_temp_initial_layer
+베드|베드 온도|히트베드|플레이트 온도	@plate_temp @plate_temp_initial_layer
+노즐|노즐 온도|노즐온도	nozzle_temperature nozzle_temperature_initial_layer
+안착|안붙음|안 붙어|안 붙음|접착|떨어짐|떨어져|들뜸|들떠|휨|수축|와핑	brim_type brim_width @plate_temp_initial_layer @plate_temp initial_layer_speed
+브림|테두리|가장자리	brim_type brim_width brim_object_gap
+서포트|지지대|받침	enable_support support_type support_on_build_plate_only support_threshold_angle support_top_z_distance
+서포트 제거|서포트가 안 떨어져|서포트 안 떨어짐|서포트 떼기|서포트가 딱딱해	support_top_z_distance support_interface_top_layers support_interface_spacing
+다림질|아이어닝|매끈하게|매끄럽게|윗면 매끈하게	ironing_type ironing_flow ironing_spacing ironing_speed
+속도|빠르게|빨리|더 빠르게|느리게|천천히|느려	outer_wall_speed inner_wall_speed sparse_infill_speed top_surface_speed initial_layer_speed travel_speed
+내부채움|채움|인필|속|속 채우기|속이 빈|안쪽|채우기 밀도	sparse_infill_density sparse_infill_pattern
+튼튼하게|튼튼|강하게|강도|부러짐|부러져|깨짐|깨져|약함|약해	wall_loops sparse_infill_density top_shell_layers bottom_shell_layers
+벽|외벽|내벽|벽 수	wall_loops outer_wall_speed outer_wall_line_width wall_generator
+재봉선|심|이음새|이음선|줄|선|자국	seam_position seam_slope_type
+레이어|레이어 높이|적층|적층 높이|층|품질|화질|디테일|정밀하게|곱게	layer_height initial_layer_print_height
+첫 레이어|첫레이어|첫 층|첫층|초기 레이어|1층	initial_layer_print_height initial_layer_speed nozzle_temperature_initial_layer @plate_temp_initial_layer
+팬|냉각|쿨링|식히기	fan_max_speed fan_min_speed close_fan_the_first_x_layers overhang_fan_speed
+타워|프라임 타워|프라임타워|퍼지 타워|와이프 타워	enable_prime_tower prime_tower_width prime_tower_brim_width
+거미줄|실|실 생김|스트링|스트링잉|스트링 현상|흘러내림|머리카락	retraction_length filament_retraction_length nozzle_temperature wipe
+리트랙션|리트렉션|되감기	retraction_length retraction_speed filament_retraction_length
+꽃병|꽃병 모드|꽃병모드|나선형|스파이럴	spiral_mode
+질감|텍스처|거칠게|거친 표면|퍼지 스킨|퍼지스킨	fuzzy_skin fuzzy_skin_thickness fuzzy_skin_point_distance
+끼워맞춤|끼워 맞춤|공차|유격|헐거움|헐거워|뻑뻑함|빡빡해|틈|구멍	xy_hole_compensation xy_contour_compensation elefant_foot_compensation
+윗면|상단면|상단|위|윗면 구멍|위에 구멍	top_shell_layers top_surface_pattern top_surface_speed
+소음|시끄러워|소리|진동|흔들림	outer_wall_acceleration default_acceleration outer_wall_speed

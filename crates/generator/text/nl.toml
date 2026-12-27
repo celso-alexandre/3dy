@@ -1,0 +1,21 @@
+[refusal]
+missing = "Er is op deze computer geen programma om 3D-modellen van foto's te maken."
+no_protection = "Ik kon het programma voor 3D-modellen niet beveiligd openen. Er is niets veranderd."
+weak_graphics = "Deze computer kan geen 3D-modellen maken: de videokaart heeft {needed} GB geheugen nodig en heeft {found} GB."
+weak_memory = "Deze computer kan geen 3D-modellen maken: er is {needed} GB geheugen nodig en er is {found} GB."
+busy_game = "Er staat een spel open. Sluit het om het 3D-model te maken."
+busy_graphics = "Een ander programma gebruikt de videokaart: er moet {needed} GB vrij zijn en er is {found} GB."
+busy_memory = "De computer heeft te weinig vrij geheugen: er is {needed} GB nodig en er is {found} GB. Sluit een programma."
+busy_card = "Een ander programma gebruikt de videokaart. Er is niets veranderd."
+busy_slicing = "Het slicen gebruikt nu het geheugen. Er is niets veranderd."
+out_of_graphics = "De videokaart had niet genoeg geheugen. Er is niets veranderd."
+out_of_memory = "De computer had niet genoeg geheugen. Er is niets veranderd."
+too_slow = "Het 3D-model duurde te lang en is gestopt. Er is niets veranderd."
+broken = "Het programma dat 3D-modellen maakt, is halverwege gestopt. Er is niets veranderd."
+
+[waiting]
+model = "er wordt een ander 3D-model gemaakt"
+card = "een ander programma gebruikt de videokaart"
+graphics = "de videokaart heeft te weinig vrij geheugen"
+memory = "de computer heeft te weinig vrij geheugen"
+slicing = "eerst moet het slicen klaar zijn, want er is niet genoeg geheugen voor allebei"

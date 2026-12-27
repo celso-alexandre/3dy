@@ -1,0 +1,5 @@
+[error]
+nothing_there = "Acolo nu e nicio piesă de arătat."
+bad_zoom = "Nu am înțeles partea cerută. Folosește \"z 40..60\" sau \"v12 C4:F7\"."
+view_not_found = "Acea imagine nu mai există. Cere alta."
+no_piece = "Acea piesă nu e pe nicio placă."

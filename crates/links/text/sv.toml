@@ -1,0 +1,69 @@
+[menu]
+open_links = "Öppna MakerWorld-länkar i 3dy"
+explain = "När du klickar på ”Open in Bambu Studio” på webbplatsen öppnas modellen här. Stänger du av det används det tidigare programmet igen."
+
+[download]
+title = "Laddar ner {name}"
+from = "från {host}"
+cancel = "Avbryt"
+done = "Nedladdat: {name}"
+
+[refusal]
+not_a_link = "Länken är inte från MakerWorld."
+other_site = "Länken kommer inte från MakerWorld. 3dy laddar bara ner därifrån."
+not_secure = "Länken är inte säker. Öppna modellen igen på webbplatsen."
+not_a_project = "Länken går inte till en 3mf-fil."
+too_many = "Det pågår redan för många nedladdningar. Vänta tills en är klar."
+
+[failure]
+no_connection = "Jag kunde inte nå MakerWorld. Kontrollera internet eller brandväggen och försök igen."
+not_trusted = "Webbplatsen kunde inte bevisa att den är MakerWorld. Inget laddades ner."
+sent_elsewhere = "MakerWorld skickade oss till en annan webbplats. Inget laddades ner."
+expired = "Länken har gått ut. Klicka på ”Open in Bambu Studio” på webbplatsen igen."
+refused = "MakerWorld lämnade inte ut filen. Försök igen senare."
+too_large = "Filen är för stor."
+too_slow = "Nedladdningen tog för lång tid eller stannade halvvägs. Försök igen."
+cut_off = "Filen kom fram ofullständig. Försök igen."
+damaged = "Den nedladdade filen är inte den väntade och togs bort. Försök igen."
+not_a_project = "Det som kom är inte en 3mf-fil. Inget sparades."
+disk_full = "Det finns inte diskutrymme för filen."
+disk = "Jag kunde inte spara i mappen för hämtade filer."
+cancelled = "Nedladdningen avbröts."
+
+[handler]
+not_installed = "3dy är inte installerat på den här datorn än."
+disk = "Jag kunde inte ändra vilket program som öppnar länkarna."
+overruled = "Systemet öppnar fortfarande länkarna i ett annat program ({name})."
+
+[credit]
+question = "Får du sälja den?"
+author = "Modell av {author}"
+unknown_author = "Upphovsperson anges inte"
+license = "Licens: {license}"
+no_license = "Licens anges inte"
+original = "Gjord efter en modell av {author}"
+find_page = "Hitta sidan på MakerWorld"
+
+[selling.yes]
+answer = "Du får sälja den"
+reason = "All användning är tillåten. En känd figur eller ett känt varumärke kräver ändå ägarens tillstånd."
+
+[selling.with_credit]
+answer = "Du får sälja den om du anger upphovspersonen"
+reason = "Ange upphovspersonen och licensen när du säljer. En känd figur eller ett känt varumärke kräver ändå ägarens tillstånd."
+
+[selling.check_license]
+answer = "Kontrollera licensen"
+reason = "Den tillåter inte att du ändrar modellen. Se på sidan om försäljning är tillåten."
+
+[selling.needs_author]
+answer = "Inte utan kommersiell licens från upphovspersonen"
+reason = "Den är för personligt bruk. Vissa säljer en kommersiell licens: se modellens sida."
+
+[selling.no]
+answer = "Du får inte sälja den"
+reason = "Licensen förbjuder kommersiell användning."
+
+[selling.unknown]
+answer = "Kontrollera sidan innan du säljer"
+reason = "Filen anger ingen licens, eller så är den inte känd."

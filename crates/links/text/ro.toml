@@ -1,0 +1,69 @@
+[menu]
+open_links = "Deschide linkurile MakerWorld în 3dy"
+explain = "Când apeși pe site „Open in Bambu Studio”, modelul se deschide aici. Dacă oprești opțiunea, revine programul dinainte."
+
+[download]
+title = "Se descarcă {name}"
+from = "de pe {host}"
+cancel = "Anulează"
+done = "Descărcat: {name}"
+
+[refusal]
+not_a_link = "Acest link nu e de pe MakerWorld."
+other_site = "Linkul nu vine de pe MakerWorld. 3dy descarcă doar de acolo."
+not_secure = "Linkul nu e sigur. Deschide din nou modelul pe site."
+not_a_project = "Linkul nu duce la un fișier 3mf."
+too_many = "Sunt deja prea multe descărcări. Așteaptă să se termine una."
+
+[failure]
+no_connection = "Nu am putut ajunge la MakerWorld. Verifică internetul sau firewallul și încearcă din nou."
+not_trusted = "Site-ul nu a dovedit că e MakerWorld. Nu s-a descărcat nimic."
+sent_elsewhere = "MakerWorld ne-a trimis la alt site. Nu s-a descărcat nimic."
+expired = "Linkul a expirat. Apasă din nou pe site „Open in Bambu Studio”."
+refused = "MakerWorld nu a dat fișierul. Încearcă mai târziu."
+too_large = "Fișierul e prea mare."
+too_slow = "Descărcarea a durat prea mult sau s-a oprit la jumătate. Încearcă din nou."
+cut_off = "Fișierul a ajuns incomplet. Încearcă din nou."
+damaged = "Fișierul descărcat nu e cel așteptat și a fost șters. Încearcă din nou."
+not_a_project = "Ce a ajuns nu e un fișier 3mf. Nu s-a păstrat nimic."
+disk_full = "Nu e spațiu pe disc pentru acest fișier."
+disk = "Nu am putut salva în folderul de descărcări."
+cancelled = "Descărcare anulată."
+
+[handler]
+not_installed = "3dy nu e încă instalat pe acest calculator."
+disk = "Nu am putut schimba programul care deschide linkurile."
+overruled = "Sistemul deschide în continuare linkurile în alt program ({name})."
+
+[credit]
+question = "Ai voie să îl vinzi?"
+author = "Model de {author}"
+unknown_author = "Autor nespecificat"
+license = "Licență: {license}"
+no_license = "Licență nespecificată"
+original = "Făcut după un model de {author}"
+find_page = "Găsește pagina pe MakerWorld"
+
+[selling.yes]
+answer = "Ai voie să îl vinzi"
+reason = "Autorul permite orice folosire. Pentru un personaj sau un brand cunoscut trebuie totuși acordul proprietarului."
+
+[selling.with_credit]
+answer = "Ai voie să îl vinzi, menționând autorul"
+reason = "Spune autorul și licența când vinzi. Pentru un personaj sau un brand cunoscut trebuie totuși acordul proprietarului."
+
+[selling.check_license]
+answer = "Verifică licența"
+reason = "Nu permite modificarea modelului. Vezi pe pagină dacă e permisă vânzarea."
+
+[selling.needs_author]
+answer = "Nu fără o licență comercială de la autor"
+reason = "E pentru uz personal. Unii autori vând o licență comercială: vezi pagina modelului."
+
+[selling.no]
+answer = "Nu ai voie să îl vinzi"
+reason = "Licența interzice folosirea comercială."
+
+[selling.unknown]
+answer = "Verifică pagina înainte să vinzi"
+reason = "Fișierul nu spune licența sau licența nu e una cunoscută."

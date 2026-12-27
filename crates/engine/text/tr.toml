@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "{program} bu bilgisayarda kurulu değil."
+advice = "Uygulama mağazasından {program} kurun ve tekrar deneyin."
+[problem.unknown_plate]
+cause = "Bu tabla artık yok."
+advice = "Başka bir tabla seçin."
+[problem.no_machine]
+cause = "Bu tablanın henüz yazıcısı yok."
+advice = "Bu tablanın yazıcısını seçin."
+[problem.other_printer]
+cause = "Bu tablanın ayarları {settings} için, ama baskı {machine} ile yapılacak."
+advice = "Ayarları uyarlamak için yazıcıyı yeniden seçin."
+[problem.empty_plate]
+cause = "Bu tablada yazdırılacak parça yok."
+advice = "Tablaya bir parça koyun."
+[problem.blank_purge]
+cause = "Renk {from} ile renk {to} arasındaki tahliye hesaplanmamış."
+advice = "Bu tablanın tahliyesini hesaplatın."
+[problem.too_many_colors]
+cause = "Bu tabla {colors} renk kullanıyor, yazıcıda ise yalnızca {places} renk yeri var."
+advice = "Benzer renkleri birleştirin veya daha çok renk alan yazıcıyı kullanın."
+[problem.broken_mesh]
+cause = "Bu parçanın ağı bozuk: {piece}."
+advice = "Parçayı onarın veya modeli yeniden içe aktarın."
+[problem.outside_plate]
+cause = "Bu parçalar tablanın dışında veya çok büyük: {pieces}."
+advice = "Tablaya sığmaları için parçaları taşıyın, çevirin veya küçültün."
+[problem.unreachable]
+cause = "Baskının bir bölümü yazıcının ulaşamadığı yerde."
+advice = "Parçaları, destekleri ve kuleyi tablanın kenarlarından uzaklaştırın."
+[problem.pieces_collide]
+cause = "Bazı parçalar birbirine çok yakın."
+advice = "Parçaların arasını açın."
+[problem.tower_collides]
+cause = "Tahliye kulesi bir parçaya değiyor."
+advice = "Kuleyi veya parçaları taşıyın."
+[problem.not_enough_memory]
+cause = "Yeterli boş bellek yok: {needed} GB gerekiyor, {available} GB var."
+advice = "Diğer programları kapatın ve tekrar deneyin."
+[problem.out_of_memory]
+cause = "Parça çok ağır: {limit} GB bellek sınırını aştı."
+advice = "Modeli sadeleştirin veya iki tablaya bölün."
+[problem.timed_out]
+cause = "Dilimleme {minutes} dakikayı aştı ve durduruldu."
+advice = "Modeli sadeleştirin veya daha kalın katmanlar kullanın."
+[problem.busy]
+cause = "Başka bir ağır iş hâlâ bilgisayarı kullanıyor: {other}."
+advice = "Bitmesini bekleyin ve tekrar deneyin."
+[problem.cancelled]
+cause = "Dilimleme iptal edildi."
+advice = "İstediğiniz zaman yeniden dilimleyin."
+[problem.settings_refused]
+cause = "Dilimleyici bu tablanın bir ayarını kabul etmedi: {details}."
+advice = "Ayarı normale döndürün."
+[problem.temperatures_differ]
+cause = "Bu tabladaki filamentler çok farklı sıcaklıklar istiyor."
+advice = "Bir tablada aynı tür filamentleri kullanın."
+[problem.plate_type_unsuitable]
+cause = "Bu filament seçilen tabla türüne uygun değil."
+advice = "Tabla türünü veya filamenti değiştirin."
+[problem.spiral_impossible]
+cause = "Vazo modu bu tablada çalışmıyor."
+advice = "Vazo modunu kapatın veya tek renkli tek bir parça bırakın."
+[problem.layers_need_other_support]
+cause = "Bu tablada farklı yükseklikte katmanlar var ve organik ağaç destek bunlarla çalışmıyor."
+advice = "Desteği hibrit ağaç yapın. Katmanlar olduğu gibi kalır."
+[problem.nothing_in_layers]
+cause = "Bir parçada boş katmanlar var veya parça havada duruyor: {details}."
+advice = "Parçayı tablaya oturtun veya modeli onarın."
+[problem.crashed]
+cause = "Dilimleyici işin ortasında kendiliğinden kapandı."
+advice = "Tekrar deneyin. Yine olursa modelde bir kusur olup olmadığına bakın."
+[problem.failed]
+cause = "Dilimleyici bu tablayı dilimleyemedi (kod {code})."
+advice = "Bu tablanın parçalarını ve ayarlarını kontrol edin."
+[problem.bad_result]
+cause = "Dilimlenmiş dosya eksik çıktı."
+advice = "Yeniden dilimleyin."
+[problem.no_protection]
+cause = "Dilimleyicinin belleğini sınırlayamadım, bu yüzden dilimlemedim."
+advice = "Bilgisayarı yeniden başlatın ve tekrar deneyin."
+[problem.disk]
+cause = "Dilimleme dosyalarını yazamadım."
+advice = "Diskte boş yer olup olmadığına bakın."
+[finding.merged_pieces]
+cause = "İlk katmanda birbirine yapışan parçalar: {pieces}."
+advice = "Birleşik çıkmamaları için bu parçaların arasını açın."
+[finding.tower_crosses]
+cause = "Tahliye kulesi şunların içinden geçiyor: {pieces}. Böyle yazdırılırsa parça bozulur."
+advice = "Kuleyi o parçadan uzaklaştırın ve yeniden dilimleyin."
+[finding.pieces_cross]
+cause = "İç içe yazdırılan parçalar: {pieces}."
+advice = "Bu parçaların arasını açın ve yeniden dilimleyin."
+[finding.tower_in_support]
+cause = "Tahliye kulesi desteğin içinden geçiyor. Yazdırırken biri diğerini devirebilir."
+advice = "Kuleyi uzaklaştırın ve yeniden dilimleyin."
+[finding.tower_touches_support]
+cause = "Tahliye kulesi desteğe değiyor."
+advice = "Genelde sorunsuz yazdırılır, ama arada boşluk olması daha güvenli."
+[finding.head_hits_piece]
+cause = "Parçalar tek tek yazdırılırken yazıcı kafası şunlara çarpıyor: {pieces}."
+advice = "Parçaların arasını açın veya hepsini aynı anda yazdırın."
+[finding.tower_outside]
+cause = "Tahliye kulesi tabladan {over} mm taşıyor, {side}."
+advice = "Kuleyi tablanın içine alın."
+[finding.support_outside]
+cause = "Destek tabladan {over} mm taşıyor, {side}."
+advice = "Parçayı o kenardan uzaklaştırın."
+[finding.piece_outside]
+cause = "Parçanın bir kısmı tabladan {over} mm taşıyor, {side}."
+advice = "Parçayı tablanın içine alın."
+[finding.unknown_pieces]
+cause = "Dilimlenmiş dosyadaki her parçayı tanıyamadım, bu yüzden parça başına ağırlık eksik olabilir."
+advice = "Yazdırmadan önce katmanları kontrol edin."
+[finding.drawn_pictures]
+cause = "Dosyadaki resimler üstten görünüşlü basit bir çizim."
+advice = "Bu, baskıyı değiştirmez."
+[finding.weight_differs]
+cause = "Hesapladığım ağırlık ({ours} g) resmi programınkinden ({official} g) farklı."
+advice = "Yazdırmadan önce katmanları kontrol edin."
+[finding.setting_ignored]
+cause = "Resmi program bu tablanın şu ayarlarını kullanmadı: {settings}."
+advice = "Yazdırmayın. Yeniden dilimleyin."
+[finding.unused_color]
+cause = "Tablanın şu renkleri baskıda görünmüyor: {colors}."
+advice = "Renkli kısım çok inceyse çizimi biraz büyütün."
+[finding.roll_not_listed]
+cause = "Anycubic Slicer, gönderme penceresindeki makara listesinde şu rengi göstermeyecek: {color}. Oysa ilk yazdırılan renk bu."
+advice = "Göndermeden önce yazıcının bu renk için hangi makarayı kullanacağına bakın."
+[problem.disk_full]
+cause = "Disk neredeyse dolu: {needed} GB boş yer gerekiyor, {available} GB var."
+advice = "Artık kullanmadığınız dosyaları silin ve tekrar deneyin."
+[finding.setting_unused]
+cause = "Bu yazıcının programı şu ayarları kullanmıyor: {settings}."
+advice = "Yazdırmadan önce katmanları kontrol edin."
+[problem.dangerous]
+cause = "Güvenlik nedeniyle bu tablayı dilimlemedim. {danger}"
+advice = "Yazıcının normal komutlarını ve sıcaklıklarını kullanın."
+[finding.layer_change_lost]
+cause = "Dosyanın baskının ortasında istediği bir renk değişimi veya komut çıktıda yok. Yükseklik: {heights} mm."
+advice = "Yazdırmayın. Yeniden dilimleyin. Sürerse dilimleyici bu parçada o değişimi yapamıyor demektir."
+[finding.own_commands]
+cause = "{commands} Yazıcının normal komutlarını kullandım."
+advice = "Dosyaya güveniyorsanız onun komutlarını kullanmayı seçebilirsiniz."
+
+[compare]
+absent = "yok"
+setting = "Ayar {setting}: bizimkinde {ours}, resmi olanda {theirs}."
+nozzle = "Püskürtme ucu sıcaklığı: bizimkinde {ours} °C, resmi olanda {theirs} °C."
+bed = "Yatak sıcaklığı: bizimkinde {ours} °C, resmi olanda {theirs} °C."
+purge = "Tahliye, {from} > {to}: bizimkinde {ours} mm³, resmi olanda {theirs} mm³."
+changes = "Renk değişimi: bizimkinde {ours}, resmi olanda {theirs}."
+order = "Renklerin sırası şu katmandan sonra farklı: {layer}."
+colors = "Kullanılan renkler: bizimkinde {ours}, resmi olanda {theirs}."
+layers = "Katmanlar: bizimkinde {ours}, yükseklik {own_height} mm (ilki {own_first} mm); resmi olanda {theirs}, yükseklik {other_height} mm (ilki {other_first} mm)."
+weight = "{kind}, {color}: bizimkinde {ours} g, resmi olanda {theirs} g."
+moved = "Bizimkindeki tüm parçalar aynı miktarda kaymış: {across} ve {along}."
+right = "{distance} mm sağa"
+left = "{distance} mm sola"
+back = "{distance} mm arkaya"
+front = "{distance} mm öne"
+rearranged = "Parçalar başka yerlerde, en çok {distance} mm uzakta."
+pieces = "Parça sayısı: bizimkinde {ours}, resmi olanda {theirs}."
+start = "Başlangıç komutları: yalnızca bizimkinde {ours} satır (örnek: {own_line}), yalnızca resmi olanda {theirs} satır (örnek: {other_line})."
+end = "Bitiş komutları: yalnızca bizimkinde {ours} satır (örnek: {own_line}), yalnızca resmi olanda {theirs} satır (örnek: {other_line})."
+time = "Süre: bizimkinde {ours}, resmi olanda {theirs}."
+causes = "Nedeni şunlar olabilir: {settings}."
+more = "Ve {count} fark daha, konu: {topic}."
+equal = "İkisinde de aynı: {topics}."
+[compare.topic]
+settings = "ayarlar"
+nozzle = "püskürtme ucu sıcaklığı"
+bed = "yatak sıcaklığı"
+purge = "değişim başına tahliye"
+color_order = "renk sırası"
+layers = "katmanlar"
+weight = "renk başına ağırlık"
+supports = "destekler"
+place = "parçaların yeri"
+start = "başlangıç komutları"
+end = "bitiş komutları"
+time = "süre"
+[compare.kind]
+outer_wall = "Dış duvar"
+inner_wall = "İç duvar"
+overhang_wall = "Çıkıntılı duvar"
+sparse_infill = "Seyrek dolgu"
+solid_infill = "Katı dolgu"
+top_surface = "Üst yüzey"
+bottom_surface = "Alt yüzey"
+bridge = "Köprü"
+gap_infill = "Boşluk doldurma"
+ironing = "Ütüleme"
+skirt = "Etek"
+brim = "Brim"
+support = "Destek"
+support_interface = "Destek arayüzü"
+tower = "Tahliye kulesi"
+start = "Başlangıç"
+purge = "Tahliye"
+other = "Diğer çizgiler"
+
+[problem.unsafe]
+cause = "Son kontrol, baskı dosyasında bir sorun buldu. {reasons}"
+advice = "Bunu böyle yazdırmayacağım. Tablanın ayarlarını kontrol edin ve yeniden dilimleyin."
+[side]
+left = "solda"
+right = "sağda"
+front = "önde"
+back = "arkada"
+below = "altta"
+above = "üstte"
+[safety]
+hot_nozzle = "Püskürtme ucu {color} renginde {found} °C sıcaklığa çıkıyor, {material} için sınır {wanted} °C."
+cold_nozzle = "Püskürtme ucu {color} renginde {found} °C ile yazdırıyor, {material} için en az {wanted} °C gerekiyor."
+hot_command = "Dosyadaki bir komut püskürtme ucu için {found} °C istiyor, bu baskının sınırı {wanted} °C."
+hot_bed = "Yatak {found} °C sıcaklığa çıkıyor, sınır {wanted} °C."
+outside = "{what} tabladan taşıyor, {side}: {axis} = {found} mm konumuna gidiyor, yazıcı ise en fazla {axis} = {wanted} mm konumuna ulaşıyor. Parçaları o taraftan uzaklaştırın."
+movement = "Bir hareket"
+unreadable = "Sayısı olmayan bir hareket var."
+layers = "Dosyada {wanted} yerine {found} katman var."
+pauses = "Dosyada {wanted} yerine {found} duraklatma var."
+colors = "Dosya {wanted} yerine {found} renk kullanıyor veya renkler karışmış."
+ending = "Isıtmayı kapatan bitiş komutları eksik."
+purge = "Dosyanın tahliye tablosu yok veya bu tablanın tahliyesinden farklı."
+
+color_list = "Dosyanın renk listesi burada görünen yerlerle uyuşmuyor: yer {color} farklı."
+color_place = "Dosya, bu tablanın hiçbir rengini içermeyen bir yerle yazdırıyor: yer {color}."
+color_swapped = "Renkler karışmış: yer {color} için olan, yer {found} ile yazdırılacak."
+
+[finding.note_floating]
+cause = "Parçanın bir kısmı havada başlıyor, altında hiçbir şey yok."
+advice = "Destek ekleyin veya parçayı çevirin."
+[finding.note_overhang]
+cause = "Parçanın büyük bir kısmı havada kalıyor ve düşebilir."
+advice = "Destek ekleyin veya parçayı çevirin."
+[finding.note_only_from_plate]
+cause = "Parçanın bir kısmında destek yok, çünkü destek yalnızca tabladan başlayabiliyor."
+advice = "Desteğin parçadan da başlamasına izin verin veya parçayı çevirin."
+[finding.note_too_close]
+cause = "Bazı parçalar çok yakın. Püskürtme ucu onlara çarpabilir."
+advice = "Parçaların arasını açın."
+[finding.note_keep_out]
+cause = "Bir parça, tablanın yazıcının kullandığı köşesinde duruyor."
+advice = "Parçayı o köşeden uzaklaştırın."
+[finding.note_too_tall]
+cause = "Bir parça çok yüksek, yazıcı ona çarpabilir."
+advice = "Parçayı yatırın veya küçültün."
+[finding.note_empty_layer]
+cause = "Parçanın bir yüksekliğinde yazdırılacak hiçbir şey yok."
+advice = "Parçayı çevirin veya destek ekleyin."
+[finding.note_timelapse]
+cause = "Baskının videosu farklı çıkabilir veya parçada iz bırakabilir."
+advice = "Videoyu kullanmıyorsanız hiçbir şey değişmez."
+[finding.note_clogging]
+cause = "Bu filament yazıcının içindeki ısıyla yumuşar ve püskürtme ucunu tıkayabilir."
+advice = "Kapı açıkken veya üst kapak olmadan yazdırın."
+[finding.note_wrong_plate]
+cause = "Seçilen tabla türü filamentlerden birine uymuyor."
+advice = "Ayarlardan tabla türünü değiştirin."
+[finding.note_tower]
+cause = "Tahliye kulesi bu tablanın bir ayarıyla uyuşmuyor."
+advice = "Kulenin düzgün çıkıp çıkmadığına katmanlardan bakın."
+[finding.note_shrinkage]
+cause = "Bu filament soğurken büzülür. Boyut biraz değişebilir."
+advice = "Yalnızca parça başka bir parçaya geçecekse önemlidir."
+[finding.note_unknown]
+cause = "Dilimleyici bu tablada bir sorun olduğunu bildirdi."
+advice = "Katmanlara bakın. Tuhaf bir şey görürseniz parçayı çevirin veya destek ekleyin."

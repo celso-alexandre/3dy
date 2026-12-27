@@ -1,0 +1,5 @@
+[error]
+nothing_there = "Nie ma tam elementu do pokazania."
+bad_zoom = "Nie rozumiem, o który fragment chodzi. Użyj \"z 40..60\" albo \"v12 C4:F7\"."
+view_not_found = "Tego obrazu już nie ma. Poproś o nowy."
+no_piece = "Tego elementu nie ma na żadnej płycie."

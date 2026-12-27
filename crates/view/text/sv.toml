@@ -1,0 +1,5 @@
+[error]
+nothing_there = "Det finns ingen del att visa där."
+bad_zoom = "Jag förstod inte vilket område du ville se. Använd \"z 40..60\" eller \"v12 C4:F7\"."
+view_not_found = "Den bilden finns inte längre. Be om en ny."
+no_piece = "Den delen ligger inte på någon platta."

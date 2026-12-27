@@ -11,7 +11,7 @@ A 3D printing slicer for Linux, in Rust, for the Anycubic Kobra X (4 colors, and
 - Claude can work in the same open window, over a private local socket.
 - A history of what was printed, with grams and cost, that Claude can read. It stays on the computer, in `~/.local/share/3dy/prints.jsonl`.
 
-The screen is in English, Spanish or Brazilian Portuguese: it follows the system, and the globe at the top changes it. Not affiliated with Anycubic or Bambu Lab.
+The screen speaks 24 languages: it follows the system, and the globe at the top changes it. Most were not checked by a native speaker yet; corrections are welcome. Not affiliated with Anycubic or Bambu Lab.
 
 ## Install
 

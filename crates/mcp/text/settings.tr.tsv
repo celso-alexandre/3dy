@@ -1,0 +1,784 @@
+accel_to_decel_enable	accel_to_decel'i etkinleştir	Hız
+accel_to_decel_factor	accel_to_decel	Hız
+activate_air_filtration	Hava filtrelemeyi etkinleştir
+activate_air_filtration_during_print	Yazdırma sırasında
+activate_chamber_temp_control	Sıcaklık kontrolünü etkinleştirin
+adaptive_bed_mesh_margin	Yatak ağı boşluğu
+adaptive_infill_gradient		Dayanıklılık
+adaptive_infill_interior_density		Dayanıklılık
+adaptive_infill_mode		Dayanıklılık	Devre dışı|||||||
+adaptive_layer_height	Uyarlanabilir katman yüksekliği	Kalite
+adaptive_pressure_advance	Uyarlanabilir basınç ilerlemesini etkinleştir (beta)
+adaptive_pressure_advance_bridges	Köprüler için sabit Pressure Advance
+adaptive_pressure_advance_model	Uyarlanabilir basınç ilerleme ölçümleri (beta)
+adaptive_pressure_advance_overhangs	Öğeler içinde uyarlanabilir Pressure Advance'ı etkinleştir (beta)
+additional_cooling_fan_speed	Fan hızı
+additional_fan_full_speed_layer	Tam fan hızına ulaşılan katman
+align_infill_direction_to_model	Yönleri modele hizala	Dayanıklılık
+alternate_extra_wall	Alternatif ek duvar	Dayanıklılık
+ams_filament_load_time_ams	AMS filament yükleme süresi
+ams_filament_load_time_ams_lite	AMS Lite filament yükleme süresi
+ams_filament_load_time_n3f_s	N3F/N3S filament yükleme süresi
+ams_filament_unload_time_ams	AMS filament boşaltma süresi
+ams_filament_unload_time_ams_lite	AMS Lite filament boşaltma süresi
+ams_filament_unload_time_n3f_s	N3F/N3S filament boşaltma süresi
+apply_scarf_seam_on_circles	Telafi çemberlerinde eğik birleşim dikişi
+aux_fan_independent_control	İsteğe bağlı yardımcı fanın bağımsız kontrolü
+aux_fan_standard_side	Standart yardımcı fan tarafı		Tanımlanmamış|Sol|Sağ|İkisi birden
+auxiliary_fan	Yardımcı parça soğutma fanı
+avoid_crossing_wall_includes_support	Duvarlardan geçmekten kaçın - Destek dahil	Kalite
+bbl_calib_mark_logo	Otomatik kalibrasyon işaretlerini göster
+bbl_use_printhost	3. taraf yazdırma ana bilgisayarını kullanın
+bed_custom_model	Özel yatak modeli
+bed_custom_texture	Özel yatak dokusu
+bed_exclude_area	Tablada hariç tutulan bölge
+bed_mesh_max	Maksimum yatak ağı
+bed_mesh_min	Minimum yatak ağı
+bed_mesh_probe_distance	Prob noktası mesafesi
+bed_temperature_formula	Yatak sıcaklığı türü		İlk filamente göre|En Yüksek Sıcaklığa Göre
+before_layer_change_gcode	Katman değiştirmeden önceki G-kodu
+belt_frame_tilt_angle		Yazdırılabilir alan
+belt_frame_tilt_decouple		Yazdırılabilir alan
+belt_printer		Yazdırılabilir alan
+belt_printer_infinite_y		Yazdırılabilir alan
+belt_purge_tower_object		Tahliye seçenekleri
+belt_purge_tower_width		Yazdırılabilir alan
+belt_slice_rotation		Yazdırılabilir alan
+belt_slice_rotation_angle		Yazdırılabilir alan
+belt_support_floor_offset		Yazdırılabilir alan
+best_object_pos	En iyi nesne konumu
+bottom_color_penetration_layers	Alt boya nüfuz katmanları	Dayanıklılık
+bottom_layer_direction		Dayanıklılık
+bottom_shell_layers	Alt kabuk katmanları	Dayanıklılık
+bottom_shell_thickness	Alt kabuk kalınlığı	Dayanıklılık
+bottom_solid_infill_flow_ratio	Alt katı dolgu akış oranı	Gelişmiş
+bottom_surface_density	Alt yüzey yoğunluğu	Dayanıklılık
+bottom_surface_filament_id	Alt yüzey	Ekstrüderler
+bottom_surface_fill_order		Dayanıklılık
+bottom_surface_pattern	Alt yüzey deseni	Dayanıklılık
+bridge_acceleration	Köprü	Hız
+bridge_angle	Dış köprü dolgu yönü	Dayanıklılık
+bridge_density	Dış köprü yoğunluğu	Dayanıklılık
+bridge_flow	Köprülerde akış oranı	Kalite
+bridge_line_width	Köprü	Kalite
+bridge_no_support	Köprüleri destekleme	Destek
+bridge_speed	Harici	Hız
+brim_ears_detection_length	Kenar kulak algılama yarıçapı	Destek
+brim_ears_max_angle	Kenar kulak maksimum açısı	Destek
+brim_ears_outer_only		Destek
+brim_flow_ratio	Kenar akış oranı	Destek
+brim_object_gap	Brim-nesne boşluğu	Destek
+brim_type	Brim türü	Destek	Otomatik|Fare Kulağı|Boyalı|Yalnızca dış Brim|Yalnızca iç Brim|Dış ve iç Brim|Brim yok|
+brim_use_efc_outline		Destek
+brim_width	Brim genişliği	Destek
+build_plate_tilt_x		Destek
+build_plate_tilt_y		Destek
+center_of_surface_pattern		Dayanıklılık
+chamber_temperature	Oda sıcaklığı
+chamber_temperatures	Oda sıcaklığı
+change_extrusion_role_gcode	Ekstrüzyon Rolü G-kodu Değiştirme
+change_filament_gcode	Filament değiştirme G-kodu
+circle_compensation_manual_offset	Kullanıcıya Özel Ofset
+circle_compensation_speed	Dairesel Telafi Hızı
+close_additional_fan_first_x_layers	İlk
+close_fan_the_first_x_layers	Soğutmayı devre dışı bırak
+close_optional_fan_first_x_layers	İlk
+combine_brims		Destek
+complete_print_exhaust_fan_speed	Fan hızı
+conformal_hub_radius	Merkez bölge yarıçapı
+conformal_infill	Konformal dolgu
+conformal_link_flip_layers	Konformal ters katmanlar
+conformal_link_keep_layers	Konformal ileri katmanlar
+conformal_pole	Radyal merkez		Her katman|Eksen|Pürüzsüz eğri
+conformal_ray_count	Radyal çizgi sayısı
+conformal_stagger	Katman kaydırması		Kapalı|Dönüşümlü
+cool_plate_temp	Yatak sıcaklığı
+cool_plate_temp_initial_layer	İlk katman yatak sıcaklığı
+cooling_filter_enabled	Soğutma filtresi kullan.
+cooling_perimeter_transition_distance	Çevre geçiş mesafesi
+cooling_slowdown_logic	Soğutma yavaşlama mantığı		Tekdüze soğutma|Tutarlı yüzey
+cooling_tube_length	Soğutma borusu uzunluğu
+cooling_tube_retraction	Soğutma borusu konumu
+counter_coef_1	Kontur Katsayısı 1
+counter_coef_2	Kontur Katsayısı 2
+counter_coef_3	Kontur Katsayısı 3
+counter_limit_max	Maksimum kontur sınırı
+counter_limit_min	Minimum kontur sınırı
+counterbore_hole_bridging	Silindirik Havşa Deliklerine Köprü Oluştur	Kalite	Hiçbiri|Kısmen köprülenmiş|Feda katmanı
+default_acceleration	Normal yazdırma	Hız
+default_ams_type	Varsayılan AMS türü
+default_bed_type	Varsayılan yatak türü
+default_filament_colour	Varsayılan renk
+default_filament_profile	Varsayılan filament profili
+default_jerk	Varsayılan	Hız
+default_junction_deviation	Köşe sapması	Hız
+default_print_profile	Varsayılan işlem profili
+default_wipe_tower_pos	Varsayılan silme kulesi konumu
+deretraction_speed	İleri itme hızı
+detect_floating_vertical_shell	Yüzen dikey kabukları tespit et
+detect_narrow_internal_solid_infill	Dar iç katı dolguyu tespit et	Dayanıklılık
+detect_overhang_wall	Çıkıntılı duvarı algıla	Kalite
+detect_thin_wall	İnce duvarı algıla	Dayanıklılık
+diameter_limit	Çap sınırı
+disable_m73	Kalan yazdırma süresini ayarlamayı devre dışı bırak
+dont_filter_internal_bridges	Küçük iç köprüleri filtreleyin	Kalite	Filtre|Sınırlı filtreli|Filtresiz
+dont_slow_down_outer_wall	Dış duvarları yavaşlatma
+draft_shield	Rüzgarlık		Devre dışı|Etkin
+during_print_exhaust_fan_speed	Fan hızı
+effect_plate_temp	Yatak sıcaklığı
+effect_plate_temp_initial_layer	İlk katman yatak sıcaklığı
+elefant_foot_compensation	Fil ayağı telafisi	Kalite
+elefant_foot_compensation_layers	Fil ayağı etkisini telafi katmanları	Kalite
+elefant_foot_layers_density		Kalite
+embedding_wall_into_infill	Duvarın dolguya gömülmesi
+emit_machine_limits_to_gcode	G-kod sınırları	Makine sınırları
+enable_arc_fitting	Yay uydurma		Devre dışı|Etkin|
+enable_belt_purge_tower		Çoklu Malzeme
+enable_circle_compensation	Otomatik dairesel kontur/delik telafisi
+enable_extra_bridge_layer	Ekstra köprü katmanları (beta)	Kalite	Devre dışı|Yalnızca dış köprü|Yalnızca iç köprü|Hepsine uygula
+enable_filament_ramming	Filament sıkıştırmayı etkinleştir
+enable_height_slowdown	Yüksekliğe göre yavaşla	Hız
+enable_mixed_color_sublayer	Karışık renkli alt katman	Kalite
+enable_order_independent_overlap_carving	Sıra Bağımsız Örtüşme Oyma
+enable_overhang_bridge_fan	Çıkıntılar ve köprüler için soğutma gücü
+enable_overhang_speed	Çıkıntılarda yavaşla	Hız
+enable_power_loss_recovery			Yazıcı Ayarları|Etkin|Devre dışı
+enable_pressure_advance	Basınç avansını etkinleştir
+enable_prime_tower	Etkin
+enable_support	Desteği etkinleştir	Destek
+enable_support_ironing	Destek arayüzü ütülemesini etkinleştir	Destek
+enable_tower_interface_features	Kule arayüzü özelliklerini etkinleştir
+enable_wrapping_detection	Kümelenme tespitini etkinleştirin
+enforce_support_layers		Destek
+eng_plate_temp	Yatak sıcaklığı
+eng_plate_temp_initial_layer	İlk katman yatak sıcaklığı
+ensure_vertical_shell_thickness	Dikey kabuk kalınlığını sağla	Dayanıklılık	Hiçbiri|Yalnızca kritik|Orta|Tümü
+exclude_object	Nesneleri hariç tut
+extra_brim_width		Destek
+extra_loading_move	Ekstra yükleme mesafesi
+extra_perimeters_on_overhangs	Çıkıntılarda ekstra çevre (perimeter)	Kalite
+extra_solid_infills	Katı katmanlar ekle	Dayanıklılık
+extruder_clearance_dist_to_rod	Çubuk mesafesi
+extruder_clearance_height_to_lid	Kapağa dikey mesafe
+extruder_clearance_height_to_rod	Çubuğa dikey mesafe
+extruder_clearance_max_radius	Maksimum Yarıçap
+extruder_clearance_radius	Yarıçap
+extruder_colour	Ekstrüder Rengi
+extruder_nozzle_volume_type			Standart|Yüksek Akış|TPU Yüksek Akış|E3D Yüksek Akış|
+extruder_offset	Ekstrüder ofseti
+extruder_printable_area	Ekstrüderin yazdırılabilir alanı
+extruder_printable_height	Ekstrüderin yazdırılabilir yüksekliği
+extruder_type	Tip		Doğrudan Tahrik|Bowden
+extrusion_rate_smoothing_external_perimeter_only	Yalnızca harici özelliklere uygula
+fan_cooling_layer_time	Katman zamanı
+fan_direction	Fan yönü		Tanımlanmamış|Sol|Sağ|İkisi birden
+fan_kickstart	Fan başlatma süresi
+fan_max_speed	Fan hızı
+fan_min_speed	Fan hızı
+fan_speedup_overhangs	Yalnızca çıkıntılar
+fan_speedup_time	Fan hızlanma süresi
+farthest_point_timelapse	En Uzak Nokta Hızlandırılmış Çekimi
+filament_adaptive_volumetric_speed	Uyarlanabilir hacimsel hız
+filament_adhesiveness_category	Yapışkanlık Kategorisi
+filament_change_length	Filament sıkıştırma uzunluğu
+filament_change_length_nc	Hotend değişimi
+filament_colour	Renk
+filament_colour_type	Gerekli püskürtme ucu HRC değeri
+filament_cooling_before_tower	Silme kulesi soğutması
+filament_cooling_final_speed	Son soğutma hareketi hızı
+filament_cooling_initial_speed	İlk soğutma hareketi hızı
+filament_cooling_moves	Soğutma hareketi sayısı
+filament_cost	Fiyat
+filament_density	Yoğunluk
+filament_diameter	Çap
+filament_end_gcode	Bitiş G-kodu
+filament_extruder_compatibility	Filament ekstrüder uyumluluğu
+filament_flow_ratio	Akış oranı
+filament_flush_temp	Tahliye sıcaklığı
+filament_flush_temp_fast	Tahliye sıcaklığı
+filament_flush_volumetric_speed	Tahliye hacimsel hızı
+filament_idle_travel_cooling_enabled	Boşta hareketle soğutma
+filament_ironing_flow	Ütüleme akışı	Kalite
+filament_ironing_inset	Ütüleme kenar boşluğu	Kalite
+filament_ironing_spacing	Ütüleme çizgisi aralığı	Kalite
+filament_ironing_speed	Ütüleme hızı	Hız
+filament_is_mixed	Karışık filament mi?
+filament_is_support	Destek malzemesi
+filament_loading_speed	Yükleme hızı
+filament_loading_speed_start	Başlangıçtaki yükleme hızı
+filament_max_volumetric_speed	Maksimum hacimsel hız
+filament_metal_stickiness	Metale yapışkanlık		Hiçbiri|Düşük|Orta|Yüksek
+filament_minimal_purge_on_wipe_tower	Silme Kulesinde minimum temizleme miktarı
+filament_mixed_components	Karışık filament bileşenleri
+filament_mixed_gradient	Karışık filament gradyanı
+filament_mixed_gradient_curve	Karışık filament gradyan eğrisi
+filament_mixed_gradient_per_part	Parça başına karışık filament gradyanı
+filament_mixed_gradient_range	Karışık filament gradyan aralığı
+filament_mixed_sublayer_ratios	Karışık filament alt katman oranları
+filament_multitool_ramming	Çoklu araç kurulumları için sıkıştırmayı etkinleştirin
+filament_multitool_ramming_flow	Çoklu araç sıkıştırma akışı
+filament_multitool_ramming_volume	Çoklu araç sıkıştırma hacmi
+filament_notes	Filament notları
+filament_pre_cooling_temperature	Ekstrüder değişimi
+filament_pre_cooling_temperature_nc	Hotend değişimi
+filament_pre_heating_enabled	Ekstrüder değişimi sırasında ön ısıtma
+filament_preheat_temperature_delta	Ön ısıtma sıcaklığı farkı
+filament_prime_tower_speed_factor_curve	Prime kulesi hız çarpanı eğrisi
+filament_prime_volume	Filament değişimi
+filament_prime_volume_nc	Hotend değişimi
+filament_printable	Filament yazdırılabilir
+filament_ramming_parameters	Sıkıştırma parametreleri
+filament_ramming_travel_time	Ekstrüder değişimi
+filament_ramming_travel_time_nc	Hotend değişimi
+filament_ramming_volumetric_speed	Ekstrüder değişimi
+filament_ramming_volumetric_speed_nc	Hotend değişimi
+filament_retract_length_nc	Hotend değişiminde uzunluk
+filament_scarf_gap	Eğik birleşim eğim boşluğu
+filament_scarf_height	Eğik birleşim başlangıç yüksekliği
+filament_scarf_length	Eğik birleşim uzunluğu
+filament_scarf_seam_type	Eğik birleşim dikişi türü		Hiçbiri|Kontur|Kontur ve delik
+filament_shrink	Büzülme (XY)
+filament_shrinkage_compensation_z	Büzülme (Z)
+filament_soluble	Çözünebilir malzeme
+filament_stamping_distance	Soğutma tüpünün merkezinden ölçülen damgalama mesafesi
+filament_stamping_loading_speed	Damgalama yükleme hızı
+filament_start_gcode	Başlangıç G-kodu
+filament_toolchange_delay	Boşaltma işleminden sonra gecikme
+filament_tower_interface_pre_extrusion_dist	Arayüz katmanı ön ekstrüzyon mesafesi
+filament_tower_interface_pre_extrusion_length	Arayüz katmanı ön ekstrüzyon uzunluğu
+filament_tower_interface_print_temp	Arayüz katmanı yazdırma sıcaklığı
+filament_tower_interface_purge_volume	Arayüz katmanı temizleme uzunluğu
+filament_tower_ironing_area	Kule ütüleme alanı
+filament_type	Tip
+filament_unloading_speed	Boşaltma hızı
+filament_unloading_speed_start	Başlangıçta boşaltma hızı
+filament_velocity_adaptation_factor	Hız Adaptasyon Faktörü
+filament_vendor	Tedarikçi
+filename_format	Dosya adı formatı
+fill_multiline	Çok çizgili dolgu	Dayanıklılık
+filter_out_gap_fill	Küçük boşlukları filtrele	Katmanlar ve Çevreler
+fins_extrude_safe_temp	Kanat ekstrüzyonu için güvenli sıcaklık
+first_layer_flow_ratio	İlk katman akış oranı	Gelişmiş
+first_layer_print_sequence	Birinci Katman yazdırma sırası
+first_x_layer_fan_speed	Fan hızı
+first_x_layer_optional_fan_speed	Fan hızı
+first_x_layer_part_fan_speed	Fan hızı
+flush_into_infill	Nesne dolgusuna tahliye et	Tahliye seçenekleri
+flush_into_objects	Bu nesneye tahliye et	Tahliye seçenekleri
+flush_into_support	Nesne desteğine tahliye et	Tahliye seçenekleri
+flush_volumes_matrix	Tahliye hacimleri
+full_fan_speed_layer	Tam fan hızına ulaşılan katman
+fuzzy_skin	Tüylü yüzey	Diğerleri	|Kontur||Kontur ve delik|Tüm duvarlar|Devre dışı
+fuzzy_skin_first_layer	İlk katmana Tüylü Yüzey uygula.	Diğerleri
+fuzzy_skin_layers_between_ripple_offset		Diğerleri
+fuzzy_skin_mode	Tüylü Yüzey oluşturucu modu	Diğerleri	Yer değiştirme|Ekstrüzyon|Birleşik
+fuzzy_skin_noise_type	Tüylü Yüzey gürültü türü	Diğerleri	Klasik|Perlin|Billow|Ridged Multifractal|Voronoi|
+fuzzy_skin_octaves	Bulanık Cilt Gürültüsü Oktavları	Diğerleri
+fuzzy_skin_persistence	Tüylü Yüzey gürültü kalıcılığı	Diğerleri
+fuzzy_skin_point_distance	Tüylü Yüzey noktası mesafesi	Diğerleri
+fuzzy_skin_ripple_offset		Diğerleri
+fuzzy_skin_ripples_per_layer		Diğerleri
+fuzzy_skin_scale	Tüylü Yüzey özellik boyutu	Diğerleri
+fuzzy_skin_thickness	Tüylü Yüzey kalınlığı	Diğerleri
+gap_fill_flow_ratio	Boşluk doldurma akış oranı	Gelişmiş
+gap_fill_target	Boşluk doldurmayı uygula	Dayanıklılık	Her yerde|Üst ve alt yüzeyler|Hiçbir yerde
+gap_infill_speed	Boşluk doldurma	Hız
+gcode_add_line_number	Satır numarası ekle
+gcode_comments	Ayrıntılı G kodu
+gcode_flavor	G-kodu türü
+gcode_label_objects	Nesneleri etiketle
+grab_length	Kavrama uzunluğu
+gyroid_optimized		Dayanıklılık
+high_current_on_filament_swap	Filament değişiminde yüksek ekstruder akımı
+hole_coef_1	Delik Katsayısı 1
+hole_coef_2	Delik Katsayısı 2
+hole_coef_3	Delik Katsayısı 3
+hole_limit_max	Maksimum delik sınırı
+hole_limit_min	Minimum delik sınırı
+hole_to_polyhole	Delikleri çokgen deliklere dönüştür	Kalite
+hole_to_polyhole_max_edges		Kalite
+hole_to_polyhole_threshold	Çokgen delik tespiti marjı	Kalite
+hole_to_polyhole_twisted	Çokgen delik eğrisi	Kalite
+host_type	Sunucu Türü
+hot_plate_temp	Yatak sıcaklığı
+hot_plate_temp_initial_layer	İlk katman yatak sıcaklığı
+idle_temperature	Boşta sıcaklık
+imex_viz_theme			Standart|||
+impact_strength_z	Z darbe dayanımı
+independent_support_layer_height	Bağımsız destek katmanı yüksekliği	Destek
+infill_anchor	Dolgu uzunluğu	Dayanıklılık	0 (açık ankraj yok)|||||1000 (sınırsız)
+infill_anchor_max	Dolgu maksimum uzunluk	Dayanıklılık
+infill_combination	Dolgu kombinasyonu	Dayanıklılık
+infill_combination_max_layer_height	Dolgu kombinasyonu - Maksimum katman yüksekliği	Dayanıklılık
+infill_complete_top		Dayanıklılık
+infill_direction	Seyrek dolgu yönü	Dayanıklılık
+infill_instead_top_bottom_surfaces	Üst ve alt yüzeyler yerine dolgu kullan.
+infill_jerk	Dolgu	Hız
+infill_lock_depth	Dolgu kilitleme derinliği	Dayanıklılık
+infill_overhang_angle	Dolgu çıkıntı açısı	Dayanıklılık
+infill_rotate_step	Dolgu döndürme adımı
+infill_shift_step	Dolgu kaydırma adımı	Dayanıklılık
+infill_wall_overlap	Dolgu/Duvar örtüşmesi	Dayanıklılık
+initial_layer_acceleration	Birinci katman	Hız
+initial_layer_flow_ratio	İlk katman akış oranı	Kalite
+initial_layer_infill_line_width	İlk katman dolgusu	Kalite
+initial_layer_infill_speed	İlk katman dolgusu
+initial_layer_jerk	Birinci katman	Hız
+initial_layer_line_width	Birinci katman	Kalite
+initial_layer_min_bead_width	İlk katman minimum duvar genişliği	Kalite
+initial_layer_print_height	Başlangıç katman yüksekliği	Kalite
+initial_layer_speed	Birinci katman
+initial_layer_travel_speed	İlk katman seyahat hızı	Hız
+inner_wall_acceleration	İç duvar	Hız
+inner_wall_filament_id	İç duvarlar	Ekstrüderler
+inner_wall_flow_ratio	İç duvar akış oranı	Gelişmiş
+inner_wall_jerk	İç duvar	Hız
+inner_wall_line_width	İç duvar	Kalite
+inner_wall_speed	İç duvar	Hız
+interface_shells	Arayüz kabukları	Kalite
+interlocking_beam	Kiriş kilitlemesini kullanın.	Gelişmiş
+interlocking_beam_layer_count	Kenetlenen kiriş katmanları	Gelişmiş
+interlocking_beam_width	Kenetlenen kiriş genişliği	Gelişmiş
+interlocking_boundary_avoidance	Kenetlenen sınırlardan kaçınma	Gelişmiş
+interlocking_depth	Kenetlenen derinlik	Gelişmiş
+interlocking_orientation	Kenetlenen yön	Gelişmiş
+internal_bridge_angle	İç köprü dolgu yönü	Dayanıklılık
+internal_bridge_density	İç köprü yoğunluğu	Dayanıklılık
+internal_bridge_fan_speed	İç köprü fan hızı
+internal_bridge_flow	İç köprü akış oranı	Kalite
+internal_bridge_speed	Dahili	Hız
+internal_bridge_support_thickness	İç köprü desteği kalınlığı
+internal_solid_filament_id	İç katı dolgu	Ekstrüderler
+internal_solid_infill_acceleration	İç katı dolgu	Hız
+internal_solid_infill_flow_ratio	Dahili katı dolgu akış oranı	Gelişmiş
+internal_solid_infill_line_width	İç katı dolgu	Kalite
+internal_solid_infill_pattern	İç katı dolgu deseni	Dayanıklılık
+internal_solid_infill_speed	İç katı dolgu	Hız
+ironing_angle	Ütüleme açısı ofseti	Kalite
+ironing_angle_fixed		Kalite
+ironing_direction	ütüleme yönü	Kalite
+ironing_expansion		Kalite
+ironing_fan_speed	Ütüleme fan hızı
+ironing_flow	Ütüleme akışı	Kalite
+ironing_inset	Ütüleme kenar boşluğu	Kalite
+ironing_pattern	Ütüleme Deseni	Kalite	Doğrusal|Eşmerkezli
+ironing_spacing	Ütüleme çizgisi aralığı	Kalite
+ironing_speed	Ütüleme hızı	Kalite
+ironing_type	Ütüleme tipi	Kalite	Ütüleme yok|||Tamamı katı katman
+is_infill_first	Önce dolguyu yazdır	Kalite
+lateral_lattice_angle_1	Kafes açısı 1	Dayanıklılık
+lateral_lattice_angle_2	Kafes açısı 2	Dayanıklılık
+lattice_angle_1	Kafes açısı 1
+lattice_angle_2	Kafes açısı 2
+layer_change_gcode	Katman değiştirme G-kodu
+layer_height	Katman yüksekliği	Kalite
+leading_brim_length		Destek
+lightning_overhang_angle		Dayanıklılık
+lightning_prune_angle		Dayanıklılık
+lightning_straightening_angle		Dayanıklılık
+line_width	Varsayılan	Kalite
+locked_skeleton_infill_pattern	İskelet dolgu deseni		Eşmerkezli|Doğrusal|Izgara|Çizgi|Kübik|Üçgenler|Üçgen-Altıgen|Jiroid|Petek|Hizalanmış Doğrusal|3D Petek|Hilbert Eğrisi|Arşimet Kirişleri|Sekiz Köşeli Yıldız Spirali|Çapraz Tarama|Zikzak|Çapraz Zikzak
+locked_skin_infill_pattern	Kabuk dolgu deseni		Eşmerkezli|Doğrusal|Izgara|Çizgi|Kübik|Üçgenler|Üçgen-Altıgen|Jiroid|Petek|Hizalanmış Doğrusal|3D Petek|Hilbert Eğrisi|Arşimet Kirişleri|Sekiz Köşeli Yıldız Spirali|Çapraz Tarama|Zikzak|Çapraz Zikzak
+long_retractions_when_cut	Kesildiğinde uzun geri çekilme (beta)
+long_retractions_when_ec	Ekstrüder değişiminde uzun geri çekilme
+machine_end_gcode	Bitiş G-kodu
+machine_hotend_change_time	Hotend değiştirme süresi
+machine_load_filament_time	Filament yükleme süresi
+machine_max_acceleration_extruding	Ekstrüzyon için maksimum ivme	Makine sınırları
+machine_max_acceleration_retracting	Geri çekme için maksimum ivme	Makine sınırları
+machine_max_acceleration_travel	Hareket için maksimum ivme	Makine sınırları
+machine_max_junction_deviation	Maksimum köşe sapması	Makine sınırları
+machine_max_printed_mass	İzin verilen maksimum baskı kütlesi	Makine sınırları
+machine_min_extruding_rate	Ekstrüzyon için minimum hız	Makine sınırları
+machine_min_travel_rate	Minimum hareket hızı	Makine sınırları
+machine_pause_gcode	Duraklatma G-kodu
+machine_start_gcode	Başlangıç G-kodu
+machine_switch_extruder_time	Ekstrüder değiştirme süresi
+machine_tool_change_time	Takım değiştirme süresi
+machine_unload_filament_time	Filament boşaltma süresi
+make_overhang_printable	Çıkıntılar yazdırılabilir	Kalite
+make_overhang_printable_angle	Maksimum yazdırılabilir açı	Kalite
+make_overhang_printable_hole_size	Yazdırılabilir çıkıntı delik alanı oluşturun	Kalite
+manual_filament_change	Manuel filament değişimi
+max_bridge_length	Maksimum köprü uzunluğu	Destek
+max_layer_height	Maks
+max_resonance_avoidance_speed	Maks
+max_travel_detour_distance	Duvarı geçmekten kaçının - maksimum servis yolu uzunluğu	Kalite
+max_volumetric_extrusion_rate_slope	Ekstrüzyon hızını yumuşatma
+max_volumetric_extrusion_rate_slope_segment_length	Segment uzunluğunu yumuşatma
+min_bead_width	Minimum duvar genişliği	Kalite
+min_feature_size	Minimum özellik boyutu	Kalite
+min_layer_height	Min
+min_length_factor	Minimum duvar uzunluğu	Kalite
+min_resonance_avoidance_speed	Min
+min_skirt_length	Etek minimum ekstrüzyon uzunluğu
+min_width_top_surface	Tek duvar eşiği	Kalite
+minimum_sparse_infill_area	Minimum seyrek dolgu eşiği	Dayanıklılık
+mmu_segmented_region_interlocking_depth	Bölümlere ayrılmış bir bölgenin kenetlenen derinliği	Gelişmiş
+mmu_segmented_region_max_width	Bölümlere ayrılmış bir bölgenin maksimum genişliği	Gelişmiş
+modifier_ignore_infill	Değiştirici dolgu ayarlarını yok sayar
+monotonic_travel_into_wall	Monotonik çizgi hareket uzatması
+no_slow_down_for_cooling_on_outwalls	Dış duvarları yavaşlatma
+notes	Yapılandırma notları
+nozzle_diameter	Püskürtme ucu çapı
+nozzle_height	Püskürtme ucu yüksekliği
+nozzle_hrc	Nozul HRC
+nozzle_temperature	Püskürtme ucu sıcaklığı
+nozzle_temperature_range_high	Maks
+nozzle_temperature_range_low	Min
+nozzle_type	Nozul tipi		Tanımlanmamış|Güçlendirilmiş çelik|Paslanmaz çelik||Pirinç
+nozzle_volume	Püskürtme ucu hacmi
+nozzle_volume_type	Püskürtme Ucu Hacmi Tipi
+only_one_wall_first_layer	Birinci Katmanda yalnızca bir duvar	Kalite
+only_one_wall_top	Üst yüzeylerde sadece bir duvar	Kalite
+ooze_prevention	Etkin
+optional_cooling_fan_speed	Fan hızı
+optional_fan_full_speed_layer	Tam fan hızına ulaşılan katman
+other_layers_print_sequence	Diğer katmanların yazdırma sırası
+outer_wall_acceleration	Dış duvar	Hız
+outer_wall_filament_id	Dış duvarlar	Ekstrüderler
+outer_wall_flow_ratio	Dış duvar akış oranı	Gelişmiş
+outer_wall_jerk	Dış duvar	Hız
+outer_wall_line_width	Dış duvar	Kalite
+outer_wall_speed	Dış duvar	Hız
+overhang_1_4_speed		Hız
+overhang_2_4_speed		Hız
+overhang_3_4_speed		Hız
+overhang_4_4_speed		Hız
+overhang_fan_speed	Çıkıntılar ve dış köprüler fan hızı
+overhang_fan_threshold	Çıkıntı soğutma etkinleştirme eşiği
+overhang_flow_ratio	Çıkıntı akış oranı	Gelişmiş
+overhang_reverse	Çıkıntıyı tersine çevir	Kalite
+overhang_reverse_internal_only	Yalnızca iç çevreleri ters çevir	Kalite
+overhang_reverse_threshold	Çıkıntıyı tersine çevirme eşiği	Kalite
+overhang_threshold_participating_cooling	Soğutmaya dahil edilecek çıkıntı eşiği		|||||%100
+overhang_totally_speed	%100	Hız
+override_filament_scarf_seam_setting	Filament eğik birleşim dikişi ayarını geçersiz kıl	Kalite
+override_process_overhang_speed	Çıkıntı hızını geçersiz kıl
+parking_pos_retraction	Filament park konumu
+pellet_flow_coefficient	Pelet akış katsayısı
+pellet_modded_printer	Pelet modlu yazıcı
+periodic_modifier	Periyodik değiştirici
+periodic_modifier_apply_layers	Periyodik değiştirici uygulama katmanları
+periodic_modifier_skip_layers	Periyodik değiştirici atlama katmanları
+post_process	Son işleme betikleri
+pre_start_fan_time	Fanı önceden başlatma süresi
+precise_outer_wall	Hassas duvar	Kalite
+precise_z_height	Hassas Z yüksekliği	Kalite
+preferred_orientation	Tercih edilen yönlendirme
+preheat_steps	Ön ısıtma adımları
+preheat_time	Ön ısıtma süresi
+pressure_advance	Basınç avansı
+prime_tower_acceleration	İvme
+prime_tower_brim_width	Brim genişliği		Otomatik
+prime_tower_enable_framework	İç nervürler
+prime_tower_extra_rib_length	Ek nervür uzunluğu
+prime_tower_feedrate_factor	Prime kulesi ilerleme hızı çarpanı
+prime_tower_fillet_wall	Yuvarlatılmış duvar
+prime_tower_infill_gap	Dolgu boşluğu
+prime_tower_ironing_speed	Ütüleme hızı
+prime_tower_line_ironing	Çizgi ütüleme
+prime_tower_line_width	Çizgi genişliği
+prime_tower_max_speed	Maksimum hız
+prime_tower_ramming_line_width	Sıkıştırma çizgi genişliği
+prime_tower_rib_wall	Nervür duvarı
+prime_tower_rib_width	Nervür genişliği
+prime_tower_side_scrape	Takım değişiminden sonra yan sıyırma
+prime_tower_side_scrape_along_length	Yan sıyırmanın duvar boyunca uzunluğu
+prime_tower_side_scrape_face	Yan sıyırma duvarları		Sol ve sağ|Ön ve arka
+prime_tower_side_scrape_height	Yan sıyırma kaldırma yüksekliği
+prime_tower_side_scrape_length	Yan sıyırma uzunluğu
+prime_tower_side_scrape_point_spacing	Yan sıyırma noktası aralığı
+prime_tower_side_scrape_speed	Yan sıyırma hızı
+prime_tower_side_scrape_wall_gap	Yan sıyırma duvar aralığı
+prime_tower_skip_points	Noktaları atla
+prime_tower_tail_slowdown_volume	Kuyruk yavaşlatma hacmi
+prime_tower_tail_speed_factor	Kuyruk hız çarpanı
+prime_tower_width	Genişlik
+prime_tower_wipe_distance	Silme mesafesi
+prime_tower_wipe_speed	Silme hızı
+prime_volume	Ana hacim
+print_flow_ratio	Akış oranı	Kalite
+print_host	Ana bilgisayar adı, IP veya URL
+print_host_webui	Cihaz Kullanıcı Arayüzü
+print_in_clockwise	Halkaları saat yönünde yazdır.
+print_order	Katman içi sipariş		Varsayılan|Nesne listesi olarak||
+print_sequence	Yazdırma sırası		Katmana göre|Nesneye göre
+printable_area	Yazdırılabilir alan
+printable_height	Yazdırılabilir yükseklik
+printer_model	Yazıcı türü
+printer_notes	Yazıcı notları
+printer_structure	Yazıcı yapısı		Tanımlanmamış|CoreXY|I3|Hbot|Delta
+printer_technology	Yazıcı teknolojisi
+printer_variant	Yazıcı çeşidi
+printhost_apikey	API Anahtarı / Şifre
+printhost_authorization_type	Yetkilendirme Türü		|HTTP Digest
+printhost_cafile	HTTPS CA Dosyası
+printhost_password	Şifre
+printhost_port	Yazıcı
+printhost_ssl_ignore_revoke	HTTPS sertifikası iptal kontrollerini göz ardı et
+printhost_user	Kullanıcı
+printing_by_object_gcode	Nesne Arası Gcode
+process_notes	İşlem notları
+purge_in_prime_tower	Prime tower'da temizlik
+raft_contact_distance	Raft temas Z mesafesi	Destek
+raft_expansion	Raft genişlemesi	Destek
+raft_first_layer_density	İlk katman yoğunluğu	Destek
+raft_first_layer_expansion	İlk katman genişletme	Destek
+raft_layers	Raft katmanları	Destek
+reduce_crossing_wall	Duvar geçişinden kaçın	Kalite
+reduce_fan_stop_start_freq	Fanı her zaman açık tut
+reduce_infill_retraction	Dolgu geri çekilmesini azalt
+reduce_infill_retraction_mode	Dolgu geri çekilmesini azalt		Devre dışı|Otomatik|Etkin
+relative_bridge_angle		Dayanıklılık
+resolution	Çözünürlük
+resonance_avoidance	Rezonans kaçınma
+retract_before_wipe	Silme öncesi geri çekme miktarı
+retract_length_toolchange	Geri çekme uzunluğu (Takım değişimi)
+retract_lift_above	Z sıçrama alt sınırı
+retract_lift_below	Z sıçrama üst sınırı
+retract_lift_enforce	Yüzeyler		Tüm Yüzeyler|Sadece üst|Sadece alt|Üst ve alt
+retract_restart_extra	Yeniden başlatmada ek uzunluk
+retract_restart_extra_toolchange	Yeniden başlatma sırasında ekstra uzunluk (Takım değişimi)
+retract_when_changing_layer	Katman değişiminde geri çek
+retraction_distances_when_cut	Kesim sırasında geri çekilme mesafesi
+retraction_distances_when_ec	Ekstrüder değişimi sırasında geri çekilme mesafesi
+retraction_length	Geri Çekme Uzunluğu
+retraction_minimum_travel	Hareket mesafesi eşiği
+retraction_speed	Geri çekme hızı
+role_base_wipe_speed	Rol tabanlı silme hızı	Kalite
+role_based_wipe_speed		Hız
+scan_first_layer	Birinci Katmanı tara
+scarf_angle_threshold	Koşullu açı eşiği	Kalite
+scarf_joint_flow_ratio	Atkı birleşimi akış oranı	Kalite
+scarf_joint_speed	Atkı birleşim hızı	Kalite
+scarf_overhang_threshold	Koşullu çıkıntı eşiği	Kalite
+seam_embedded_headroom		Kalite
+seam_gap	Dikiş boşluğu	Kalite
+seam_placement_away_from_overhangs	Dikişin çıkıntılardan uzağa yerleştirilmesi (deneysel)	Kalite
+seam_position	Dikiş konumu	Kalite	En Yakın|Hizalanmış|Arkaya hizalı|Arka|Rastgele
+seam_slope_conditional	Koşullu atkı birleşimi	Kalite
+seam_slope_entire_loop	Duvarın tamamında eğik birleşim dikişi	Kalite
+seam_slope_gap	Eğik birleşim eğim boşluğu	Kalite
+seam_slope_inner_walls	İç duvarlar için eğik birleşim dikişi	Kalite
+seam_slope_min_length	Eğik birleşim uzunluğu	Kalite
+seam_slope_start_height	Eğik birleşim başlangıç yüksekliği	Kalite
+seam_slope_steps	Eğik birleşim adımları	Kalite
+seam_slope_type	Atkı birleşim dikişi (beta)	Kalite	Hiçbiri|Kontur|Kontur ve delik
+separated_infills		Dayanıklılık
+set_other_flow_ratios	Diğer akış oranlarını ayarlayın	Gelişmiş
+silent_mode	Sessiz modu destekler.
+single_extruder_multi_material	Tek ekstruder çoklu malzeme
+single_extruder_multi_material_priming	Tüm ekstruderleri temizle
+single_loop_draft_shield	İlk katmandan sonra tek duvar
+skeleton_infill_density	İskelet dolgu yoğunluğu	Dayanıklılık
+skeleton_infill_line_width	İskelet çizgi genişliği	Dayanıklılık
+skin_infill_density	Kabuk dolgu yoğunluğu	Dayanıklılık
+skin_infill_depth	Kabuk dolgu derinliği	Dayanıklılık
+skin_infill_line_width	Kabuk çizgi genişliği	Dayanıklılık
+skirt_distance	Etek mesafesi
+skirt_height	Etek yüksekliği
+skirt_loops	Etek döngüleri
+skirt_per_object	Nesne başına etek
+skirt_speed	Etek hızı
+skirt_start_angle	Etek başlangıç ​​noktası	Destek
+skirt_type	Etek tipi		Birleşik|Nesneye göre
+slice_closing_radius	Dilim aralığı kapatma yarıçapı	Kalite
+slicing_mode	Dilimleme Modu	Diğerleri	Varsayılan|Çift-tek|Delikleri kapat
+slow_down_for_layer_cooling	Daha iyi katman soğutması için yazdırmayı yavaşlat
+slow_down_layer_time	Katman zamanı
+slow_down_layers	Yavaş katman sayısı	Hız
+slow_down_min_speed	Minimum baskı hızı
+slowdown_end_acc	Bitiş yüksekliğindeki ivme	Hız
+slowdown_end_height	Bitiş yüksekliği	Hız
+slowdown_end_speed	Bitiş yüksekliğindeki hız	Hız
+slowdown_for_curled_perimeters	Kıvrılmış çevre çizgilerinde yavaşlat	Hız
+slowdown_start_acc	Başlangıç yüksekliğindeki ivme	Hız
+slowdown_start_height	Başlangıç yüksekliği	Hız
+slowdown_start_speed	Başlangıç yüksekliğindeki hız	Hız
+small_area_infill_flow_compensation	Küçük alan akış telafisi (beta)	Kalite
+small_area_infill_flow_compensation_model	Akış telafisi modeli
+small_perimeter_speed	Küçük çevreler	Hız
+small_perimeter_threshold	Küçük çevre (perimeter) eşiği	Hız
+small_support_perimeter_speed		Hız
+small_support_perimeter_threshold		Hız
+smooth_coefficient	Yumuşatma katsayısı	Kalite
+smooth_speed_discontinuity_area	Hız süreksizliği yumuşatma alanı	Kalite
+solid_infill_direction	Katı dolgu yönü	Dayanıklılık
+solid_infill_filament		Ekstrüderler
+solid_infill_rotate_template	Katı dolgu döndürme şablonu	Dayanıklılık
+sparse_infill_acceleration	Seyrek dolgu	Hız
+sparse_infill_anchor	Seyrek dolgu ankraj uzunluğu		0 (açık ankraj yok)|||||1000 (sınırsız)
+sparse_infill_anchor_max	Maksimum seyrek dolgu ankraj uzunluğu		0 (ankrajlanmamış)|||||1000 (sınırsız)
+sparse_infill_density	Seyrek dolgu yoğunluğu	Dayanıklılık
+sparse_infill_filament	Seyrek dolgu filamenti	Ekstrüderler
+sparse_infill_filament_id	Dolgu	Ekstrüderler
+sparse_infill_flow_ratio	Seyrek dolgu akış oranı	Gelişmiş
+sparse_infill_lattice_angle_1	Kafes açısı 1
+sparse_infill_lattice_angle_2	Kafes açısı 2
+sparse_infill_line_width	Seyrek dolgu	Kalite
+sparse_infill_pattern	Seyrek dolgu deseni	Dayanıklılık	Doğrusal|Hizalanmış Doğrusal|Zikzak|Çapraz Zikzak|Kilitli Zikzak|Çizgi|Izgara|Üçgenler|Üçgen-Altıgen|Kübik|Uyarlanabilir Kübik|Çeyrek Küp|Destek Kübik|Yıldırım|Petek|3D Petek|Yanal petek|Yanal kafes|Çapraz Tarama|Tpms-d|Tpms-fk|Jiroid|Eşmerkezli|Hilbert Eğrisi|Arşimet Kirişleri|Sekiz Köşeli Yıldız Spirali
+sparse_infill_rotate_template	Seyrek dolgu döndürme şablonu	Dayanıklılık
+sparse_infill_smooth_factor		Dayanıklılık
+sparse_infill_speed	Seyrek dolgu	Hız
+spiral_finishing_flow_ratio	Spiral bitirme akış oranı
+spiral_mode	Spiral vazo
+spiral_mode_max_xy_smoothing	Maksimum XY yumuşatma
+spiral_mode_smooth	Pürüzsüz Spiral
+spiral_starting_flow_ratio	Spiral başlangıç ​​akış oranı
+staggered_inner_seams	Kademeli iç dikişler	Kalite
+standby_temperature_delta	Sıcaklık değişimi
+start_end_points	Başlangıç ve bitiş noktaları
+sub_top_surface_pattern	Üst yüzey altı deseni
+supertack_plate_temp	Yatak sıcaklığı
+supertack_plate_temp_initial_layer	İlk katman yatak sıcaklığı
+support_air_filtration	Hava filtrasyonu desteği
+support_angle	Desen açısı	Destek
+support_base_pattern	Taban deseni	Destek	Varsayılan|Doğrusal|Doğrusal ızgara|Petek|Yıldırım|Oyuk
+support_base_pattern_spacing	Taban deseni aralığı	Destek
+support_bottom_interface_spacing	Alt arayüz aralığı	Destek
+support_bottom_z_distance	Alt Z mesafesi	Destek
+support_chamber_temp_control	Destek kontrol ortam sıcaklığı
+support_critical_regions_only	Sadece kritik bölgeleri destekle.	Destek
+support_expansion	Normal destek genişletmesi	Destek
+support_fast_purge_mode	Hızlı Temizleme Modu Desteği
+support_filament	Destek/Raft tabanı	Destek
+support_flow_ratio	Destek akış oranı	Gelişmiş
+support_interface_bottom_layers	Alt arayüz katmanları	Destek	Üsttekiyle aynı
+support_interface_filament	Destek/Raft arayüzü	Destek
+support_interface_flow_ratio	Destek arayüzü akış oranı	Gelişmiş
+support_interface_loop_pattern	Arayüz kullanım döngüsü modeli	Destek
+support_interface_not_for_body	Taban için arayüz filamentinden kaçın	Destek
+support_interface_pattern	Arayüz deseni	Destek	Varsayılan|Doğrusal|Eşmerkezli||Doğrusal İç İçe Geçmiş|Izgara
+support_interface_spacing	Üst arayüz aralığı	Destek
+support_interface_speed	Destek arayüzü	Hız
+support_interface_top_layers	Üst arayüz katmanları	Destek	0|||
+support_ironing	Destek arayüzünü ütüle	Destek
+support_ironing_direction	Destek ütüleme yönü	Destek
+support_ironing_flow	Destek ütüleme akışı	Destek
+support_ironing_inset	Destek ütüleme kenar boşluğu	Destek
+support_ironing_pattern	Destek ütüleme deseni	Destek	Doğrusal|Eşmerkezli
+support_ironing_spacing	Destek ütüleme satır aralığı	Destek
+support_ironing_speed	Destek ütüleme hızı	Destek
+support_line_width	Destek	Kalite
+support_material_interface_fan_speed	Destekler için fan hızı
+support_multi_bed_types	Çoklu plaka
+support_object_first_layer_gap	Destek/nesne birinci katman boşluğu	Destek
+support_object_xy_distance	Destek/nesne XY mesafesi	Destek
+support_on_build_plate_only	Sadece baskı tablasında	Destek
+support_remove_small_overhang	Küçük çıkıntıları göz ardı edin	Destek
+support_speed	Destek	Hız
+support_style	Stil	Destek	Varsayılan (Izgara/Organik)|Izgara|Sıkı|Organik|İnce Ağaç|Güçlü Ağaç|Hibrit Ağaç
+support_threshold_angle	Eşik açısı	Destek
+support_threshold_overlap	Eşik çakışması	Destek
+support_top_z_distance	Üst Z mesafesi	Destek
+support_type	Tip	Destek	Normal (Otomatik)|Ağaç (Otomatik)|Normal (Manuel)|Ağaç (Manuel)
+symmetric_infill_y_axis	Simetrik dolgu Y ekseni	Dayanıklılık
+sync_auxiliary_fan_to_second_fan	Yardımcı fanı ikinci fanla senkronize et
+temperature_vitrification	Yumuşama sıcaklığı
+template_custom_gcode	Özel G-kodu
+textured_cool_plate_temp	Yatak sıcaklığı
+textured_cool_plate_temp_initial_layer	İlk katman yatak sıcaklığı
+textured_plate_temp	Yatak sıcaklığı
+textured_plate_temp_initial_layer	İlk katman yatak sıcaklığı
+thick_bridges	Kalın dış köprüler	Kalite
+thick_internal_bridges	Kalın iç köprüler	Kalite
+thumbnail_size	Küçük resim boyutu
+thumbnails	G-kodu küçük resimleri
+thumbnails_format	G kodu küçük resimlerinin formatı
+time_cost	Zaman maliyeti
+time_lapse_gcode	Timelapse G-kod
+timelapse_type	Hızlandırılmış çekim		Geleneksel|Pürüzsüzleştir
+toolchange_cyclic_first_layer		Gelişmiş
+toolchange_cyclic_order		Gelişmiş
+toolchange_ordering		Gelişmiş	Varsayılan|
+top_area_threshold	Üst alan eşiği
+top_bottom_infill_wall_overlap	Üst/Alt katı dolgu/Duvar örtüşmesi	Dayanıklılık
+top_color_penetration_layers	Üst boya nüfuz katmanları	Dayanıklılık
+top_layer_direction		Dayanıklılık
+top_one_wall_type	Üst yüzeylerde sadece bir duvar	Kalite	Uygulanmaz|Üst yüzeyler|En üst yüzey
+top_shell_layers	Üst katı katmanlar	Dayanıklılık
+top_shell_thickness	Üst kabuk kalınlığı	Dayanıklılık
+top_solid_infill_flow_ratio	Üst yüzey akış oranı	Gelişmiş
+top_surface_acceleration	Üst yüzey	Hız
+top_surface_density	Üst yüzey yoğunluğu	Dayanıklılık
+top_surface_expansion		Dayanıklılık
+top_surface_expansion_direction		Dayanıklılık
+top_surface_expansion_margin		Dayanıklılık
+top_surface_filament_id	Üst yüzey	Ekstrüderler
+top_surface_fill_order		Dayanıklılık	Varsayılan||
+top_surface_jerk	Üst yüzey	Hız
+top_surface_line_width	Üst yüzey	Kalite
+top_surface_pattern	Üst yüzey deseni	Dayanıklılık	Monotonik|Monotonik çizgi|Doğrusal|Hizalanmış Doğrusal|Eşmerkezli||Hilbert Eğrisi|Arşimet Kirişleri|Sekiz Köşeli Yıldız Spirali
+top_surface_speed	Üst yüzey	Hız
+top_z_overrides_xy_distance	Z, X/Y'yi geçersiz kılar.	Destek
+travel_acceleration	Hareket	Hız
+travel_jerk	Hareket	Hız
+travel_short_distance_acceleration	Kısa hareket
+travel_slope	Seyahat açısı
+travel_speed	Hareket
+tree_support_adaptive_layer_height	Uyarlanabilir katman yüksekliği	Kalite
+tree_support_angle_slow	Tercih Edilen Dal Açısı	Destek
+tree_support_auto_brim	Otomatik kenar genişliği	Kalite
+tree_support_branch_angle	Ağaç desteği dal açısı	Destek
+tree_support_branch_angle_organic	Ağaç desteği dal açısı	Destek
+tree_support_branch_diameter	Ağaç destek dalı çapı	Destek
+tree_support_branch_diameter_angle	Dal Çapı Açısı	Destek
+tree_support_branch_diameter_organic	Ağaç destek dalı çapı	Destek
+tree_support_branch_distance	Ağaç destek dal mesafesi	Destek
+tree_support_branch_distance_organic	Ağaç destek dal mesafesi	Destek
+tree_support_brim_width	Ağaç desteği kenar genişliği	Kalite
+tree_support_tip_diameter	Uç Çapı	Destek
+tree_support_top_rate	Dal Yoğunluğu	Destek
+tree_support_wall_count	Destek duvarı döngüleri	Destek
+unsupported_wall_last		Kalite
+upward_compatible_machine	üst modellerle uyumlu makine
+use_firmware_retraction	Ürün yazılımı geri çekme özelliğini kullan.
+use_relative_e_distances	Göreceli E mesafelerini kullan.
+vertical_shell_speed	Dikey kabuk hızı	Hız
+volumetric_speed_coefficients	Maksimum hacimsel hız çok terimli katsayıları
+wall_direction	Duvar döngüsü yönü	Kalite	Saat yönünün tersine|Saat yönünde
+wall_distribution_count	Duvar dağılım sayısı	Kalite
+wall_filament	Duvarlar	Ekstrüderler
+wall_generator	Duvar oluşturucu	Kalite	Klasik|Arachne
+wall_loops	Duvar halkaları	Dayanıklılık
+wall_maximum_deviation		Kalite
+wall_maximum_resolution		Kalite
+wall_sequence	Duvar baskı sırası	Kalite	İç/Dış|Dış/İç|İç/Dış/İç
+wall_transition_angle	Duvar geçişi eşik açısı	Kalite
+wall_transition_filter_deviation	Duvar geçişi filtresi payı	Kalite
+wall_transition_length	Duvar geçişi uzunluğu	Kalite
+wipe	Geri çekerken sil.
+wipe_before_external_loop	Harici döngüden önce silin	Kalite
+wipe_distance	Silme mesafesi
+wipe_inward		Kalite
+wipe_inward_distance		Kalite
+wipe_on_loops	Döngülerde temizleme	Kalite
+wipe_speed	Silme hızı	Hız
+wipe_tower_bridging	Maksimum köprüleme mesafesi
+wipe_tower_cone_angle	Stabilizasyon konisi tepe açısı
+wipe_tower_extra_flow	Temizleme için ekstra akış
+wipe_tower_extra_rib_length	Ek nervür uzunluğu
+wipe_tower_extra_spacing	Silme kulesi temizleme hatları aralığı
+wipe_tower_filament	Silme Kulesi	Ekstrüderler
+wipe_tower_fillet_wall	Yuvarlatılmış duvar
+wipe_tower_max_purge_speed	Maksimum silme kulesi yazdırma hızı
+wipe_tower_no_sparse_layers	Seyrek katman yok (beta)
+wipe_tower_rib_width	Nervür genişliği
+wipe_tower_rotation_angle	Silme kulesi dönüş açısı
+wipe_tower_type	Temizleme kulesi tipi		Tip 1|Tip 2
+wipe_tower_wall_type	Duvar tipi		Dikdörtgen|Koni|Kaburga
+wiping_volumes_extruders	Hacimleri temizleme - hacimleri yükleme/boşaltma
+wrapping_detection_gcode	Kümelenme tespiti G-kodu
+wrapping_detection_layers	Kümelenme tespit katmanları
+wrapping_exclude_area	Kümelenme tespitinde sondalamadan hariç tutulan alan
+xy_contour_compensation	XY kontur telafisi	Kalite
+xy_hole_compensation	XY delik telafisi	Kalite
+z_direction_outwall_speed_continuous	Z boyunca duvar hızını yumuşatma (deneysel)	Kalite
+z_hop	Z-Sıçrama yüksekliği
+z_hop_types	Z-Sıçrama türü		Otomatik|Normal|Eğim|Sarmal
+z_offset	Z ofseti
+zaa_dont_alternate_fill_direction		Kalite
+zaa_enabled		Kalite
+zaa_min_z		Kalite
+zaa_minimize_perimeter_height		Kalite

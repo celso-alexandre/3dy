@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "{program} がこのパソコンにインストールされていません。"
+advice = "アプリストアから {program} をインストールして、もう一度お試しください。"
+[problem.unknown_plate]
+cause = "このプレートはもうありません。"
+advice = "別のプレートを選んでください。"
+[problem.no_machine]
+cause = "このプレートのプリンターがまだ決まっていません。"
+advice = "このプレートのプリンターを選んでください。"
+[problem.other_printer]
+cause = "このプレートの設定は {settings} 用ですが、印刷するのは {machine} です。"
+advice = "プリンターを選び直すと、設定が合わせられます。"
+[problem.empty_plate]
+cause = "このプレートには印刷するパーツがありません。"
+advice = "プレートにパーツを置いてください。"
+[problem.blank_purge]
+cause = "色 {from} から色 {to} へのフラッシュ量がまだ計算されていません。"
+advice = "このプレートのフラッシュ量を計算してください。"
+[problem.too_many_colors]
+cause = "このプレートは{colors}色使いますが、プリンターで使えるのは{places}色までです。"
+advice = "似た色をまとめるか、もっと多くの色を使えるプリンターを選んでください。"
+[problem.broken_mesh]
+cause = "パーツ {piece} のメッシュが壊れています。"
+advice = "パーツを修復するか、モデルをもう一度読み込んでください。"
+[problem.outside_plate]
+cause = "プレートの外に出ているか、大きすぎるパーツがあります：{pieces}。"
+advice = "プレートに収まるように、パーツを移動、回転、または縮小してください。"
+[problem.unreachable]
+cause = "プリンターが届かない場所に印刷する部分があります。"
+advice = "パーツ、サポート、タワーをプレートの端から離してください。"
+[problem.pieces_collide]
+cause = "パーツ同士が近すぎます。"
+advice = "パーツの間隔をあけてください。"
+[problem.tower_collides]
+cause = "プライムタワーがパーツに当たっています。"
+advice = "タワーかパーツを移動してください。"
+[problem.not_enough_memory]
+cause = "メモリの空きが足りません：{needed} GB 必要ですが、空きは {available} GB です。"
+advice = "ほかのソフトを閉じて、もう一度お試しください。"
+[problem.out_of_memory]
+cause = "パーツのデータが重すぎて、メモリの上限 {limit} GB を超えました。"
+advice = "モデルを簡略化するか、2枚のプレートに分けてください。"
+[problem.timed_out]
+cause = "スライスに {minutes} min 以上かかったため、中止しました。"
+advice = "モデルを簡略化するか、積層ピッチを大きくしてください。"
+[problem.busy]
+cause = "別の重い処理がまだ動いています：{other}。"
+advice = "終わるのを待って、もう一度お試しください。"
+[problem.cancelled]
+cause = "スライスをキャンセルしました。"
+advice = "いつでもまたスライスできます。"
+[problem.settings_refused]
+cause = "スライサーがこのプレートの設定を受け付けませんでした：{details}。"
+advice = "その設定を標準に戻してください。"
+[problem.temperatures_differ]
+cause = "このプレートには、適した温度が大きく違うフィラメントが混ざっています。"
+advice = "1枚のプレートには同じ種類のフィラメントを使ってください。"
+[problem.plate_type_unsuitable]
+cause = "選んだビルドプレートの種類は、このフィラメントに合いません。"
+advice = "ビルドプレートの種類かフィラメントを変えてください。"
+[problem.spiral_impossible]
+cause = "このプレートではスパイラルモードを使えません。"
+advice = "スパイラルモードをオフにするか、1色のパーツ1個だけにしてください。"
+[problem.layers_need_other_support]
+cause = "このプレートには積層ピッチの違うレイヤーがあり、ツリーオーガニックのサポートは使えません。"
+advice = "サポートをツリーハイブリッドに変えてください。レイヤーはそのままです。"
+[problem.nothing_in_layers]
+cause = "空のレイヤーがあるか、宙に浮いているパーツがあります：{details}。"
+advice = "パーツをプレートに接地させるか、モデルを修復してください。"
+[problem.crashed]
+cause = "スライサーが途中で終了してしまいました。"
+advice = "もう一度お試しください。また起きる場合は、モデルに問題がないか確認してください。"
+[problem.failed]
+cause = "このプレートをスライスできませんでした（コード {code}）。"
+advice = "このプレートのパーツと設定を確認してください。"
+[problem.bad_result]
+cause = "スライスしたファイルが不完全でした。"
+advice = "もう一度スライスしてください。"
+[problem.no_protection]
+cause = "スライサーのメモリ使用量を制限できなかったため、スライスしませんでした。"
+advice = "パソコンを再起動して、もう一度お試しください。"
+[problem.disk]
+cause = "スライス用のファイルを書き込めませんでした。"
+advice = "ディスクに空きがあるか確認してください。"
+[finding.merged_pieces]
+cause = "最初のレイヤーでくっついているパーツがあります：{pieces}。"
+advice = "つながって印刷されないように、間隔をあけてください。"
+[finding.tower_crosses]
+cause = "プライムタワーが重なっています：{pieces}。このまま印刷するとパーツが台無しになります。"
+advice = "タワーをそのパーツから離して、もう一度スライスしてください。"
+[finding.pieces_cross]
+cause = "重なって印刷されるパーツがあります：{pieces}。"
+advice = "パーツの間隔をあけて、もう一度スライスしてください。"
+[finding.tower_in_support]
+cause = "プライムタワーがサポートと重なっています。印刷中にどちらかが倒れるおそれがあります。"
+advice = "タワーを離して、もう一度スライスしてください。"
+[finding.tower_touches_support]
+cause = "プライムタワーがサポートに触れています。"
+advice = "たいていは問題なく印刷できますが、もう少し離すと安心です。"
+[finding.head_hits_piece]
+cause = "1つずつ順番に印刷すると、プリントヘッドがパーツに当たります：{pieces}。"
+advice = "パーツの間隔をあけるか、すべて同時に印刷してください。"
+[finding.tower_outside]
+cause = "プライムタワーがプレートから {over} mm はみ出しています（{side}）。"
+advice = "タワーをプレートの中に移動してください。"
+[finding.support_outside]
+cause = "サポートがプレートから {over} mm はみ出しています（{side}）。"
+advice = "パーツをその端から離してください。"
+[finding.piece_outside]
+cause = "パーツの一部がプレートから {over} mm はみ出しています（{side}）。"
+advice = "パーツをプレートの中に移動してください。"
+[finding.unknown_pieces]
+cause = "スライスしたファイルに見分けられないパーツがあり、パーツごとの重さが表示されないことがあります。"
+advice = "印刷する前にレイヤーを確認してください。"
+[finding.drawn_pictures]
+cause = "ファイルに入っている画像は、上から見た簡単な図です。"
+advice = "印刷には影響しません。"
+[finding.weight_differs]
+cause = "計算した重さ（{ours} g）が、公式ソフトの重さ（{official} g）と違います。"
+advice = "印刷する前にレイヤーを確認してください。"
+[finding.setting_ignored]
+cause = "公式ソフトが、このプレートの次の設定を使いませんでした：{settings}。"
+advice = "印刷しないで、もう一度スライスしてください。"
+[finding.unused_color]
+cause = "このプレートの色のうち、印刷に出てこない色があります：{colors}。"
+advice = "色の付いた部分がとても細い場合は、絵柄を少し大きくしてください。"
+[finding.roll_not_listed]
+cause = "最初に印刷する色 {color} が、Anycubic Slicerの送信画面のスプール一覧に表示されません。"
+advice = "送信する前に、その色にどのスプールが使われるか確認してください。"
+[problem.disk_full]
+cause = "ディスクの空きがほとんどありません：{needed} GB 必要ですが、空きは {available} GB です。"
+advice = "使わなくなったファイルを削除して、もう一度お試しください。"
+[finding.setting_unused]
+cause = "このプリンターのソフトでは使われない設定があります：{settings}。"
+advice = "印刷する前にレイヤーを確認してください。"
+[problem.dangerous]
+cause = "安全のため、このプレートはスライスしませんでした。{danger}"
+advice = "プリンターの標準のコマンドと温度を使ってください。"
+[finding.layer_change_lost]
+cause = "ファイルで指定された印刷途中の色替えかコマンドが、反映されませんでした。高さ：{heights} mm。"
+advice = "印刷しないで、もう一度スライスしてください。それでも直らない場合、このパーツではその変更ができません。"
+[finding.own_commands]
+cause = "{commands}プリンターの標準コマンドを使いました。"
+advice = "ファイルが信頼できるものなら、ファイルのコマンドを使うこともできます。"
+
+[compare]
+absent = "なし"
+setting = "設定 {setting}：3dyは {ours}、公式は {theirs}。"
+nozzle = "ノズル温度：3dyは {ours} °C、公式は {theirs} °C。"
+bed = "ベッド温度：3dyは {ours} °C、公式は {theirs} °C。"
+purge = "{from} から {to} へのフラッシュ量：3dyは {ours} mm³、公式は {theirs} mm³。"
+changes = "色替えの回数：3dyは {ours}、公式は {theirs}。"
+order = "レイヤー {layer} から、色の順番が違います。"
+colors = "使う色：3dyは {ours}、公式は {theirs}。"
+layers = "レイヤー：3dyは {ours} 層で高さ {own_height} mm まで（最初の層は {own_first} mm）、公式は {theirs} 層で高さ {other_height} mm まで（最初の層は {other_first} mm）。"
+weight = "{color} の{kind}：3dyは {ours} g、公式は {theirs} g。"
+moved = "3dyではすべてのパーツが同じだけずれています：{across}、{along}。"
+right = "右へ {distance} mm"
+left = "左へ {distance} mm"
+back = "奥へ {distance} mm"
+front = "手前へ {distance} mm"
+rearranged = "パーツの位置が違います（最大 {distance} mm）。"
+pieces = "パーツの数：3dyは {ours}、公式は {theirs}。"
+start = "開始コマンド：3dyだけにある行が {ours}（例：{own_line}）、公式だけにある行が {theirs}（例：{other_line}）。"
+end = "終了コマンド：3dyだけにある行が {ours}（例：{own_line}）、公式だけにある行が {theirs}（例：{other_line}）。"
+time = "時間：3dyは {ours}、公式は {theirs}。"
+causes = "考えられる原因：{settings}。"
+more = "{topic}には、ほかにも違いが{count}件あります。"
+equal = "どちらも同じ：{topics}。"
+[compare.topic]
+settings = "設定"
+nozzle = "ノズル温度"
+bed = "ベッド温度"
+purge = "色替えごとのフラッシュ量"
+color_order = "色の順番"
+layers = "レイヤー"
+weight = "色ごとの重さ"
+supports = "サポート"
+place = "パーツの位置"
+start = "開始コマンド"
+end = "終了コマンド"
+time = "時間"
+[compare.kind]
+outer_wall = "外壁"
+inner_wall = "内壁"
+overhang_wall = "オーバーハング"
+sparse_infill = "スパース インフィル"
+solid_infill = "ソリッド インフィル"
+top_surface = "トップ面"
+bottom_surface = "底面"
+bridge = "ブリッジ"
+gap_infill = "隙間インフィル"
+ironing = "アイロン"
+skirt = "スカート"
+brim = "ブリム"
+support = "サポート"
+support_interface = "サポート接触面"
+tower = "プライムタワー"
+start = "開始"
+purge = "フラッシュ"
+other = "その他の線"
+
+[problem.unsafe]
+cause = "最後のチェックで、印刷ファイルに問題が見つかりました。{reasons}"
+advice = "このままでは印刷しません。プレートの設定を確認して、もう一度スライスしてください。"
+[side]
+left = "左側"
+right = "右側"
+front = "手前"
+back = "奥"
+below = "下"
+above = "上"
+[safety]
+hot_nozzle = "色 {color} でノズルが {found} °C になりますが、{material} の上限は {wanted} °C です。"
+cold_nozzle = "色 {color} をノズル {found} °C で印刷しますが、{material} には {wanted} °C 以上が必要です。"
+hot_command = "ファイルのコマンドがノズルを {found} °C にしようとしていますが、この印刷の上限は {wanted} °C です。"
+hot_bed = "ベッドが {found} °C になりますが、上限は {wanted} °C です。"
+outside = "{what}がプレートの外に出ます（{side}）：{axis} = {found} mm まで動きますが、プリンターが届くのは {axis} = {wanted} mm までです。パーツをそちら側から離してください。"
+movement = "ヘッドの動き"
+unreadable = "数値のない移動コマンドがあります。"
+layers = "ファイルのレイヤー数が {found} です。正しくは {wanted} です。"
+pauses = "ファイルの一時停止の回数が {found} です。正しくは {wanted} です。"
+colors = "ファイルの色数が {found} です（正しくは {wanted}）。または、色が入れ替わっています。"
+ending = "ヒーターを切る終了コマンドがありません。"
+purge = "ファイルのフラッシュ量の表がないか、このプレートのフラッシュ量と違います。"
+
+color_list = "ファイルの色の一覧が、ここに表示されている位置と合いません：位置 {color} が違います。"
+color_place = "ファイルは位置 {color} を使って印刷しますが、そこにこのプレートの色はありません。"
+color_swapped = "色が入れ替わっています：位置 {color} の色が、位置 {found} で印刷されてしまいます。"
+
+[finding.note_floating]
+cause = "下に何もない空中から始まる部分があります。"
+advice = "サポートを追加するか、パーツの向きを変えてください。"
+[finding.note_overhang]
+cause = "パーツの大きな部分が宙に張り出していて、落ちるかもしれません。"
+advice = "サポートを追加するか、パーツの向きを変えてください。"
+[finding.note_only_from_plate]
+cause = "サポートをプレートからしか立てられない設定のため、支えのない部分があります。"
+advice = "パーツの上からもサポートを立てられるようにするか、パーツの向きを変えてください。"
+[finding.note_too_close]
+cause = "近すぎるパーツがあり、ノズルが当たるかもしれません。"
+advice = "パーツの間隔をあけてください。"
+[finding.note_keep_out]
+cause = "プリンターが使うプレートの隅にパーツがあります。"
+advice = "パーツをその隅から離してください。"
+[finding.note_too_tall]
+cause = "背が高すぎるパーツがあり、プリンターが当たるかもしれません。"
+advice = "パーツを寝かせるか、小さくしてください。"
+[finding.note_empty_layer]
+cause = "パーツの途中に、何も印刷しない高さがあります。"
+advice = "パーツの向きを変えるか、サポートを追加してください。"
+[finding.note_timelapse]
+cause = "タイムラプス動画の見え方が変わったり、パーツに跡が残ったりするかもしれません。"
+advice = "動画を使わないなら、影響はありません。"
+[finding.note_clogging]
+cause = "このフィラメントはプリンター内の熱でやわらかくなり、ノズルが詰まるかもしれません。"
+advice = "ドアを開けるか、ふたを外して印刷してください。"
+[finding.note_wrong_plate]
+cause = "選んだビルドプレートに合わないフィラメントがあります。"
+advice = "設定でビルドプレートの種類を変えてください。"
+[finding.note_tower]
+cause = "プライムタワーが、このプレートの設定のどれかと合っていません。"
+advice = "タワーが正しくできているか、レイヤーで確認してください。"
+[finding.note_shrinkage]
+cause = "このフィラメントは冷えると縮むので、サイズが少し変わることがあります。"
+advice = "ほかのものにはめ込むパーツでなければ、気にしなくて大丈夫です。"
+[finding.note_unknown]
+cause = "このプレートについて、スライサーが問題を知らせています。"
+advice = "レイヤーを見てください。おかしなところがあれば、パーツの向きを変えるかサポートを追加してください。"

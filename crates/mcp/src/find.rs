@@ -69,11 +69,10 @@ fn loose_everyday(query: &str, plate_type: &str) -> Vec<String> {
     let query = plain(query);
     let own: Vec<&str> = query.split_whitespace().collect();
     let has = |phrase: &&String| {
-        let words: Vec<&str> = phrase.split(' ').collect();
-        words.iter().all(|word| own.contains(word))
+        !crate::knowledge::has_spaces() && query.contains(phrase.as_str()) || phrase.split(' ').all(|word| own.contains(&word))
     };
     let phrases = everyday_of(slicer_language::position()).iter().flat_map(|(phrases, _)| phrases).filter(has);
-    let longest = phrases.max_by_key(|phrase| phrase.split(' ').count());
+    let longest = phrases.max_by_key(|phrase| (phrase.split(' ').count(), if crate::knowledge::has_spaces() { 0 } else { phrase.chars().count() }));
     longest.map(|phrase| everyday(phrase, plate_type)).unwrap_or_default()
 }
 

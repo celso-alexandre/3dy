@@ -1,0 +1,24 @@
+suhu|temperatur|panas	nozzle_temperature nozzle_temperature_initial_layer @plate_temp @plate_temp_initial_layer
+suhu alas|suhu pelat|suhu bed|bed panas|heatbed	@plate_temp @plate_temp_initial_layer
+nosel|nozzle|suhu nosel|suhu nozzle	nozzle_temperature nozzle_temperature_initial_layer
+lengket|nempel|menempel|tidak lengket|tidak nempel|lepas|terangkat|melengkung|warping	brim_type brim_width @plate_temp_initial_layer @plate_temp initial_layer_speed
+brim|tepi|pinggiran	brim_type brim_width brim_object_gap
+penyangga|dukungan|support	enable_support support_type support_on_build_plate_only support_threshold_angle support_top_z_distance
+lepas penyangga|penyangga susah dilepas|penyangga lengket|support susah dilepas	support_top_z_distance support_interface_top_layers support_interface_spacing
+halus|setrika|penyetrikaan|ironing|atas halus	ironing_type ironing_flow ironing_spacing ironing_speed
+kecepatan|cepat|lebih cepat|lambat|lebih lambat|pelan	outer_wall_speed inner_wall_speed sparse_infill_speed top_surface_speed initial_layer_speed travel_speed
+isian|isi|infill|berongga|kosong dalamnya|padat|dalam	sparse_infill_density sparse_infill_pattern
+kuat|lebih kuat|patah|mudah patah|lemah|rapuh	wall_loops sparse_infill_density top_shell_layers bottom_shell_layers
+dinding|jumlah dinding|wall	wall_loops outer_wall_speed outer_wall_line_width wall_generator
+sambungan|garis|bekas|seam	seam_position seam_slope_type
+lapisan|tinggi lapisan|layer|kualitas|lebih halus|detail	layer_height initial_layer_print_height
+lapisan pertama|layer pertama	initial_layer_print_height initial_layer_speed nozzle_temperature_initial_layer @plate_temp_initial_layer
+kipas|pendingin|pendinginan|dingin	fan_max_speed fan_min_speed close_fan_the_first_x_layers overhang_fan_speed
+menara|menara purge|menara prime	enable_prime_tower prime_tower_width prime_tower_brim_width
+benang|berbenang|stringing|serabut|rambut|menetes|bocor	retraction_length filament_retraction_length nozzle_temperature wipe
+penarikan|retraksi|retraction	retraction_length retraction_speed filament_retraction_length
+vas|spiral	spiral_mode
+tekstur|kasar|berbulu|kulit berbulu	fuzzy_skin fuzzy_skin_thickness fuzzy_skin_point_distance
+pas|sempit|sesak|longgar|celah|lubang	xy_hole_compensation xy_contour_compensation elefant_foot_compensation
+atas|bagian atas|lubang di atas	top_shell_layers top_surface_pattern top_surface_speed
+berisik|suara|bising|getaran|getar|goyang	outer_wall_acceleration default_acceleration outer_wall_speed

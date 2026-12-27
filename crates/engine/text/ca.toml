@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "{program} no està instal·lat en aquest ordinador."
+advice = "Instal·la {program} des de la botiga d'aplicacions i torna-ho a provar."
+[problem.unknown_plate]
+cause = "Aquesta placa ja no existeix."
+advice = "Tria una altra placa."
+[problem.no_machine]
+cause = "Aquesta placa encara no té impressora."
+advice = "Tria la impressora d'aquesta placa."
+[problem.other_printer]
+cause = "La configuració d'aquesta placa és per a la {settings}, però s'imprimirà a la {machine}."
+advice = "Torna a triar la impressora per adaptar la configuració."
+[problem.empty_plate]
+cause = "Aquesta placa no té peces per imprimir."
+advice = "Posa una peça a la placa."
+[problem.blank_purge]
+cause = "No s'ha calculat la purga del color {from} al color {to}."
+advice = "Demana que es calculi la purga d'aquesta placa."
+[problem.too_many_colors]
+cause = "Aquesta placa fa servir {colors} colors i la impressora només en té {places}."
+advice = "Ajunta colors semblants o fes servir la impressora amb més colors."
+[problem.broken_mesh]
+cause = "La malla de la peça {piece} està malmesa."
+advice = "Repara la peça o torna a importar el model."
+[problem.outside_plate]
+cause = "Aquestes peces surten de la placa o són massa grans: {pieces}."
+advice = "Mou, gira o redueix les peces perquè càpiguen a la placa."
+[problem.unreachable]
+cause = "Hi ha una part de la impressió on la impressora no arriba."
+advice = "Aparta les peces, els suports i la torre de les vores de la placa."
+[problem.pieces_collide]
+cause = "Hi ha peces massa juntes."
+advice = "Separa les peces."
+[problem.tower_collides]
+cause = "La torre de purga toca una peça."
+advice = "Mou la torre o les peces."
+[problem.not_enough_memory]
+cause = "No hi ha prou memòria lliure: calen {needed} GB i n'hi ha {available} GB."
+advice = "Tanca altres programes i torna-ho a provar."
+[problem.out_of_memory]
+cause = "La peça és massa pesada: ha passat del límit de {limit} GB de memòria."
+advice = "Simplifica el model o reparteix-lo en dues plaques."
+[problem.timed_out]
+cause = "El laminat ha passat de {minutes} minuts i s'ha aturat."
+advice = "Simplifica el model o fes servir capes més gruixudes."
+[problem.busy]
+cause = "Una altra feina pesada encara ocupa l'ordinador: {other}."
+advice = "Espera que acabi i torna-ho a provar."
+[problem.cancelled]
+cause = "S'ha cancel·lat el laminat."
+advice = "Torna a laminar quan vulguis."
+[problem.settings_refused]
+cause = "El laminador ha rebutjat un ajust d'aquesta placa: {details}."
+advice = "Torna'l al valor normal."
+[problem.temperatures_differ]
+cause = "Els filaments d'aquesta placa necessiten temperatures molt diferents."
+advice = "Fes servir filaments del mateix tipus en una placa."
+[problem.plate_type_unsuitable]
+cause = "Aquest filament no va bé amb el tipus de placa triat."
+advice = "Canvia el tipus de placa o el filament."
+[problem.spiral_impossible]
+cause = "El mode gerro no funciona amb aquesta placa."
+advice = "Desactiva el mode gerro o deixa una sola peça d'un sol color."
+[problem.layers_need_other_support]
+cause = "Aquesta placa té capes d'alçades diferents, i el suport d'arbre orgànic no hi funciona."
+advice = "Canvia el suport a arbre híbrid. Les capes es queden com estan."
+[problem.nothing_in_layers]
+cause = "Alguna peça té capes buides o queda a l'aire: {details}."
+advice = "Recolza la peça a la placa o repara el model."
+[problem.crashed]
+cause = "El laminador s'ha tancat sol a mitja feina."
+advice = "Torna-ho a provar. Si torna a passar, mira si el model té algun defecte."
+[problem.failed]
+cause = "El laminador no ha pogut laminar aquesta placa (codi {code})."
+advice = "Revisa les peces i la configuració d'aquesta placa."
+[problem.bad_result]
+cause = "El fitxer laminat ha sortit incomplet."
+advice = "Torna a laminar."
+[problem.no_protection]
+cause = "No he pogut limitar la memòria del laminador i per això no he laminat."
+advice = "Reinicia l'ordinador i torna-ho a provar."
+[problem.disk]
+cause = "No he pogut escriure els fitxers del laminat."
+advice = "Mira si queda espai lliure al disc."
+[finding.merged_pieces]
+cause = "Peces enganxades a la primera capa: {pieces}."
+advice = "Separa aquestes peces perquè no surtin unides."
+[finding.tower_crosses]
+cause = "La torre de purga travessa: {pieces}. Si s'imprimeix així, fa malbé la peça."
+advice = "Aparta la torre d'aquesta peça i torna a laminar."
+[finding.pieces_cross]
+cause = "Peces impreses una dins de l'altra: {pieces}."
+advice = "Separa aquestes peces i torna a laminar."
+[finding.tower_in_support]
+cause = "La torre de purga travessa el suport. L'un pot fer caure l'altra mentre s'imprimeix."
+advice = "Aparta la torre i torna a laminar."
+[finding.tower_touches_support]
+cause = "La torre de purga toca el suport."
+advice = "Normalment surt bé, però amb més espai és més segur."
+[finding.head_hits_piece]
+cause = "Si s'imprimeix peça per peça, el capçal xoca amb: {pieces}."
+advice = "Separa les peces o imprimeix-les totes alhora."
+[finding.tower_outside]
+cause = "La torre de purga surt {over} mm de la placa, {side}."
+advice = "Posa la torre dins de la placa."
+[finding.support_outside]
+cause = "El suport surt {over} mm de la placa, {side}."
+advice = "Aparta la peça d'aquesta vora."
+[finding.piece_outside]
+cause = "Una part de la peça surt {over} mm de la placa, {side}."
+advice = "Posa la peça dins de la placa."
+[finding.unknown_pieces]
+cause = "No he reconegut totes les peces al fitxer laminat, i pot faltar el pes per peça."
+advice = "Revisa les capes abans d'imprimir."
+[finding.drawn_pictures]
+cause = "Les imatges del fitxer són un dibuix senzill, vist des de dalt."
+advice = "Això no canvia la impressió."
+[finding.weight_differs]
+cause = "El pes que he calculat ({ours} g) és diferent del del programa oficial ({official} g)."
+advice = "Revisa les capes abans d'imprimir."
+[finding.setting_ignored]
+cause = "El programa oficial no ha fet servir aquests ajustos de la placa: {settings}."
+advice = "No imprimeixis. Torna a laminar."
+[finding.unused_color]
+cause = "Aquests colors de la placa no surten a la impressió: {colors}."
+advice = "Si la part de color és molt prima, fes el dibuix una mica més gran."
+[finding.roll_not_listed]
+cause = "Anycubic Slicer no mostrarà el color {color} a la llista de bobines de la finestra d'enviament, però és el primer que s'imprimeix."
+advice = "Abans d'enviar, comprova quina bobina farà servir la impressora per a aquest color."
+[problem.disk_full]
+cause = "El disc és gairebé ple: calen {needed} GB lliures i n'hi ha {available} GB."
+advice = "Suprimeix fitxers que ja no facis servir i torna-ho a provar."
+[finding.setting_unused]
+cause = "El programa d'aquesta impressora no fa servir aquests ajustos: {settings}."
+advice = "Revisa les capes abans d'imprimir."
+[problem.dangerous]
+cause = "No he laminat aquesta placa, per seguretat. {danger}"
+advice = "Fes servir les ordres i les temperatures normals de la impressora."
+[finding.layer_change_lost]
+cause = "Un canvi de color o una ordre que el fitxer demana a mitja impressió no ha sortit. Alçada: {heights} mm."
+advice = "No imprimeixis. Torna a laminar. Si continua igual, el laminador no pot fer aquest canvi en aquesta peça."
+[finding.own_commands]
+cause = "{commands} He fet servir les ordres normals de la impressora."
+advice = "Si et refies del fitxer, pots triar de fer servir les seves ordres."
+
+[compare]
+absent = "no existeix"
+setting = "Ajust {setting}: {ours} al nostre, {theirs} a l'oficial."
+nozzle = "Temperatura del broquet: {ours} °C al nostre, {theirs} °C a l'oficial."
+bed = "Temperatura del llit: {ours} °C al nostre, {theirs} °C a l'oficial."
+purge = "Purga de {from} a {to}: {ours} mm³ al nostre, {theirs} mm³ a l'oficial."
+changes = "Canvis de color: {ours} al nostre, {theirs} a l'oficial."
+order = "Els colors surten en un altre ordre a partir de la capa {layer}."
+colors = "Colors usats: {ours} al nostre, {theirs} a l'oficial."
+layers = "Capes: {ours} al nostre fins a {own_height} mm (la primera, de {own_first} mm), {theirs} a l'oficial fins a {other_height} mm (la primera, de {other_first} mm)."
+weight = "{kind} en {color}: {ours} g al nostre, {theirs} g a l'oficial."
+moved = "Al nostre, totes les peces estan igual de desplaçades: {across} i {along}."
+right = "{distance} mm cap a la dreta"
+left = "{distance} mm cap a l'esquerra"
+back = "{distance} mm cap enrere"
+front = "{distance} mm cap endavant"
+rearranged = "Les peces són en altres llocs, a una distància de fins a {distance} mm."
+pieces = "Nombre de peces: {ours} al nostre, {theirs} a l'oficial."
+start = "Ordres d'inici: {ours} línies només al nostre (com {own_line}), {theirs} només a l'oficial (com {other_line})."
+end = "Ordres del final: {ours} línies només al nostre (com {own_line}), {theirs} només a l'oficial (com {other_line})."
+time = "Temps: {ours} al nostre, {theirs} a l'oficial."
+causes = "Pot venir de: {settings}."
+more = "I {count} diferències més en {topic}."
+equal = "Igual en tots dos: {topics}."
+[compare.topic]
+settings = "configuració"
+nozzle = "temperatura del broquet"
+bed = "temperatura del llit"
+purge = "purga per canvi"
+color_order = "ordre dels colors"
+layers = "capes"
+weight = "pes per color"
+supports = "suports"
+place = "lloc de les peces"
+start = "ordres d'inici"
+end = "ordres del final"
+time = "temps"
+[compare.kind]
+outer_wall = "Paret exterior"
+inner_wall = "Paret interior"
+overhang_wall = "Paret en voladís"
+sparse_infill = "Farciment poc dens"
+solid_infill = "Farciment sòlid"
+top_surface = "Superfície superior"
+bottom_surface = "Superfície inferior"
+bridge = "Pont"
+gap_infill = "Ompliment de buits"
+ironing = "Planxat"
+skirt = "Faldilla"
+brim = "Vora"
+support = "Suport"
+support_interface = "Interfície de suport"
+tower = "Torre de purga"
+start = "Inici"
+purge = "Purga"
+other = "Altres línies"
+
+[problem.unsafe]
+cause = "La revisió final ha trobat un problema al fitxer d'impressió. {reasons}"
+advice = "Així no l'imprimiré. Revisa la configuració de la placa i torna a laminar."
+[side]
+left = "a l'esquerra"
+right = "a la dreta"
+front = "per davant"
+back = "per darrere"
+below = "per sota"
+above = "per sobre"
+[safety]
+hot_nozzle = "El broquet arriba a {found} °C amb el color {color}, i el límit de {material} és de {wanted} °C."
+cold_nozzle = "El broquet imprimeix a {found} °C amb el color {color}, i {material} necessita com a mínim {wanted} °C."
+hot_command = "Una ordre del fitxer demana {found} °C al broquet, i el límit d'aquesta impressió és de {wanted} °C."
+hot_bed = "El llit arriba a {found} °C, i el límit és de {wanted} °C."
+outside = "{what} surt de la placa {side}: arriba a {axis} = {found} mm, i la impressora només arriba a {axis} = {wanted} mm. Aparta les peces d'aquest costat."
+movement = "Un moviment"
+unreadable = "Hi ha un moviment sense número."
+layers = "El fitxer té {found} capes en comptes de {wanted}."
+pauses = "El fitxer té {found} pauses en comptes de {wanted}."
+colors = "El fitxer fa servir {found} colors en comptes de {wanted}, o té els colors canviats."
+ending = "Falten les ordres del final, que apaguen l'escalfor."
+purge = "La taula de purga del fitxer falta o és diferent de la purga d'aquesta placa."
+
+color_list = "La llista de colors del fitxer no coincideix amb els llocs que es veuen aquí: el lloc {color} és diferent."
+color_place = "El fitxer imprimeix amb el lloc {color}, que no té cap color d'aquesta placa."
+color_swapped = "Els colors han sortit canviats: el que és del lloc {color} s'imprimiria amb el lloc {found}."
+
+[finding.note_floating]
+cause = "Una part de la peça comença a l'aire, sense res a sota."
+advice = "Afegeix suport o gira la peça."
+[finding.note_overhang]
+cause = "Una part gran de la peça queda a l'aire i pot caure."
+advice = "Afegeix suport o gira la peça."
+[finding.note_only_from_plate]
+cause = "Una part de la peça no té suport, perquè el suport només pot sortir de la placa."
+advice = "Deixa que el suport surti també de la peça, o gira la peça."
+[finding.note_too_close]
+cause = "Hi ha peces massa juntes. El broquet hi pot xocar."
+advice = "Separa les peces."
+[finding.note_keep_out]
+cause = "Una peça és en un racó de la placa que fa servir la impressora."
+advice = "Aparta la peça d'aquest racó."
+[finding.note_too_tall]
+cause = "Una peça és massa alta i la impressora hi pot xocar."
+advice = "Ajeu la peça o fes-la més petita."
+[finding.note_empty_layer]
+cause = "La peça té una alçada on no hi ha res per imprimir."
+advice = "Gira la peça o afegeix suport."
+[finding.note_timelapse]
+cause = "El vídeo de la impressió pot sortir diferent o deixar una marca a la peça."
+advice = "Si no fas servir el vídeo, no canvia res."
+[finding.note_clogging]
+cause = "Aquest filament s'estova amb la calor de dins de la impressora i pot embussar el broquet."
+advice = "Imprimeix amb la porta oberta o sense la tapa."
+[finding.note_wrong_plate]
+cause = "El tipus de placa triat no va bé amb un dels filaments."
+advice = "Canvia el tipus de placa a la configuració."
+[finding.note_tower]
+cause = "La torre de purga no lliga amb un ajust d'aquesta placa."
+advice = "Mira a les capes si la torre ha sortit bé."
+[finding.note_shrinkage]
+cause = "Aquest filament s'encongeix quan es refreda. La mida pot canviar una mica."
+advice = "Només importa si la peça ha d'encaixar en una altra."
+[finding.note_unknown]
+cause = "El laminador ha avisat d'un problema en aquesta placa."
+advice = "Mira les capes. Si veus res d'estrany, gira la peça o afegeix suport."

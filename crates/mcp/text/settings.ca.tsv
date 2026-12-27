@@ -1,0 +1,655 @@
+accel_to_decel_enable	Habilita accel_to_decel	Velocitat
+accel_to_decel_factor	accel_to_decel	Velocitat
+activate_air_filtration	Activar la filtració d'aire
+activate_air_filtration_during_print	Durant la impressió
+activate_chamber_temp_control	Activar el control de temperatura
+adaptive_bed_mesh_margin	Marge de malla
+adaptive_infill_gradient		Força
+adaptive_infill_interior_density		Força
+adaptive_infill_mode		Força	No activat|||||||
+adaptive_layer_height	Alçada de Capa Adaptativa	Qualitat
+adaptive_pressure_advance	Activa l'avanç de pressió adaptativa (beta)
+adaptive_pressure_advance_bridges	Pressure Advance estàtic per als ponts
+adaptive_pressure_advance_model	Mesures d'avanç de pressió adaptativa (beta)
+adaptive_pressure_advance_overhangs	Activar el Pressure Advance adaptatiu dins dels elements (beta)
+additional_cooling_fan_speed	Velocitat del ventilador
+additional_fan_full_speed_layer	Velocitat màxima del ventilador a la capa
+align_infill_direction_to_model	Alinear direccions amb el model	Força
+alternate_extra_wall	Perímetre addicional alternant	Força
+aux_fan_standard_side			Indefinit|Esquerra|Dreta|
+auxiliary_fan	Ventilador auxiliar de refrigeració de peces
+avoid_crossing_wall_includes_support		Qualitat
+bbl_calib_mark_logo	Mostra les marques de calibratge automàtic
+bbl_use_printhost	Utilitzeu l'amfitrió d'impressió de 3a part
+bed_custom_model	Model personalitzat de la placa
+bed_custom_texture	Textura personalitzada de la placa
+bed_exclude_area	Zona d'exclusió de la placa
+bed_mesh_max	Malla de llit màxim
+bed_mesh_min	Malla de llit mínim
+bed_mesh_probe_distance	Distància entre els punts de sondeig
+bed_temperature_formula	Tipus de temperatura del llit		Per primer filament|Per temperatura més alta
+before_layer_change_gcode	Codi-G per abans d'un canvi de capa
+belt_frame_tilt_angle		Espai imprimible
+belt_frame_tilt_decouple		Espai imprimible
+belt_printer		Espai imprimible
+belt_printer_infinite_y		Espai imprimible
+belt_purge_tower_object		Opcions de purga
+belt_purge_tower_width		Espai imprimible
+belt_slice_rotation		Espai imprimible
+belt_slice_rotation_angle		Espai imprimible
+belt_support_floor_offset		Espai imprimible
+best_object_pos	Millor posició de l'objecte
+bottom_color_penetration_layers		Força
+bottom_layer_direction		Força
+bottom_shell_layers	Capes de la carcassa inferior	Força
+bottom_shell_thickness	Gruix mínim de la carcassa inferior	Força
+bottom_solid_infill_flow_ratio	Ratio de flux superficial inferior	Avançat
+bottom_surface_density	Densitat de la superfície inferior	Força
+bottom_surface_filament_id	Farciment sòlid inferior	Extrusors
+bottom_surface_fill_order		Força
+bottom_surface_pattern	Patró de superfície inferior	Força
+bridge_acceleration	Pont	Velocitat
+bridge_angle	Direcció d'ompliment del pont exterior	Força
+bridge_density	Densitat del pont exterior	Força
+bridge_flow	Ratio de flux del pont	Qualitat
+bridge_line_width	Pont	Qualitat
+bridge_no_support	No suportar ponts	Suport
+bridge_speed	Extern	Velocitat
+brim_ears_detection_length	Radi de detecció de l'orella	Suport
+brim_ears_max_angle	Angle màxim de l'orella	Suport
+brim_ears_outer_only		Suport
+brim_flow_ratio	Relació de flux de la vora d'adherència	Suport
+brim_object_gap	Espai entre la Vora d'Adherència i l'objecte	Suport
+brim_type	Tipus de Vora d'Adherència	Suport	Automàtic|Orella de ratolí|Pintat|Només la Vora d'Adherència exterior|Només la Vora d'Adherència interior|Vora d'Adherència interior i exterior|Sense Vora d'Adherència|
+brim_use_efc_outline		Suport
+brim_width	Ample de la Vora d'Adherència	Suport
+build_plate_tilt_x		Suport
+build_plate_tilt_y		Suport
+center_of_surface_pattern		Força
+chamber_temperature	Temperatura de la cambra
+chamber_temperatures	Temperatura de la cambra
+change_extrusion_role_gcode	Codi-G de canvi del rol d'extrusió
+change_filament_gcode	Codi-G de canvi de filament
+close_fan_the_first_x_layers	Sense refrigeració per a les primeres
+combine_brims		Suport
+complete_print_exhaust_fan_speed	Velocitat del ventilador
+conformal_stagger			Tanca|
+cool_plate_temp	Temperatura del llit
+cool_plate_temp_initial_layer	Temperatura del llit en la capa inicial
+cooling_tube_length	Longitud del tub de refredament
+cooling_tube_retraction	Posició del tub de refrigeració
+counterbore_hole_bridging	Pont pels forats esbocats( contraforats )	Qualitat	Cap|Pont parcial|Capa de sacrifici
+default_acceleration	Impressió normal	Velocitat
+default_bed_type	Tipus de llit predeterminat
+default_filament_colour	Color predeterminat
+default_filament_profile	Perfil de filament predeterminat
+default_jerk	Per defecte	Velocitat
+default_junction_deviation	Desviació de cruïlla	Velocitat
+default_print_profile	Perfil de procés predeterminat
+deretraction_speed	Velocitat de detracció
+detect_narrow_internal_solid_infill	Detectar de farciment sòlid intern estret	Força
+detect_overhang_wall	Detectar voladís de perímetre	Qualitat
+detect_thin_wall	Detectar perímetres prims	Força
+disable_m73	Desactivar el temps d'impressió restant
+dont_filter_internal_bridges	Filtreu petits ponts interns	Qualitat	Filtre|Filtratge limitat|Sense filtres
+dont_slow_down_outer_wall	No freneu a les parets exteriors
+draft_shield	Escut contra corrents d'aire		No activat|Habilitat
+during_print_exhaust_fan_speed	Velocitat del ventilador
+effect_plate_temp	Temperatura del llit
+effect_plate_temp_initial_layer	Temperatura del llit en la capa inicial
+elefant_foot_compensation	Compensació de Peu d'Elefant	Qualitat
+elefant_foot_compensation_layers	Capes de compensació de Peu d'Elefant	Qualitat
+elefant_foot_layers_density		Qualitat
+emit_machine_limits_to_gcode	Emissió de límits al Codi-G	Límits de la màquina
+enable_arc_fitting	Ajustament en Arc( Arc fitting )		No activat|Habilitat|
+enable_belt_purge_tower		Multimaterial
+enable_extra_bridge_layer	Capes de pont addicionals (beta)	Qualitat	No activat|Només pont exterior|Només pont interior|Aplicar a tots
+enable_filament_ramming	Habilitar Moldejat de punta( Ramming ) de filament
+enable_height_slowdown		Velocitat
+enable_mixed_color_sublayer	Subcapa de color mixt	Qualitat
+enable_overhang_bridge_fan	Refrigeració forçada per a voladissos i ponts
+enable_overhang_speed	Alentir la velocitat als voladissos	Velocitat
+enable_power_loss_recovery			Configuració de la Impressora|Activar|No activat
+enable_pressure_advance	Activar l'Avanç de Pressió Lineal
+enable_prime_tower	Activar
+enable_support	Habilitar suports	Suport
+enable_support_ironing		Suport
+enforce_support_layers		Suport
+eng_plate_temp	Temperatura del llit
+eng_plate_temp_initial_layer	Temperatura del llit en la capa inicial
+ensure_vertical_shell_thickness	Assegurar el gruix de la carcassa vertical	Força	Cap|Només Crític|Moderat|Tots
+exclude_object	Excloure objectes
+extra_brim_width		Suport
+extra_loading_move	Distància de càrrega addicional
+extra_perimeters_on_overhangs	Perímetres addicionals en voladissos ( Experimental )	Qualitat
+extra_solid_infills	Insereix capes sòlides	Força
+extruder_clearance_height_to_lid	Alçada a la tapa
+extruder_clearance_height_to_rod	Alçada a la tija
+extruder_clearance_radius	Radi
+extruder_colour	Color de l'extrusor
+extruder_nozzle_volume_type			Estàndard|Alt flux|||
+extruder_offset	Separació de l'extrusor
+extruder_type	Tipus		|Bowden
+extrusion_rate_smoothing_external_perimeter_only	Aplicar només a funcions externes
+fan_cooling_layer_time	Temps de capa
+fan_direction			Indefinit|Esquerra|Dreta|
+fan_kickstart	Temps d'arrencada del ventilador
+fan_max_speed	Velocitat del ventilador
+fan_min_speed	Velocitat del ventilador
+fan_speedup_overhangs	Només voladissos
+fan_speedup_time	Temps d'acceleració del ventilador
+filament_colour	Color
+filament_colour_type	HRC( duresa ) de Broquet obligatori
+filament_cooling_final_speed	Velocitat de l'últim moviment de refredament
+filament_cooling_initial_speed	Velocitat del primer moviment de refredament
+filament_cooling_moves	Nombre de moviments de refredament
+filament_cost	Preu
+filament_density	Densitat
+filament_diameter	Diàmetre
+filament_end_gcode	Codi-G Final
+filament_flow_ratio	Relació de flux
+filament_ironing_flow	Flux de planxa	Qualitat
+filament_ironing_inset	Reculat per al planxat	Qualitat
+filament_ironing_spacing	Interlineat entre línies de planxa	Qualitat
+filament_ironing_speed	Velocitat de planxat	Velocitat
+filament_is_mixed	És filament mixt
+filament_is_support	Material de suport
+filament_loading_speed	Velocitat de càrrega
+filament_loading_speed_start	Velocitat de càrrega a l'inici
+filament_max_volumetric_speed	Velocitat volumètrica màxima
+filament_metal_stickiness			Cap|Baix|Mig|Alto
+filament_minimal_purge_on_wipe_tower	Purga mínima a la Torre de Purga
+filament_mixed_components	Components del filament mixt
+filament_mixed_gradient	Degradat del filament mixt
+filament_mixed_gradient_curve	Corba del degradat del filament mixt
+filament_mixed_gradient_per_part	Degradat per peça del filament mixt
+filament_mixed_gradient_range	Rang del degradat del filament mixt
+filament_mixed_sublayer_ratios	Proporcions de subcapa del filament mixt
+filament_multitool_ramming	Habiliteu l'embat per a configuracions multieina
+filament_multitool_ramming_flow	Flux d'embolcall multieina
+filament_multitool_ramming_volume	Volum d'impacte multieina
+filament_notes	Notes de filament
+filament_prime_volume	Canvi de filament
+filament_ramming_parameters	Paràmetres de Moldejat de Punta( Ramming )
+filament_scarf_height	Alçada d'inici de l'Unió en Bisell
+filament_scarf_length	Longitud de l'Unió en Bisell
+filament_scarf_seam_type			Cap|Contorn|Contorn i forat
+filament_shrink	Encongiment (XY)
+filament_shrinkage_compensation_z	Encongiment (Z)
+filament_soluble	Material soluble
+filament_stamping_distance	Distància d'estampació mesurada des del centre del tub de refrigeració
+filament_stamping_loading_speed	Velocitat de càrrega d'estampació
+filament_start_gcode	Codi-G inicial
+filament_toolchange_delay	Retard després de la descàrrega
+filament_type	Tipus
+filament_unloading_speed	Velocitat de descàrrega
+filament_unloading_speed_start	Velocitat de descàrrega a l'inici
+filament_vendor	Fabricant
+filename_format	Format del nom del fitxer
+fill_multiline	Farciment multilínia	Força
+filter_out_gap_fill	Filtrar els buits minúsculs	Capes i Perímetres
+first_layer_flow_ratio	Proporció de flux de la primera capa	Avançat
+first_layer_print_sequence	Seqüència d'impressió de primera capa
+first_x_layer_fan_speed	Velocitat del ventilador
+first_x_layer_optional_fan_speed	Velocitat del ventilador
+first_x_layer_part_fan_speed	Velocitat del ventilador
+flush_into_infill	Purgar al farciment dels objectes	Opcions de purga
+flush_into_objects	Purgar a l'objecte	Opcions de purga
+flush_into_support	Purgar al suport dels objectes	Opcions de purga
+flush_volumes_matrix	Volums de purga
+full_fan_speed_layer	Velocitat màxima del ventilador a la capa
+fuzzy_skin	Pell difusa	Altres	|Contorn||Contorn i forat|Tots els perímetres|No activat
+fuzzy_skin_first_layer	Aplicar Pell Difusa a la primera capa	Altres
+fuzzy_skin_layers_between_ripple_offset		Altres
+fuzzy_skin_mode	Mode del generador de pell difusa	Altres	Desplaçament|Extrusió|Combinat
+fuzzy_skin_noise_type	Tipus de soroll de pell difusa	Altres	Clàssic|Perlin|Billow|Multifractal estriat|Voronoi|
+fuzzy_skin_octaves	Octaves de soroll de pell difusa	Altres
+fuzzy_skin_persistence	Persistència del soroll de la pell difusa	Altres
+fuzzy_skin_point_distance	Distància del punt de la Pell Difusa	Altres
+fuzzy_skin_ripple_offset		Altres
+fuzzy_skin_ripples_per_layer		Altres
+fuzzy_skin_scale	Mida de la característica de la pell difusa	Altres
+fuzzy_skin_thickness	Gruix de la Pell Difusa	Altres
+gap_fill_flow_ratio	Proporció de flux del farciment d'espais	Avançat
+gap_fill_target	Aplicar farciment de buits	Força	A tot arreu|Superfícies superior i inferior|Enlloc
+gap_infill_speed	Ompliment de buits	Velocitat
+gcode_add_line_number	Afegir número de línia
+gcode_comments	Codi-G detallat
+gcode_flavor	Tipus de Codi-G
+gcode_label_objects	Etiquetar objectes
+gyroid_optimized		Força
+high_current_on_filament_swap	Alt corrent d'extrusió durant el canvi de filament
+hole_to_polyhole	Converteix forats en poliforats	Qualitat
+hole_to_polyhole_max_edges		Qualitat
+hole_to_polyhole_threshold	Marge de detecció de poliforats	Qualitat
+hole_to_polyhole_twisted	Gir del poliforat	Qualitat
+host_type	Tipus d'amfitrió( host )
+hot_plate_temp	Temperatura del llit
+hot_plate_temp_initial_layer	Temperatura del llit en la capa inicial
+idle_temperature	Temperatura d'espera
+imex_viz_theme			Estàndard|||
+independent_support_layer_height	Alçada de la capa de suport independent	Suport
+infill_anchor	Longitud d'ancoratge de farciment poc dens	Força	0 ( sense ancoratges oberts )|||||1000 ( il·limitat )
+infill_anchor_max	Màxima longitud de l'ancoratge de farciment	Força
+infill_combination	Combinació de farciment	Força
+infill_combination_max_layer_height	Combinació de farciment: alçada màxima de la capa	Força
+infill_complete_top		Força
+infill_direction	Direcció de farciment poc dens	Força
+infill_jerk	Farciment	Velocitat
+infill_lock_depth	Profunditat de bloqueig del farciment	Força
+infill_overhang_angle	Angle de voladís del farciment	Força
+infill_shift_step	Pas de desplaçament del farciment	Força
+infill_wall_overlap	Superposició de farciment/perímetre	Força
+initial_layer_acceleration	Capa inicial	Velocitat
+initial_layer_flow_ratio		Qualitat
+initial_layer_infill_line_width		Qualitat
+initial_layer_infill_speed	Farciment de la capa inicial
+initial_layer_jerk	Capa inicial	Velocitat
+initial_layer_line_width	Capa inicial	Qualitat
+initial_layer_min_bead_width	Amplada mínima del perímetre de la primera capa	Qualitat
+initial_layer_print_height	Alçada de la capa inicial	Qualitat
+initial_layer_speed	Capa inicial
+initial_layer_travel_speed	Velocitat de desplaçament de la capa inicial	Velocitat
+inner_wall_acceleration	Perímetre interior	Velocitat
+inner_wall_filament_id	Perímetres interiors	Extrusors
+inner_wall_flow_ratio	Proporció de flux de la paret interior	Avançat
+inner_wall_jerk	Perímetre interior	Velocitat
+inner_wall_line_width	Perímetre interior	Qualitat
+inner_wall_speed	Perímetre interior	Velocitat
+interface_shells	Carcasses d'interfície	Qualitat
+interlocking_beam	Utilitzar feixos d'entrellaçament	Avançat
+interlocking_beam_layer_count	Capes de feixos d'entrellaçament	Avançat
+interlocking_beam_width	Amplada dels feixos d'entrellaçament	Avançat
+interlocking_boundary_avoidance	Evitació de límits entrellaçats	Avançat
+interlocking_depth	Profunditat d'entrellaçament	Avançat
+interlocking_orientation	Direcció d'entrellaçament	Avançat
+internal_bridge_angle	Direcció d'ompliment del pont intern	Força
+internal_bridge_density	Densitat del pont intern	Força
+internal_bridge_fan_speed	Velocitat del ventilador dels ponts interns
+internal_bridge_flow	Ratio de flux del pont intern	Qualitat
+internal_bridge_speed	Intern	Velocitat
+internal_solid_filament_id	Farciment sòlid intern	Extrusors
+internal_solid_infill_acceleration	Farciment sòlid intern	Velocitat
+internal_solid_infill_flow_ratio	Proporció de flux del farciment sòlid intern	Avançat
+internal_solid_infill_line_width	Farciment sòlid intern	Qualitat
+internal_solid_infill_pattern	Patró de farciment sòlid intern	Força
+internal_solid_infill_speed	Farciment sòlid intern	Velocitat
+ironing_angle	Desplaçament d'angle del planxat	Qualitat
+ironing_angle_fixed		Qualitat
+ironing_direction		Qualitat
+ironing_expansion		Qualitat
+ironing_fan_speed	Velocitat del ventilador durant el planxat
+ironing_flow	Flux de planxa	Qualitat
+ironing_inset	Reculat per al planxat	Qualitat
+ironing_pattern	Patró de planxat	Qualitat	Rectilini|Concèntric
+ironing_spacing	Interlineat entre línies de planxa	Qualitat
+ironing_speed	Velocitat de planxat	Qualitat
+ironing_type	Tipus de planxat	Qualitat	Sense planxat|||Tota la capa sòlida
+is_infill_first	Imprimir primer el farciment	Qualitat
+lateral_lattice_angle_1	Angle de gelosia 1	Força
+lateral_lattice_angle_2	Angle de gelosia 2	Força
+layer_change_gcode	Codi-G per després d'un canvi de capa
+layer_height	Alçada de capa	Qualitat
+leading_brim_length		Suport
+lightning_overhang_angle		Força
+lightning_prune_angle		Força
+lightning_straightening_angle		Força
+line_width	Per defecte	Qualitat
+locked_skeleton_infill_pattern			Concèntric|Rectilini|Graella|Lineal|Cúbic|Triangles|Tri-hexàgon|Giroide|Panal d'abella|Alineat Rectilini|Panal d'abella 3D|Corba de Hilbert|Acords d'Arquimedes|Octograma en Espiral|Quadrícula|Zig Zag|Cross Zag
+locked_skin_infill_pattern			Concèntric|Rectilini|Graella|Lineal|Cúbic|Triangles|Tri-hexàgon|Giroide|Panal d'abella|Alineat Rectilini|Panal d'abella 3D|Corba de Hilbert|Acords d'Arquimedes|Octograma en Espiral|Quadrícula|Zig Zag|Cross Zag
+long_retractions_when_cut	Retracció llarga quan es talla (beta)
+machine_end_gcode	Codi-G Final
+machine_load_filament_time	Temps de càrrega del filament
+machine_max_acceleration_extruding	Màxima acceleració d'extrusió	Límits de la màquina
+machine_max_acceleration_retracting	Màxima acceleració de retracció	Límits de la màquina
+machine_max_acceleration_travel	Màxima acceleració de desplaçament	Límits de la màquina
+machine_max_junction_deviation	Desviació de cruïlla màxima	Límits de la màquina
+machine_max_printed_mass		Límits de la màquina
+machine_min_extruding_rate	Velocitat mínima d'extrusió	Límits de la màquina
+machine_min_travel_rate	Velocitat mínima de desplaçament	Límits de la màquina
+machine_pause_gcode	Codi-G de pausa
+machine_start_gcode	Codi-G inicial
+machine_tool_change_time	Temps de canvi d'eina
+machine_unload_filament_time	Temps de descàrrega del filament
+make_overhang_printable	Fer voladissos imprimibles( sense suports )	Qualitat
+make_overhang_printable_angle	Fer voladissos imprimibles - Angle màxim( Sense suports )	Qualitat
+make_overhang_printable_hole_size	Fer voladissos imprimibles - Zona de forats( Sense suports )	Qualitat
+manual_filament_change	Canvi manual de filament
+max_bridge_length	Longitud màxima del pont	Suport
+max_layer_height	Màx
+max_resonance_avoidance_speed	Màx
+max_travel_detour_distance	Evitar creuar el perímetre - Longitud màxima del desviament	Qualitat
+max_volumetric_extrusion_rate_slope	Suavitzat de la velocitat d'extrusió
+max_volumetric_extrusion_rate_slope_segment_length	Longitud del segment de suavitzat
+min_bead_width	Amplada mínima del perímetre	Qualitat
+min_feature_size	Mida mínima de l'element	Qualitat
+min_layer_height	Mín
+min_length_factor	Longitud mínima del perímetre	Qualitat
+min_resonance_avoidance_speed	Mín
+min_skirt_length	Longitud mínima d'extrusió de la faldilla
+min_width_top_surface	Llindar d'un sol perímetre	Qualitat
+minimum_sparse_infill_area	Llindar mínim de farciment poc dens	Força
+mmu_segmented_region_interlocking_depth	Profunditat d'entrellaçament d'una regió segmentada	Avançat
+mmu_segmented_region_max_width	Amplada màxima d'una regió segmentada	Avançat
+no_slow_down_for_cooling_on_outwalls	No freneu a les parets exteriors
+notes	Notes de configuració
+nozzle_diameter	Diàmetre del broquet( nozzle )
+nozzle_height	Alçada del broquet
+nozzle_hrc	HRC del Broquet
+nozzle_temperature	Temperatura del broquet( nozzle )
+nozzle_temperature_range_high	Màx
+nozzle_temperature_range_low	Mín
+nozzle_type	Tipus de broquet		Indefinit|Acer endurit|Acer inoxidable||Llautó
+nozzle_volume	Volum del broquet
+only_one_wall_first_layer	Només un perímetre a la primera capa	Qualitat
+only_one_wall_top	Només un perímetre a les superfícies superiors	Qualitat
+ooze_prevention	Activar
+optional_cooling_fan_speed	Velocitat del ventilador
+optional_fan_full_speed_layer	Velocitat màxima del ventilador a la capa
+other_layers_print_sequence	Seqüència d'impressió d'altres capes
+outer_wall_acceleration	Perímetre exterior	Velocitat
+outer_wall_filament_id	Perímetres exteriors	Extrusors
+outer_wall_flow_ratio	Proporció de flux de la paret exterior	Avançat
+outer_wall_jerk	Perímetre exterior	Velocitat
+outer_wall_line_width	Perímetre exterior	Qualitat
+outer_wall_speed	Perímetre exterior	Velocitat
+overhang_1_4_speed		Velocitat
+overhang_2_4_speed		Velocitat
+overhang_3_4_speed		Velocitat
+overhang_4_4_speed		Velocitat
+overhang_fan_speed	Velocitat del ventilador de voladissos i ponts externs
+overhang_fan_threshold	Llindar d'activació de refrigeració en volada
+overhang_flow_ratio	Proporció de flux per a voladissos	Avançat
+overhang_reverse	Inversió del voladís	Qualitat
+overhang_reverse_internal_only	Invertir només els perímetres interns	Qualitat
+overhang_reverse_threshold	Llindar d'inversió en voladís	Qualitat
+overhang_totally_speed		Velocitat
+override_filament_scarf_seam_setting		Qualitat
+parking_pos_retraction	Posició d'aturada de filament
+pellet_flow_coefficient	Coeficient de flux de pellets
+pellet_modded_printer	Impressora modificada de pellets
+post_process	Scripts de postprocessament
+precise_outer_wall	Perímetre precís	Qualitat
+precise_z_height	Alçada Z precisa	Qualitat
+preferred_orientation	Orientació preferida
+preheat_steps	Passos de preescalfament
+preheat_time	Temps de preescalfament
+pressure_advance	Avanç de Pressió Lineal( Pressure advance )
+prime_tower_acceleration	Acceleració
+prime_tower_brim_width	Ample de la Vora d'Adherència		Automàtic
+prime_tower_extra_rib_length	Longitud del nervi addicional
+prime_tower_fillet_wall	Paret amb arrodoniment
+prime_tower_ironing_speed	Velocitat de planxat
+prime_tower_line_width	Amplada de línia
+prime_tower_rib_width	Amplada del nervi
+prime_tower_width	Amplada
+prime_tower_wipe_distance	Distància de Neteja
+prime_tower_wipe_speed	Velocitat de neteja
+prime_volume	Volum de purga
+print_flow_ratio	Relació de flux	Qualitat
+print_host	Nom d'equip, IP o URL
+print_host_webui	Interfície d'Usuari del dispositiu
+print_order	Ordre intracapa		Per defecte|Com a llista d'objectes||
+print_sequence	Seqüència d'impressió		Capa|Objecte
+printable_area	Àrea imprimible
+printable_height	Alçada imprimible
+printer_model	Tipus d'impressora
+printer_notes	Notes de la impressora
+printer_structure	Estructura de la impressora		Indefinit|CoreXY|I3|Hbot|Delta
+printer_technology	Tecnologia d'impressora
+printer_variant	Model d'impressora
+printhost_apikey	Clau API / Contrasenya
+printhost_authorization_type	Tipus d'autorització		|HTTP-Digest
+printhost_cafile	Arxiu HTTPS CA
+printhost_password	Contrasenya
+printhost_port	Impressora
+printhost_ssl_ignore_revoke	Ignorar les comprovacions de revocació de certificats HTTPS
+printhost_user	Usuari
+printing_by_object_gcode	Codi-G entre Objectes
+purge_in_prime_tower	Purgar a la Torre de Purga
+raft_contact_distance	Distància Z de contacte de la Vora d'Adherència	Suport
+raft_expansion	Expansió de la Vora d'Adherència	Suport
+raft_first_layer_density	Densitat de la primera capa	Suport
+raft_first_layer_expansion	Expansió de la primera capa	Suport
+raft_layers	Capes de Vora d'Adherència	Suport
+reduce_crossing_wall	Evitar creuar perímetre	Qualitat
+reduce_fan_stop_start_freq	Mantenir el ventilador sempre encès
+reduce_infill_retraction	Reduir la retracció de farciment
+reduce_infill_retraction_mode	Reduir la retracció de farciment		No activat|Automàtic|Habilitat
+relative_bridge_angle		Força
+resolution	Resolució
+resonance_avoidance	Evitació de ressonància
+retract_before_wipe	Quantitat de retracció abans de netejar
+retract_length_toolchange	Longitud de retracció (Canvi d'eina)
+retract_lift_above	Límit inferior de salt en Z
+retract_lift_below	Límit superior de salt en Z
+retract_lift_enforce	A les superfícies		Totes les superfícies|Només a dalt|Només a baix|A dalt i a baix
+retract_restart_extra	Longitud addicional en reiniciar
+retract_restart_extra_toolchange	Longitud addicional en reiniciar (Canvi d'eina)
+retract_when_changing_layer	Retracció quan canvia de capa
+retraction_distances_when_cut	Distància de retracció quan es talla
+retraction_length	Longitud de Retracció
+retraction_minimum_travel	Llindar de distància de desplaçament
+retraction_speed	Velocitat de retracció
+role_base_wipe_speed		Qualitat
+role_based_wipe_speed		Velocitat
+scan_first_layer	Escanejar la primera capa
+scarf_angle_threshold	Llindar d'angle condicional	Qualitat
+scarf_joint_flow_ratio	Relació de flux de l'Unió en Bisell	Qualitat
+scarf_joint_speed	Velocitat d'Unió en Bisell	Qualitat
+scarf_overhang_threshold	Llindar d'angle condicional	Qualitat
+seam_embedded_headroom		Qualitat
+seam_gap	Espai entre costures	Qualitat
+seam_placement_away_from_overhangs		Qualitat
+seam_position	Posició de la costura	Qualitat	Més proper|Alineat|Alineat al darrere|Darrere|Aleatori
+seam_slope_conditional	Unió en Bisell condicional	Qualitat
+seam_slope_entire_loop	Unió en Bisell al voltant de tota la paret	Qualitat
+seam_slope_gap		Qualitat
+seam_slope_inner_walls	Unió en Bisell per a parets interiors	Qualitat
+seam_slope_min_length	Longitud de l'Unió en Bisell	Qualitat
+seam_slope_start_height	Alçada d'inici de l'Unió en Bisell	Qualitat
+seam_slope_steps	Passos de l'Unió en Bisell	Qualitat
+seam_slope_type	Unió en Bisell de costura( beta )	Qualitat	Cap|Contorn|Contorn i forat
+separated_infills		Força
+set_other_flow_ratios	Estableix altres proporcions de flux	Avançat
+single_extruder_multi_material	Extrusor únic multimaterial
+single_extruder_multi_material_priming	Purgar tots els extrusors d'impressió
+single_loop_draft_shield	Un sol bucle després de la primera capa
+skeleton_infill_density	Densitat del farciment esquelet	Força
+skeleton_infill_line_width	Amplada de línia de l'esquelet	Força
+skin_infill_density	Densitat del farciment de pell	Força
+skin_infill_depth	Profunditat del farciment de pell	Força
+skin_infill_line_width	Amplada de línia de la pell	Força
+skirt_distance	Distància de la faldilla
+skirt_height	Alçada de la faldilla
+skirt_loops	Voltes de la faldilla
+skirt_speed	Velocitat de la faldilla
+skirt_start_angle	Punt d'inici de la faldilla	Suport
+skirt_type	Tipus de faldilla		Combinat|Objecte
+slice_closing_radius	Radi de tancament dels buits en laminar	Qualitat
+slicing_mode	Mode de laminat	Altres	Per defecte|Parell-imparell|Tancar els forats
+slow_down_for_layer_cooling	Reduir la velocitat d'impressió per millorar la refrigeració de les capes
+slow_down_layer_time	Temps de capa
+slow_down_layers	Nombre de capes lentes	Velocitat
+slow_down_min_speed	Velocitat d'impressió mínima
+slowdown_end_acc		Velocitat
+slowdown_end_height		Velocitat
+slowdown_end_speed		Velocitat
+slowdown_for_curled_perimeters	Alentir la velocitat per a perímetres corbats	Velocitat
+slowdown_start_acc		Velocitat
+slowdown_start_height		Velocitat
+slowdown_start_speed		Velocitat
+small_area_infill_flow_compensation	Compensació de flux d'àrea petita( beta )	Qualitat
+small_area_infill_flow_compensation_model	Model de Compensació de Flux
+small_perimeter_speed	Petits perímetres	Velocitat
+small_perimeter_threshold	Llindar de perímetres petits	Velocitat
+small_support_perimeter_speed		Velocitat
+small_support_perimeter_threshold		Velocitat
+smooth_coefficient		Qualitat
+smooth_speed_discontinuity_area		Qualitat
+solid_infill_direction	Direcció de farciment sòlid	Força
+solid_infill_filament		Extrusors
+solid_infill_rotate_template	Plantilla de rotació del farciment sòlid	Força
+sparse_infill_acceleration	Farciment poc dens	Velocitat
+sparse_infill_anchor			0 ( sense ancoratges oberts )|||||1000 ( il·limitat )
+sparse_infill_anchor_max			|||||1000 ( il·limitat )
+sparse_infill_density	Densitat de farciment poc dens	Força
+sparse_infill_filament		Extrusors
+sparse_infill_filament_id	Farciment	Extrusors
+sparse_infill_flow_ratio	Proporció de flux del farciment dispers	Avançat
+sparse_infill_line_width	Farciment poc dens	Qualitat
+sparse_infill_pattern	Patró farciment poc dens	Força	Rectilini|Alineat Rectilini|Zig Zag|Cross Zag|Locked Zag|Lineal|Graella|Triangles|Tri-hexàgon|Cúbic|Cúbic adaptatiu|Quart cúbic|Suport Cúbic|Llampec|Panal d'abella|Panal d'abella 3D|Rusc lateral|Gelosia 2D|Quadrícula|TPMS-D|TPMS-FK|Giroide|Concèntric|Corba de Hilbert|Acords d'Arquimedes|Octograma en Espiral
+sparse_infill_rotate_template	Plantilla de rotació del farciment dispers	Força
+sparse_infill_smooth_factor		Força
+sparse_infill_speed	Farciment poc dens	Velocitat
+spiral_finishing_flow_ratio	Relació de flux de finalització en Espiral
+spiral_mode	Gerro en Espiral
+spiral_mode_max_xy_smoothing	Suavitzat màxim XY
+spiral_mode_smooth	Suavitzar l'Espiral
+spiral_starting_flow_ratio	Relació de flux d'inici en Espiral
+staggered_inner_seams	Costures interiors esglaonades	Qualitat
+standby_temperature_delta	Variació de temperatura
+start_end_points	Punts d'inici i final
+supertack_plate_temp	Temperatura del llit
+supertack_plate_temp_initial_layer	Temperatura del llit en la capa inicial
+support_air_filtration	Admet filtració d'aire
+support_angle	Angle del patró	Suport
+support_base_pattern	Patró de la base	Suport	Per defecte|Rectilini|Quadrícula rectilínia|Panal d'abella|Llampec|Buit
+support_base_pattern_spacing	Espaiat del patró base	Suport
+support_bottom_interface_spacing	Espai entre línies de la interfície inferior	Suport
+support_bottom_z_distance	Distància Z inferior	Suport
+support_chamber_temp_control	Admet Control de temperatura de la cambra
+support_critical_regions_only	Suports només a regions crítiques	Suport
+support_expansion	Expansió de Suport Normal	Suport
+support_filament	Base del Suport/Vora d'Adherència	Suport
+support_flow_ratio	Proporció de flux del suport	Avançat
+support_interface_bottom_layers	Capes de la interfície inferior	Suport	Igual que la part superior
+support_interface_filament	Interfície de Suport/Vora d'Adherència	Suport
+support_interface_flow_ratio	Proporció de flux de la interfície de suport	Avançat
+support_interface_loop_pattern	La interfície usa patró de bucle	Suport
+support_interface_not_for_body	Evitar el filament de la interfície per a la base	Suport
+support_interface_pattern	Patró de la interfície	Suport	Per defecte|Rectilini|Concèntric||Entrellaçat Rectilini|Graella
+support_interface_spacing	Espai entre línies de la interfície superior	Suport
+support_interface_speed	Interfície de suport	Velocitat
+support_interface_top_layers	Capes de la interfície superior	Suport
+support_ironing	Planxat d'interfície de suport	Suport
+support_ironing_direction		Suport
+support_ironing_flow	Flux de planxat del suport	Suport
+support_ironing_inset		Suport
+support_ironing_pattern	Patró de planxat del suport	Suport	Rectilini|Concèntric
+support_ironing_spacing	Espaiat de les línies de planxat del suport	Suport
+support_ironing_speed		Suport
+support_line_width	Suport	Qualitat
+support_material_interface_fan_speed	Velocitat del ventilador a la interfície de suport
+support_multi_bed_types	Admetre diversos tipus de llits
+support_object_first_layer_gap	Distància suport/objecte a xy	Suport
+support_object_xy_distance	Distància suport/objecte a XY	Suport
+support_on_build_plate_only	Només a la placa d'impressió	Suport
+support_remove_small_overhang	Ignora voladissos petits	Suport
+support_speed	Suport	Velocitat
+support_style	Estil	Suport	Per defecte (Quadrícula/Orgànic)|Graella|Ajustat|Orgànic|Arbre Prim|Arbre Fort|Arbre Híbrid
+support_threshold_angle	Pendent màxim	Suport
+support_threshold_overlap	Superposició de llindars	Suport
+support_top_z_distance	Distància Z superior	Suport
+support_type	Tipus	Suport	Normal (automàtic)|Arbre (automàtic)|Normal (manual)|Arbre (manual)
+symmetric_infill_y_axis	Farciment simètric eix Y	Força
+temperature_vitrification	Temperatura d'estovament
+template_custom_gcode	Codi-G personalitzat
+textured_cool_plate_temp	Temperatura del llit
+textured_cool_plate_temp_initial_layer	Temperatura del llit en la capa inicial
+textured_plate_temp	Temperatura del llit
+textured_plate_temp_initial_layer	Temperatura del llit en la capa inicial
+thick_bridges	Ponts exteriors gruixuts	Qualitat
+thick_internal_bridges	Ponts interiors gruixuts	Qualitat
+thumbnails	Mida Miniatures al Codi-G
+thumbnails_format	Format de les miniatures del Codi-G
+time_cost	Cost per Temps
+time_lapse_gcode	Codi-G time lapse
+timelapse_type	Timelapse		Tradicional|Suau
+toolchange_cyclic_first_layer		Avançat
+toolchange_cyclic_order		Avançat
+toolchange_ordering		Avançat	Per defecte|
+top_bottom_infill_wall_overlap	Farciment superposat a paret superior/inferior"	Força
+top_color_penetration_layers		Força
+top_layer_direction		Força
+top_one_wall_type	Només un perímetre a les superfícies superiors	Qualitat	|Totes les superfícies superiors|Només la última superfície superior
+top_shell_layers	Capes sòlides superiors	Força
+top_shell_thickness	Gruix mínim de la carcassa superior	Força
+top_solid_infill_flow_ratio	Ratio de flux superficial superior	Avançat
+top_surface_acceleration	Farciment sòlid superior	Velocitat
+top_surface_density	Densitat de la superfície superior	Força
+top_surface_expansion		Força
+top_surface_expansion_direction		Força
+top_surface_expansion_margin		Força
+top_surface_filament_id	Farciment sòlid superior	Extrusors
+top_surface_fill_order		Força	Per defecte||
+top_surface_jerk	Farciment sòlid superior	Velocitat
+top_surface_line_width	Farciment sòlid superior	Qualitat
+top_surface_pattern	Patró de superfície superior	Força	Monotònic|Línia mononotònica|Rectilini|Alineat Rectilini|Concèntric||Corba de Hilbert|Acords d'Arquimedes|Octograma en Espiral
+top_surface_speed	Farciment sòlid superior	Velocitat
+top_z_overrides_xy_distance		Suport
+travel_acceleration	Recorregut	Velocitat
+travel_jerk	Recorregut	Velocitat
+travel_slope	Angle de viatge
+travel_speed	Recorregut
+tree_support_adaptive_layer_height	Alçada de Capa Adaptativa	Qualitat
+tree_support_angle_slow	Angle de branca preferit	Suport
+tree_support_auto_brim	Amplada de la Vora d'Adherència automàtica	Qualitat
+tree_support_branch_angle	Angle de branca de suport en arbre	Suport
+tree_support_branch_angle_organic	Angle de branca de suport en arbre	Suport
+tree_support_branch_diameter	Diàmetre de la branca del suport en arbre	Suport
+tree_support_branch_diameter_angle	Angle de diàmetre de la branca	Suport
+tree_support_branch_diameter_organic	Diàmetre de la branca del suport en arbre	Suport
+tree_support_branch_distance	Distància de la branca de suport en arbre	Suport
+tree_support_branch_distance_organic	Distància de la branca de suport en arbre	Suport
+tree_support_brim_width	Amplada de la Vora d'Adherència del suport en arbre	Qualitat
+tree_support_tip_diameter	Diàmetre de la punta	Suport
+tree_support_top_rate	Densitat de branques	Suport
+tree_support_wall_count	Parets al voltant del suport	Suport
+unsupported_wall_last		Qualitat
+upward_compatible_machine	màquina compatible ascendent
+use_firmware_retraction	Utilitza la retracció del firmware
+use_relative_e_distances	Utilitzar distàncies E relatives
+vertical_shell_speed		Velocitat
+wall_direction	Direcció del bucle de perímetre	Qualitat	En sentit contrari a les agulles del rellotge|En el sentit de les agulles del rellotge
+wall_distribution_count	Recompte de distribució de perímetres	Qualitat
+wall_filament	Parets	Extrusors
+wall_generator	Generador de perímetre	Qualitat	Clàssic|Aràcne
+wall_loops	Bucles de perímetre	Força
+wall_maximum_deviation		Qualitat
+wall_maximum_resolution		Qualitat
+wall_sequence	Ordre d'impressió de perímetres	Qualitat	Interior/Exterior|Exterior/Interior|Interior/Exterior/Interior
+wall_transition_angle	Angle llindar de transició de perímetre	Qualitat
+wall_transition_filter_deviation	Marge de filtre de transició de perímetre	Qualitat
+wall_transition_length	Longitud de transició de perímetre	Qualitat
+wipe	Netejar durant retracció
+wipe_before_external_loop	Netejar abans del bucle extern	Qualitat
+wipe_distance	Distància de Neteja
+wipe_inward		Qualitat
+wipe_inward_distance		Qualitat
+wipe_on_loops	Neteja en bucles	Qualitat
+wipe_speed	Velocitat de neteja	Velocitat
+wipe_tower_bridging	Distància màxima dels ponts
+wipe_tower_cone_angle	Angle de vèrtex del con d'estabilització
+wipe_tower_extra_flow	Flux addicional per a la purga
+wipe_tower_extra_rib_length	Longitud del nervi addicional
+wipe_tower_extra_spacing	Espaiat de les línies de la Torre de Purga
+wipe_tower_filament	Torre de Purga	Extrusors
+wipe_tower_fillet_wall	Paret amb arrodoniment
+wipe_tower_max_purge_speed	Velocitat màxima d'impressió de la torre de purga
+wipe_tower_no_sparse_layers	Sense capes poc denses( beta )
+wipe_tower_rib_width	Amplada del nervi
+wipe_tower_rotation_angle	Angle de rotació de la Torre de Purga
+wipe_tower_type	Tipus de torre de purga		Tipus 1|Tipus 2
+wipe_tower_wall_type	Tipus de paret		Rectangle|Con|Nervi
+wiping_volumes_extruders	Volums de purga - volums de càrrega/descàrrega
+xy_contour_compensation	Compensació del contorn X-Y	Qualitat
+xy_hole_compensation	Compensació de forat( contorn intern ) X-Y	Qualitat
+z_direction_outwall_speed_continuous		Qualitat
+z_hop	Alçada Z-hop
+z_hop_types	Tipus de salt en Z		Automàtic|Normal|Pendent|Espiral
+z_offset	Separació Z
+zaa_dont_alternate_fill_direction		Qualitat
+zaa_enabled		Qualitat
+zaa_min_z		Qualitat
+zaa_minimize_perimeter_height		Qualitat

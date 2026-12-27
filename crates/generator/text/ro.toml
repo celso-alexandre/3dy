@@ -1,0 +1,21 @@
+[refusal]
+missing = "Pe acest calculator nu există un program care face modele 3D din fotografii."
+no_protection = "Nu am putut deschide cu protecție programul de modele 3D. Nu s-a schimbat nimic."
+weak_graphics = "Acest calculator nu poate face modele 3D: placa video are nevoie de {needed} GB de memorie și are {found} GB."
+weak_memory = "Acest calculator nu poate face modele 3D: are nevoie de {needed} GB de memorie și are {found} GB."
+busy_game = "Un joc e deschis. Închide-l ca să faci modelul 3D."
+busy_graphics = "Alt program folosește placa video: trebuie {needed} GB liberi și sunt {found} GB."
+busy_memory = "Calculatorul nu are destulă memorie liberă: trebuie {needed} GB și sunt {found} GB. Închide un program."
+busy_card = "Alt program folosește placa video. Nu s-a schimbat nimic."
+busy_slicing = "Felierea folosește memoria. Nu s-a schimbat nimic."
+out_of_graphics = "Placa video a rămas fără memorie. Nu s-a schimbat nimic."
+out_of_memory = "Calculatorul a rămas fără memorie. Nu s-a schimbat nimic."
+too_slow = "Modelul 3D a durat prea mult și a fost oprit. Nu s-a schimbat nimic."
+broken = "Programul care face modele 3D s-a oprit la jumătate. Nu s-a schimbat nimic."
+
+[waiting]
+model = "se face alt model 3D"
+card = "alt program folosește placa video"
+graphics = "placa video are prea puțină memorie liberă"
+memory = "calculatorul are prea puțină memorie liberă"
+slicing = "trebuie să se termine felierea, pentru că nu e memorie pentru amândouă"

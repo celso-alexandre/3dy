@@ -1,7 +1,7 @@
 use eframe::egui::{self, Align2, Color32, FontFamily, FontId, Painter, Pos2, Rect, Shape, Stroke, StrokeKind, Vec2, pos2, vec2};
 use slicer_language::{ENGLISH, LANGUAGES, Language, Script};
 use std::path::PathBuf;
-use std::sync::{Arc, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 #[derive(Clone, Copy)]
 pub struct Theme {
@@ -120,33 +120,56 @@ fn system_font(script: Script) -> Option<(PathBuf, u32)> {
     Some((path, if is_collection { index } else { 0 }))
 }
 
+fn kept_font(path: PathBuf) -> Option<&'static [u8]> {
+    static KEPT: Mutex<Vec<(PathBuf, &'static [u8])>> = Mutex::new(Vec::new());
+    let mut kept = KEPT.lock().unwrap_or_else(PoisonError::into_inner);
+    if let Some((_, bytes)) = kept.iter().find(|(known, _)| *known == path) {
+        return Some(bytes);
+    }
+    let bytes: &'static [u8] = std::fs::read(&path).ok()?.leak();
+    kept.push((path, bytes));
+    Some(bytes)
+}
+
 pub fn shown_languages() -> impl Iterator<Item = &'static Language> {
     static SHOWN: OnceLock<Vec<&'static Language>> = OnceLock::new();
     SHOWN.get_or_init(|| LANGUAGES.iter().filter(|language| language.script == Script::Common || system_font(language.script).is_some()).collect()).iter().copied()
 }
 
-pub fn install_fonts(ctx: &egui::Context) {
+pub fn install_fonts(ctx: &egui::Context, for_every_script: bool) {
     let mut fonts = egui::FontDefinitions::default();
     let script = slicer_language::current().script;
-    let own = system_font(script).and_then(|(path, index)| Some((std::fs::read(path).ok()?, index)));
+    let own = system_font(script).and_then(|(path, index)| Some((kept_font(path)?, index)));
     if own.is_none() && script != Script::Common {
         slicer_language::choose(&LANGUAGES[ENGLISH]);
-    }
-    if let Some((bytes, index)) = own {
-        let mut data = egui::FontData::from_owned(bytes);
-        data.index = index;
-        fonts.font_data.insert("script".into(), Arc::new(data));
-        fonts.families.entry(FontFamily::Proportional).or_default().insert(0, "script".into());
     }
     let weights: [(&str, &[u8]); 3] = [
         ("regular", include_bytes!("../assets/Inter-Regular.ttf")),
         ("medium", include_bytes!("../assets/Inter-Medium.ttf")),
         ("semibold", include_bytes!("../assets/Inter-SemiBold.ttf")),
     ];
-    let fallback = fonts.families[&FontFamily::Proportional].clone();
-    for (name, data) in weights {
+    let mut fallback = fonts.families[&FontFamily::Proportional].clone();
+    if for_every_script {
+        let mut others: Vec<PathBuf> = LANGUAGES.iter().filter_map(|language| Some(system_font(language.script)?.0)).collect();
+        others.sort();
+        others.dedup();
+        for (path, bytes) in others.into_iter().filter_map(|path| Some((path.display().to_string(), kept_font(path)?))) {
+            let mut data = egui::FontData::from_static(bytes);
+            data.tweak.coords.push(b"wght", 400.0);
+            fonts.font_data.insert(path.clone(), Arc::new(data));
+            fallback.push(path);
+        }
+    }
+    for ((name, data), weight) in weights.into_iter().zip([400.0, 500.0, 600.0]) {
         fonts.font_data.insert(name.into(), Arc::new(egui::FontData::from_static(data)));
         let mut family = vec![name.to_string()];
+        if let Some((bytes, index)) = own {
+            let mut data = egui::FontData::from_static(bytes);
+            data.index = index;
+            data.tweak.coords.push(b"wght", weight);
+            fonts.font_data.insert(format!("script {name}"), Arc::new(data));
+            family.push(format!("script {name}"));
+        }
         family.extend(fallback.iter().cloned());
         fonts.families.insert(FontFamily::Name(name.into()), family.clone());
         if name == "regular" {

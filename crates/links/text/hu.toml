@@ -1,0 +1,69 @@
+[menu]
+open_links = "MakerWorld-linkek megnyitása a 3dy-ban"
+explain = "Ha az oldalon az „Open in Bambu Studio” gombra kattintasz, a modell itt nyílik meg. Kikapcsolva visszaáll a korábbi program."
+
+[download]
+title = "Letöltés: {name}"
+from = "innen: {host}"
+cancel = "Mégse"
+done = "Letöltve: {name}"
+
+[refusal]
+not_a_link = "Ez nem MakerWorld-link."
+other_site = "A link nem a MakerWorldről származik. A 3dy csak onnan tölt le."
+not_secure = "A link nem biztonságos. Nyisd meg újra a modellt az oldalon."
+not_a_project = "A link nem 3mf fájlra mutat."
+too_many = "Már túl sok letöltés fut. Várd meg, amíg az egyik befejeződik."
+
+[failure]
+no_connection = "Nem értem el a MakerWorldöt. Ellenőrizd az internetet vagy a tűzfalat, és próbáld újra."
+not_trusted = "Az oldal nem igazolta, hogy valóban a MakerWorld. Semmi sem lett letöltve."
+sent_elsewhere = "A MakerWorld egy másik oldalra irányított. Semmi sem lett letöltve."
+expired = "A link lejárt. Kattints újra az „Open in Bambu Studio” gombra az oldalon."
+refused = "A MakerWorld nem adta ki a fájlt. Próbáld újra később."
+too_large = "A fájl túl nagy."
+too_slow = "A letöltés túl sokáig tartott, vagy félúton leállt. Próbáld újra."
+cut_off = "A fájl hiányosan érkezett meg. Próbáld újra."
+damaged = "Nem a várt fájl töltődött le, ezért töröltem. Próbáld újra."
+not_a_project = "Ami megérkezett, nem 3mf fájl. Semmit sem tartottam meg."
+disk_full = "Nincs hely a lemezen ennek a fájlnak."
+disk = "Nem sikerült menteni a letöltések mappájába."
+cancelled = "Letöltés megszakítva."
+
+[handler]
+not_installed = "A 3dy még nincs telepítve ezen a gépen."
+disk = "Nem sikerült módosítani, melyik program nyissa meg a linkeket."
+overruled = "A rendszer továbbra is másik programban nyitja meg a linkeket ({name})."
+
+[credit]
+question = "Eladhatod?"
+author = "A modell szerzője: {author}"
+unknown_author = "Nincs megadva a szerző"
+license = "Licenc: {license}"
+no_license = "Nincs megadva a licenc"
+original = "Az eredeti modell szerzője: {author}"
+find_page = "Oldal keresése a MakerWorldön"
+
+[selling.yes]
+answer = "Eladhatod"
+reason = "A szerző minden felhasználást megenged. Ismert figurához vagy márkához így is kell a jogtulajdonos engedélye."
+
+[selling.with_credit]
+answer = "Eladhatod, ha feltünteted a szerzőt"
+reason = "Eladáskor add meg a szerzőt és a licencet. Ismert figurához vagy márkához így is kell a jogtulajdonos engedélye."
+
+[selling.check_license]
+answer = "Nézd meg a licencet"
+reason = "Nem engedi módosítani a modellt. Nézd meg az oldalon, hogy szabad-e eladni."
+
+[selling.needs_author]
+answer = "Csak a szerző kereskedelmi licencével"
+reason = "Személyes használatra való. Egyes szerzők árulnak kereskedelmi licencet: nézd meg a modell oldalát."
+
+[selling.no]
+answer = "Nem adhatod el"
+reason = "A licenc tiltja a kereskedelmi felhasználást."
+
+[selling.unknown]
+answer = "Eladás előtt nézd meg az oldalt"
+reason = "A fájl nem adja meg a licencet, vagy az nem ismert licenc."

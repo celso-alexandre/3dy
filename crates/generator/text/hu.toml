@@ -1,0 +1,21 @@
+[refusal]
+missing = "Ezen a gépen nincs program, amely fotóból 3D modellt készít."
+no_protection = "Nem sikerült védetten elindítani a 3D modellező programot. Semmi sem változott."
+weak_graphics = "Ez a gép nem tud 3D modellt készíteni: a videokártyának {needed} GB memória kell, és {found} GB van benne."
+weak_memory = "Ez a gép nem tud 3D modellt készíteni: {needed} GB memória kell, és {found} GB van benne."
+busy_game = "Fut egy játék. Zárd be, hogy elkészülhessen a 3D modell."
+busy_graphics = "Egy másik program használja a videokártyát: {needed} GB szabad memória kell, és {found} GB van."
+busy_memory = "A gépnek kevés a szabad memóriája: {needed} GB kell, és {found} GB van. Zárj be egy programot."
+busy_card = "Egy másik program használja a videokártyát. Semmi sem változott."
+busy_slicing = "A szeletelés foglalja a memóriát. Semmi sem változott."
+out_of_graphics = "Elfogyott a videokártya memóriája. Semmi sem változott."
+out_of_memory = "Elfogyott a gép memóriája. Semmi sem változott."
+too_slow = "A 3D modell túl sokáig készült, ezért leállt. Semmi sem változott."
+broken = "A 3D modellező program félúton leállt. Semmi sem változott."
+
+[waiting]
+model = "másik 3D modell készül"
+card = "egy másik program használja a videokártyát"
+graphics = "a videokártyának kevés a szabad memóriája"
+memory = "a gépnek kevés a szabad memóriája"
+slicing = "előbb a szeletelésnek kell végeznie, mert kettőre nincs elég memória"

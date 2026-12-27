@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "{program} belum terpasang di komputer ini."
+advice = "Pasang {program} dari toko aplikasi, lalu coba lagi."
+[problem.unknown_plate]
+cause = "Pelat ini sudah tidak ada."
+advice = "Pilih pelat lain."
+[problem.no_machine]
+cause = "Pelat ini belum punya printer."
+advice = "Pilih printer untuk pelat ini."
+[problem.other_printer]
+cause = "Pengaturan pelat ini untuk {settings}, tetapi akan dicetak di {machine}."
+advice = "Pilih lagi printernya untuk menyesuaikan pengaturan."
+[problem.empty_plate]
+cause = "Pelat ini tidak punya objek untuk dicetak."
+advice = "Taruh objek di pelat."
+[problem.blank_purge]
+cause = "Purge dari warna {from} ke warna {to} belum dihitung."
+advice = "Minta purge pelat ini dihitung."
+[problem.too_many_colors]
+cause = "Pelat ini memakai {colors} warna, sedangkan printernya hanya punya {places}."
+advice = "Gabungkan warna yang mirip atau pakai printer dengan lebih banyak warna."
+[problem.broken_mesh]
+cause = "Mesh objek {piece} rusak."
+advice = "Perbaiki objeknya atau impor lagi modelnya."
+[problem.outside_plate]
+cause = "Objek ini keluar dari pelat atau terlalu besar: {pieces}."
+advice = "Pindahkan, putar, atau perkecil objeknya supaya muat di pelat."
+[problem.unreachable]
+cause = "Ada bagian cetakan yang tidak terjangkau printer."
+advice = "Jauhkan objek, penyangga, dan menara dari tepi pelat."
+[problem.pieces_collide]
+cause = "Ada objek yang terlalu berdekatan."
+advice = "Beri jarak antar objek."
+[problem.tower_collides]
+cause = "Menara purge menyentuh objek."
+advice = "Pindahkan menara atau objeknya."
+[problem.not_enough_memory]
+cause = "Memori kosong tidak cukup: perlu {needed} GB, yang ada {available} GB."
+advice = "Tutup program lain, lalu coba lagi."
+[problem.out_of_memory]
+cause = "Objek ini terlalu berat: melewati batas memori {limit} GB."
+advice = "Sederhanakan modelnya atau bagi ke dua pelat."
+[problem.timed_out]
+cause = "Proses slice melewati {minutes} menit dan dihentikan."
+advice = "Sederhanakan modelnya atau pakai lapisan yang lebih tebal."
+[problem.busy]
+cause = "Pekerjaan berat lain masih memakai komputer: {other}."
+advice = "Tunggu sampai selesai, lalu coba lagi."
+[problem.cancelled]
+cause = "Proses slice dibatalkan."
+advice = "Slice lagi kapan saja."
+[problem.settings_refused]
+cause = "Slicer menolak satu pengaturan pelat ini: {details}."
+advice = "Kembalikan ke nilai normal."
+[problem.temperatures_differ]
+cause = "Filamen di pelat ini butuh suhu yang sangat berbeda."
+advice = "Pakai filamen sejenis dalam satu pelat."
+[problem.plate_type_unsuitable]
+cause = "Filamen ini tidak cocok dengan jenis pelat yang dipilih."
+advice = "Ganti jenis pelat atau filamennya."
+[problem.spiral_impossible]
+cause = "Mode vas tidak bisa dipakai di pelat ini."
+advice = "Matikan mode vas atau sisakan satu objek dengan satu warna."
+[problem.layers_need_other_support]
+cause = "Tinggi lapisan di pelat ini berbeda-beda, dan penyangga pohon organik tidak bisa dipakai dengan itu."
+advice = "Ganti penyangga ke pohon hibrida. Lapisannya tetap sama."
+[problem.nothing_in_layers]
+cause = "Ada objek dengan lapisan kosong atau melayang: {details}."
+advice = "Letakkan objeknya menempel di pelat atau perbaiki modelnya."
+[problem.crashed]
+cause = "Slicer tertutup sendiri di tengah pekerjaan."
+advice = "Coba lagi. Kalau terulang, periksa apakah modelnya cacat."
+[problem.failed]
+cause = "Slicer tidak bisa men-slice pelat ini (kode {code})."
+advice = "Periksa objek dan pengaturan pelat ini."
+[problem.bad_result]
+cause = "File hasil slice tidak lengkap."
+advice = "Slice lagi."
+[problem.no_protection]
+cause = "Memori slicer tidak bisa dibatasi, jadi saya tidak men-slice."
+advice = "Nyalakan ulang komputer, lalu coba lagi."
+[problem.disk]
+cause = "File hasil slice tidak bisa ditulis."
+advice = "Periksa apakah masih ada ruang disk kosong."
+[finding.merged_pieces]
+cause = "Objek yang menempel di lapisan pertama: {pieces}."
+advice = "Beri jarak supaya hasilnya tidak menyatu."
+[finding.tower_crosses]
+cause = "Menara purge menembus: {pieces}. Kalau dicetak begini, objeknya rusak."
+advice = "Jauhkan menara dari objek itu, lalu slice lagi."
+[finding.pieces_cross]
+cause = "Objek yang tercetak saling menembus: {pieces}."
+advice = "Beri jarak antar objek itu, lalu slice lagi."
+[finding.tower_in_support]
+cause = "Menara purge menembus penyangga. Yang satu bisa merobohkan yang lain saat dicetak."
+advice = "Jauhkan menaranya, lalu slice lagi."
+[finding.tower_touches_support]
+cause = "Menara purge menyentuh penyangga."
+advice = "Biasanya tetap jadi, tetapi lebih aman kalau ada jarak."
+[finding.head_hits_piece]
+cause = "Kalau dicetak satu per satu, kepala cetak menabrak: {pieces}."
+advice = "Beri jarak antar objek atau cetak semuanya sekaligus."
+[finding.tower_outside]
+cause = "Menara purge keluar {over} mm dari pelat, {side}."
+advice = "Pindahkan menara ke dalam pelat."
+[finding.support_outside]
+cause = "Penyangga keluar {over} mm dari pelat, {side}."
+advice = "Jauhkan objek dari tepi itu."
+[finding.piece_outside]
+cause = "Sebagian objek keluar {over} mm dari pelat, {side}."
+advice = "Pindahkan objek ke dalam pelat."
+[finding.unknown_pieces]
+cause = "Tidak semua objek saya kenali di file hasil slice, jadi berat per objek mungkin tidak ada."
+advice = "Periksa lapisannya sebelum mencetak."
+[finding.drawn_pictures]
+cause = "Gambar di file ini hanya gambar sederhana, tampak dari atas."
+advice = "Ini tidak memengaruhi cetakan."
+[finding.weight_differs]
+cause = "Berat hitungan saya ({ours} g) berbeda dari program resmi ({official} g)."
+advice = "Periksa lapisannya sebelum mencetak."
+[finding.setting_ignored]
+cause = "Program resmi tidak memakai pengaturan pelat ini: {settings}."
+advice = "Jangan dicetak. Slice lagi."
+[finding.unused_color]
+cause = "Warna pelat ini tidak muncul di cetakan: {colors}."
+advice = "Kalau bagian berwarnanya sangat tipis, perbesar sedikit gambarnya."
+[finding.roll_not_listed]
+cause = "Anycubic Slicer tidak akan menampilkan warna {color} di daftar gulungan pada jendela kirimnya, padahal warna itu yang pertama dicetak."
+advice = "Sebelum mengirim, periksa gulungan mana yang dipakai printer untuk warna itu."
+[problem.disk_full]
+cause = "Disk hampir penuh: perlu {needed} GB kosong, yang ada {available} GB."
+advice = "Hapus file yang tidak dipakai lagi, lalu coba lagi."
+[finding.setting_unused]
+cause = "Program printer ini tidak memakai pengaturan berikut: {settings}."
+advice = "Periksa lapisannya sebelum mencetak."
+[problem.dangerous]
+cause = "Demi keamanan, pelat ini tidak saya slice. {danger}"
+advice = "Pakai perintah dan suhu normal printer."
+[finding.layer_change_lost]
+cause = "Ada ganti warna atau perintah di tengah cetakan yang diminta file tetapi tidak muncul. Tinggi: {heights} mm."
+advice = "Jangan dicetak. Slice lagi. Kalau tetap begitu, slicer tidak bisa melakukannya di objek ini."
+[finding.own_commands]
+cause = "{commands} Saya memakai perintah normal printer."
+advice = "Kalau kamu percaya file ini, kamu bisa memilih memakai perintahnya."
+
+[compare]
+absent = "tidak ada"
+setting = "Pengaturan {setting}: {ours} di versi kita, {theirs} di versi resmi."
+nozzle = "Suhu nosel: {ours} °C di versi kita, {theirs} °C di versi resmi."
+bed = "Suhu alas: {ours} °C di versi kita, {theirs} °C di versi resmi."
+purge = "Purge dari {from} ke {to}: {ours} mm³ di versi kita, {theirs} mm³ di versi resmi."
+changes = "Ganti warna: {ours} di versi kita, {theirs} di versi resmi."
+order = "Urutan warnanya berbeda mulai lapisan {layer}."
+colors = "Warna yang dipakai: {ours} di versi kita, {theirs} di versi resmi."
+layers = "Lapisan: {ours} di versi kita sampai {own_height} mm (yang pertama {own_first} mm), {theirs} di versi resmi sampai {other_height} mm (yang pertama {other_first} mm)."
+weight = "{kind} warna {color}: {ours} g di versi kita, {theirs} g di versi resmi."
+moved = "Semua objek di versi kita bergeser sama jauh: {across} dan {along}."
+right = "{distance} mm ke kanan"
+left = "{distance} mm ke kiri"
+back = "{distance} mm ke belakang"
+front = "{distance} mm ke depan"
+rearranged = "Objek berada di tempat lain, bergeser sampai {distance} mm."
+pieces = "Jumlah objek: {ours} di versi kita, {theirs} di versi resmi."
+start = "Perintah awal: {ours} baris hanya di versi kita (seperti {own_line}), {theirs} hanya di versi resmi (seperti {other_line})."
+end = "Perintah akhir: {ours} baris hanya di versi kita (seperti {own_line}), {theirs} hanya di versi resmi (seperti {other_line})."
+time = "Waktu: {ours} di versi kita, {theirs} di versi resmi."
+causes = "Mungkin karena: {settings}."
+more = "Dan {count} perbedaan lagi pada {topic}."
+equal = "Sama di keduanya: {topics}."
+[compare.topic]
+settings = "pengaturan"
+nozzle = "suhu nosel"
+bed = "suhu alas"
+purge = "purge per ganti warna"
+color_order = "urutan warna"
+layers = "lapisan"
+weight = "berat per warna"
+supports = "penyangga"
+place = "posisi objek"
+start = "perintah awal"
+end = "perintah akhir"
+time = "waktu"
+[compare.kind]
+outer_wall = "Dinding luar"
+inner_wall = "Dinding dalam"
+overhang_wall = "Dinding overhang"
+sparse_infill = "Isian renggang"
+solid_infill = "Isian padat"
+top_surface = "Permukaan atas"
+bottom_surface = "Permukaan bawah"
+bridge = "Jembatan"
+gap_infill = "Isian celah"
+ironing = "Penyetrikaan"
+skirt = "Skirt"
+brim = "Brim"
+support = "Penyangga"
+support_interface = "Antarmuka penyangga"
+tower = "Menara purge"
+start = "Awal"
+purge = "Purge"
+other = "Garis lain"
+
+[problem.unsafe]
+cause = "Pemeriksaan akhir menemukan masalah di file cetak. {reasons}"
+advice = "Saya tidak akan mencetaknya seperti ini. Periksa pengaturan pelat, lalu slice lagi."
+[side]
+left = "di kiri"
+right = "di kanan"
+front = "di depan"
+back = "di belakang"
+below = "di bawah"
+above = "di atas"
+[safety]
+hot_nozzle = "Nosel mencapai {found} °C pada warna {color}, sedangkan batas {material} adalah {wanted} °C."
+cold_nozzle = "Nosel mencetak pada {found} °C untuk warna {color}, sedangkan {material} perlu minimal {wanted} °C."
+hot_command = "Ada perintah di file yang meminta nosel {found} °C, sedangkan batas cetakan ini {wanted} °C."
+hot_bed = "Alas mencapai {found} °C, sedangkan batasnya {wanted} °C."
+outside = "{what} keluar dari pelat {side}: mencapai {axis} = {found} mm, sedangkan printer hanya sampai {axis} = {wanted} mm. Jauhkan objek dari sisi itu."
+movement = "Sebuah gerakan"
+unreadable = "Ada gerakan tanpa angka."
+layers = "File ini punya {found} lapisan, seharusnya {wanted}."
+pauses = "File ini punya {found} jeda, seharusnya {wanted}."
+colors = "File ini memakai {found} warna, seharusnya {wanted}, atau warnanya tertukar."
+ending = "Perintah akhir yang mematikan pemanas tidak ada."
+purge = "Tabel purge di file tidak ada atau berbeda dari purge pelat ini."
+
+color_list = "Daftar warna di file tidak cocok dengan tempat yang terlihat di sini: tempat {color} berbeda."
+color_place = "File ini mencetak dengan tempat {color}, yang tidak berisi warna dari pelat ini."
+color_swapped = "Warnanya tertukar: yang seharusnya di tempat {color} akan dicetak dengan tempat {found}."
+
+[finding.note_floating]
+cause = "Ada bagian objek yang mulai di udara, tanpa apa pun di bawahnya."
+advice = "Tambah penyangga atau putar objeknya."
+[finding.note_overhang]
+cause = "Bagian besar objek ini menggantung dan bisa jatuh."
+advice = "Tambah penyangga atau putar objeknya."
+[finding.note_only_from_plate]
+cause = "Ada bagian objek tanpa penyangga, karena penyangga hanya boleh mulai dari pelat."
+advice = "Izinkan penyangga mulai dari objek juga, atau putar objeknya."
+[finding.note_too_close]
+cause = "Ada objek yang terlalu berdekatan. Nosel bisa menabraknya."
+advice = "Beri jarak antar objek."
+[finding.note_keep_out]
+cause = "Ada objek di sudut pelat yang dipakai printer."
+advice = "Jauhkan objek dari sudut itu."
+[finding.note_too_tall]
+cause = "Ada objek yang terlalu tinggi dan bisa tertabrak printer."
+advice = "Rebahkan objeknya atau perkecil."
+[finding.note_empty_layer]
+cause = "Di satu ketinggian objek ini tidak ada yang dicetak."
+advice = "Putar objeknya atau tambah penyangga."
+[finding.note_timelapse]
+cause = "Video cetaknya bisa tampak berbeda atau meninggalkan bekas di objek."
+advice = "Kalau kamu tidak memakai videonya, tidak ada pengaruhnya."
+[finding.note_clogging]
+cause = "Filamen ini melunak karena panas di dalam printer dan bisa menyumbat nosel."
+advice = "Cetak dengan pintu terbuka atau tanpa tutup."
+[finding.note_wrong_plate]
+cause = "Jenis pelat yang dipilih tidak cocok dengan salah satu filamen."
+advice = "Ganti jenis pelat di pengaturan."
+[finding.note_tower]
+cause = "Menara purge tidak cocok dengan satu pengaturan pelat ini."
+advice = "Lihat di lapisan apakah menaranya sudah benar."
+[finding.note_shrinkage]
+cause = "Filamen ini menyusut saat dingin. Ukurannya bisa sedikit berubah."
+advice = "Ini hanya penting kalau objeknya harus pas dengan objek lain."
+[finding.note_unknown]
+cause = "Slicer memperingatkan ada masalah di pelat ini."
+advice = "Lihat lapisannya. Kalau ada yang aneh, putar objeknya atau tambah penyangga."

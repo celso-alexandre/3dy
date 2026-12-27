@@ -1,0 +1,5 @@
+[error]
+nothing_there = "Orada gösterilecek bir parça yok."
+bad_zoom = "İstediğiniz bölgeyi anlayamadım. \"z 40..60\" veya \"v12 C4:F7\" kullanın."
+view_not_found = "O resim artık yok. Başka bir tane isteyin."
+no_piece = "O parça hiçbir tablada değil."

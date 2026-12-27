@@ -1,0 +1,5 @@
+[error]
+nothing_there = "Tidak ada objek yang bisa ditampilkan di situ."
+bad_zoom = "Saya tidak mengerti bagian yang diminta. Pakai \"z 40..60\" atau \"v12 C4:F7\"."
+view_not_found = "Gambar itu sudah tidak ada. Minta gambar lain."
+no_piece = "Objek itu tidak ada di pelat mana pun."

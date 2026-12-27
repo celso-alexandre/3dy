@@ -1,0 +1,21 @@
+[refusal]
+missing = "Det finns inget program på den här datorn som gör 3D-modeller av foton."
+no_protection = "Jag kunde inte öppna 3D-modellprogrammet med skydd. Inget ändrades."
+weak_graphics = "Den här datorn kan inte göra 3D-modeller: grafikkortet behöver {needed} GB minne och har {found} GB."
+weak_memory = "Den här datorn kan inte göra 3D-modeller: den behöver {needed} GB minne och har {found} GB."
+busy_game = "Ett spel är öppet. Stäng det för att göra 3D-modellen."
+busy_graphics = "Ett annat program använder grafikkortet: {needed} GB måste vara ledigt och det finns {found} GB."
+busy_memory = "Datorn har för lite ledigt minne: det behövs {needed} GB och det finns {found} GB. Stäng ett program."
+busy_card = "Ett annat program använder grafikkortet. Inget ändrades."
+busy_slicing = "Slicningen använder minnet just nu. Inget ändrades."
+out_of_graphics = "Grafikkortets minne räckte inte. Inget ändrades."
+out_of_memory = "Datorns minne räckte inte. Inget ändrades."
+too_slow = "3D-modellen tog för lång tid och stoppades. Inget ändrades."
+broken = "Programmet som gör 3D-modeller stannade halvvägs. Inget ändrades."
+
+[waiting]
+model = "en annan 3D-modell håller på att göras"
+card = "ett annat program använder grafikkortet"
+graphics = "grafikkortet har för lite ledigt minne"
+memory = "datorn har för lite ledigt minne"
+slicing = "slicningen måste bli klar först, för minnet räcker inte till båda"

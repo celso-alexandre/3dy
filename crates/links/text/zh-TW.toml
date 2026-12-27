@@ -1,0 +1,69 @@
+[menu]
+open_links = "用 3dy 開啟 MakerWorld 連結"
+explain = "在網站上點「Open in Bambu Studio」時，模型會在這裡開啟。關閉這個選項就會恢復成之前的軟體。"
+
+[download]
+title = "正在下載 {name}"
+from = "來自 {host}"
+cancel = "取消"
+done = "已下載：{name}"
+
+[refusal]
+not_a_link = "這個連結不是 MakerWorld 的。"
+other_site = "這個連結不是來自 MakerWorld。3dy 只從那裡下載。"
+not_secure = "這個連結不安全。請在網站上重新開啟模型。"
+not_a_project = "這個連結不是 3mf 檔案。"
+too_many = "下載項目太多了。請等其中一個完成。"
+
+[failure]
+no_connection = "無法連上 MakerWorld。請檢查網路或防火牆後再試一次。"
+not_trusted = "這個網站無法證明自己是 MakerWorld。沒有下載任何內容。"
+sent_elsewhere = "MakerWorld 轉到了別的網站。沒有下載任何內容。"
+expired = "連結已過期。請在網站上再點一次「Open in Bambu Studio」。"
+refused = "MakerWorld 沒有提供檔案。請稍後再試。"
+too_large = "檔案太大了。"
+too_slow = "下載花太久或中途停止了。請再試一次。"
+cut_off = "收到的檔案不完整。請再試一次。"
+damaged = "下載的檔案和預期不符，已刪除。請再試一次。"
+not_a_project = "收到的不是 3mf 檔案，沒有保留。"
+disk_full = "磁碟空間放不下這個檔案。"
+disk = "無法存到下載資料夾。"
+cancelled = "下載已取消。"
+
+[handler]
+not_installed = "這台電腦還沒有安裝 3dy。"
+disk = "無法更改開啟這些連結的軟體。"
+overruled = "系統仍然用另一個軟體開啟這些連結（{name}）。"
+
+[credit]
+question = "可以拿來賣嗎？"
+author = "模型作者：{author}"
+unknown_author = "未註明作者"
+license = "授權：{license}"
+no_license = "未註明授權"
+original = "根據 {author} 的模型製作"
+find_page = "在 MakerWorld 上找頁面"
+
+[selling.yes]
+answer = "可以賣"
+reason = "作者允許任何用途。知名角色或品牌仍然需要權利人的許可。"
+
+[selling.with_credit]
+answer = "可以賣，但要註明作者"
+reason = "販售時請寫明作者和授權。知名角色或品牌仍然需要權利人的許可。"
+
+[selling.check_license]
+answer = "請查看授權"
+reason = "它不允許修改模型。請在頁面上確認是否可以販售。"
+
+[selling.needs_author]
+answer = "沒有作者的商業授權不能賣"
+reason = "僅限個人使用。有些作者會販售商業授權，請查看模型頁面。"
+
+[selling.no]
+answer = "不能賣"
+reason = "授權禁止商業用途。"
+
+[selling.unknown]
+answer = "販售前請查看頁面"
+reason = "檔案沒有註明授權，或不是常見的授權。"

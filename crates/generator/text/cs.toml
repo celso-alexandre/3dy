@@ -1,0 +1,21 @@
+[refusal]
+missing = "V tomto počítači není program na tvorbu 3D modelů z fotek."
+no_protection = "Program na 3D modely se nepodařilo bezpečně spustit. Nic se nezměnilo."
+weak_graphics = "Tento počítač 3D modely nezvládne: grafická karta musí mít {needed} GB paměti a má {found} GB."
+weak_memory = "Tento počítač 3D modely nezvládne: je potřeba {needed} GB paměti a má {found} GB."
+busy_game = "Běží hra. Zavřete ji, aby šel 3D model vytvořit."
+busy_graphics = "Grafickou kartu používá jiný program: je potřeba {needed} GB volné paměti a k dispozici je {found} GB."
+busy_memory = "Počítač má málo volné paměti: je potřeba {needed} GB a k dispozici je {found} GB. Zavřete některý program."
+busy_card = "Grafickou kartu používá jiný program. Nic se nezměnilo."
+busy_slicing = "Paměť právě používá slicování. Nic se nezměnilo."
+out_of_graphics = "Grafické kartě došla paměť. Nic se nezměnilo."
+out_of_memory = "Počítači došla paměť. Nic se nezměnilo."
+too_slow = "3D model vznikal moc dlouho a práce byla zastavena. Nic se nezměnilo."
+broken = "Program na 3D modely se v půlce zastavil. Nic se nezměnilo."
+
+[waiting]
+model = "vzniká jiný 3D model"
+card = "grafickou kartu používá jiný program"
+graphics = "grafická karta má málo volné paměti"
+memory = "počítač má málo volné paměti"
+slicing = "nejdřív musí skončit slicování, na obojí není dost paměti"

@@ -51,11 +51,16 @@ fn ending(kind: Kind) -> &'static str {
     }
 }
 
-pub fn file_name(label: &str, job: &str, kind: Kind) -> String {
+fn stem(label: &str) -> String {
     let words: String = label.chars().take(4 * LONGEST_STEM).map(plain).collect();
     let stem = words.split_whitespace().collect::<Vec<_>>().join("_");
-    let stem: String = stem.trim_matches('-').chars().take(LONGEST_STEM).collect();
-    let stem = if stem.is_empty() { crate::text::text("file.unnamed") } else { stem };
+    stem.trim_matches('-').chars().take(LONGEST_STEM).collect()
+}
+
+pub fn file_name(label: &str, job: &str, kind: Kind) -> String {
+    let own = stem(label);
+    let own = if own.is_empty() { stem(&crate::text::text("file.unnamed")) } else { own };
+    let stem = if own.is_empty() { "plate" } else { &own };
     format!("{stem}{MARK}{job}{}", ending(kind))
 }
 

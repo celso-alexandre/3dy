@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "這台電腦沒有安裝 {program}。"
+advice = "請從應用程式商店安裝 {program}，然後再試一次。"
+[problem.unknown_plate]
+cause = "這一盤已經不存在了。"
+advice = "請選擇另一盤。"
+[problem.no_machine]
+cause = "這一盤還沒有選擇印表機。"
+advice = "請為這一盤選擇印表機。"
+[problem.other_printer]
+cause = "這一盤的設定是給 {settings} 用的，但要在 {machine} 上列印。"
+advice = "請重新選擇印表機，讓設定自動調整。"
+[problem.empty_plate]
+cause = "這一盤沒有可列印的模型。"
+advice = "請在盤上放一個模型。"
+[problem.blank_purge]
+cause = "從顏色 {from} 到顏色 {to} 的沖刷量還沒有計算。"
+advice = "請計算這一盤的沖刷量。"
+[problem.too_many_colors]
+cause = "這一盤用了 {colors} 種顏色，但印表機只能裝 {places} 種。"
+advice = "請合併相近的顏色，或使用能裝更多顏色的印表機。"
+[problem.broken_mesh]
+cause = "模型 {piece} 的網格已損壞。"
+advice = "請修復模型或重新匯入。"
+[problem.outside_plate]
+cause = "這些模型超出列印板，或是太大：{pieces}。"
+advice = "請移動、旋轉或縮小模型，讓它們放得下。"
+[problem.unreachable]
+cause = "有一部分位在印表機碰不到的地方。"
+advice = "請讓模型、支撐和擦料塔離列印板邊緣遠一點。"
+[problem.pieces_collide]
+cause = "有些模型靠得太近。"
+advice = "請把模型分開一點。"
+[problem.tower_collides]
+cause = "擦料塔碰到了模型。"
+advice = "請移動擦料塔或模型。"
+[problem.not_enough_memory]
+cause = "可用記憶體不足：需要 {needed} GB，目前可用 {available} GB。"
+advice = "請關閉其他軟體後再試一次。"
+[problem.out_of_memory]
+cause = "模型太複雜，超過了 {limit} GB 的記憶體上限。"
+advice = "請簡化模型，或分成兩盤。"
+[problem.timed_out]
+cause = "切片超過 {minutes} 分鐘，已停止。"
+advice = "請簡化模型，或使用較厚的層高。"
+[problem.busy]
+cause = "另一項吃重的工作還在使用電腦：{other}。"
+advice = "請等它完成後再試一次。"
+[problem.cancelled]
+cause = "切片已取消。"
+advice = "隨時都可以重新切片。"
+[problem.settings_refused]
+cause = "切片軟體不接受這一盤的某項設定：{details}。"
+advice = "請把它恢復為標準值。"
+[problem.temperatures_differ]
+cause = "這一盤的幾種線材需要的溫度差太多。"
+advice = "請在同一盤使用同類型的線材。"
+[problem.plate_type_unsuitable]
+cause = "這種線材不適合所選的列印板類型。"
+advice = "請更換列印板類型或線材。"
+[problem.spiral_impossible]
+cause = "這一盤不能使用花瓶模式。"
+advice = "請關閉花瓶模式，或只留下一個單色模型。"
+[problem.layers_need_other_support]
+cause = "這一盤有不同的層高，不能搭配有機樹支撐。"
+advice = "請把支撐改成混合樹。層高維持不變。"
+[problem.nothing_in_layers]
+cause = "有模型出現空層，或懸在空中：{details}。"
+advice = "請讓模型貼在列印板上，或修復模型。"
+[problem.crashed]
+cause = "切片軟體在執行途中自己關閉了。"
+advice = "請再試一次。如果又發生，請檢查模型是否有缺陷。"
+[problem.failed]
+cause = "切片軟體無法切片這一盤（代碼 {code}）。"
+advice = "請檢查這一盤的模型和設定。"
+[problem.bad_result]
+cause = "切片產生的檔案不完整。"
+advice = "請重新切片。"
+[problem.no_protection]
+cause = "無法限制切片軟體的記憶體，所以沒有切片。"
+advice = "請重新開機後再試一次。"
+[problem.disk]
+cause = "無法寫入切片檔案。"
+advice = "請檢查磁碟是否還有空間。"
+[finding.merged_pieces]
+cause = "這些模型的第一層黏在一起了：{pieces}。"
+advice = "請把它們分開一點，以免印出來連成一體。"
+[finding.tower_crosses]
+cause = "擦料塔穿過了：{pieces}。這樣印會毀掉模型。"
+advice = "請把擦料塔移開，然後重新切片。"
+[finding.pieces_cross]
+cause = "這些模型會互相嵌在一起列印：{pieces}。"
+advice = "請把它們分開，然後重新切片。"
+[finding.tower_in_support]
+cause = "擦料塔穿過了支撐。列印時可能互相碰倒。"
+advice = "請把擦料塔移開，然後重新切片。"
+[finding.tower_touches_support]
+cause = "擦料塔碰到了支撐。"
+advice = "通常印得出來，但留點距離比較保險。"
+[finding.head_hits_piece]
+cause = "逐一列印時，列印頭會撞到：{pieces}。"
+advice = "請把模型分開一點，或改成同時列印。"
+[finding.tower_outside]
+cause = "擦料塔超出列印板 {over} mm，位置：{side}。"
+advice = "請把擦料塔移到列印板內。"
+[finding.support_outside]
+cause = "支撐超出列印板 {over} mm，位置：{side}。"
+advice = "請讓模型離那一邊遠一點。"
+[finding.piece_outside]
+cause = "模型有一部分超出列印板 {over} mm，位置：{side}。"
+advice = "請把模型移到列印板內。"
+[finding.unknown_pieces]
+cause = "切片檔案中有些模型認不出來，所以可能缺少個別模型的重量。"
+advice = "列印前請查看分層預覽。"
+[finding.drawn_pictures]
+cause = "檔案中的圖片只是簡單的俯視示意圖。"
+advice = "這不會影響列印。"
+[finding.weight_differs]
+cause = "這裡算出的重量（{ours} g）和官方軟體的（{official} g）不同。"
+advice = "列印前請查看分層預覽。"
+[finding.setting_ignored]
+cause = "官方軟體沒有採用這一盤的這些設定：{settings}。"
+advice = "請不要列印。請重新切片。"
+[finding.unused_color]
+cause = "這一盤的這些顏色沒有出現在列印結果中：{colors}。"
+advice = "如果上色的部分很細，請把圖案稍微放大。"
+[finding.roll_not_listed]
+cause = "Anycubic Slicer 的傳送視窗不會在線軸清單中顯示顏色 {color}，但它是最先列印的顏色。"
+advice = "傳送前，請確認印表機會用哪個線軸列印這個顏色。"
+[problem.disk_full]
+cause = "磁碟快滿了：需要 {needed} GB 可用空間，目前有 {available} GB。"
+advice = "請刪除不再使用的檔案後再試一次。"
+[finding.setting_unused]
+cause = "這台印表機的軟體不使用這些設定：{settings}。"
+advice = "列印前請查看分層預覽。"
+[problem.dangerous]
+cause = "為了安全，沒有切片這一盤。{danger}"
+advice = "請使用印表機的標準指令和溫度。"
+[finding.layer_change_lost]
+cause = "檔案要求在列印途中執行的換色或指令沒有產生。高度：{heights} mm。"
+advice = "請不要列印。請重新切片。如果還是一樣，表示切片軟體無法在這個模型上做到。"
+[finding.own_commands]
+cause = "{commands}已改用印表機的標準指令。"
+advice = "如果你信任這個檔案，可以選擇使用它的指令。"
+
+[compare]
+absent = "不存在"
+setting = "設定 {setting}：我們的是 {ours}，官方的是 {theirs}。"
+nozzle = "噴嘴溫度：我們的是 {ours} °C，官方的是 {theirs} °C。"
+bed = "熱床溫度：我們的是 {ours} °C，官方的是 {theirs} °C。"
+purge = "從 {from} 到 {to} 的沖刷量：我們的是 {ours} mm³，官方的是 {theirs} mm³。"
+changes = "換色次數：我們的是 {ours}，官方的是 {theirs}。"
+order = "從第 {layer} 層開始，顏色順序不同。"
+colors = "使用的顏色：我們的是 {ours}，官方的是 {theirs}。"
+layers = "層數：我們的是 {ours} 層，到 {own_height} mm（第一層 {own_first} mm）；官方的是 {theirs} 層，到 {other_height} mm（第一層 {other_first} mm）。"
+weight = "{color} 的{kind}：我們的是 {ours} g，官方的是 {theirs} g。"
+moved = "我們的所有模型都有相同的偏移：{across}，{along}。"
+right = "向右 {distance} mm"
+left = "向左 {distance} mm"
+back = "向後 {distance} mm"
+front = "向前 {distance} mm"
+rearranged = "模型的位置不同，最多相差 {distance} mm。"
+pieces = "模型數量：我們的是 {ours}，官方的是 {theirs}。"
+start = "起始指令：{ours} 行只在我們的檔案中（例如 {own_line}），{theirs} 行只在官方的檔案中（例如 {other_line}）。"
+end = "結束指令：{ours} 行只在我們的檔案中（例如 {own_line}），{theirs} 行只在官方的檔案中（例如 {other_line}）。"
+time = "時間：我們的是 {ours}，官方的是 {theirs}。"
+causes = "可能的原因：{settings}。"
+more = "{topic}方面還有 {count} 處不同。"
+equal = "兩者相同：{topics}。"
+[compare.topic]
+settings = "設定"
+nozzle = "噴嘴溫度"
+bed = "熱床溫度"
+purge = "每次換色的沖刷量"
+color_order = "顏色順序"
+layers = "層"
+weight = "各顏色的重量"
+supports = "支撐"
+place = "模型位置"
+start = "起始指令"
+end = "結束指令"
+time = "時間"
+[compare.kind]
+outer_wall = "外牆"
+inner_wall = "內牆"
+overhang_wall = "懸空牆"
+sparse_infill = "稀疏填充"
+solid_infill = "實心填充"
+top_surface = "頂面"
+bottom_surface = "底面"
+bridge = "橋接"
+gap_infill = "填縫"
+ironing = "熨燙"
+skirt = "Skirt"
+brim = "Brim"
+support = "支撐"
+support_interface = "支撐面"
+tower = "擦料塔"
+start = "起始段"
+purge = "沖刷"
+other = "其他線段"
+
+[problem.unsafe]
+cause = "最終檢查發現列印檔案有問題。{reasons}"
+advice = "這樣不能列印。請檢查這一盤的設定並重新切片。"
+[side]
+left = "左側"
+right = "右側"
+front = "前方"
+back = "後方"
+below = "下方"
+above = "上方"
+[safety]
+hot_nozzle = "列印顏色 {color} 時噴嘴會到 {found} °C，但 {material} 的上限是 {wanted} °C。"
+cold_nozzle = "列印顏色 {color} 時噴嘴只有 {found} °C，但 {material} 至少需要 {wanted} °C。"
+hot_command = "檔案中有一條指令要求噴嘴到 {found} °C，但這次列印的上限是 {wanted} °C。"
+hot_bed = "熱床會到 {found} °C，但上限是 {wanted} °C。"
+outside = "{what}超出列印板（{side}）：到達 {axis} = {found} mm，但印表機最多只能到 {axis} = {wanted} mm。請讓模型離那一側遠一點。"
+movement = "有一處移動"
+unreadable = "有一處移動缺少數值。"
+layers = "檔案有 {found} 層，應該是 {wanted} 層。"
+pauses = "檔案有 {found} 次暫停，應該是 {wanted} 次。"
+colors = "檔案用了 {found} 種顏色，應該是 {wanted} 種，或是顏色被搞混了。"
+ending = "缺少負責關閉加熱的結束指令。"
+purge = "檔案的沖刷表遺失，或和這一盤的沖刷量不同。"
+
+color_list = "檔案的顏色清單和這裡顯示的位置不符：位置 {color} 不同。"
+color_place = "檔案會用位置 {color} 列印，但這一盤沒有顏色在那裡。"
+color_swapped = "顏色搞混了：該用位置 {color} 的部分會用位置 {found} 列印。"
+
+[finding.note_floating]
+cause = "模型有一部分從空中開始，下面什麼都沒有。"
+advice = "請加上支撐或翻轉模型。"
+[finding.note_overhang]
+cause = "模型有很大一部分懸空，可能會垮下來。"
+advice = "請加上支撐或翻轉模型。"
+[finding.note_only_from_plate]
+cause = "模型有一部分沒有支撐，因為支撐只能從列印板開始。"
+advice = "請允許支撐也從模型上開始，或翻轉模型。"
+[finding.note_too_close]
+cause = "有些模型靠得太近，噴嘴可能會撞到。"
+advice = "請把模型分開一點。"
+[finding.note_keep_out]
+cause = "有模型放在印表機自己要用的角落。"
+advice = "請把模型移離那個角落。"
+[finding.note_too_tall]
+cause = "有模型太高，印表機可能會撞到它。"
+advice = "請把模型放倒或縮小。"
+[finding.note_empty_layer]
+cause = "模型在某個高度沒有東西可以印。"
+advice = "請翻轉模型或加上支撐。"
+[finding.note_timelapse]
+cause = "列印的縮時影片可能不正常，或在模型上留下痕跡。"
+advice = "如果你沒有要用影片，就沒有影響。"
+[finding.note_clogging]
+cause = "這種線材會因印表機內部的熱度變軟，可能塞住噴嘴。"
+advice = "列印時請打開門或拿掉上蓋。"
+[finding.note_wrong_plate]
+cause = "所選的列印板和其中一種線材不合。"
+advice = "請在設定中更換列印板類型。"
+[finding.note_tower]
+cause = "擦料塔和這一盤的某項設定不合。"
+advice = "請在分層預覽中看看擦料塔是否正常。"
+[finding.note_shrinkage]
+cause = "這種線材冷卻時會收縮，尺寸可能略有變化。"
+advice = "只有需要和其他零件組合時才有影響。"
+[finding.note_unknown]
+cause = "切片軟體警告這一盤有問題。"
+advice = "請查看分層預覽。如果看起來怪怪的，請翻轉模型或加上支撐。"

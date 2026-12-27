@@ -1,0 +1,5 @@
+[error]
+nothing_there = "Lì non c'è nessun pezzo da mostrare."
+bad_zoom = "Non ho capito la parte che hai chiesto. Usa \"z 40..60\" o \"v12 C4:F7\"."
+view_not_found = "Quell'immagine non esiste più. Chiedine un'altra."
+no_piece = "Quel pezzo non è su nessun piatto."

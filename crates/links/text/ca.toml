@@ -1,0 +1,69 @@
+[menu]
+open_links = "Obre els enllaços de MakerWorld a 3dy"
+explain = "Quan fas clic a \"Open in Bambu Studio\" al web, el model s'obre aquí. Si ho desactives, torna el programa d'abans."
+
+[download]
+title = "S'està baixant {name}"
+from = "des de {host}"
+cancel = "Cancel·la"
+done = "Baixat: {name}"
+
+[refusal]
+not_a_link = "Aquest enllaç no és de MakerWorld."
+other_site = "L'enllaç no ve de MakerWorld. 3dy només baixa fitxers d'allà."
+not_secure = "L'enllaç no és segur. Torna a obrir el model al web."
+not_a_project = "L'enllaç no és d'un fitxer 3mf."
+too_many = "Ja hi ha massa baixades. Espera que n'acabi una."
+
+[failure]
+no_connection = "No he pogut connectar amb MakerWorld. Revisa la connexió a internet o el tallafoc i torna-ho a provar."
+not_trusted = "El web no ha demostrat que és MakerWorld. No s'ha baixat res."
+sent_elsewhere = "MakerWorld ens ha enviat a un altre web. No s'ha baixat res."
+expired = "L'enllaç ha caducat. Torna a fer clic a \"Open in Bambu Studio\" al web."
+refused = "MakerWorld no ha donat el fitxer. Torna-ho a provar més tard."
+too_large = "El fitxer és massa gran."
+too_slow = "La baixada trigava massa o s'ha aturat a mig fer. Torna-ho a provar."
+cut_off = "El fitxer ha arribat incomplet. Torna-ho a provar."
+damaged = "El fitxer baixat no és el que s'esperava i s'ha suprimit. Torna-ho a provar."
+not_a_project = "El que ha arribat no és un fitxer 3mf. No s'ha guardat res."
+disk_full = "No hi ha espai al disc per a aquest fitxer."
+disk = "No he pogut desar a la carpeta de baixades."
+cancelled = "Baixada cancel·lada."
+
+[handler]
+not_installed = "3dy encara no està instal·lat en aquest ordinador."
+disk = "No he pogut canviar el programa que obre els enllaços."
+overruled = "El sistema encara obre els enllaços en un altre programa ({name})."
+
+[credit]
+question = "Es pot vendre?"
+author = "Model de {author}"
+unknown_author = "No s'indica l'autoria"
+license = "Llicència: {license}"
+no_license = "No s'indica la llicència"
+original = "Fet a partir d'un model de {author}"
+find_page = "Busca la pàgina a MakerWorld"
+
+[selling.yes]
+answer = "Ho pots vendre"
+reason = "L'autor permet qualsevol ús. Un personatge o una marca coneguda encara necessita el permís de qui en té els drets."
+
+[selling.with_credit]
+answer = "Ho pots vendre si cites l'autor"
+reason = "Indica l'autor i la llicència quan venguis. Un personatge o una marca coneguda encara necessita el permís de qui en té els drets."
+
+[selling.check_license]
+answer = "Revisa la llicència"
+reason = "No permet modificar el model. Mira a la pàgina si es pot vendre."
+
+[selling.needs_author]
+answer = "No sense una llicència comercial de l'autor"
+reason = "És per a ús personal. Alguns autors venen una llicència comercial: mira la pàgina del model."
+
+[selling.no]
+answer = "No ho pots vendre"
+reason = "La llicència prohibeix l'ús comercial."
+
+[selling.unknown]
+answer = "Mira la pàgina abans de vendre"
+reason = "El fitxer no indica la llicència, o no és cap de les conegudes."

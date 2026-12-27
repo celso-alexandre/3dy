@@ -1,0 +1,21 @@
+[refusal]
+missing = "这台电脑没有用照片生成 3D 模型的程序。"
+no_protection = "无法在防护下打开 3D 模型程序。未做任何更改。"
+weak_graphics = "这台电脑无法生成 3D 模型：显卡需要 {needed} GB 显存，现有 {found} GB。"
+weak_memory = "这台电脑无法生成 3D 模型：需要 {needed} GB 内存，现有 {found} GB。"
+busy_game = "有游戏正在运行。请先关闭游戏，再生成 3D 模型。"
+busy_graphics = "另一个软件正在使用显卡：需要 {needed} GB 空闲显存，现有 {found} GB。"
+busy_memory = "电脑空闲内存不足：需要 {needed} GB，现有 {found} GB。请关闭一个软件。"
+busy_card = "另一个软件正在使用显卡。未做任何更改。"
+busy_slicing = "切片正在占用内存。未做任何更改。"
+out_of_graphics = "显存用完了。未做任何更改。"
+out_of_memory = "电脑内存用完了。未做任何更改。"
+too_slow = "生成 3D 模型用时太长，已停止。未做任何更改。"
+broken = "生成 3D 模型的程序中途停止了。未做任何更改。"
+
+[waiting]
+model = "正在生成另一个 3D 模型"
+card = "另一个软件正在使用显卡"
+graphics = "显卡空闲显存不足"
+memory = "电脑空闲内存不足"
+slicing = "要先等切片完成，内存不够两者同时进行"

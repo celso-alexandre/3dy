@@ -1,0 +1,24 @@
+temperatuur|heet|warm|warmte|graden	nozzle_temperature nozzle_temperature_initial_layer @plate_temp @plate_temp_initial_layer
+bed|printbed|bedtemperatuur|warm bed|plaattemperatuur	@plate_temp @plate_temp_initial_layer
+nozzle|spuitmond|nozzletemperatuur	nozzle_temperature nozzle_temperature_initial_layer
+hechting|hecht niet|plakt niet|blijft niet plakken|laat los|komt los|krult|kromtrekken|warping	brim_type brim_width @plate_temp_initial_layer @plate_temp initial_layer_speed
+brim|rand	brim_type brim_width brim_object_gap
+support|supports|ondersteuning|steun	enable_support support_type support_on_build_plate_only support_threshold_angle support_top_z_distance
+support verwijderen|support zit vast|support gaat niet los	support_top_z_distance support_interface_top_layers support_interface_spacing
+glad|strijken|ironing|gladde bovenkant	ironing_type ironing_flow ironing_spacing ironing_speed
+snelheid|snel|sneller|langzaam|langzamer|traag	outer_wall_speed inner_wall_speed sparse_infill_speed top_surface_speed initial_layer_speed travel_speed
+vulling|infill|hol|binnenkant|massief	sparse_infill_density sparse_infill_pattern
+sterk|sterker|stevig|breekt|zwak|breekbaar	wall_loops sparse_infill_density top_shell_layers bottom_shell_layers
+wand|wanden|muur|muren	wall_loops outer_wall_speed outer_wall_line_width wall_generator
+naad|lijn|streep|litteken	seam_position seam_slope_type
+laag|lagen|laaghoogte|kwaliteit|fijner|detail	layer_height initial_layer_print_height
+eerste laag|onderste laag	initial_layer_print_height initial_layer_speed nozzle_temperature_initial_layer @plate_temp_initial_layer
+ventilator|fan|koeling|koelen	fan_max_speed fan_min_speed close_fan_the_first_x_layers overhang_fan_speed
+toren|purgetoren|prime toren|prime tower|wipe tower	enable_prime_tower prime_tower_width prime_tower_brim_width
+draden|draadjes|slierten|stringing|haren|lekken	retraction_length filament_retraction_length nozzle_temperature wipe
+terugtrekken|retractie|retraction	retraction_length retraction_speed filament_retraction_length
+vaas|vaasmodus|spiraal	spiral_mode
+textuur|ruw|structuur|fuzzy skin	fuzzy_skin fuzzy_skin_thickness fuzzy_skin_point_distance
+past niet|passing|strak|te krap|speling|tolerantie|gat	xy_hole_compensation xy_contour_compensation elefant_foot_compensation
+bovenkant|bovenop|boven|gat bovenop	top_shell_layers top_surface_pattern top_surface_speed
+lawaai|geluid|herrie|trilling|trillen|schudden	outer_wall_acceleration default_acceleration outer_wall_speed

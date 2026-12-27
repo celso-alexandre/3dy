@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "{program} is niet geïnstalleerd op deze computer."
+advice = "Installeer {program} uit de appwinkel en probeer het opnieuw."
+[problem.unknown_plate]
+cause = "Deze plaat bestaat niet meer."
+advice = "Kies een andere plaat."
+[problem.no_machine]
+cause = "Deze plaat heeft nog geen printer."
+advice = "Kies de printer voor deze plaat."
+[problem.other_printer]
+cause = "De instellingen van deze plaat zijn voor de {settings}, maar hij gaat naar de {machine}."
+advice = "Kies de printer opnieuw om de instellingen aan te passen."
+[problem.empty_plate]
+cause = "Er staat niets op deze plaat om te printen."
+advice = "Zet een onderdeel op de plaat."
+[problem.blank_purge]
+cause = "De purge van kleur {from} naar kleur {to} is niet berekend."
+advice = "Laat de purge van deze plaat berekenen."
+[problem.too_many_colors]
+cause = "Deze plaat gebruikt {colors} kleuren en de printer heeft er maar {places}."
+advice = "Voeg kleuren samen die op elkaar lijken of gebruik de printer met meer kleuren."
+[problem.broken_mesh]
+cause = "De mesh van dit onderdeel is beschadigd: {piece}."
+advice = "Repareer het onderdeel of importeer het model opnieuw."
+[problem.outside_plate]
+cause = "Deze onderdelen steken buiten de plaat of zijn te groot: {pieces}."
+advice = "Verplaats, draai of verklein de onderdelen zodat ze op de plaat passen."
+[problem.unreachable]
+cause = "Een stuk van de print ligt waar de printer niet bij kan."
+advice = "Zet de onderdelen, support en toren verder van de rand van de plaat."
+[problem.pieces_collide]
+cause = "Sommige onderdelen staan te dicht bij elkaar."
+advice = "Zet de onderdelen verder uit elkaar."
+[problem.tower_collides]
+cause = "De purgetoren raakt een onderdeel."
+advice = "Verplaats de toren of de onderdelen."
+[problem.not_enough_memory]
+cause = "Niet genoeg vrij geheugen: er is {needed} GB nodig en er is {available} GB."
+advice = "Sluit andere programma's en probeer het opnieuw."
+[problem.out_of_memory]
+cause = "Het onderdeel is te zwaar: het ging over de grens van {limit} GB geheugen."
+advice = "Maak het model eenvoudiger of verdeel het over twee platen."
+[problem.timed_out]
+cause = "Het slicen duurde langer dan {minutes} minuten en is gestopt."
+advice = "Maak het model eenvoudiger of gebruik dikkere lagen."
+[problem.busy]
+cause = "Een andere zware taak gebruikt de computer nog: {other}."
+advice = "Wacht tot die klaar is en probeer het opnieuw."
+[problem.cancelled]
+cause = "Het slicen is geannuleerd."
+advice = "Slice opnieuw wanneer je wilt."
+[problem.settings_refused]
+cause = "De slicer weigerde een instelling van deze plaat: {details}."
+advice = "Zet die terug naar normaal."
+[problem.temperatures_differ]
+cause = "De filamenten op deze plaat hebben heel verschillende temperaturen nodig."
+advice = "Gebruik op één plaat filamenten van hetzelfde type."
+[problem.plate_type_unsuitable]
+cause = "Dit filament past niet bij het gekozen type printplaat."
+advice = "Wijzig het type printplaat of het filament."
+[problem.spiral_impossible]
+cause = "De vaasmodus werkt niet met deze plaat."
+advice = "Zet de vaasmodus uit of laat één onderdeel in één kleur staan."
+[problem.layers_need_other_support]
+cause = "Deze plaat heeft lagen van verschillende hoogtes, en daar werkt organische boomsupport niet mee."
+advice = "Zet de support op hybride boom. De lagen blijven zoals ze zijn."
+[problem.nothing_in_layers]
+cause = "Een onderdeel heeft lege lagen of hangt in de lucht: {details}."
+advice = "Zet het onderdeel op de plaat of repareer het model."
+[problem.crashed]
+cause = "De slicer is midden in het werk vanzelf gesloten."
+advice = "Probeer het opnieuw. Gebeurt het weer, kijk dan of er een fout in het model zit."
+[problem.failed]
+cause = "De slicer kon deze plaat niet slicen (code {code})."
+advice = "Controleer de onderdelen en instellingen van deze plaat."
+[problem.bad_result]
+cause = "Het geslicede bestand is niet compleet."
+advice = "Slice opnieuw."
+[problem.no_protection]
+cause = "Ik kon het geheugen van de slicer niet beperken, dus ik heb niet gesliced."
+advice = "Start de computer opnieuw op en probeer het nog eens."
+[problem.disk]
+cause = "Ik kon de bestanden voor het slicen niet schrijven."
+advice = "Controleer of er schijfruimte vrij is."
+[finding.merged_pieces]
+cause = "Deze onderdelen zitten in de eerste laag aan elkaar vast: {pieces}."
+advice = "Zet ze verder uit elkaar, zodat ze niet aan elkaar geprint worden."
+[finding.tower_crosses]
+cause = "De purgetoren gaat dwars door: {pieces}. Zo geprint is het onderdeel verpest."
+advice = "Zet de toren verder van dat onderdeel en slice opnieuw."
+[finding.pieces_cross]
+cause = "Deze onderdelen worden door elkaar heen geprint: {pieces}."
+advice = "Zet ze verder uit elkaar en slice opnieuw."
+[finding.tower_in_support]
+cause = "De purgetoren gaat door de support. De een kan de ander omstoten tijdens het printen."
+advice = "Zet de toren verder weg en slice opnieuw."
+[finding.tower_touches_support]
+cause = "De purgetoren raakt de support."
+advice = "Meestal gaat het goed, maar meer ruimte is veiliger."
+[finding.head_hits_piece]
+cause = "Bij het printen van één onderdeel tegelijk stoot de printkop tegen: {pieces}."
+advice = "Zet de onderdelen verder uit elkaar of print ze allemaal tegelijk."
+[finding.tower_outside]
+cause = "De purgetoren steekt {over} mm buiten de plaat, {side}."
+advice = "Zet de toren op de plaat."
+[finding.support_outside]
+cause = "De support steekt {over} mm buiten de plaat, {side}."
+advice = "Zet het onderdeel verder van die rand."
+[finding.piece_outside]
+cause = "Een onderdeel steekt {over} mm buiten de plaat, {side}."
+advice = "Zet het onderdeel op de plaat."
+[finding.unknown_pieces]
+cause = "Ik heb niet elk onderdeel in het geslicede bestand herkend, dus het gewicht per onderdeel kan ontbreken."
+advice = "Controleer de lagen voor je print."
+[finding.drawn_pictures]
+cause = "De afbeeldingen in het bestand zijn een eenvoudige tekening van bovenaf."
+advice = "Voor de print maakt dit niets uit."
+[finding.weight_differs]
+cause = "Het gewicht dat ik heb berekend ({ours} g) verschilt van dat van het officiële programma ({official} g)."
+advice = "Controleer de lagen voor je print."
+[finding.setting_ignored]
+cause = "Het officiële programma heeft deze instellingen van de plaat niet gebruikt: {settings}."
+advice = "Niet printen. Slice opnieuw."
+[finding.unused_color]
+cause = "Deze kleuren van de plaat komen niet voor in de print: {colors}."
+advice = "Als het gekleurde stukje heel dun is, maak de tekening dan iets groter."
+[finding.roll_not_listed]
+cause = "Anycubic Slicer toont de kleur {color} niet in de rollenlijst van het verzendvenster, maar die wordt wel als eerste geprint."
+advice = "Controleer voor het versturen welke rol de printer voor die kleur gebruikt."
+[problem.disk_full]
+cause = "De schijf is bijna vol: er moet {needed} GB vrij zijn en er is {available} GB."
+advice = "Verwijder bestanden die je niet meer gebruikt en probeer het opnieuw."
+[finding.setting_unused]
+cause = "Het programma van deze printer gebruikt deze instellingen niet: {settings}."
+advice = "Controleer de lagen voor je print."
+[problem.dangerous]
+cause = "Voor de veiligheid heb ik deze plaat niet gesliced. {danger}"
+advice = "Gebruik de normale opdrachten en temperaturen van de printer."
+[finding.layer_change_lost]
+cause = "Een kleurwissel of opdracht die het bestand halverwege de print vraagt, zit niet in het resultaat. Hoogte: {heights} mm."
+advice = "Niet printen. Slice opnieuw. Blijft het zo, dan kan de slicer die wissel niet maken bij dit onderdeel."
+[finding.own_commands]
+cause = "{commands} Ik heb de normale opdrachten van de printer gebruikt."
+advice = "Als je het bestand vertrouwt, kun je kiezen voor de opdrachten uit het bestand."
+
+[compare]
+absent = "bestaat niet"
+setting = "Instelling {setting}: {ours} bij ons, {theirs} in het officiële."
+nozzle = "Nozzletemperatuur: {ours} °C bij ons, {theirs} °C in het officiële."
+bed = "Bedtemperatuur: {ours} °C bij ons, {theirs} °C in het officiële."
+purge = "Purge van {from} naar {to}: {ours} mm³ bij ons, {theirs} mm³ in het officiële."
+changes = "Kleurwissels: {ours} bij ons, {theirs} in het officiële."
+order = "Vanaf laag {layer} komen de kleuren in een andere volgorde."
+colors = "Gebruikte kleuren: {ours} bij ons, {theirs} in het officiële."
+layers = "Lagen: {ours} bij ons tot {own_height} mm (de eerste {own_first} mm), {theirs} in het officiële tot {other_height} mm (de eerste {other_first} mm)."
+weight = "{kind} in {color}: {ours} g bij ons, {theirs} g in het officiële."
+moved = "Bij ons zijn alle onderdelen evenveel verschoven: {across} en {along}."
+right = "{distance} mm naar rechts"
+left = "{distance} mm naar links"
+back = "{distance} mm naar achteren"
+front = "{distance} mm naar voren"
+rearranged = "De onderdelen staan op andere plekken, tot {distance} mm verder."
+pieces = "Aantal onderdelen: {ours} bij ons, {theirs} in het officiële."
+start = "Startopdrachten: {ours} regels alleen bij ons (zoals {own_line}), {theirs} alleen in het officiële (zoals {other_line})."
+end = "Eindopdrachten: {ours} regels alleen bij ons (zoals {own_line}), {theirs} alleen in het officiële (zoals {other_line})."
+time = "Tijd: {ours} bij ons, {theirs} in het officiële."
+causes = "Dit kan komen door: {settings}."
+more = "En nog {count} verschillen bij: {topic}."
+equal = "Gelijk in beide: {topics}."
+[compare.topic]
+settings = "instellingen"
+nozzle = "nozzletemperatuur"
+bed = "bedtemperatuur"
+purge = "purge per wissel"
+color_order = "kleurvolgorde"
+layers = "lagen"
+weight = "gewicht per kleur"
+supports = "support"
+place = "plek van de onderdelen"
+start = "startopdrachten"
+end = "eindopdrachten"
+time = "tijd"
+[compare.kind]
+outer_wall = "Buitenwand"
+inner_wall = "Binnenwand"
+overhang_wall = "Overhangende wand"
+sparse_infill = "Vulling"
+solid_infill = "Dichte vulling"
+top_surface = "Bovenvlak"
+bottom_surface = "Ondervlak"
+bridge = "Brug"
+gap_infill = "Gatvulling"
+ironing = "Strijken"
+skirt = "Skirt"
+brim = "Brim"
+support = "Support"
+support_interface = "Contactlaag van support"
+tower = "Purgetoren"
+start = "Start"
+purge = "Purge"
+other = "Andere lijnen"
+
+[problem.unsafe]
+cause = "De laatste controle vond een probleem in het printbestand. {reasons}"
+advice = "Zo print ik het niet. Controleer de instellingen van de plaat en slice opnieuw."
+[side]
+left = "links"
+right = "rechts"
+front = "aan de voorkant"
+back = "aan de achterkant"
+below = "onder"
+above = "boven"
+[safety]
+hot_nozzle = "De nozzle wordt {found} °C bij kleur {color}, en de grens van {material} is {wanted} °C."
+cold_nozzle = "De nozzle print op {found} °C bij kleur {color}, en {material} heeft minstens {wanted} °C nodig."
+hot_command = "Een opdracht in het bestand vraagt {found} °C van de nozzle, en de grens voor deze print is {wanted} °C."
+hot_bed = "Het bed wordt {found} °C, en de grens is {wanted} °C."
+outside = "{what} gaat buiten de plaat ({side}): tot {axis} = {found} mm, en de printer komt maar tot {axis} = {wanted} mm. Zet de onderdelen verder van die kant."
+movement = "Een beweging"
+unreadable = "Er is een beweging zonder getal."
+layers = "Het bestand heeft {found} lagen in plaats van {wanted}."
+pauses = "Het bestand heeft {found} pauzes in plaats van {wanted}."
+colors = "Het bestand gebruikt {found} kleuren in plaats van {wanted}, of de kleuren zijn verwisseld."
+ending = "De eindopdrachten, die de verwarming uitzetten, ontbreken."
+purge = "De purgetabel van het bestand ontbreekt of wijkt af van de purge van deze plaat."
+
+color_list = "De kleurenlijst van het bestand klopt niet met de plekken hier: plek {color} is anders."
+color_place = "Het bestand print met plek {color}, waar geen kleur van deze plaat zit."
+color_swapped = "De kleuren zijn verwisseld: wat bij plek {color} hoort, zou met plek {found} worden geprint."
+
+[finding.note_floating]
+cause = "Een stukje van het onderdeel begint in de lucht, met niets eronder."
+advice = "Voeg support toe of draai het onderdeel."
+[finding.note_overhang]
+cause = "Een groot stuk van het onderdeel hangt in de lucht en kan inzakken."
+advice = "Voeg support toe of draai het onderdeel."
+[finding.note_only_from_plate]
+cause = "Een stuk van het onderdeel wordt niet ondersteund, omdat support alleen vanaf de plaat mag beginnen."
+advice = "Laat support ook op het onderdeel beginnen, of draai het onderdeel."
+[finding.note_too_close]
+cause = "Sommige onderdelen staan te dicht bij elkaar. De nozzle kan ertegen stoten."
+advice = "Zet de onderdelen verder uit elkaar."
+[finding.note_keep_out]
+cause = "Een onderdeel staat in een hoek van de plaat die de printer nodig heeft."
+advice = "Zet het onderdeel verder van die hoek."
+[finding.note_too_tall]
+cause = "Een onderdeel is te hoog en de printer kan ertegen stoten."
+advice = "Leg het onderdeel neer of maak het kleiner."
+[finding.note_empty_layer]
+cause = "Op een bepaalde hoogte van het onderdeel is er niets te printen."
+advice = "Draai het onderdeel of voeg support toe."
+[finding.note_timelapse]
+cause = "De video van de print kan er anders uitzien of een spoor op het onderdeel achterlaten."
+advice = "Als je de video niet gebruikt, verandert er niets."
+[finding.note_clogging]
+cause = "Dit filament wordt zacht door de warmte in de printer en kan de nozzle verstoppen."
+advice = "Print met de deur open of zonder deksel."
+[finding.note_wrong_plate]
+cause = "De gekozen printplaat past niet bij een van de filamenten."
+advice = "Wijzig het type printplaat in de instellingen."
+[finding.note_tower]
+cause = "De purgetoren past niet bij een instelling van deze plaat."
+advice = "Kijk in de lagen of de toren er goed uitziet."
+[finding.note_shrinkage]
+cause = "Dit filament krimpt bij het afkoelen. De grootte kan iets veranderen."
+advice = "Dat is alleen belangrijk als het onderdeel in een ander moet passen."
+[finding.note_unknown]
+cause = "De slicer waarschuwde voor een probleem op deze plaat."
+advice = "Bekijk de lagen. Ziet iets er vreemd uit, draai dan het onderdeel of voeg support toe."

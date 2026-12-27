@@ -1,0 +1,5 @@
+[error]
+nothing_there = "Ở đó không có mẫu nào để hiện."
+bad_zoom = "Không hiểu phần bạn muốn xem. Hãy dùng \"z 40..60\" hoặc \"v12 C4:F7\"."
+view_not_found = "Hình đó không còn nữa. Hãy yêu cầu hình khác."
+no_piece = "Mẫu đó không nằm trên tấm in nào."
