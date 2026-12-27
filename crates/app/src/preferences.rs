@@ -57,6 +57,14 @@ impl Preferences {
         self.values.get("theme").map_or_else(ThemeChoice::default, |name| ThemeChoice::named(name))
     }
 
+    pub fn language(&self) -> Option<&str> {
+        self.values.get("language").map(String::as_str)
+    }
+
+    pub fn set_language(&mut self, code: &str) {
+        self.set("language", code);
+    }
+
     fn mark_of(code: &str) -> String {
         use std::hash::{Hash, Hasher};
         let mut hasher = std::collections::hash_map::DefaultHasher::new();

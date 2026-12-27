@@ -8,6 +8,7 @@ use std::time::{Duration, Instant};
 use eframe::egui::{self, Align2, Rect, Stroke, StrokeKind, TextureHandle, TextureOptions, Ui, pos2, vec2};
 use slicer_editor::Revision;
 use slicer_guard::Link;
+use slicer_mcp::PrintState;
 use slicer_model::PlateId;
 use slicer_printers::{
     Added, Approved, Contact, Control, Deleted, Event, FileList, Following, Heard, JobState, Model, NotApproved, Pair, PersonsClick, Phase, Printer, Reason, Roll, Secret, Seen, Stored, propose,
@@ -87,6 +88,7 @@ pub struct Own {
     pub deleted: Option<Deleted>,
     pub pictures: HashMap<Stored, Option<TextureHandle>>,
     tells_when_free: bool,
+    noted: Option<(String, PrintState)>,
     pub asked_pictures: usize,
 }
 
@@ -125,13 +127,26 @@ pub struct Direct {
 
 pub const MODELS: [(Model, usize); 3] = [(Model::KobraX, 0), (Model::KobraXAce, 1), (Model::A1Mini, 2)];
 
+fn print_state(is: &JobState) -> PrintState {
+    match is {
+        JobState::Sending => PrintState::Sending,
+        JobState::Running => PrintState::Printing,
+        JobState::Unclear => PrintState::Unclear,
+        JobState::Finished => PrintState::Finished,
+        JobState::Failed => PrintState::Failed,
+        JobState::Stopped => PrintState::Stopped,
+        JobState::Ended => PrintState::EndedUnknownHow,
+        JobState::Refused(_) | JobState::NotStarted => PrintState::NotStarted,
+    }
+}
+
 fn from_helper<T>(work: impl FnOnce(slicer_printers::Door) -> io::Result<T>) -> io::Result<T> {
     let door = slicer_printers::through(slicer_guard::helper().ok_or(io::ErrorKind::NotFound)?);
     work(&door)
 }
 
 fn megabytes(bytes: u64) -> String {
-    format!("{:.1}", bytes as f64 / 1e6).replace('.', ",")
+    slicer_language::decimal(&format!("{:.1}", bytes as f64 / 1e6))
 }
 
 impl Own {
@@ -153,6 +168,7 @@ impl Own {
             deleted: None,
             pictures: HashMap::new(),
             tells_when_free: false,
+            noted: None,
             asked_pictures: 0,
         }
     }
@@ -179,6 +195,17 @@ impl Own {
 
     fn job(&self) -> Option<(&str, &JobState)> {
         self.seen.as_ref()?.job.as_ref().map(|job| (job.job.as_str(), &job.is))
+    }
+
+    fn news_for_the_log(&mut self) -> Option<(String, PrintState, bool, Option<u8>)> {
+        let (job, is) = self.job()?;
+        let state = print_state(is);
+        let (job, before) = (job.to_owned(), self.noted.take());
+        let is_same_job = before.as_ref().is_some_and(|(known, _)| *known == job);
+        let was = before.filter(|_| is_same_job).map(|(_, state)| state);
+        self.noted = Some((job.clone(), state));
+        let percent = self.seen.as_ref().and_then(|seen| seen.state.percent);
+        (was != Some(state)).then_some((job, state, was == Some(PrintState::Printing), percent))
     }
 
     fn is_running_ours(&self) -> bool {
@@ -291,6 +318,7 @@ impl App {
             return;
         }
         let mut said = Vec::new();
+        let mut news = Vec::new();
         for own in &mut self.direct.own {
             while let Some(heard) = own.contact.as_mut().and_then(|contact| contact.following.next(Duration::ZERO)) {
                 if let Heard::Picture { file, picture } = heard {
@@ -300,12 +328,18 @@ impl App {
                     own.asked_pictures = own.asked_pictures.saturating_sub(1);
                     continue;
                 }
+                let sending = own.sent.as_ref().map(|sent| sent.job.clone());
                 own.problem = own.hear(heard).or(own.problem.take());
+                news.extend(own.news_for_the_log());
+                news.extend(sending.filter(|_| own.sent.is_none()).map(|job| (job, PrintState::NotSent, false, None)));
             }
             if own.tells_when_free && own.is_here() && own.phase().is_quiet() {
                 own.tells_when_free = false;
                 said.push(fill("direct.is_free", &[("printer", &own.printer.name)]));
             }
+        }
+        for (job, state, is_seen_ending, percent) in news {
+            self.desk.workspace().note_print_state(&job, state, is_seen_ending, percent);
         }
         if let Some(words) = said.pop() {
             self.ui.notice = Some(words);
@@ -685,7 +719,9 @@ impl App {
         if !is_asked {
             return Some(Reason::ConnectionLost.words());
         }
+        let (job, tab, plate, label, name) = (sent.job.clone(), sent.tab.clone(), sent.plate.clone(), sent.label.clone(), own.printer.name.clone());
         own.sent = Some(sent);
+        self.desk.workspace().note_print(&job, &tab, &plate, &label, &name, PrintState::Sending);
         None
     }
 

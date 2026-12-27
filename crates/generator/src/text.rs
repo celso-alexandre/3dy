@@ -1,21 +1,10 @@
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
-const PORTUGUESE: &str = include_str!("../text/pt-BR.toml");
-const OUTSIDE_NAMES: &str = include_str!("../text/outside.toml");
+use slicer_language::{Catalog, parse};
 
-fn parse(source: &str) -> HashMap<String, String> {
-    let mut section = String::new();
-    let mut texts = HashMap::new();
-    for line in source.lines().map(str::trim) {
-        if let Some(name) = line.strip_prefix('[').and_then(|line| line.strip_suffix(']')) {
-            section = format!("{name}.");
-        } else if let Some((key, value)) = line.split_once(" = ") {
-            texts.insert(format!("{section}{key}"), value.trim().trim_matches('"').to_owned());
-        }
-    }
-    texts
-}
+static TEXTS: Catalog = slicer_language::catalog!();
+const OUTSIDE_NAMES: &str = include_str!("../text/outside.toml");
 
 pub(crate) fn outside(key: &str) -> Vec<&'static str> {
     static NAMES: OnceLock<HashMap<String, String>> = OnceLock::new();
@@ -24,7 +13,16 @@ pub(crate) fn outside(key: &str) -> Vec<&'static str> {
 }
 
 pub(crate) fn fill(key: &str, values: &[(&str, String)]) -> String {
-    static TEXTS: OnceLock<HashMap<String, String>> = OnceLock::new();
-    let text = TEXTS.get_or_init(|| parse(PORTUGUESE)).get(key).cloned().unwrap_or_else(|| key.to_owned());
-    values.iter().fold(text, |text, (name, value)| text.replace(&format!("{{{name}}}"), value))
+    slicer_language::filled(TEXTS.known(key).unwrap_or(key), values)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_language_has_every_text() {
+        let problems = TEXTS.problems();
+        assert!(problems.is_empty(), "{problems:#?}");
+    }
 }

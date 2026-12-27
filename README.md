@@ -9,8 +9,9 @@ A 3D printing slicer for Linux, in Rust, for the Anycubic Kobra X (4 colors, and
 - Linked copies and units, with the real cost per unit.
 - Each printer's official engine does the slicing: 3dy starts the installed Bambu Studio or Anycubic Slicer Next. It opens the finished file there, and you press print.
 - Claude can work in the same open window, over a private local socket.
+- A history of what was printed, with grams and cost, that Claude can read. It stays on the computer, in `~/.local/share/3dy/prints.jsonl`.
 
-The screen is in Brazilian Portuguese. Not affiliated with Anycubic or Bambu Lab.
+The screen is in English, Spanish or Brazilian Portuguese: it follows the system, and the globe at the top changes it. Not affiliated with Anycubic or Bambu Lab.
 
 ## Install
 

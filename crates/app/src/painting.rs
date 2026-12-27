@@ -275,7 +275,7 @@ fn brightness([red, green, blue]: Rgb) -> u32 {
 }
 
 fn millimeters(value: f32) -> String {
-    format!("{value:.1}").replace('.', ",")
+    slicer_language::decimal(&format!("{value:.1}"))
 }
 
 fn away(first: [f32; 3], second: [f32; 3]) -> f32 {

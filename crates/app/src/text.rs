@@ -1,15 +1,9 @@
-use std::collections::HashMap;
-use std::sync::OnceLock;
+use slicer_language::Catalog;
 
-const PORTUGUESE: &str = include_str!("../text/pt-BR.toml");
-
-fn texts() -> &'static HashMap<String, String> {
-    static TEXTS: OnceLock<HashMap<String, String>> = OnceLock::new();
-    TEXTS.get_or_init(|| slicer_view::text::parse(PORTUGUESE))
-}
+static TEXTS: Catalog = slicer_language::catalog!();
 
 pub fn text(key: &str) -> &'static str {
-    match texts().get(key) {
+    match TEXTS.known(key) {
         Some(text) => text,
         None => {
             eprintln!("missing text {key}");
@@ -19,12 +13,11 @@ pub fn text(key: &str) -> &'static str {
 }
 
 pub fn fill(key: &str, values: &[(&str, &str)]) -> String {
-    values.iter().fold(text(key).to_owned(), |text, (name, value)| text.replace(&format!("{{{name}}}"), value))
+    slicer_language::filled(text(key), values)
 }
 
 pub fn count(key: &str, count: usize) -> String {
-    let form = if count == 1 { "one" } else { "many" };
-    fill(&format!("{key}.{form}"), &[("count", &count.to_string())])
+    fill(&TEXTS.count_key(key, count), &[("count", &count.to_string())])
 }
 
 #[cfg(test)]
@@ -52,8 +45,14 @@ mod tests {
     }
 
     #[test]
+    fn every_language_has_every_text() {
+        let problems = TEXTS.problems();
+        assert!(problems.is_empty(), "{problems:#?}");
+    }
+
+    #[test]
     fn every_key_in_the_code_has_a_text() {
-        let missing: Vec<String> = keys_used(&sources()).into_iter().filter(|key| !texts().contains_key(key) && slicer_links::text::text(key) == *key).collect();
+        let missing: Vec<String> = keys_used(&sources()).into_iter().filter(|key| TEXTS.known(key).is_none() && slicer_links::text::text(key) == *key).collect();
         assert!(missing.is_empty(), "{missing:?}");
     }
 

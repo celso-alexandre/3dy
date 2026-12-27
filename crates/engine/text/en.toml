@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "{program} is not installed on this computer."
+advice = "Install {program} from the app store and try again."
+[problem.unknown_plate]
+cause = "This plate no longer exists."
+advice = "Choose another plate."
+[problem.no_machine]
+cause = "This plate has no printer yet."
+advice = "Choose this plate's printer."
+[problem.other_printer]
+cause = "This plate's settings are for the {settings}, but it is going to the {machine}."
+advice = "Choose the printer again to adapt the settings."
+[problem.empty_plate]
+cause = "This plate has no pieces to print."
+advice = "Put a piece on the plate."
+[problem.blank_purge]
+cause = "The purge from color {from} to color {to} has not been calculated."
+advice = "Ask to calculate this plate's purge."
+[problem.too_many_colors]
+cause = "This plate uses {colors} colors and the printer only has {places}."
+advice = "Merge similar colors or use the printer with more colors."
+[problem.broken_mesh]
+cause = "The mesh of the piece {piece} is corrupted."
+advice = "Repair the piece or import the model again."
+[problem.outside_plate]
+cause = "These pieces are off the plate or too large: {pieces}."
+advice = "Move, rotate or shrink the pieces so they fit on the plate."
+[problem.unreachable]
+cause = "Some part of the print is where the printer can't reach."
+advice = "Move the pieces, supports and tower away from the plate's edges."
+[problem.pieces_collide]
+cause = "Some pieces are too close to each other."
+advice = "Move the pieces apart."
+[problem.tower_collides]
+cause = "The purge tower touches a piece."
+advice = "Move the tower or the pieces."
+[problem.not_enough_memory]
+cause = "Not enough free memory: it needs {needed} GB and there are {available} GB."
+advice = "Close other programs and try again."
+[problem.out_of_memory]
+cause = "The piece is too heavy: it went past the limit of {limit} GB of memory."
+advice = "Simplify the model or split it over two plates."
+[problem.timed_out]
+cause = "Slicing went past {minutes} minutes and was stopped."
+advice = "Simplify the model or use thicker layers."
+[problem.busy]
+cause = "Another heavy job is still using the computer: {other}."
+advice = "Wait for it to finish and try again."
+[problem.cancelled]
+cause = "Slicing was canceled."
+advice = "Slice again whenever you want."
+[problem.settings_refused]
+cause = "The slicer refused a setting of this plate: {details}."
+advice = "Set it back to normal."
+[problem.temperatures_differ]
+cause = "The filaments on this plate need very different temperatures."
+advice = "Use filaments of the same type on one plate."
+[problem.plate_type_unsuitable]
+cause = "This filament doesn't suit the chosen build plate type."
+advice = "Change the build plate type or the filament."
+[problem.spiral_impossible]
+cause = "Vase mode doesn't work with this plate."
+advice = "Turn vase mode off or leave a single piece of one color."
+[problem.layers_need_other_support]
+cause = "This plate has layers of different heights, and organic tree support doesn't work with them."
+advice = "Change the support to hybrid tree. The layers stay as they are."
+[problem.nothing_in_layers]
+cause = "Some piece has empty layers or hangs in the air: {details}."
+advice = "Rest the piece on the plate or repair the model."
+[problem.crashed]
+cause = "The slicer closed by itself in the middle of the job."
+advice = "Try again. If it happens again, check if the model has a defect."
+[problem.failed]
+cause = "The slicer couldn't slice this plate (code {code})."
+advice = "Check this plate's pieces and settings."
+[problem.bad_result]
+cause = "The sliced file came out incomplete."
+advice = "Slice again."
+[problem.no_protection]
+cause = "I couldn't limit the slicer's memory, so I didn't slice."
+advice = "Restart the computer and try again."
+[problem.disk]
+cause = "I couldn't write the slicing files."
+advice = "Check if there is free disk space."
+[finding.merged_pieces]
+cause = "Pieces stuck together on the first layer: {pieces}."
+advice = "Move these pieces apart so they don't come out joined."
+[finding.tower_crosses]
+cause = "The purge tower goes through: {pieces}. Printed like this, it ruins the piece."
+advice = "Move the tower away from that piece and slice again."
+[finding.pieces_cross]
+cause = "Pieces printed inside each other: {pieces}."
+advice = "Move these pieces apart and slice again."
+[finding.tower_in_support]
+cause = "The purge tower goes through the support. One can knock the other over while printing."
+advice = "Move the tower away and slice again."
+[finding.tower_touches_support]
+cause = "The purge tower touches the support."
+advice = "It usually prints well, but more space is safer."
+[finding.head_hits_piece]
+cause = "Printing one piece at a time, the print head hits: {pieces}."
+advice = "Move the pieces apart or print them all at once."
+[finding.tower_outside]
+cause = "The purge tower is {over} mm off the plate, {side}."
+advice = "Move the tower onto the plate."
+[finding.support_outside]
+cause = "The support is {over} mm off the plate, {side}."
+advice = "Move the piece away from that edge."
+[finding.piece_outside]
+cause = "Part of the piece is {over} mm off the plate, {side}."
+advice = "Move the piece onto the plate."
+[finding.unknown_pieces]
+cause = "I didn't recognize every piece in the sliced file, so the weight per piece may be missing."
+advice = "Check the layers before printing."
+[finding.drawn_pictures]
+cause = "The pictures in the file are a simple drawing, seen from above."
+advice = "This doesn't change the print."
+[finding.weight_differs]
+cause = "The weight I calculated ({ours} g) differs from the official program's ({official} g)."
+advice = "Check the layers before printing."
+[finding.setting_ignored]
+cause = "The official program didn't use these settings of this plate: {settings}."
+advice = "Don't print. Slice again."
+[finding.unused_color]
+cause = "These colors of the plate don't appear in the print: {colors}."
+advice = "If the colored part is very thin, make the drawing a little larger."
+[finding.roll_not_listed]
+cause = "Anycubic Slicer won't show the color {color} in the spool list of its send window, but it is the first one printed."
+advice = "Before sending, check which spool the printer will use for that color."
+[problem.disk_full]
+cause = "The disk is almost full: it needs {needed} GB free and there are {available} GB."
+advice = "Delete files you no longer use and try again."
+[finding.setting_unused]
+cause = "This printer's program doesn't use these settings: {settings}."
+advice = "Check the layers before printing."
+[problem.dangerous]
+cause = "I didn't slice this plate, for safety. {danger}"
+advice = "Use the printer's normal commands and temperatures."
+[finding.layer_change_lost]
+cause = "A color change or a command that the file asks for in the middle of the print didn't come out. Height: {heights} mm."
+advice = "Don't print. Slice again. If it goes on, the slicer can't do that change on this piece."
+[finding.own_commands]
+cause = "{commands} I used the printer's normal commands."
+advice = "If you trust the file, you can choose to use its commands."
+
+[compare]
+absent = "doesn't exist"
+setting = "Setting {setting}: {ours} in ours, {theirs} in the official one."
+nozzle = "Nozzle temperature: {ours} °C in ours, {theirs} °C in the official one."
+bed = "Bed temperature: {ours} °C in ours, {theirs} °C in the official one."
+purge = "Purge from {from} to {to}: {ours} mm³ in ours, {theirs} mm³ in the official one."
+changes = "Color changes: {ours} in ours, {theirs} in the official one."
+order = "The colors come in another order from layer {layer} on."
+colors = "Colors used: {ours} in ours, {theirs} in the official one."
+layers = "Layers: {ours} in ours up to {own_height} mm (the first one {own_first} mm), {theirs} in the official one up to {other_height} mm (the first one {other_first} mm)."
+weight = "{kind} in {color}: {ours} g in ours, {theirs} g in the official one."
+moved = "All the pieces in ours are shifted alike: {across} and {along}."
+right = "{distance} mm to the right"
+left = "{distance} mm to the left"
+back = "{distance} mm to the back"
+front = "{distance} mm to the front"
+rearranged = "The pieces are in other places, up to {distance} mm away."
+pieces = "Number of pieces: {ours} in ours, {theirs} in the official one."
+start = "Start commands: {ours} lines only in ours (like {own_line}), {theirs} only in the official one (like {other_line})."
+end = "End commands: {ours} lines only in ours (like {own_line}), {theirs} only in the official one (like {other_line})."
+time = "Time: {ours} in ours, {theirs} in the official one."
+causes = "It may come from: {settings}."
+more = "And {count} more differences in {topic}."
+equal = "Equal in both: {topics}."
+[compare.topic]
+settings = "settings"
+nozzle = "nozzle temperature"
+bed = "bed temperature"
+purge = "purge per change"
+color_order = "color order"
+layers = "layers"
+weight = "weight per color"
+supports = "supports"
+place = "place of the pieces"
+start = "start commands"
+end = "end commands"
+time = "time"
+[compare.kind]
+outer_wall = "Outer wall"
+inner_wall = "Inner wall"
+overhang_wall = "Overhang wall"
+sparse_infill = "Sparse infill"
+solid_infill = "Solid infill"
+top_surface = "Top surface"
+bottom_surface = "Bottom surface"
+bridge = "Bridge"
+gap_infill = "Gap infill"
+ironing = "Ironing"
+skirt = "Skirt"
+brim = "Brim"
+support = "Support"
+support_interface = "Support interface"
+tower = "Purge tower"
+start = "Start"
+purge = "Purge"
+other = "Other lines"
+
+[problem.unsafe]
+cause = "The final check found a problem in the print file. {reasons}"
+advice = "I won't print it like this. Check the plate's settings and slice again."
+[side]
+left = "on the left"
+right = "on the right"
+front = "at the front"
+back = "at the back"
+below = "below"
+above = "above"
+[safety]
+hot_nozzle = "The nozzle reaches {found} °C in the color {color}, and the limit of {material} is {wanted} °C."
+cold_nozzle = "The nozzle prints at {found} °C in the color {color}, and {material} needs at least {wanted} °C."
+hot_command = "A command in the file asks for {found} °C at the nozzle, and the limit of this print is {wanted} °C."
+hot_bed = "The bed reaches {found} °C, and the limit is {wanted} °C."
+outside = "{what} goes off the plate {side}: it reaches {axis} = {found} mm, and the printer only reaches {axis} = {wanted} mm. Move the pieces away from that side."
+movement = "A movement"
+unreadable = "There is a movement without a number."
+layers = "The file has {found} layers instead of {wanted}."
+pauses = "The file has {found} pauses instead of {wanted}."
+colors = "The file uses {found} colors instead of {wanted}, or swapped colors."
+ending = "The end commands, which turn the heat off, are missing."
+purge = "The file's purge table is missing or differs from this plate's purge."
+
+color_list = "The file's color list doesn't match the places shown here: place {color} is different."
+color_place = "The file prints with place {color}, which has no color of this plate."
+color_swapped = "The colors came out swapped: what belongs to place {color} would be printed with place {found}."
+
+[finding.note_floating]
+cause = "A part of the piece starts in the air, with nothing below."
+advice = "Add support or turn the piece."
+[finding.note_overhang]
+cause = "A large part of the piece hangs in the air and may fall."
+advice = "Add support or turn the piece."
+[finding.note_only_from_plate]
+cause = "A part of the piece has no support, because support may only start from the plate."
+advice = "Let the support start from the piece too, or turn the piece."
+[finding.note_too_close]
+cause = "Some pieces are too close. The nozzle may hit them."
+advice = "Move the pieces apart."
+[finding.note_keep_out]
+cause = "A piece is in a corner of the plate that the printer uses."
+advice = "Move the piece away from that corner."
+[finding.note_too_tall]
+cause = "A piece is too tall and the printer may hit it."
+advice = "Lay the piece down or make it smaller."
+[finding.note_empty_layer]
+cause = "The piece has a height with nothing to print."
+advice = "Turn the piece or add support."
+[finding.note_timelapse]
+cause = "The print's video may come out different or leave a mark on the piece."
+advice = "If you don't use the video, nothing changes."
+[finding.note_clogging]
+cause = "This filament softens with the heat inside the printer and may clog the nozzle."
+advice = "Print with the door open or without the lid."
+[finding.note_wrong_plate]
+cause = "The chosen build plate doesn't match one of the filaments."
+advice = "Change the build plate type in the settings."
+[finding.note_tower]
+cause = "The purge tower doesn't match a setting of this plate."
+advice = "See in the layers if the tower came out right."
+[finding.note_shrinkage]
+cause = "This filament shrinks as it cools. The size may change a little."
+advice = "It only matters if the piece has to fit into another."
+[finding.note_unknown]
+cause = "The slicer warned about a problem on this plate."
+advice = "Look at the layers. If something looks odd, turn the piece or add support."

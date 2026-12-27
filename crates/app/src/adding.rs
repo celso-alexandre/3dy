@@ -49,7 +49,7 @@ const TILE: egui::Vec2 = egui::Vec2 { x: 148.0, y: 128.0 };
 
 fn millimeters(value: f64) -> String {
     let digits = if value < 10.0 { 1 } else { 0 };
-    fill("piece.height", &[("height", &format!("{value:.digits$}").replace('.', ","))])
+    fill("piece.height", &[("height", &slicer_language::decimal(&format!("{value:.digits$}")))])
 }
 
 fn likely_sizes(report: &Imported, largest_that_fits: f64) -> Vec<f64> {

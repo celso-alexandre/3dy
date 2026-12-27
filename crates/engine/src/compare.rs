@@ -530,8 +530,8 @@ pub fn compare(ours: &Path, theirs: &Path) -> Result<Comparison, Problem> {
 }
 
 fn decimal(value: f64, places: usize) -> String {
-    let text = format!("{value:.places$}").replace('.', ",");
-    if text.contains(',') { text.trim_end_matches('0').trim_end_matches(',').to_owned() } else { text }
+    let text = format!("{value:.places$}");
+    slicer_language::decimal(if text.contains('.') { text.trim_end_matches('0').trim_end_matches('.') } else { &text })
 }
 
 fn short(text: &str) -> String {

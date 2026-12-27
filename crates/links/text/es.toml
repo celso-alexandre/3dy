@@ -1,0 +1,69 @@
+[menu]
+open_links = "Abrir enlaces de MakerWorld en 3dy"
+explain = "Cuando hagas clic en \"Abrir en Bambu Studio\" en el sitio, el modelo se abre aquí. Al desactivarlo, vuelve el programa de antes."
+
+[download]
+title = "Descargando {name}"
+from = "de {host}"
+cancel = "Cancelar"
+done = "Descargado: {name}"
+
+[refusal]
+not_a_link = "Este enlace no es de MakerWorld."
+other_site = "El enlace no viene de MakerWorld. 3dy solo descarga de allí."
+not_secure = "El enlace no es seguro. Abre el modelo de nuevo en el sitio."
+not_a_project = "El enlace no es de un archivo 3mf."
+too_many = "Ya hay demasiadas descargas. Espera a que termine una."
+
+[failure]
+no_connection = "No pude hablar con MakerWorld. Revisa internet o el firewall e inténtalo de nuevo."
+not_trusted = "El sitio no demostró que es MakerWorld. No se descargó nada."
+sent_elsewhere = "MakerWorld nos mandó a otro sitio. No se descargó nada."
+expired = "El enlace venció. Haz clic de nuevo en \"Abrir en Bambu Studio\" en el sitio."
+refused = "MakerWorld no entregó el archivo. Inténtalo más tarde."
+too_large = "El archivo es demasiado grande."
+too_slow = "La descarga tardó demasiado o se detuvo a la mitad. Inténtalo de nuevo."
+cut_off = "El archivo llegó incompleto. Inténtalo de nuevo."
+damaged = "El archivo descargado no es el esperado y se borró. Inténtalo de nuevo."
+not_a_project = "Lo que llegó no es un archivo 3mf. No se guardó nada."
+disk_full = "No hay espacio en el disco para este archivo."
+disk = "No pude guardar en la carpeta de descargas."
+cancelled = "Descarga cancelada."
+
+[handler]
+not_installed = "3dy todavía no está instalado en este equipo."
+disk = "No pude cambiar el programa que abre los enlaces."
+overruled = "El sistema sigue abriendo los enlaces en otro programa ({name})."
+
+[credit]
+question = "¿Se puede vender?"
+author = "Modelo de {author}"
+unknown_author = "Autor no informado"
+license = "Licencia: {license}"
+no_license = "Licencia no informada"
+original = "Hecho a partir de un modelo de {author}"
+find_page = "Buscar la página en MakerWorld"
+
+[selling.yes]
+answer = "Se puede vender"
+reason = "El autor permite cualquier uso. Un personaje o una marca conocida todavía necesita permiso de su dueño."
+
+[selling.with_credit]
+answer = "Se puede vender, dando crédito al autor"
+reason = "Di el nombre del autor y la licencia al vender. Un personaje o una marca conocida todavía necesita permiso de su dueño."
+
+[selling.check_license]
+answer = "Revisa la licencia"
+reason = "No permite modificar el modelo. Mira en la página si se permite la venta."
+
+[selling.needs_author]
+answer = "No, sin una licencia comercial del autor"
+reason = "Es para uso personal. Algunos autores venden una licencia comercial: mira en la página del modelo."
+
+[selling.no]
+answer = "No se puede vender"
+reason = "La licencia prohíbe el uso comercial."
+
+[selling.unknown]
+answer = "Revisa la página antes de vender"
+reason = "El archivo no dice la licencia, o no es una conocida."

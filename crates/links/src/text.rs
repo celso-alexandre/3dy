@@ -1,43 +1,24 @@
-use std::collections::HashMap;
-use std::sync::LazyLock;
+use slicer_language::Catalog;
 
-static TEXTS: LazyLock<HashMap<String, String>> =
-    LazyLock::new(|| parse(include_str!("../text/pt-BR.toml")));
-
-fn parse(source: &str) -> HashMap<String, String> {
-    let mut section = String::new();
-    let mut texts = HashMap::new();
-    for line in source.lines().map(str::trim) {
-        if let Some(name) = line
-            .strip_prefix('[')
-            .and_then(|line| line.strip_suffix(']'))
-        {
-            section = format!("{name}.");
-        } else if let Some((key, value)) = line.split_once(" = ") {
-            let value = value.trim();
-            let value = value
-                .strip_prefix('"')
-                .and_then(|value| value.strip_suffix('"'))
-                .unwrap_or(value);
-            texts.insert(format!("{section}{key}"), value.replace("\\\"", "\""));
-        }
-    }
-    texts
-}
+static TEXTS: Catalog = slicer_language::catalog!();
 
 pub fn text(key: &str) -> String {
-    TEXTS.get(key).cloned().unwrap_or_else(|| key.to_owned())
+    TEXTS.known(key).unwrap_or(key).to_owned()
 }
 
 pub fn fill(key: &str, values: &[(&str, &str)]) -> String {
-    values.iter().fold(text(key), |text, (name, value)| {
-        text.replace(&format!("{{{name}}}"), value)
-    })
+    slicer_language::filled(&text(key), values)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_language_has_every_text() {
+        let problems = TEXTS.problems();
+        assert!(problems.is_empty(), "{problems:#?}");
+    }
 
     #[test]
     fn every_key_in_the_code_has_text() {
@@ -62,7 +43,7 @@ mod tests {
                         .bytes()
                         .all(|letter| letter.is_ascii_lowercase() || b"._".contains(&letter))
                 {
-                    assert!(TEXTS.contains_key(word), "{word}");
+                    assert!(TEXTS.known(word).is_some(), "{word}");
                     used += 1;
                 }
             }

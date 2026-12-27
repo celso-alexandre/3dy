@@ -56,7 +56,7 @@ pub fn lines(change: &Retargeted, is_moved: bool) -> Vec<String> {
             Change::PlateType { to, .. } => lines.push(fill("change.plate_type", &[("plate", &plate_words(to))])),
             Change::MaterialGuessed { from, to, .. } => lines.push(fill("change.guessed", &[("from", from), ("to", to)])),
             Change::Limited { key, from, to } => {
-                let number = |value: &String| value.replace('.', ",");
+                let number = |value: &String| slicer_language::decimal(&value);
                 lines.push(fill("change.limited", &[("name", &setting_words(key)), ("from", &number(from)), ("to", &number(to))]));
             }
             Change::PurgeIntoInfill { on } => lines.push(text(if *on { "change.purge_inside" } else { "change.purge_outside" }).to_owned()),

@@ -2639,6 +2639,7 @@ dependencies = [
  "slicer-generator",
  "slicer-guard",
  "slicer-import",
+ "slicer-language",
  "slicer-layout",
  "slicer-links",
  "slicer-mcp",
@@ -2690,6 +2691,7 @@ dependencies = [
  "slicer-editor",
  "slicer-guard",
  "slicer-import",
+ "slicer-language",
  "slicer-mcp",
  "slicer-model",
  "slicer-package",
@@ -2708,6 +2710,7 @@ dependencies = [
  "slicer-editor",
  "slicer-engine",
  "slicer-guard",
+ "slicer-language",
  "slicer-mcp",
 ]
 
@@ -2740,6 +2743,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "slicer-language"
+version = "0.2.10"
+
+[[package]]
 name = "slicer-layout"
 version = "0.2.10"
 dependencies = [
@@ -2760,6 +2767,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "slicer-language",
  "slicer-package",
  "ureq",
 ]
@@ -2775,6 +2783,7 @@ dependencies = [
  "slicer-editor",
  "slicer-guard",
  "slicer-import",
+ "slicer-language",
  "slicer-layout",
  "slicer-model",
  "slicer-package",
@@ -2826,6 +2835,7 @@ dependencies = [
  "sha2",
  "slicer-engine",
  "slicer-guard",
+ "slicer-language",
  "slicer-model",
  "slicer-package",
  "slicer-profiles",
@@ -2838,6 +2848,7 @@ dependencies = [
  "serde_json",
  "slicer-editor",
  "slicer-engine",
+ "slicer-language",
  "slicer-layout",
  "slicer-mcp",
  "slicer-model",
@@ -2880,6 +2891,7 @@ dependencies = [
  "png",
  "serde_json",
  "slicer-editor",
+ "slicer-language",
  "slicer-mcp",
  "slicer-model",
  "slicer-package",

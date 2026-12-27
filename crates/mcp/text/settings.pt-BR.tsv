@@ -1,1064 +1,1064 @@
-accel_to_decel_enable	P	Bool	Ajustar a aceleração antes de frear	Enable accel_to_decel	Velocidade					
-accel_to_decel_factor	P	Percent	Aceleração antes de frear	accel_to_decel	Velocidade	%	1	100		
-acceleration_limit_mess	P	String	Limites de aceleração por altura e peso	Acceleration limits						
-acceleration_limit_mess_enable	P	String	Limitar a aceleração por altura e peso	Enable acceleration limits						
-activate_air_filtration	F	Bools	Ativar filtragem de ar	Activate air filtration						
-activate_air_filtration_during_print	F	Bools	Filtrar o ar durante a impressão	During print						
-activate_air_filtration_on_completion	F	Bools	Filtrar o ar depois da impressão	On completion						
-activate_chamber_layer	F	Strings	Camada em que o aquecimento da câmara liga	activate chamber layer						
-activate_chamber_temp_control	F	Bools	Ativar controle de temperatura	Activate temperature control						
-adaptive_bed_mesh_margin	M	Float	Margem do nivelamento da mesa	Mesh margin		mm				
-adaptive_infill_gradient	P	Enum	Degradê adaptativo	Adaptive gradient	Intensidade				linear=Linear|quadratic=Quadrático|exponential=Exponencial	o
-adaptive_infill_interior_density	P	Percent	Densidade interior	Interior density	Intensidade	%	1	100		o
-adaptive_infill_mode	P	Enum	Densidade adaptativa (experimental)	Adaptive density (experimental)	Intensidade				disabled=Desativado|distance_warp=Distorção por distância|smooth_blend=Mistura suave|stepped_shells=Cascas escalonadas|lobes=Lóbulos|normal_z=Normal Z|normal_y=Normal Y|normal_x=Normal X	o
-adaptive_layer_height	P	Bool	Altura de camada adaptável	Adaptive layer height	Qualidade					
-adaptive_pressure_advance	F	Bools	Habilitar Pressure Advance adaptativo (beta)	Enable adaptive pressure advance (beta)						
-adaptive_pressure_advance_bridges	F	Floats	Avanço de pressão nas pontes	Static pressure advance for bridges				2		
-adaptive_pressure_advance_model	F	Strings	Medidas do Pressure Advance adaptativo (beta)	Adaptive pressure advance measurements (beta)						
-adaptive_pressure_advance_overhangs	F	Bools	Avanço de pressão adaptável nas saliências (beta)	Enable adaptive pressure advance within features (beta)						
-additional_cooling_fan_speed	F	Ints	Velocidade da ventoinha auxiliar	Fan speed		%	0	100		
-additional_fan_full_speed_layer	F	Ints	Camada em que a ventoinha auxiliar chega ao máximo	Full fan speed at layer			0	1000		
-ai_infill	P	String	Preenchimento automático inteligente	AI infill						
-align_infill_direction_to_model	P	Bool	Alinhar direções ao modelo	Align directions to model	Intensidade					o
-allow_overhang_speedup	P	String	Permitir acelerar nas saliências	allow overhang speedup						o
-alternate_extra_wall	P	Bool	Parede extra alternada	Alternate extra wall	Intensidade					o
-ams_filament_load_time_ams	M	Float	Tempo para carregar filamento no AMS	AMS filament load time		s	0			
-ams_filament_load_time_ams_lite	M	Float	Tempo para carregar filamento no AMS Lite	AMS Lite filament load time		s	0			
-ams_filament_load_time_n3f_s	M	Float	Tempo para carregar filamento no AMS 2 Pro e AMS HT	N3F/N3S filament load time		s	0			
-ams_filament_unload_time_ams	M	Float	Tempo para descarregar filamento do AMS	AMS filament unload time		s	0			
-ams_filament_unload_time_ams_lite	M	Float	Tempo para descarregar filamento do AMS Lite	AMS Lite filament unload time		s	0			
-ams_filament_unload_time_n3f_s	M	Float	Tempo para descarregar filamento do AMS 2 Pro e AMS HT	N3F/N3S filament unload time		s	0			
-ams_nozzle_idx	M	Ints	Bico ligado a cada AMS	ams nozzle idx						
-apply_scarf_seam_on_circles	P	Bool	Emenda em rampa nos furos e círculos	Scarf Seam On Compensation Circles						o
-apply_top_surface_compensation	P	String	Compensar a superfície de cima	Apply top surface compensation						
-arc_tolerance	P	String	Tolerância dos arcos	Arc tolerance						
-auto_disable_filter_on_overheat	F	String	Desligar o filtro se esquentar demais	Disable filter on overheat						
-aux_fan_independent_control	M	Bool	Controlar a ventoinha auxiliar opcional separadamente	Independent optional auxiliary fan control						
-aux_fan_standard_side	M	Enum	Lado da ventoinha auxiliar de fábrica	Standard auxiliary fan side					undefine=Indefinido|left=Esquerda|right=Direita|both=Ambos	
-auxiliary_fan	M	Bool	Ventoinha auxiliar de resfriamento de peças	Auxiliary part cooling fan						
-avoid_crossing_wall_includes_support	P	Bool	Evitar cruzar paredes também nos suportes	Avoid crossing wall - Includes support	Qualidade					
-bbl_calib_mark_logo	M	Bool	Mostrar marcas de autocalibração automática	Show auto-calibration marks						
-bbl_use_printhost	M	Bool	Usar host de impressão de terceiros	Use 3rd-party print host						
-bed_custom_model	M	String	Modelo personalizado da mesa	Bed custom model						
-bed_custom_texture	M	String	Textura personalizada da mesa	Bed custom texture						
-bed_exclude_area	M	Points	Área de exclusão da mesa	Excluded bed area						
-bed_exclude_volume_mode	M	Enum	Comportamento dos volumes de colisão	Collision volume behavior						
-bed_exclude_volumes	M	String	Volumes de colisão do cabeçote	Toolhead collision volumes						
-bed_heat_soak_area	M	Points	Área da mesa que precisa aquecer por igual	bed heat soak area						
-bed_mesh_max	M	Point	Máx da malha da mesa	Bed mesh max		mm				
-bed_mesh_min	M	Point	Mín da malha da mesa	Bed mesh min		mm				
-bed_mesh_probe_distance	M	Point	Distância entre pontos de sonda	Probe point distance		mm	0			
-bed_temperature_formula	M	Enum	Tipo de temperatura de mesa	Bed temperature type					by_first_filament=Por Primeiro Filamento|by_highest_temp=Por Maior Temperatura	
-before_layer_change_gcode	M	String	G-code antes da mudança de camada	Before layer change G-code						
-belt_Z_offset	M	String	Ajuste de altura da esteira	belt Z offset						
-belt_frame_tilt_angle	M	Float	Ângulo de inclinação do referencial da máquina	Machine-frame tilt angle	Espaço de impressão	°	-89.9	89.9		
-belt_frame_tilt_decouple	M	Bool	Desacoplar a inclinação do referencial da máquina	Decouple machine-frame tilt	Espaço de impressão					
-belt_printer	M	Bool	Ativar impressão em esteira	Enable belt printing	Espaço de impressão					
-belt_printer_infinite_y	M	Bool	Eixo Y infinito	Infinite Y axis	Espaço de impressão					
-belt_purge_tower_object	P	Bool	Objeto da torre de purga da esteira	Belt purge tower object	Opções de purga					o
-belt_purge_tower_width	P	Float	Largura da torre de purga da esteira	Belt purge tower width	Espaço de impressão	mm				
-belt_slice_rotation	M	Enum	Eixo de inclinação da esteira	Belt tilt axis	Espaço de impressão					
-belt_slice_rotation_angle	M	Float	Ângulo de inclinação da esteira	Belt tilt angle	Espaço de impressão	°				
-belt_support_floor_offset	M	Float	Deslocamento Z do Piso dos Suportes	Support Floor Z offset	Espaço de impressão	mm	-500	500		
-best_object_pos	M	Point	Melhor posição do objeto	Best object position						
-bottom_color_penetration_layers	P	Int	Camadas de penetração da pintura da base	Bottom paint penetration layers	Intensidade	layers	0			o
-bottom_layer_direction	P	Float	Direção da camada inferior	Bottom layer direction	Intensidade	°	-1	360		o
-bottom_shell_layers	P	Int	Camadas da casca de base	Bottom shell layers	Intensidade	layers	0			o
-bottom_shell_thickness	P	Float	Espessura da casca de base	Bottom shell thickness	Intensidade	mm	0			o
-bottom_solid_infill_flow_ratio	P	Float	Taxa de fluxo em superfície inferior	Bottom surface flow ratio	Avançado		0	2		o
-bottom_surface_density	P	Percent	Densidade da superfície inferior	Bottom surface density	Intensidade	%	10	100		o
-bottom_surface_expansion	P	String	Expansão da superfície inferior	bottom surface expansion						o
-bottom_surface_expansion_direction	P	String	Direção da expansão da superfície inferior	bottom surface expansion direction						o
-bottom_surface_expansion_margin	P	String	Margem da expansão da superfície inferior	bottom surface expansion margin						o
-bottom_surface_filament_id	P	Int	Filamento da superfície inferior	Bottom surface	Extrusoras		0			o
-bottom_surface_fill_order	P	Enum	Ordem de preenchimento da superfície inferior	Bottom surface fill order	Intensidade					o
-bottom_surface_global_fill	P	String	Preencher a superfície inferior como uma área só	bottom surface global fill						o
-bottom_surface_pattern	P	Enum	Padrão de superfície inferior	Bottom surface pattern	Intensidade					o
-bridge_acceleration	P	FloatsOrPercents	Aceleração das pontes	Bridge	Velocidade	mm/s² or %	0			o
-bridge_angle	P	Float	Direção de preenchimento de ponte externa	External bridge infill direction	Intensidade	°	0	180		o
-bridge_density	P	Percent	Densidade de ponte externa	External bridge density	Intensidade	%	10	125		o
-bridge_fill_order	P	String	Ordem de preenchimento das pontes	bridge fill order						o
-bridge_flow	P	Float	Taxa de fluxo em ponte	Bridge flow ratio	Qualidade		0	2.0		o
-bridge_global_fill	P	String	Preencher as pontes como uma área só	bridge global fill						o
-bridge_line_width	P	FloatOrPercent	Largura da linha das pontes	Bridge	Qualidade	mm or %	0	100		o
-bridge_no_support	P	Bool	Não suportar pontes	Don't support bridges	Suporte					o
-bridge_pattern	P	String	Padrão das pontes	bridge pattern						o
-bridge_speed	P	Floats	Velocidade das pontes externas	External	Velocidade	mm/s	1			o
-bridge_volumetric_flow	P	String	Fluxo volumétrico das pontes	bridge volumetric flow						o
-brim_ears_detection_length	P	Float	Raio de detecção da orelha da borda	Brim ear detection radius	Suporte	mm	0			o
-brim_ears_max_angle	P	Float	Ângulo máximo da orelha da borda	Brim ear max angle	Suporte	°	0	180		o
-brim_ears_outer_only	P	Bool	Apenas orelhas da borda externas	Brim ears outer only	Suporte					o
-brim_filament_id	P	String	Filamento da borda	brim filament id						o
-brim_flow_ratio	P	Float	Taxa de fluxo em borda	Brim flow ratio	Suporte		0	2		o
-brim_object_gap	P	Float	Espaço entre a borda e objeto	Brim-object gap	Suporte	mm	0	2		o
-brim_type	P	Enum	Tipo de borda	Brim type	Suporte				auto_brim=Auto|brim_ears=Orelha de rato|painted=Pintado|outer_only=Somente borda externa|inner_only=Somente borda interna|outer_and_inner=Borda externa e interna|no_brim=Sem borda|leading_edge_only=Somente bordo de ataque	o
-brim_use_efc_outline	P	Bool	Borda segue contorno compensado	Brim follows compensated outline	Suporte					o
-brim_width	P	Float	Largura da borda	Brim width	Suporte	mm	0	100		o
-build_plate_tilt_x	M	Float	Inclinação da mesa em X	Build plate tilt X	Suporte		-89	89		
-build_plate_tilt_y	M	Float	Inclinação da mesa em Y	Build plate tilt Y	Suporte		-89	89		
-calib_flowrate_topinfill_special_order	P	Bool	Ordem especial do topo na calibração de fluxo	calib flowrate topinfill special order						o
-cantilever_bridge_pattern	P	String	Padrão das pontes sem apoio na ponta	cantilever bridge pattern						o
-center_of_surface_pattern	P	Enum	Centralizar padrão de superfície em	Center surface pattern on	Intensidade				each_surface=Cada Superfície|each_model=Cada Modelo|each_assembly=Cada Montagem	o
-chamber_minimal_temperature	F	Ints	Temperatura mínima da câmara	Chamber minimal temperature			0			
-chamber_temperature	F	Ints	Temperatura da câmara	Chamber temperature			0			
-chamber_temperatures	F	Ints	Temperatura da câmara por filamento	Chamber temperature		°C	0	80		
-change_extrusion_role_gcode	M	String	G-code de mudança de tipo de extrusão	Change extrusion role G-code						
-change_filament_gcode	M	String	G-code de mudança de filamento	Change filament G-code						
-circle_compensation_manual_offset	P	Float	Ajuste manual do tamanho dos furos redondos	User Customized Offset		mm				o
-circle_compensation_speed	F	Floats	Velocidade nos furos redondos compensados	Circle Compensation Speed		mm/s	0			
-close_additional_fan_first_x_layers	F	Ints	Camadas iniciais com a ventoinha auxiliar desligada	For the first		layers	0	1000		
-close_fan_the_first_x_layers	F	Ints	Camadas iniciais sem ventoinha	No cooling for the first		layers	0	1000		
-close_optional_fan_first_x_layers	F	Ints	Camadas iniciais com a ventoinha opcional desligada	For the first		layers	0	100000		
-color_bed_exclude_area	M	String	Área da mesa que não pode usar com várias cores	Multicolor excluded bed area						
-combine_brims	P	Bool	Combinar bordas	Combine brims	Suporte					
-complete_print_exhaust_fan_speed	F	Ints	Velocidade do exaustor depois da impressão	Fan speed		%	0	100		
-conformal_hub_radius	P	Float	Raio do centro do preenchimento que segue a forma	Center region radius		mm	0	200		o
-conformal_infill	P	Bool	Preenchimento que segue a forma da peça	Conformal infill						o
-conformal_link_flip_layers	P	Int	Camadas para trás do preenchimento que segue a forma	Conformal reverse layers		layers	0	1000		o
-conformal_link_keep_layers	P	Int	Camadas para a frente do preenchimento que segue a forma	Conformal forward layers		layers	0	1000		o
-conformal_pole	P	Enum	Centro dos raios do preenchimento que segue a forma	Radial center					layer=Cada camada|axis=Eixo|bezier=Curva suave	o
-conformal_ray_count	P	Int	Quantidade de raios do preenchimento que segue a forma	Radial line count			0	1000		o
-conformal_stagger	P	Enum	Alternar camadas do preenchimento que segue a forma	Layer stagger					none=Desligado|alternate=Alternar	o
-cool_cds_fan_start_at_height	F	Strings	Altura em que a ventoinha lateral começa	cool cds fan start at height						
-cool_plate_temp	F	Ints	Temperatura da mesa: placa fria	Bed temperature			0	300		
-cool_plate_temp_initial_layer	F	Ints	Temperatura da mesa na primeira camada: placa fria	First layer bed temperature			0	120		
-cool_special_cds_fan_speed	F	Strings	Velocidade da ventoinha lateral	cool special cds fan speed						
-cooling_filter_enabled	M	Bool	Usar filtro de resfriamento	Use cooling filter						
-cooling_perimeter_transition_distance	F	Floats	Distância de transição ao desacelerar para esfriar	Perimeter transition distance		mm	0	50		
-cooling_slowdown_logic	F	Enums	Modo de desacelerar para esfriar	Cooling slowdown logic					uniform_cooling=Resfriamento uniforme|consistent_surface=Superfície consistente	
-cooling_tube_length	M	Float	Comprimento do tubo de resfriamento	Cooling tube length		mm	0			
-cooling_tube_retraction	M	Float	Posição do tubo de resfriamento	Cooling tube position		mm	0			
-counter_coef_1	F	Floats	Compensação de contornos redondos: coeficiente 1	Counter Coef 1						
-counter_coef_2	F	Floats	Compensação de contornos redondos: coeficiente 2	Contour Coef 2						
-counter_coef_3	F	Floats	Compensação de contornos redondos: coeficiente 3	Contour Coef 3		mm				
-counter_limit_max	F	Floats	Compensação de contornos redondos: máximo	Contour limit max		mm				
-counter_limit_min	F	Floats	Compensação de contornos redondos: mínimo	Contour limit min		mm				
-counterbore_hole_bridging	P	Enum	Pontes para furos rebaixados	Bridge counterbore holes	Qualidade				none=Nenhum|partiallybridge=Ponte parcial|sacrificiallayer=Camada de sacrifício	o
-creality_flush_time	P	String	Tempo de purga	Flush time						
-cross_part_color_penetration	P	Bool	Cor atravessa de uma parte para a outra	Cross-part color penetration						o
-customized_plate_temp	F	Strings	Temperatura da mesa: placa personalizada	customized plate temp						
-customized_plate_temp_initial_layer	F	Strings	Temperatura da mesa na primeira camada: placa personalizada	customized plate temp initial layer						
-default_acceleration	P	Floats	Aceleração normal	Normal printing	Velocidade	mm/s²	0			o
-default_ams_type	M	Int	Tipo de AMS padrão	Default AMS type						
-default_bed_type	M	String	Tipo de placa padrão	Default bed type						
-default_filament_colour	F	Strings	Cor padrão do filamento	Default color						
-default_filament_profile	M	Strings	Perfil de filamento padrão	Default filament profile						
-default_flush_multiplier	M	String	Multiplicador normal da purga	Default flushing multiplier						
-default_jerk	P	Floats	Jerk normal	Default	Velocidade	mm/s	0			o
-default_junction_deviation	P	Floats	Desvio de Junção	Junction Deviation	Velocidade	mm				o
-default_nozzle_volume_type	M	Enums	Tipo de volume do bico padrão	Default Nozzle Volume Type.						
-default_print_profile	M	String	Perfil de processo padrão	Default process profile						
-default_wipe_tower_pos	M	Point	Posição padrão da torre de purga	Default wipe tower position						
-deretract_speed_extruder_change	M	Floats	Velocidade de desretração (troca de extrusora)	Deretraction speed (extruder change)		mm/s				
-deretraction_speed	M	Floats	Velocidade de desretração	Deretraction speed		mm/s				
-detect_floating_vertical_shell	P	Bool	Detectar paredes verticais sem apoio	Detect floating vertical shells						o
-detect_narrow_internal_solid_infill	P	Bool	Detectar preenchimentos sólidos internos estreitos	Detect narrow internal solid infills	Intensidade					o
-detect_overhang_wall	P	Bool	Detectar paredes salientes	Detect overhang walls	Qualidade					o
-detect_thin_wall	P	Bool	Detectar paredes finas	Detect thin walls	Intensidade					o
-diameter_limit	F	Floats	Maior diâmetro com compensação de furos	Diameter limit		mm				
-disable_m73	M	Bool	Desabilitar definir tempo de impressão restante	Disable set remaining print time						
-dont_filter_internal_bridges	P	Enum	Filtrar pontes internas pequenas	Filter out small internal bridges	Qualidade				disabled=Filtro|limited=Filtragem limitada|nofilter=Sem filtragem	o
-dont_slow_down_outer_wall	F	Bools	Não desacelerar as paredes externas	Don't slow down outer walls						
-draft_shield	P	Enum	Escudo de ar	Draft shield					disabled=Desativado|enabled=Ativado	
-during_print_exhaust_fan_speed	F	Ints	Velocidade do exaustor durante a impressão	Fan speed		%	0	100		
-effect_plate_temp	F	Ints	Temperatura da mesa: placa com efeito	Bed temperature		°C	0	120		
-effect_plate_temp_initial_layer	F	Ints	Temperatura da mesa na primeira camada: placa com efeito	Initial layer bed temperature		°C	0	120		
-elefant_foot_compensation	P	Float	Compensação de pé de elefante	Elephant foot compensation	Qualidade	mm	0			o
-elefant_foot_compensation_layers	P	Int	Camadas de compensação de pé de elefante	Elephant foot compensation layers	Qualidade	layers	1			o
-elefant_foot_layers_density	P	Percent	Densidade das camadas do pé de elefante	Elephant foot layers density	Qualidade	%	50	100		o
-embedding_wall_into_infill	P	Bool	Encaixar a parede no preenchimento	Embedding the wall into the infill						o
-emit_machine_limits_to_gcode	M	Bool	Emitir limites para o G-code	Emit limits to G-code	Limites da máquina					
-enable_arc_fitting	P	Enum	Ajuste de arco (Arc fitting)	Arc fitting					disabled=Desativado|enabled=Ativado|sparse_infill=Somente preenchimento esparso	
-enable_belt_purge_tower	M	Bool	Ativar torre de purga da esteira	Enable belt purge tower	Multimaterial					
-enable_circle_compensation	P	Bool	Compensar automaticamente furos e círculos	Auto circle contour-hole compensation						o
-enable_extra_bridge_layer	P	Enum	Camadas extras de ponte (beta)	Extra bridge layers (beta)	Qualidade				disabled=Desativado|external_bridge_only=Apenas pontes externas|internal_bridge_only=Apenas pontes internas|apply_to_all=Aplicar a todos	o
-enable_filament_ramming	M	Bool	Habilitar moldeamento de filamento	Enable filament ramming						
-enable_height_slowdown	P	Bools	Desacelerar conforme a altura	Slow down by height	Velocidade					o
-enable_long_retraction_when_cut	M	Int	Permitir retração longa ao cortar	enable long retraction when cut						
-enable_mixed_color_sublayer	P	Bool	Subcamada de cor mista	Mixed color sublayer	Qualidade					
-enable_order_independent_overlap_carving	P	Bool	Recortar partes sobrepostas sem depender da ordem	Order-independent overlap carving						
-enable_overhang_bridge_fan	F	Bools	Resfriamento forçado para saliências e pontes	Force cooling for overhangs and bridges						
-enable_overhang_speed	P	Bools	Reduzir velocidade em saliências	Slow down for overhangs	Velocidade					o
-enable_power_loss_recovery	M	Enum	Recuperação de Perda de Energia	Power Loss Recovery					printer_configuration=Configuração da impressora|enable=Ativar|disable=Desativar	
-enable_pre_heating	M	Bool	Pré-aquecer os bicos	enable pre heating						
-enable_pressure_advance	F	Bools	Habilitar Pressure Advance	Enable pressure advance						
-enable_prime_tower	P	Bool	Usar torre de purga	Enable						
-enable_special_area_additional_cooling_fan	F	Strings	Ventoinha auxiliar em áreas especiais	enable special area additional cooling fan						
-enable_support	P	Bool	Ativar suporte	Enable support	Suporte					o
-enable_support_ironing	P	Bool	Alisar a interface do suporte	Enable ironing support interface	Suporte					o
-enable_tower_interface_cooldown_during_tower	P	Bool	Resfriamento após aquecimento para interface durante a torre de purga	Cool down from interface boost during prime tower						
-enable_tower_interface_features	P	Bool	Ativar recursos da interface da torre	Enable tower interface features						
-enable_volumetric_speeds	P	String	Usar velocidades por volume de plástico	enable volumetric speeds						
-enable_wrapping_detection	P	Bool	Habilitar detecção de aglomeração	Enable clumping detection						
-enforce_support_layers	P	Int	Forçar suporte nas primeiras camadas	Enforce support for the first n layers	Suporte	layers	0	5000		o
-eng_plate_temp	F	Ints	Temperatura da mesa: placa de engenharia	Bed temperature			0	300		
-eng_plate_temp_initial_layer	F	Ints	Temperatura da mesa na primeira camada: placa de engenharia	First layer bed temperature			0	300		
-ensure_vertical_shell_thickness	P	Enum	Garantir a espessura vertical da casca	Ensure vertical shell thickness	Intensidade				none=Nenhum|ensure_critical_only=Apenas crítico|ensure_moderate=Moderado|ensure_all=Todos	o
-epoxy_resin_plate_temp	F	Strings	Temperatura da mesa: placa de epóxi	epoxy resin plate temp						
-epoxy_resin_plate_temp_initial_layer	F	Strings	Temperatura da mesa na primeira camada: placa de epóxi	epoxy resin plate temp initial layer						
-exclude_object	P	Bool	Excluir objetos	Exclude objects						
-exclude_object_tolerance	P	Float	Tolerância do contorno	Outline tolerance		mm	0	5		
-external_infill_margin	P	String	Margem do preenchimento externo	External infill margin						
-extra_brim_width	P	Float	Largura extra da borda	Extra brim width	Suporte	mm	0	100		o
-extra_loading_move	M	Float	Distância de carregamento extra	Extra loading distance		mm				
-extra_perimeters_on_overhangs	P	Bool	Paredes extras em saliências	Extra perimeters on overhangs	Qualidade					o
-extra_solid_infills	P	String	Inserir camadas sólidas	Insert solid layers	Intensidade					o
-extruder_ams_count	M	Strings	Quantidade de AMS por extrusora	Extruder AMS count						
-extruder_bed_exclude_volumes	M	Strings	Volumes de colisão da extrusora	Extruder collision volumes						
-extruder_clearance_dist_to_rod	M	Float	Distância até a haste	Distance to rod		mm	0			
-extruder_clearance_height_to_lid	M	Float	Altura até a tampa	Height to lid		mm	0			
-extruder_clearance_height_to_rod	M	Float	Altura até a haste	Height to rod		mm	0			
-extruder_clearance_max_radius	M	Float	Raio máximo livre em volta do bico	Max Radius		mm	0			
-extruder_clearance_radius	M	Float	Raio livre em volta do bico	Radius		mm	0			
-extruder_colour	M	Strings	Cor da Extrusora	Extruder Color						
-extruder_height_gap	M	Float	Diferença de altura entre os bicos	extruder height gap						
-extruder_max_nozzle_count	M	Ints	Máximo de bicos em cada extrusora	extruder max nozzle count						
-extruder_nozzle_count	M	Ints	Quantidade de bicos por extrusora	extruder nozzle count						
-extruder_nozzle_diameter	M	Floats	Diâmetro do bico de cada extrusora	extruder nozzle diameter						
-extruder_nozzle_slot	M	Ints	Lugar do bico de cada extrusora	extruder nozzle slot						
-extruder_nozzle_stats	M	Strings	Situação dos bicos de cada extrusora	Extruder nozzle stats						
-extruder_nozzle_stats_new	M	Strings	Bicos instalados em cada extrusora	extruder nozzle stats new						
-extruder_nozzle_volume_type	M	Enums	Tipo de volume do bico de cada extrusora	Extruder nozzle volume type					Standard=Norma|High Flow=Alto Fluxo|TPU High Flow=TPU Alto fluxo|E3D High Flow=E3D Alto Fluxo|Extra High Flow=Fluxo Extra Alto	
-extruder_offset	M	Points	Deslocamento da extrusora	Extruder offset		mm				
-extruder_printable_area	M	PointsGroups	Área de impressão da extrusora	Extruder printable area						
-extruder_printable_height	M	Floats	Altura de impressão da extrusora	Extruder printable height		mm	0	1000		
-extruder_type	M	Enums	Tipo de extrusora	Type					Direct Drive=Acionamento Direto|Bowden=Bowden	
-extruder_variant_list	M	Strings	Variantes de cada extrusora	Extruder variant list						
-extrusion_rate_smoothing_external_perimeter_only	P	Bool	Aplicar somente em recursos externos	Apply only on external features						
-fan_cooling_layer_time	F	Floats	Tempo de camada para ligar a ventoinha	Layer time		ssecond	0	1000		
-fan_cooling_layer_time_BRASS	F	Floats	Tempo de camada para ligar a ventoinha (bico de latão)	fan cooling layer time BRASS						
-fan_cooling_layer_time_HS	F	Floats	Tempo de camada para ligar a ventoinha (bico de aço)	fan cooling layer time HS						
-fan_direction	M	Enum	Direção da ventoinha	Fan direction					undefine=Indefinido|left=Esquerda|right=Direita|both=Ambos	
-fan_kickstart	M	Float	Tempo de inicialização da ventoinha	Fan kick-start time		ssecond	0			
-fan_max_speed	F	Floats	Velocidade máxima da ventoinha da peça	Fan speed		%	0	100		
-fan_max_speed_BRASS	F	Floats	Velocidade máxima da ventoinha da peça (bico de latão)	fan max speed BRASS						
-fan_max_speed_HS	F	Floats	Velocidade máxima da ventoinha da peça (bico de aço)	fan max speed HS						
-fan_min_speed	F	Floats	Velocidade mínima da ventoinha da peça	Fan speed		%	0	100		
-fan_min_speed_BRASS	F	Floats	Velocidade mínima da ventoinha da peça (bico de latão)	fan min speed BRASS						
-fan_min_speed_HS	F	Floats	Velocidade mínima da ventoinha da peça (bico de aço)	fan min speed HS						
-fan_p2_after_x_layers	F	Floats	Ventoinha 2 depois das camadas iniciais	fan p2 after x layers						
-fan_p2_before_x_layers	F	Floats	Camadas iniciais da ventoinha 2	fan p2 before x layers						
-fan_p2_speed_before_x_layers	F	Floats	Velocidade da ventoinha 2 nas camadas iniciais	fan p2 speed before x layers						
-fan_p3_speed	F	Floats	Velocidade da ventoinha 3	fan p3 speed						
-fan_p4_speed	F	Floats	Velocidade da ventoinha 4	fan p4 speed						
-fan_speed_after_x_layers	F	Floats	Velocidade da ventoinha depois das camadas iniciais	fan speed after x layers						
-fan_speed_before_x_layers	F	Floats	Velocidade da ventoinha nas camadas iniciais	fan speed before x layers						
-fan_speedup_overhangs	M	Bool	Adiantar a ventoinha só nas saliências	Only overhangs						
-fan_speedup_time	M	Float	Tempo de aceleração da ventoinha	Fan speed-up time		ssecond				
-farthest_point_timelapse	M	Bool	Timelapse no ponto mais distante	Farthest point timelapse						
-filament_adaptive_volumetric_speed	F	Bools	Velocidade volumétrica adaptativa	Adaptive volumetric speed						
-filament_adhesiveness_category	F	Ints	Categoria de Adesão	Adhesiveness Category			0			
-filament_bridge_speed	F	Floats	Velocidade das pontes com este filamento	filament bridge speed						
-filament_change_extrusion_role_gcode	F	Strings	G-code de mudança de tipo de extrusão (filamento)	Change extrusion role G-code (filament)						
-filament_change_length	F	Floats	Comprimento de moldeamento do filamento	Filament ramming length		mm	0			
-filament_change_length_nc	F	Floats	Filamento usado na troca de bico	Hotend change		mm	0			
-filament_colour	F	Strings	Cor do filamento	Color						
-filament_colour_type	F	Strings	HRC do bico requerido	Required nozzle HRC			0	500		
-filament_cooling_before_tower	F	Floats	Resriamento da torre de purga	Wipe tower cooling						
-filament_cooling_final_speed	F	Floats	Velocidade do último movimento de resfriamento	Speed of the last cooling move		mm/s	0			
-filament_cooling_initial_speed	F	Floats	Velocidade do primeiro movimento de resfriamento	Speed of the first cooling move		mm/s	0			
-filament_cooling_moves	F	Ints	Número de movimentos de resfriamento	Number of cooling moves			0	20		
-filament_cost	F	Floats	Preço do filamento por kg	Price		money/kg	0			
-filament_density	F	Floats	Densidade do filamento	Density		g/cm³	0			
-filament_deretraction_speed	F	Floats	Velocidade para devolver o filamento (deste filamento)	filament deretraction speed						
-filament_dev_ams_drying_ams_limitations	F	Strings	Limites do AMS para secar este filamento	filament dev ams drying ams limitations						
-filament_dev_ams_drying_heat_distortion_temperature	F	Floats	Temperatura em que este filamento deforma ao secar	filament dev ams drying heat distortion temperature						
-filament_dev_ams_drying_temperature	F	Floats	Temperatura de secagem no AMS	filament dev ams drying temperature						
-filament_dev_ams_drying_time	F	Floats	Tempo de secagem no AMS	filament dev ams drying time						
-filament_dev_chamber_drying_bed_temperature	F	Floats	Temperatura da mesa para secar na câmara	filament dev chamber drying bed temperature						
-filament_dev_chamber_drying_time	F	Floats	Tempo de secagem na câmara	filament dev chamber drying time						
-filament_dev_drying_cooling_temperature	F	Floats	Temperatura para esfriar depois da secagem	filament dev drying cooling temperature						
-filament_dev_drying_softening_temperature	F	Floats	Temperatura em que este filamento amolece ao secar	filament dev drying softening temperature						
-filament_diameter	F	Floats	Diâmetro do filamento	Diameter		mm	0			
-filament_enable_overhang_speed	F	Bools	Desacelerar nas saliências com este filamento	filament enable overhang speed						
-filament_end_gcode	F	Strings	Comandos ao terminar de usar o filamento	End G-code						
-filament_extruder_compatibility	F	Ints	Compatibilidade filamento-extrusora	Filament-extruder compatibility						
-filament_extruder_variant	F	Strings	Variante de extrusora do filamento	Filament's extruder variant						
-filament_flow_ratio	F	Floats	Taxa de fluxo do filamento	Flow ratio			0	2		
-filament_flush_temp	F	Ints	Temperatura de purga	Flush temperature			0			
-filament_flush_temp_fast	F	Ints	Temperatura de purga rápida	Flush temperature			0			
-filament_flush_volumetric_speed	F	Floats	Velocidade volumétrica de purga	Flush volumetric speed		mm³/s	0	200		
-filament_idle_travel_cooling_enabled	F	Bools	Esfriar nos deslocamentos sem imprimir	Idle travel cooling						
-filament_ids	F	Strings	Códigos dos filamentos	filament ids						
-filament_ironing_flow	F	Percents	Fluxo do alisamento com este filamento	Ironing flow	Qualidade	%	0	100		
-filament_ironing_inset	F	Floats	Recuo do alisamento com este filamento	Ironing inset	Qualidade	mm	0	100		
-filament_ironing_spacing	F	Floats	Distância entre linhas do alisamento com este filamento	Ironing line spacing	Qualidade	mm	0	1		
-filament_ironing_speed	F	Floats	Velocidade do alisamento com este filamento	Ironing speed	Velocidade	mm/s	1			
-filament_is_mixed	F	Bools	É filamento misto	Is mixed filament						
-filament_is_support	F	Bools	Material de suporte	Support material						
-filament_load_time	F	Floats	Tempo para carregar este filamento	filament load time						
-filament_loading_speed	F	Floats	Velocidade de carregamento	Loading speed		mm/s	0			
-filament_loading_speed_start	F	Floats	Velocidade de carregamento no início	Loading speed at the start		mm/s	0			
-filament_long_retractions_when_cut	F	Bools	Retração longa ao cortar este filamento	filament long retractions when cut						
-filament_long_retractions_when_ec	F	Bools	Retração longa deste filamento na troca de extrusora	filament long retractions when ec						
-filament_map	P	String	Bico de cada filamento	Filament map						
-filament_map_mode	P	String	Como escolher o bico de cada filamento	Filament map mode						
-filament_max_external_volumetric_speed	F	Strings	Fluxo máximo deste filamento nas paredes externas	filament max external volumetric speed						
-filament_max_volumetric_speed	F	Floats	Velocidade volumétrica máxima	Max volumetric speed		mm³/s	0			
-filament_metal_stickiness	F	Enums	Quanto este filamento gruda no metal	Metal stickiness					None=Nenhum|Low=Baixo|Medium=Médio|High=Alto	
-filament_minimal_purge_on_wipe_tower	F	Floats	Purga mínima na torre de purga	Minimal purge on wipe tower		mm³	0			
-filament_mixed_components	F	Strings	Componentes do filamento misto	Mixed filament components						
-filament_mixed_gradient	F	Bools	Degradê do filamento misto	Mixed filament gradient						
-filament_mixed_gradient_curve	F	Strings	Curva do degradê do filamento misto	Mixed filament gradient curve						
-filament_mixed_gradient_per_part	F	Bools	Degradê por peça do filamento misto	Mixed filament per-part gradient						
-filament_mixed_gradient_range	F	Strings	Faixa do degradê do filamento misto	Mixed filament gradient range						
-filament_mixed_sublayer_ratios	F	Strings	Proporções de subcamada do filamento misto	Mixed filament sublayer ratios						
-filament_multi_colour	F	Strings	Cores do filamento multicolorido	filament multi colour						
-filament_multitool_ramming	F	Bools	Habilitar moldeamento para configurações de multi-extrusora	Enable ramming for multi-tool setups						
-filament_multitool_ramming_flow	F	Floats	Fluxo de esmagamento multi-extrusora	Multi-tool ramming flow		mm³/s	0			
-filament_multitool_ramming_volume	F	Floats	Volume de moldeamento multi-extrusora	Multi-tool ramming volume		mm³	0			
-filament_notes	F	Strings	Observações do filamento	Filament notes						
-filament_overhang_1_4_speed	F	Floats	Velocidade nas saliências de 10% a 25% com este filamento	filament overhang 1 4 speed						
-filament_overhang_2_4_speed	F	Floats	Velocidade nas saliências de 25% a 50% com este filamento	filament overhang 2 4 speed						
-filament_overhang_3_4_speed	F	Floats	Velocidade nas saliências de 50% a 75% com este filamento	filament overhang 3 4 speed						
-filament_overhang_4_4_speed	F	Floats	Velocidade nas saliências de 75% a 100% com este filamento	filament overhang 4 4 speed						
-filament_overhang_totally_speed	F	Floats	Velocidade nas saliências sem apoio com este filamento	filament overhang totally speed						
-filament_plugin_config_overrides	F	Strings	Ajustes de extensões para este filamento	filament plugin config overrides						
-filament_pre_cooling_temperature	F	Ints	Temperatura para esfriar antes da troca de extrusora	Extruder change			0			
-filament_pre_cooling_temperature_nc	F	Ints	Temperatura para esfriar antes da troca de bico	Hotend change			0			
-filament_pre_heating_enabled	F	Bools	Pré-aquecer antes da troca de extrusora	Pre-heating when extruder change						
-filament_preheat_temperature_delta	F	Floats	Delta de temperatura de pré-aquecimento	Preheat temperature delta						
-filament_prime_tower_speed_factor_curve	F	Strings	Curva de velocidade na torre de purga	Prime tower speed factor curve						
-filament_prime_volume	F	Floats	Troca de filamento	Filament change		mm³	1.0			
-filament_prime_volume_nc	F	Floats	Volume de purga na troca de bico	Hotend change		mm³	1.0			
-filament_printable	F	Ints	Filamento imprimível	Filament printable						
-filament_ramming_parameters	F	Strings	Parâmetros de moldeamento	Ramming parameters						
-filament_ramming_travel_time	F	Floats	Tempo expulsando filamento na troca de extrusora	Extruder change		s	0			
-filament_ramming_travel_time_nc	F	Floats	Tempo expulsando filamento na troca de bico	Hotend change		s	0			
-filament_ramming_volumetric_speed	F	Floats	Fluxo ao expulsar filamento na troca de extrusora	Extruder change		mm³/s	-1	200		
-filament_ramming_volumetric_speed_nc	F	Floats	Fluxo ao expulsar filamento na troca de bico	Hotend change		mm³/s	-1	200		
-filament_retract_after_wipe	F	Strings	Retração depois da limpeza (deste filamento)	filament retract after wipe						
-filament_retract_before_wipe	F	FloatsOrPercents	Retração antes da limpeza (deste filamento)	filament retract before wipe						
-filament_retract_length_nc	F	Floats	Retração na troca de bico	length when change hotend		mm	0	18		
-filament_retract_length_toolchange	F	Floats	Retração na troca de ferramenta (deste filamento)	filament retract length toolchange						
-filament_retract_lift_above	F	Floats	Levantar o bico só acima desta altura (deste filamento)	filament retract lift above						
-filament_retract_lift_below	F	Floats	Levantar o bico só abaixo desta altura (deste filamento)	filament retract lift below						
-filament_retract_lift_enforce	F	Strings	Onde levantar o bico (deste filamento)	filament retract lift enforce						
-filament_retract_restart_extra	F	Floats	Plástico extra depois da retração (deste filamento)	filament retract restart extra						
-filament_retract_restart_extra_toolchange	F	Floats	Plástico extra depois da troca de ferramenta (deste filamento)	filament retract restart extra toolchange						
-filament_retract_when_changing_layer	F	Bools	Retrair ao mudar de camada (deste filamento)	filament retract when changing layer						
-filament_retraction_distances_when_cut	F	Floats	Distância de retração ao cortar (deste filamento)	filament retraction distances when cut						
-filament_retraction_distances_when_ec	F	Floats	Distância de retração na troca de extrusora (deste filamento)	filament retraction distances when ec						
-filament_retraction_length	F	Floats	Distância de retração (deste filamento)	filament retraction length						
-filament_retraction_minimum_travel	F	Floats	Deslocamento mínimo para retrair (deste filamento)	filament retraction minimum travel						
-filament_retraction_speed	F	Floats	Velocidade de retração (deste filamento)	filament retraction speed						
-filament_scarf_gap	F	FloatsOrPercents	Espaço na emenda em rampa deste filamento	Scarf slope gap		mm/%	0			
-filament_scarf_height	F	FloatsOrPercents	Altura inicial da emenda em rampa deste filamento	Scarf start height		mm/%	0			
-filament_scarf_length	F	Floats	Comprimento da emenda em rampa deste filamento	Scarf length		mm	0			
-filament_scarf_seam_type	F	Enums	Tipo de emenda em rampa deste filamento	Scarf seam type					none=Nenhum|external=Contorno|all=Contorno e furo	
-filament_seam_gap	F	Strings	Espaço na emenda (deste filamento)	filament seam gap						
-filament_shrink	F	Percents	Encolhimento (XY)	Shrinkage (XY)		%	50	150		
-filament_shrinkage_compensation_z	F	Percents	Encolhimento (Z)	Shrinkage (Z)		%	50	150		
-filament_soluble	F	Bools	Material solúvel	Soluble material						
-filament_stamping_distance	F	Floats	Distância de estampagem medida a partir do centro do tubo de resfriamento	Stamping distance measured from the center of the cooling tube			0			
-filament_stamping_loading_speed	F	Floats	Velocidade de carregamento de estampagem	Stamping loading speed			0			
-filament_start_gcode	F	Strings	Comandos ao começar a usar o filamento	Start G-code						
-filament_toolchange_delay	F	Floats	Atraso após o descarregamento	Delay after unloading		ssecond	0			
-filament_tower_interface_pre_extrusion_dist	F	Floats	Distância de pré-extrusão da camada de interface	Interface layer pre-extrusion distance		mm	0			
-filament_tower_interface_pre_extrusion_length	F	Floats	Comprimento de pré-extrusão da camada de interface	Interface layer pre-extrusion length		mm	0			
-filament_tower_interface_print_temp	F	Ints	Temperatura de impressão da camada de interface	Interface layer print temperature			-1			
-filament_tower_interface_purge_volume	F	Floats	Comprimento de purga da camada de interface	Interface layer purge length		mm	0			
-filament_tower_ironing_area	F	Floats	Área de alisamento da torre	Tower ironing area		mm²	0			
-filament_type	F	Strings	Tipo de filamento	Type						
-filament_unload_time	F	Floats	Tempo para descarregar este filamento	filament unload time						
-filament_unloading_speed	F	Floats	Velocidade de descarregamento	Unloading speed		mm/s	0			
-filament_unloading_speed_start	F	Floats	Velocidade de descarregamento no início	Unloading speed at the start		mm/s	0			
-filament_velocity_adaptation_factor	F	Floats	Fator de adaptação da velocidade	Velocity Adaptation Factor			0			
-filament_vendor	F	Strings	Marca do filamento	Vendor						
-filament_wipe	F	Bools	Limpar o bico ao retrair (deste filamento)	filament wipe						
-filament_wipe_distance	F	Floats	Distância de limpeza do bico (deste filamento)	filament wipe distance						
-filament_z_hop	F	Floats	Altura para levantar o bico (deste filamento)	filament z hop						
-filament_z_hop_types	F	Strings	Jeito de levantar o bico (deste filamento)	filament z hop types						
-file_start_gcode	M	String	G-code do cabeçalho do arquivo	File header G-code						
-filename_format	P	String	Formato do nome do arquivo	Filename format						
-fill_multiline	P	Int	Multilinhas de Preenchimento	Fill Multiline	Intensidade		1	10		o
-filter_out_gap_fill	P	Float	Filtrar vazios pequenos	Filter out tiny gaps	Camadas e Perímetros	mm				o
-fins_extrude_safe_temp	F	Ints	Temperatura segura das aletas do extrusor	Fin extrude safe temperature		°C	0	350		
-first_layer_flow_ratio	P	Float	Fluxo na primeira camada	First layer flow ratio	Avançado		0	2		o
-first_layer_infill_first	P	String	Preenchimento antes das paredes na primeira camada	first layer infill first						o
-first_layer_print_sequence	P	String	Ordem das cores na primeira camada	First layer print sequence						
-first_x_layer_fan_speed	F	Floats	Velocidade da ventoinha auxiliar nas camadas iniciais	Fan speed		%	0	100		
-first_x_layer_optional_fan_speed	F	Floats	Velocidade da ventoinha opcional nas camadas iniciais	Fan speed		%	0	100		
-first_x_layer_part_fan_speed	F	Ints	Velocidade da ventoinha da peça nas camadas iniciais	Fan speed		%	0	100		
-flashforge_serial_number	M	String	Número de Série	Serial Number						
-flush_into_infill	P	Bool	Purgar no preenchimento das peças	Flush into objects' infill	Opções de purga					o
-flush_into_objects	P	Bool	Purgar dentro da peça	Flush into this object	Opções de purga					o
-flush_into_support	P	Bool	Purgar nos suportes	Flush into objects' support	Opções de purga					o
-flush_multiplier	P	String	Multiplicador da purga	Flushing multiplier						
-flush_multiplier_fast	P	String	Multiplicador da purga rápida	Fast flushing multiplier						
-flush_volumes_chan_multipliers	M	String	Multiplicador da purga por canal	flush volumes chan multipliers						
-flush_volumes_chan_multipliers_str	M	String	Multiplicador da purga por canal (texto)	flush volumes chan multipliers str						
-flush_volumes_matrix	P	String	Purga de cada cor para cada cor	Flushing volumes						
-flush_volumes_vector	P	String	Purga ao entrar e sair de cada cor	Flushing volumes per filament						
-full_fan_speed_layer	F	Ints	Camada em que a ventoinha da peça chega ao máximo	Full fan speed at layer		layer	0	1000		
-fuzzy_skin	P	Enum	Textura difusa	Fuzzy skin	Outras				none=Somente pintado|external=Contorno|hole=Furo|all=Contorno e furo|allwalls=Todas as paredes|disabled_fuzzy=Desativado	o
-fuzzy_skin_first_layer	P	Bool	Aplicar textura difusa à primeira camada	Apply fuzzy skin to first layer	Outras					o
-fuzzy_skin_layers_between_ripple_offset	P	Int	Camadas entre o deslocamento de ondulação	Layers between ripple offset	Outras		1			o
-fuzzy_skin_mode	P	Enum	Modo gerador de textura difusa	Fuzzy skin generator mode	Outras				displacement=Deslocamento|extrusion=Extrusão|combined=Combinado	o
-fuzzy_skin_noise_type	P	Enum	Tipo de ruído da textura difusa	Fuzzy skin noise type	Outras				classic=Clássico|perlin=Perlin|billow=Billow|ridgedmulti=Multifractal estriado|voronoi=Voronoi|ripple=Ondulação	o
-fuzzy_skin_octaves	P	Int	Oitavas de ruído de textura difusa	Fuzzy Skin Noise Octaves	Outras		1	10		o
-fuzzy_skin_persistence	P	Float	Persistência de ruído de textura difusa	Fuzzy skin noise persistence	Outras			1		o
-fuzzy_skin_point_distance	P	Float	Distância do ponto da textura difusa	Fuzzy skin point distance	Outras	mm				o
-fuzzy_skin_ripple_offset	P	Percent	Deslocamento das ondulações	Ripple offset	Outras	%	0	100		o
-fuzzy_skin_ripples_per_layer	P	Int	Número de ondulações por camada	Number of ripples per layer	Outras		1			o
-fuzzy_skin_scale	P	Float	Tamanho dos elementos da textura difusa	Fuzzy skin feature size	Outras	mm		500		o
-fuzzy_skin_thickness	P	Float	Espessura da textura difusa	Fuzzy skin thickness	Outras	mm	0	2		o
-gap_fill_flow_ratio	P	Float	Taxa de fluxo em preenchimento de vãos	Gap fill flow ratio	Avançado		0	2		o
-gap_fill_target	P	Enum	Aplicar preenchimento de vão	Apply gap fill	Intensidade				everywhere=Sempre|topbottom=Superfícies superior e inferior|nowhere=Nunca	o
-gap_infill_speed	P	Floats	Preenchimento de vão	Gap infill	Velocidade	mm/s	1			o
-gap_infill_volumetric_flow	P	String	Fluxo volumétrico nos vãos	gap infill volumetric flow						o
-gcode_add_line_number	P	Bool	Adicionar número da linha	Add line number						
-gcode_comments	P	Bool	G-code detalhado	Verbose G-code						
-gcode_flavor	M	Enum	Tipo de G-code	G-code flavor					marlin=Marlin (legado)|klipper=Klipper|reprapfirmware=RepRapFirmware|repetier=Repetier|marlin2=Marlin 2|reprap=RepRap/Sprinter|teacup=Teacup|makerware=MakerWare (MakerBot)|sailfish=Sailfish (MakerBot)|mach3=Mach3/LinuxCNC|machinekit=Machinekit|smoothie=Smoothie|no-extrusion=No extrusion	
-gcode_label_objects	P	Bool	Etiquetar objetos	Label objects						
-gcode_overhangs	P	String	Marcar saliências no arquivo da impressora	gcode overhangs						
-gcode_remap_x	M	String	Eixo usado como X	gcode remap x						
-gcode_remap_y	M	String	Eixo usado como Y	gcode remap y						
-gcode_remap_z	M	String	Eixo usado como Z	gcode remap z						
-gcode_skip_config_block	M	Bool	Omitir o bloco de configuração do G-code	Skip G-code config block						
-grab_length	M	Floats	Comprimento de pega	Grab length		mm	0			
-group_algo_with_time	M	Bool	Considerar o tempo ao agrupar filamentos	group algo with time						
-gyroid_optimized	P	Bool	Otimização de tendência à flambagem em Z (experimental)	Z-buckling bias optimization (experimental)	Intensidade					o
-handle_hotend_as_extruder	M	Bool	Tratar cada bico como uma extrusora	handle hotend as extruder						
-has_filament_switcher	M	Bool	Tem trocador de filamentos	Has filament switcher						
-has_scarf_joint_seam	P	String	Tem emenda em rampa	Has scarf joint seam						
-head_wrap_detect_zone	M	Points	Área para detectar plástico enrolado no bico	Head wrap detect zone						
-high_current_on_filament_swap	M	Bool	Corrente da extrusora alta na troca de filamento	High extruder current on filament swap						
-high_precision_gcode	P	Bool	G-code de alta precisão (experimental)	High precision G-code (experimental)						
-hole_coef_1	F	Floats	Compensação de furos: coeficiente 1	Hole Coef 1						
-hole_coef_2	F	Floats	Compensação de furos: coeficiente 2	Hole Coef 2						
-hole_coef_3	F	Floats	Compensação de furos: coeficiente 3	Hole Coef 3		mm				
-hole_limit_max	F	Floats	Compensação de furos: máximo	Hole limit max		mm				
-hole_limit_min	F	Floats	Compensação de furos: mínimo	Hole limit min		mm				
-hole_to_polyhole	P	Bool	Converter furos em polifuros	Convert holes to polyholes	Qualidade					o
-hole_to_polyhole_max_edges	P	Int	Contagem máxima de arestas do Polifuro	Maximum Polyhole edge count	Qualidade		3			o
-hole_to_polyhole_threshold	P	FloatOrPercent	Margem de detecção de polifuros	Polyhole detection margin	Qualidade	mm or %				o
-hole_to_polyhole_twisted	P	Bool	Torção de polifuros	Polyhole twist	Qualidade					o
-host_type	M	Enum	Tipo de Host	Host Type					prusalink=PrusaLink|prusaconnect=PrusaConnect|octoprint=Octo/Klipper|duet=Duet|ultimaker=UltiMaker|flashair=FlashAir|astrobox=AstroBox|repetier=Repetier|mks=MKS|esp3d=ESP3D|crealityprint=CrealityPrint|obico=Obico|flashforge=Flashforge|simplyprint=SimplyPrint|elegoolink=Elegoo Link|3dprinteros=3DPrinterOS|moonraker=Moonraker (Klipper)	
-hot_plate_temp	F	Ints	Temperatura da mesa: placa lisa	Bed temperature			0	300		
-hot_plate_temp_initial_layer	F	Ints	Temperatura da mesa na primeira camada: placa lisa	First layer bed temperature				300		
-hotend_cooling_rate	M	Floats	Velocidade de esfriar o bico	hotend cooling rate						
-hotend_cooling_rate_on_rack	M	Floats	Velocidade de esfriar o bico no suporte de troca	hotend cooling rate on rack						
-hotend_heating_rate	M	Floats	Velocidade de aquecer o bico	hotend heating rate						
-idle_temperature	F	Ints	Temperatura ociosa	Idle temperature			0			
-ignore_inner_color	P	String	Ignorar cores escondidas dentro da peça	Ignore inner color						
-imex_carriage_margin	M	Float	Margem de segurança	Safety Margin		mm	0	200		
-imex_firmware_managed_zones	M	Bool	Zonas gerenciadas pelo firmware	Firmware-managed zones						
-imex_gantry_count	M	Int	Número de Pontes	Gantry Count			1	2		
-imex_head_filament_map	P	String	Mapa de filamentos por cabeça IDEX/IQEX	IDEX/IQEX head filament map						o
-imex_mode_active_tools	M	Strings	Ferramentas ativas dos modos IDEX/IQEX	IDEX/IQEX Mode Active Tools						
-imex_mode_gcodes	M	Strings	G-codes dos modos IDEX/IQEX	IDEX/IQEX Mode G-codes						
-imex_mode_names	M	Strings	Nomes dos modos IDEX/IQEX	IDEX/IQEX Mode Names						
-imex_nozzle_clearance_x	M	Float	Folga do Bico X	Nozzle Clearance X		mm	0			
-imex_nozzle_clearance_y	M	Float	Folga do bico Y	Nozzle Clearance Y		mm	0			
-imex_parallel_mode	P	String	Modo de impressão IDEX/IQEX	IDEX/IQEX Print Mode						o
-imex_tool_layout	M	Enum	Posição da Ferramenta 1	Tool 1 Position					front-left=Frontal esquerda|front-right=Frontal direita|rear-left=Traseira esquerda|rear-right=Traseira direita	
-imex_tools_per_gantry	M	Int	Ferramentas por Ponte	Tools per Gantry			1	4		
-imex_viz_theme	M	Enum	Tema de visualização	Visualization Theme					standard=Norma|deuteranopia=Deuteranopia / Protanopia (vermelho-verde)|tritanopia=Tritanopia (azul-amarelo)|high_contrast=Alto contraste	
-impact_strength_z	F	Floats	Resistência a impacto entre as camadas	Impact Strength Z						
-independent_support_layer_height	P	Bool	Altura independente da camada de suporte	Independent support layer height	Suporte					
-infill_anchor	P	FloatOrPercent	Comprimento da âncora de preenchimento esparso	Sparse infill anchor length	Intensidade	mm or %			0=0 (sem âncoras abertas)|1=1 mm|2=2 mm|5=5 mm|10=10 mm|1000=1000 (ilimitado)	o
-infill_anchor_max	P	FloatOrPercent	Comprimento máximo da âncora de preenchimento	Maximum length of the infill anchor	Intensidade					o
-infill_combination	P	Bool	Combinar preenchimento	Infill combination	Intensidade					o
-infill_combination_max_layer_height	P	FloatOrPercent	Combinação de preenchimento - Altura máx da camada	Infill combination - Max layer height	Intensidade	mm or %	0			o
-infill_complete_top	P	Bool	Preencher os topos do padrão	Fill pattern tops	Intensidade					o
-infill_direction	P	Float	Direção do preenchimento esparso	Sparse infill direction	Intensidade	°	0	360		o
-infill_instead_top_bottom_surfaces	P	Bool	Usar preenchimento no lugar das superfícies de cima e de baixo	Use infill instead of top and bottom surfaces						o
-infill_jerk	P	Floats	Jerk do preenchimento	Infill	Velocidade	mm/s	0			o
-infill_lock_depth	P	Float	Profundade de travamento do preenchimento	Infill lock depth	Intensidade	mm	0	100		o
-infill_overhang_angle	P	Float	Ângulo de saliência do preenchimento	Infill overhang angle	Intensidade	°	15	75		o
-infill_rotate_step	P	Float	Giro do preenchimento a cada camada	Infill rotate step		°	0	360		o
-infill_shift_step	P	Float	Passo de deslocamento de preenchimento	Infill shift step	Intensidade	mm	0	10		o
-infill_wall_overlap	P	Percent	Sobreposição de preenchimento/parede	Infill/wall overlap	Intensidade	%				o
-initial_layer_acceleration	P	Floats	Aceleração na primeira camada	First layer	Velocidade	mm/s²	0			o
-initial_layer_fan_speed	F	Ints	Velocidade da ventoinha na primeira camada	First layer fan speed		%	-1	100		
-initial_layer_flow_ratio	P	Float	Fluxo do plástico na primeira camada	Initial layer flow ratio	Qualidade		0	2		o
-initial_layer_infill_line_width	P	Float	Largura da linha do preenchimento na primeira camada	Initial layer infill	Qualidade	mm	0			
-initial_layer_infill_speed	P	Floats	Preenchimento da primeira camada	First layer infill		mm/s	1			
-initial_layer_infill_volumetric_flow	P	String	Fluxo volumétrico do preenchimento na primeira camada	initial layer infill volumetric flow						
-initial_layer_jerk	P	Floats	Jerk na primeira camada	First layer	Velocidade	mm/s	0			o
-initial_layer_line_width	P	FloatOrPercent	Largura da linha na primeira camada	First layer	Qualidade	mm or %	0	1000		
-initial_layer_min_bead_width	P	Percent	Largura mínima de parede da primeira camada	First layer minimum wall width	Qualidade	%	0			o
-initial_layer_print_height	P	Float	Altura da primeira camada	First layer height	Qualidade	mm	0			
-initial_layer_speed	P	Floats	Velocidade na primeira camada	First layer		mm/s	1			
-initial_layer_travel_acceleration	P	FloatsOrPercents	Aceleração dos deslocamentos na primeira camada	First layer travel		mm/s² or %	0			
-initial_layer_travel_jerk	P	FloatsOrPercents	Jerk dos deslocamentos na primeira camada	First layer travel		mm/s or %	0			
-initial_layer_travel_speed	P	FloatsOrPercents	Velocidade de deslocamento da primeira camada	First layer travel speed	Velocidade	mm/s or %	1			
-initial_layer_volumetric_flow	P	String	Fluxo volumétrico na primeira camada	initial layer volumetric flow						
-inner_wall_acceleration	P	Floats	Aceleração da parede interna	Inner wall	Velocidade	mm/s²	0			o
-inner_wall_filament_id	P	Int	Filamento das paredes internas	Inner walls	Extrusoras		0			o
-inner_wall_flow_ratio	P	Float	Taxa de fluxo em parede interna	Inner wall flow ratio	Avançado		0	2		o
-inner_wall_jerk	P	Floats	Jerk da parede interna	Inner wall	Velocidade	mm/s	0			o
-inner_wall_line_width	P	FloatOrPercent	Largura da linha da parede interna	Inner wall	Qualidade	mm or %	0	1000		o
-inner_wall_speed	P	Floats	Velocidade da parede interna	Inner wall	Velocidade	mm/s	1			o
-inner_wall_volumetric_flow	P	String	Fluxo volumétrico da parede interna	inner wall volumetric flow						o
-input_shaping_damp_x	M	Float	Amortecimento da vibração no eixo X	XAxis			0	1		
-input_shaping_damp_y	M	Float	Amortecimento da vibração no eixo Y	YAxis			0	1		
-input_shaping_emit	M	Bool	Emitir modelagem de entrada	Emit input shaping						
-input_shaping_freq_x	M	Float	Frequência da vibração no eixo X	XAxis		Hz	0	1000		
-input_shaping_freq_y	M	Float	Frequência da vibração no eixo Y	YAxis		Hz	0	1000		
-input_shaping_type	M	Enum	Tipo de modelador de entrada	Input shaper type						
-interface_shells	P	Bool	Cascas de interface	Interface shells	Qualidade					o
-interlocking_beam	P	Bool	Usar intertravamento de viga	Use beam interlocking	Avançado					o
-interlocking_beam_layer_count	P	Int	Camadas do intertravamento de viga	Interlocking beam layers	Avançado		1			o
-interlocking_beam_width	P	Float	Largura do intertravamento de viga	Interlocking beam width	Avançado	mm	0.01			o
-interlocking_boundary_avoidance	P	Int	Prevenção de fronteiras intertravadas	Interlocking boundary avoidance	Avançado		0			o
-interlocking_depth	P	Int	Profundidade do intertravamento	Interlocking depth	Avançado		1			o
-interlocking_orientation	P	Float	Direção do intertravamento	Interlocking direction	Avançado	°	0	360		o
-internal_bridge_angle	P	Float	Direção de preenchimento de ponte interna	Internal bridge infill direction	Intensidade	°	0	180		o
-internal_bridge_density	P	Percent	Densidade de ponte interna	Internal bridge density	Intensidade	%	10	125		o
-internal_bridge_fan_speed	F	Ints	Velocidade da ventoinha para pontes internas	Internal bridges fan speed		%	-1	100		
-internal_bridge_flow	P	Float	Taxa de fluxo em ponte interna	Internal bridge flow ratio	Qualidade		0	2.0		o
-internal_bridge_speed	P	FloatsOrPercents	Velocidade das pontes internas	Internal	Velocidade	mm/s or %	1			o
-internal_bridge_support_thickness	P	Float	Espessura do apoio das pontes internas	Internal bridge support thickness		mm	0	2		o
-internal_bridge_volumetric_flow	P	String	Fluxo volumétrico das pontes internas	internal bridge volumetric flow						o
-internal_solid_filament_id	P	Int	Filamento do preenchimento sólido	Internal solid infill	Extrusoras		0			o
-internal_solid_infill_acceleration	P	FloatsOrPercents	Aceleração do preenchimento sólido	Internal solid infill	Velocidade	mm/s² or %	0			o
-internal_solid_infill_flow_ratio	P	Float	Taxa de fluxo em preenchimento sólido interno	Internal solid infill flow ratio	Avançado		0	2		o
-internal_solid_infill_line_width	P	FloatOrPercent	Largura da linha do preenchimento sólido	Internal solid infill	Qualidade	mm or %	0	1000		o
-internal_solid_infill_pattern	P	Enum	Padrão de preenchimento sólido interno	Internal solid infill pattern	Intensidade					o
-internal_solid_infill_speed	P	Floats	Velocidade do preenchimento sólido	Internal solid infill	Velocidade	mm/s	1			o
-internal_solid_infill_volumetric_flow	P	String	Fluxo volumétrico do preenchimento sólido	internal solid infill volumetric flow						o
-ironing_angle	P	Float	Ângulo do alisamento	Ironing angle offset	Qualidade	°	0	359		o
-ironing_angle_fixed	P	Bool	Ângulo fixo para alisamento	Fixed ironing angle	Qualidade					o
-ironing_direction	P	Float	Direção do alisamento	ironing direction	Qualidade	°	0	360		o
-ironing_expansion	P	Float	Expansão de alisamento	Ironing expansion	Qualidade	mm	-100	100		
-ironing_fan_speed	F	Ints	Velocidade da ventoinha para alisamento	Ironing fan speed		%	-1	100		
-ironing_flow	P	Percent	Fluxo do alisamento	Ironing flow	Qualidade	%	0	100		o
-ironing_inset	P	Float	Inserção do alisamento	Ironing inset	Qualidade	mm	0	100		o
-ironing_pattern	P	Enum	Padrão do Alisamento	Ironing Pattern	Qualidade				rectilinear=Retilíneo|concentric=Concêntrico	o
-ironing_spacing	P	Float	Espaçamento de linha do alisamento	Ironing line spacing	Qualidade	mm	0	1		o
-ironing_speed	P	Float	Velocidade do alisamento	Ironing speed	Qualidade	mm/s	1			o
-ironing_support_layer	P	String	Alisar as camadas do suporte	Ironing support layer						
-ironing_type	P	Enum	Tipo de alisamento	Ironing type	Qualidade				no ironing=Sem alisamento|top=Todas as superfícies superiores|topmost=Apenas superfície superior mais alta|solid=Todas as camadas sólidas	o
-is_custom_defined	M	Bool	Impressora criada pela pessoa	is custom defined						
-is_imex	M	Bool	Impressora IDEX/IQEX	IDEX/IQEX Printer						
-is_infill_first	P	Bool	Preenchimento primeiro	Print infill first	Qualidade					o
-lane_feeds	M	String	Entradas de filamento	lane feeds						
-lateral_lattice_angle_1	P	Float	Ângulo 1 de treliça lateral	Lateral lattice angle 1	Intensidade	°	-75	75		o
-lateral_lattice_angle_2	P	Float	Ângulo 2 de treliça lateral	Lateral lattice angle 2	Intensidade	°	-75	75		o
-lattice_angle_1	P	String	Primeiro ângulo do preenchimento em treliça	Lattice angle 1						
-lattice_angle_2	P	String	Segundo ângulo do preenchimento em treliça	Lattice angle 2						
-layer_change_gcode	M	String	G-code de mudança de camada	Layer change G-code						
-layer_height	P	Float	Altura da camada	Layer height	Qualidade	mm	0			o
-leading_brim_length	P	Float	Comprimento da borda dianteira	Leading brim length	Suporte	mm	0	100		o
-lightning_overhang_angle	P	Float	Ângulo de saliência de Relâmpago	Lightning overhang angle	Intensidade	°	5	85		o
-lightning_prune_angle	P	Float	Ângulo de poda	Prune angle	Intensidade	°	5	85		o
-lightning_straightening_angle	P	Float	Ângulo de retificação	Straightening angle	Intensidade	°	5	85		o
-line_width	P	FloatOrPercent	Largura da linha padrão	Default	Qualidade	mm or %	0	1000		o
-locked_skeleton_infill_pattern	P	Enum	Padrão do miolo no preenchimento em duas zonas	Skeleton infill pattern					concentric=Concêntrico|zig-zag=Retilíneo|grid=Grade|line=Linha|cubic=Cúbico|triangles=Triângulos|tri-hexagon=Tri-hexágono|gyroid=Giroide|honeycomb=Colmeia|alignedrectilinear=Retilíneo alinhado|3dhoneycomb=Favo de mel 3D|hilbertcurve=Curva de Hilbert|archimedeanchords=Acordes de Arquimedes|octagramspiral=Espiral do octagrama|crosshatch=Escotilha cruzada|zigzag=Zig Zag|crosszag=Cruz Zag	o
-locked_skin_infill_pattern	P	Enum	Padrão da casca no preenchimento em duas zonas	Skin infill pattern					concentric=Concêntrico|zig-zag=Retilíneo|grid=Grade|line=Linha|cubic=Cúbico|triangles=Triângulos|tri-hexagon=Tri-hexágono|gyroid=Giroide|honeycomb=Colmeia|alignedrectilinear=Retilíneo alinhado|3dhoneycomb=Favo de mel 3D|hilbertcurve=Curva de Hilbert|archimedeanchords=Acordes de Arquimedes|octagramspiral=Espiral do octagrama|crosshatch=Escotilha cruzada|zigzag=Zig Zag|crosszag=Cruz Zag	o
-long_retractions_when_cut	M	Bools	Retração longa quando cortado (beta)	Long retraction when cut (beta)						
-long_retractions_when_ec	F	Bools	Retração longa na troca de extrusora	Long retraction when extruder change						
-machine_LED_light_exist	M	String	A impressora tem luz	machine LED light exist						
-machine_bed_mass_Y	M	Float	Peso da mesa que se move no eixo Y	machine bed mass Y						
-machine_end_gcode	M	String	Comandos no final da impressão	End G-code						
-machine_hotend_change_time	M	Float	Tempo de troca do hotend	Hotend change time		ssecond	0			
-machine_is_belt	M	String	Impressora de esteira	machine is belt						
-machine_load_filament_time	M	Float	Tempo de carga do filamento	Filament load time		ssecond	0			
-machine_max_acceleration_e	M	Floats	Aceleração máxima da extrusora	machine max acceleration e						
-machine_max_acceleration_extruding	M	Floats	Aceleração máxima para extrusão	Maximum acceleration for extruding	Limites da máquina	mm/s²	0			
-machine_max_acceleration_retracting	M	Floats	Aceleração máxima para retrair	Maximum acceleration for retracting	Limites da máquina	mm/s²	0			
-machine_max_acceleration_travel	M	Floats	Aceleração máxima para deslocamento	Maximum acceleration for travel	Limites da máquina	mm/s²	0			
-machine_max_acceleration_x	M	Floats	Aceleração máxima no eixo X	machine max acceleration x						
-machine_max_acceleration_y	M	Floats	Aceleração máxima no eixo Y	machine max acceleration y						
-machine_max_acceleration_z	M	Floats	Aceleração máxima no eixo Z	machine max acceleration z						
-machine_max_force_Y	M	Float	Força máxima do motor do eixo Y	machine max force Y						
-machine_max_jerk_e	M	Floats	Jerk máximo da extrusora	machine max jerk e						
-machine_max_jerk_x	M	Floats	Jerk máximo no eixo X	machine max jerk x						
-machine_max_jerk_y	M	Floats	Jerk máximo no eixo Y	machine max jerk y						
-machine_max_jerk_z	M	Floats	Jerk máximo no eixo Z	machine max jerk z						
-machine_max_junction_deviation	M	Floats	Desvio de Junção Máximo	Maximum Junction Deviation	Limites da máquina	mm				
-machine_max_printed_mass	M	Float	Massa máxima de impressão permitida	The allowed max printed mass	Limites da máquina	ggram	0			
-machine_max_speed_e	M	Floats	Velocidade máxima da extrusora	machine max speed e						
-machine_max_speed_x	M	Floats	Velocidade máxima no eixo X	machine max speed x						
-machine_max_speed_y	M	Floats	Velocidade máxima no eixo Y	machine max speed y						
-machine_max_speed_z	M	Floats	Velocidade máxima no eixo Z	machine max speed z						
-machine_min_extruding_rate	M	Floats	Velocidade mínima para extrusão	Minimum speed for extruding	Limites da máquina	mm/s	0			
-machine_min_travel_rate	M	Floats	Velocidade mínima de movimento	Minimum travel speed	Limites da máquina	mm/s	0			
-machine_pause_gcode	M	String	G-code de pausa	Pause G-code						
-machine_platform_motion_enable	M	String	A mesa se move durante a impressão	machine platform motion enable						
-machine_prepare_compensation_time	M	Float	Tempo extra de preparação da impressora	machine prepare compensation time						
-machine_ptc_exist	M	String	A impressora tem aquecedor de câmara	machine ptc exist						
-machine_start_gcode	M	String	Comandos no começo da impressão	Start G-code						
-machine_switch_extruder_time	M	Float	Tempo para trocar de extrusora	Extruder switch time		s	0			
-machine_tool_change_time	M	Float	Tempo de troca de ferramenta	Tool change time		ssecond	0			
-machine_unload_filament_time	M	Float	Tempo de descarga do filamento	Filament unload time		ssecond	0			
-make_overhang_printable	P	Bool	Tornar saliências imprimíveis	Make overhangs printable	Qualidade					o
-make_overhang_printable_angle	P	Float	Tornar saliências imprimíveis - Ângulo máximo	Make overhangs printable - Maximum angle	Qualidade	°				o
-make_overhang_printable_hole_size	P	Float	Tornar saliências imprimíveis - Área do furo	Make overhangs printable - Hole area	Qualidade	mm²				o
-manual_filament_change	M	Bool	Troca Manual de Filamento	Manual Filament Change						
-master_extruder_id	M	Int	Extrusora principal	Master extruder id						
-material_flow_dependent_temperature	F	Strings	Ajustar a temperatura conforme o fluxo	material flow dependent temperature						
-material_flow_temp_graph	F	String	Temperatura para cada fluxo de plástico	Material flow temperature graph						
-max_bridge_length	P	Float	Comprimento máximo de ponte	Max bridge length	Suporte	mm	0			o
-max_layer_height	M	Floats	Altura de camada máxima	Max		mm	0			
-max_resonance_avoidance_speed	M	Float	Velocidade máxima a evitar por vibração	Max		mm/s	0			
-max_travel_detour_distance	P	FloatOrPercent	Evitar atravessar paredes - Distância máximo do desvio	Avoid crossing walls - Max detour length	Qualidade	mm or %	0			
-max_volumetric_extrusion_rate_slope	P	Float	Suavização da extrusão	Extrusion rate smoothing		mm³/s²	0			
-max_volumetric_extrusion_rate_slope_negative	P	Float	Redução máxima do fluxo por segundo	Max volumetric slope negative		mm³/s²	0			
-max_volumetric_extrusion_rate_slope_positive	P	Float	Aumento máximo do fluxo por segundo	Max volumetric slope positive		mm³/s²	0			
-max_volumetric_extrusion_rate_slope_segment_length	P	Float	Comprimento do segmento de suavização	Smoothing segment length		mm	0.5	5		
-min_bead_width	P	Percent	Largura mínima de parede	Minimum wall width	Qualidade	%	0			o
-min_feature_size	P	Percent	Tamanho mínimo do elemento	Minimum feature size	Qualidade	%	0			o
-min_layer_height	M	Floats	Altura de camada mínima	Min		mm	0			
-min_length_factor	P	Float	Comprimento mínimo da parede	Minimum wall length	Qualidade		0.0	25.0		o
-min_resonance_avoidance_speed	M	Float	Velocidade mínima a evitar por vibração	Min		mm/s	0			
-min_skirt_length	P	Float	Comprimento mínimo de extrusão da saia	Skirt minimum extrusion length		mm	0			
-min_temperature_when_ec	F	Floats	Temperatura mínima na troca de extrusora	min temperature when ec						
-min_width_top_surface	P	FloatOrPercent	Limiar de parede única	One wall threshold	Qualidade	mm or %	0			o
-minimum_sparse_infill_area	P	Float	Limiar mínimo de preenchimento esparso	Minimum sparse infill threshold	Intensidade	mm²	0			o
-minimum_support_area	P	String	Área mínima para ter suporte	Minimum support area						
-mmu_segmented_region_interlocking_depth	P	Float	Profundidade de intertravamento de uma região segmentada	Interlocking depth of a segmented region	Avançado	mm	0			o
-mmu_segmented_region_max_width	P	Float	Largura máxima de uma região segmentada	Maximum width of a segmented region	Avançado	mm	0			o
-modifier_ignore_infill	P	Bool	O modificador não muda o preenchimento	Modifier ignore infill settings						o
-monotonic_travel_into_wall	P	Percent	Quanto a linha monotônica entra na parede	Monotonic line travel extend		%	0	200		o
-multi_nozzle_diameter_mode	M	Bool	Usar bicos de diâmetros diferentes	Multi nozzle diameter mode						
-multicolor_method	P	String	Modo de várias cores	Multicolor method						
-no_slow_down_for_cooling_on_outwalls	F	Bools	Não desacelerar as paredes externas para esfriar	Don't slow down outer walls						
-notes	P	String	Notas de configuração	Configuration notes						
-nozzle_diameter	M	Floats	Diâmetro do bico	Nozzle diameter		mm		100		
-nozzle_flush_dataset	M	Ints	Tabela de purga do bico	nozzle flush dataset						
-nozzle_height	M	Float	Altura do bico	Nozzle height		mm	0			
-nozzle_hrc	M	Int	Dureza do bico (HRC)	Nozzle HRC		HRC	0	500		
-nozzle_temperature	F	Ints	Temperatura do bico	Nozzle temperature			0			
-nozzle_temperature_BRASS	F	Floats	Temperatura do bico (latão)	nozzle temperature BRASS						
-nozzle_temperature_HS	F	Floats	Temperatura do bico (aço)	nozzle temperature HS						
-nozzle_temperature_initial_layer	F	Ints	Temperatura do bico na primeira camada	First layer nozzle temperature			0			
-nozzle_temperature_initial_layer_BRASS	F	Floats	Temperatura do bico na primeira camada (latão)	nozzle temperature initial layer BRASS						
-nozzle_temperature_initial_layer_HS	F	Floats	Temperatura do bico na primeira camada (aço)	nozzle temperature initial layer HS						
-nozzle_temperature_range_high	F	Ints	Temperatura máxima do bico para o filamento	Max			0			
-nozzle_temperature_range_low	F	Ints	Temperatura mínima do bico para o filamento	Min			0			
-nozzle_type	M	Enums	Tipo de bico	Nozzle type					undefine=Indefinido|hardened_steel=Aço endurecido|stainless_steel=Aço inoxidável|tungsten_carbide=Carbeto de tungstênio|brass=Latão	
-nozzle_volume	M	Floats	Volume do bico	Nozzle volume		mm³				
-nozzle_volume_type	M	Enums	Tipo de volume do bico	Nozzle Volume Type						
-only_one_wall_bottom	P	String	Uma parede só na superfície inferior	only one wall bottom						o
-only_one_wall_first_layer	P	Bool	Parede única na primeira camada	Only one wall on first layer	Qualidade					o
-only_one_wall_top	P	Bool	Parede única em superfícies superiores	Only one wall on top surfaces	Qualidade					o
-ooze_prevention	P	Bool	Evitar que o bico parado pingue	Enable						
-optional_cooling_fan_speed	F	Ints	Velocidade da ventoinha opcional	Fan speed		%	0	100		
-optional_fan_full_speed_layer	F	Ints	Camada em que a ventoinha opcional chega ao máximo	Full fan speed at layer			0	100000		
-other_layers_print_sequence	P	String	Ordem das cores nas outras camadas	Other layers print sequence						
-other_layers_print_sequence_nums	P	String	Quantidade de ordens das outras camadas	Other layers print sequence count						
-outer_wall_acceleration	P	Floats	Aceleração da parede externa	Outer wall	Velocidade	mm/s²	0			o
-outer_wall_filament_id	P	Int	Filamento das paredes externas	Outer walls	Extrusoras		0			o
-outer_wall_flow_ratio	P	Float	Taxa de fluxo em parede externa	Outer wall flow ratio	Avançado		0	2		o
-outer_wall_jerk	P	Floats	Jerk da parede externa	Outer wall	Velocidade	mm/s	0			o
-outer_wall_line_width	P	FloatOrPercent	Largura da linha da parede externa	Outer wall	Qualidade	mm or %	0	1000		o
-outer_wall_speed	P	Floats	Velocidade da parede externa	Outer wall	Velocidade	mm/s	1			o
-outer_wall_volumetric_flow	P	String	Fluxo volumétrico da parede externa	outer wall volumetric flow						o
-overhang_0_4_speed	P	String	Velocidade nas saliências até 10%	overhang 0 4 speed						o
-overhang_1_4_speed	P	FloatsOrPercents	Velocidade nas saliências de 10% a 25%	10%	Velocidade	mm/s or %	0			o
-overhang_2_4_speed	P	FloatsOrPercents	Velocidade nas saliências de 25% a 50%	25%	Velocidade	mm/s or %	0			o
-overhang_3_4_speed	P	FloatsOrPercents	Velocidade nas saliências de 50% a 75%	50%	Velocidade	mm/s or %	0			o
-overhang_4_4_speed	P	FloatsOrPercents	Velocidade nas saliências de 75% a 100%	75%	Velocidade	mm/s or %	0			o
-overhang_fan_speed	F	Ints	Velocidade da ventoinha para saliências e pontes externas	Overhangs and external bridges fan speed		%	0	100		
-overhang_fan_threshold	F	Enums	Limiar de ativação de resfriamento de saliência	Overhang cooling activation threshold					0%=0%|10%=10%|25%=25%|50%=50%|75%=75%|95%=95%	
-overhang_flow_ratio	P	Float	Taxa de fluxo em saliência	Overhang flow ratio	Avançado		0	2		o
-overhang_optimization	P	String	Melhorar as saliências	Overhang optimization						
-overhang_reverse	P	Bool	Reversão de saliência	Overhang reversal	Qualidade					o
-overhang_reverse_internal_only	P	Bool	Reverter apenas os perímetros internos	Reverse only internal perimeters	Qualidade					o
-overhang_reverse_threshold	P	FloatOrPercent	Limiar de reversão de saliência	Overhang reversal threshold	Qualidade	mm or %	0			o
-overhang_speed_classic	P	String	Velocidade das saliências: modo clássico	Classic overhang speed						
-overhang_threshold_participating_cooling	F	Enums	Saliência a partir da qual a ventoinha reforça	Overhang threshold for participating cooling					0%=0%|10%=10%|25%=25%|50%=50%|75%=75%|100%=100%	
-overhang_totally_speed	P	Floats	Velocidade nas saliências sem apoio	100%	Velocidade	mm/s	0			o
-override_filament_scarf_seam_setting	P	Bool	Usar a emenda em rampa da mesa, não a do filamento	Override filament scarf seam setting	Qualidade					o
-override_process_overhang_speed	F	Bools	Usar as velocidades de saliência do filamento	Override overhang speed						
-parallel_printheads_bed_exclude_areas	M	Strings	Áreas de exclusão da mesa para cabeçotes de impressão paralelos	Parallel printheads bed exclude areas						
-parallel_printheads_count	M	Int	Contagem de cabeçotes paralelos	Parallel printheads count			1	4		
-parking_pos_retraction	M	Float	Posição de estacionamento do filamento	Filament parking position		mm	0			
-part_cooling_fan_min_pwm	M	Int	Velocidade mínima não-zero da ventoinha de resfriamento da peça	Minimum non-zero part cooling fan speed		%	0	100		
-pellet_flow_coefficient	F	Floats	Coeficiente de fluxo de pellets	Pellet flow coefficient			0			
-pellet_modded_printer	M	Bool	Impressora Modificada para Pellets	Pellet Modded Printer						
-periodic_modifier	P	Bool	Modificador que se repete	Periodic modifier						o
-periodic_modifier_apply_layers	P	Int	Camadas com o modificador que se repete	Periodic modifier apply layers		layers	1	1000		o
-periodic_modifier_skip_layers	P	Int	Camadas sem o modificador que se repete	Periodic modifier skip layers		layers	0	1000		o
-physical_extruder_map	M	Ints	Qual extrusora real corresponde a cada extrusora	Map the logical extruder to physical extruder						
-plugins	P	Strings	Plugins Utilizados	Plugins Used						
-post_process	P	Strings	Scripts de pós-processamento	Post-processing Scripts						
-pre_start_fan_time	F	Floats	Tempo para ligar a ventoinha antes	Pre start fan time		s				
-precise_outer_wall	P	Bool	Parede precisa	Precise wall	Qualidade					o
-precise_z_height	P	Bool	Altura Z precisa	Precise Z height	Qualidade					o
-preferred_orientation	M	Float	Orientação preferida	Preferred orientation		°	-360	360		
-preheat_steps	P	Int	Passos de pré-aquecimento	Preheat steps			1	10		
-preheat_time	P	Float	Tempo de pré-aquecimento	Preheat time		ssecond	0	120		
-pressure_advance	F	Floats	Avanço de pressão	Pressure advance				2		
-prime_tower_acceleration	P	Float	Aceleração na torre de purga	Acceleration		mm/s²	0			
-prime_tower_brim_width	P	Float	Largura da borda da torre de purga	Brim width		mm	-1		-1=Auto	
-prime_tower_enable_framework	P	Bool	Nervuras internas da torre de purga	Internal ribs						
-prime_tower_enhance_type	P	String	Reforço da torre de purga	Prime tower enhancement						
-prime_tower_extra_rib_length	P	Float	Comprimento extra das nervuras da torre de purga	Extra rib length		mm		300		
-prime_tower_feedrate_factor	P	Float	Fator de velocidade da torre de purga	Prime tower feedrate factor			0.01			
-prime_tower_fillet_wall	P	Bool	Cantos arredondados na torre de purga	Fillet wall						
-prime_tower_flat_ironing	P	Bool	Alisar a torre de purga inteira	prime tower flat ironing						
-prime_tower_infill_gap	P	Percent	Espaço entre as linhas da torre de purga	Infill gap		%	100			
-prime_tower_ironing_speed	P	Float	Velocidade do alisamento na torre de purga	Ironing speed		mm/s	1	100		
-prime_tower_lift_height	P	Float	Altura para levantar o bico na torre de purga	prime tower lift height						
-prime_tower_lift_speed	P	Float	Velocidade para levantar o bico na torre de purga	prime tower lift speed						
-prime_tower_line_ironing	P	Bool	Alisar as linhas da torre de purga	Line ironing						
-prime_tower_line_width	P	Float	Largura da linha da torre de purga	Line width		mm	0	5		
-prime_tower_max_speed	P	Float	Velocidade máxima na torre de purga	Max speed		mm/s	10			
-prime_tower_position_type	P	String	Modo de posição da torre de purga	Prime tower position type						
-prime_tower_ramming_line_width	P	Float	Largura da linha ao expulsar o filamento na torre	Ramming line width		mm	0	5		
-prime_tower_rib_wall	P	Bool	Parede com nervuras na torre de purga	Rib wall						
-prime_tower_rib_width	P	Float	Largura das nervuras da torre de purga	Rib width		mm	0	300		
-prime_tower_side_scrape	P	Bool	Raspar o bico na lateral da torre depois da troca	Side scrape after tool change						
-prime_tower_side_scrape_along_length	P	Float	Raspagem lateral: comprimento ao longo da parede	Side scrape along-wall length		mm	0	50		
-prime_tower_side_scrape_face	P	Enum	Raspagem lateral: lados da torre	Side scrape walls					left_right=Esquerda e direita|front_back=Frente e trás	
-prime_tower_side_scrape_height	P	Float	Raspagem lateral: altura	Side scrape lift height		mm	0.1	10		
-prime_tower_side_scrape_length	P	Float	Raspagem lateral: comprimento	Side scrape length		mm	0.1	20		
-prime_tower_side_scrape_point_spacing	P	Float	Raspagem lateral: distância entre os pontos	Side scrape point spacing		mm	0.5	50		
-prime_tower_side_scrape_speed	P	Float	Raspagem lateral: velocidade	Side scrape speed		mm/s	1	2000		
-prime_tower_side_scrape_wall_gap	P	Float	Raspagem lateral: distância da parede	Side scrape wall gap		mm	-2	10		
-prime_tower_skip_points	P	Bool	Pular pontos na torre de purga	Skip points						
-prime_tower_tail_slowdown_volume	P	Float	Volume final mais lento na torre de purga	Tail slowdown volume		mm³	0			
-prime_tower_tail_speed_factor	P	Percent	Velocidade no final da purga na torre	Tail speed factor		%	10	100		
-prime_tower_width	P	Float	Largura da torre de purga	Width		mm	2.0			
-prime_tower_wipe_distance	P	Float	Distância de limpeza do bico na torre de purga	Wipe distance		mm	0			
-prime_tower_wipe_speed	P	Float	Velocidade de limpeza do bico na torre de purga	Wipe speed		mm/s	0			
-prime_volume	P	Float	Volume de preparo	Prime volume		mm³	1.0			
-prime_volume_mode	P	String	Modo do volume de limpeza na torre	Prime volume mode						
-print_extruder_id	P	Ints	Extrusora destes ajustes	Print extruder id						o
-print_extruder_variant	P	Strings	Variante de extrusora destes ajustes	Print's extruder variant						o
-print_flow_ratio	P	Float	Taxa de fluxo da mesa	Flow ratio	Qualidade					o
-print_host	M	String	Nome do host, IP ou URL	Hostname, IP or URL						
-print_host_webui	M	String	Interface do dispositivo	Device UI						
-print_in_clockwise	M	Bool	Imprimir os contornos no sentido horário	Print loops in clockwise						
-print_order	P	Enum	Ordem intra-camada	Intra-layer order					default=Padrão|as_obj_list=Como lista de objetos|best_of=Melhor de todas (caminho mais curto)|snake=Serpentina	
-print_plugin_config_overrides	P	String	Ajustes de extensões para esta mesa	print plugin config overrides						
-print_sequence	P	Enum	Sequência de impressão	Print sequence					by layer=Por camada|by object=Por objeto	
-printable_area	M	Points	Área de impressão	Printable area						
-printable_height	M	Float	Altura de impressão	Printable height		mm	0	214700		
-printer_agent	M	String	Agente de Impressora	Printer Agent						
-printer_asset_plugins	M	String	Arquivos de extensões da impressora	printer asset plugins						
-printer_extruder_id	M	Ints	Extrusora da impressora	Printer extruder id						
-printer_extruder_variant	M	Strings	Variante de extrusora da impressora	Printer's extruder variant						
-printer_flush_multiplier	M	String	Multiplicador da purga desta impressora	Printer flushing multiplier						
-printer_model	M	String	Tipo de impressora	Printer type						
-printer_notes	M	String	Notas da impressora	Printer notes						
-printer_nozzle_diameter_mode	M	String	Modo de diâmetros de bico da impressora	printer nozzle diameter mode						
-printer_plugin_config_overrides	M	String	Ajustes de extensões para a impressora	printer plugin config overrides						
-printer_plugins	M	String	Extensões da impressora	printer plugins						
-printer_select_mac	M	String	Endereço de rede da impressora escolhida	printer select mac						
-printer_structure	M	Enum	Estrutura da impressora	Printer structure					undefine=Indefinido|corexy=CoreXY|i3=I3|hbot=Hbot|delta=Delta	
-printer_technology	M	Enum	Tecnologia da impressora	Printer technology					FFF=FFF|SLA=SLA	
-printer_variant	M	String	Variante da impressora	Printer variant						
-printhost_apikey	M	String	Chave da API / Senha	API Key / Password						
-printhost_authorization_type	M	Enum	Tipo de autorização	Authorization Type					key=API Key|user=Digest HTTP	
-printhost_cafile	M	String	Arquivo CA HTTPS	HTTPS CA File						
-printhost_password	M	String	Senha da impressora na rede	Password						
-printhost_port	M	String	Porta da impressora na rede	Printer						
-printhost_ssl_ignore_revoke	M	Bool	Ignorar verificações de revogação de certificado HTTPS	Ignore HTTPS certificate revocation checks						
-printhost_user	M	String	Usuário da impressora na rede	User						
-printing_by_object_gcode	M	String	G-code entre objetos	Between Object G-code						
-process_change_extrusion_role_gcode	P	String	G-code de mudança de tipo de extrusão (processo)	Change extrusion role G-code (process)						
-process_notes	P	String	Notas sobre os ajustes da mesa	Process notes						
-process_nozzle_diameter_mode	P	String	Modo de diâmetros de bico da mesa	process nozzle diameter mode						
-purge_in_prime_tower	M	Bool	Purgar na torre de purga	Purge in prime tower						
-raft_contact_distance	P	Float	Distância Z de contato da jangada	Raft contact Z distance	Suporte	mm	0			o
-raft_expansion	P	Float	Expansão da jangada	Raft expansion	Suporte	mm	0			o
-raft_first_layer_density	P	Percent	Densidade da primeira camada	First layer density	Suporte	%	10	100		o
-raft_first_layer_expansion	P	Float	Expansão da primeira camada	First layer expansion	Suporte	mm	0			o
-raft_layers	P	Int	Camadas da jangada	Raft layers	Suporte	layers	0	100		o
-range_spiral_finishing_flow_ratio	P	String	Vaso espiral por faixa: fluxo no final	range spiral finishing flow ratio						o
-range_spiral_max_xy_smoothing	P	String	Vaso espiral por faixa: suavização máxima	range spiral max xy smoothing						o
-range_spiral_mode	P	String	Vaso espiral numa faixa de altura	range spiral mode						o
-range_spiral_mode_smooth	P	String	Vaso espiral por faixa: suavizar	range spiral mode smooth						o
-range_spiral_starting_flow_ratio	P	String	Vaso espiral por faixa: fluxo no começo	range spiral starting flow ratio						o
-reduce_crossing_wall	P	Bool	Evitar atravessar paredes	Avoid crossing walls	Qualidade					
-reduce_fan_stop_start_freq	F	Bools	Manter a ventoinha sempre ligado	Keep fan always on						
-reduce_infill_retraction	P	Bool	Reduzir retração durante o preenchimento	Reduce infill retraction						
-reduce_infill_retraction_mode	P	Enum	Modo de reduzir a retração no preenchimento	Reduce infill retraction					Disabled=Desativado|Auto=Automático|Enabled=Ativado	
-relative_bridge_angle	P	Bool	Ângulo relativo de ponte	Relative bridge angle	Intensidade					o
-required_nozzle_HRC	F	Floats	Dureza mínima do bico (HRC)	required nozzle HRC						
-resolution	P	Float	Resolução do contorno	Resolution		mm	0			
-resonance_avoidance	M	Bool	Prevenção de ressonância	Resonance avoidance						
-retract_after_outer_wall	P	String	Retrair depois da parede externa	retract after outer wall						o
-retract_before_wipe	M	Percents	Quantidade de retração antes da limpeza	Retract amount before wipe		%				
-retract_length_toolchange	M	Floats	Comprimento da Retração (Troca de ferramenta)	Retraction Length (Toolchange)		mm				
-retract_lift_above	M	Floats	Limite inferior do Z-hop	Z-hop lower boundary		mm	0			
-retract_lift_below	M	Floats	Limite superior do Z-hop	Z-hop upper boundary		mm	0			
-retract_lift_enforce	M	Enums	Onde levantar o bico	On surfaces					All Surfaces=Todas as superfícies|Top Only=Somente a parte superior|Bottom Only=Somente a parte inferior|Top and Bottom=Parte superior e inferior	
-retract_on_top_layer	M	Floats	Retrair na camada de cima	retract on top layer						
-retract_restart_extra	M	Floats	Comprimento extra na retração	Extra length on restart		mm				
-retract_restart_extra_toolchange	M	Floats	Comprimento extra no reinício (Troca de ferramenta)	Extra length on restart (Toolchange)		mm				
-retract_when_changing_layer	M	Bools	Retrair ao mudar de camada	Retract on layer change						
-retraction_distances_when_cut	M	Floats	Distância de retração ao cortar	Retraction distance when cut			10	18		
-retraction_distances_when_ec	F	Floats	Distância de retração na troca de extrusora	Retraction distance when extruder change		mm	0	10		
-retraction_length	M	Floats	Distância de retração	Retraction Length		mm				
-retraction_minimum_travel	M	Floats	Limiar de distância de deslocamento	Travel distance threshold		mm				
-retraction_speed	M	Floats	Velocidade de retração	Retraction speed		mm/s				
-role_base_wipe_speed	P	Bool	Limpar o bico na velocidade da linha atual	Role-based wipe speed	Qualidade					o
-role_based_wipe_speed	P	Bool	Velocidade de limpeza baseada na função	Role based wipe speed	Velocidade					o
-rotate_solid_infill_direction	P	String	Girar o preenchimento sólido a cada camada	Rotate solid infill direction						
-scan_first_layer	M	Bool	Escanear primeira camada	Scan first layer						
-scarf_angle_threshold	P	Int	Limiar de ângulo condicional	Conditional angle threshold	Qualidade	°	0	180		o
-scarf_joint_flow_ratio	P	Float	Taxa de fluxo da costura em bisel	Scarf joint flow ratio	Qualidade		0	2		o
-scarf_joint_speed	P	FloatOrPercent	Velocidade da costura em bisel	Scarf joint speed	Qualidade	mm/s or %	1			o
-scarf_overhang_threshold	P	Percent	Limiar de saliência condicional	Conditional overhang threshold	Qualidade	%	0			o
-seam_embedded_headroom	P	Float	Folga da emenda embutida	Embedded seam headroom	Qualidade	mm	0	100		o
-seam_gap	P	FloatOrPercent	Vão entre costuras	Seam gap	Qualidade	mm or %	0			o
-seam_placement_away_from_overhangs	P	Bool	Emenda longe das saliências (experimental)	Seam placement away from overhangs(experimental)	Qualidade					o
-seam_position	P	Enum	Posição da costura	Seam position	Qualidade				nearest=Mais próximo|aligned=Alinhada|aligned_back=Alinhada atrás|back=Voltar|random=Aleatória	o
-seam_slope_conditional	P	Bool	Costura em bisel condicional	Conditional scarf joint	Qualidade					o
-seam_slope_entire_loop	P	Bool	Bisel em torno de toda a parede	Scarf around entire wall	Qualidade					o
-seam_slope_gap	P	FloatOrPercent	Espaço na emenda em rampa	Scarf slope gap	Qualidade	mm/%	0			o
-seam_slope_inner_walls	P	Bool	Costura em bisel em paredes internas	Scarf joint for inner walls	Qualidade					o
-seam_slope_min_length	P	Float	Comprimento do bisel	Scarf length	Qualidade	mm	0			o
-seam_slope_start_height	P	FloatOrPercent	Altura inicial do bisel	Scarf start height	Qualidade	mm or %	0			o
-seam_slope_steps	P	Int	Degraus do bisel	Scarf steps	Qualidade		1			o
-seam_slope_type	P	Enum	Costura em bisel (beta)	Scarf joint seam (beta)	Qualidade				none=Nenhum|external=Contorno|all=Contorno e furo	o
-separated_infills	P	Bool	Preenchimentos separados	Separated infills	Intensidade					o
-set_other_flow_ratios	P	Bool	Definir outros fluxos	Set other flow ratios	Avançado					o
-silent_mode	M	Bool	Aceita o modo silencioso	Supports silent mode						
-single_extruder_multi_material	M	Bool	Multimaterial com Extrusora Única	Single Extruder Multi Material						
-single_extruder_multi_material_priming	P	Bool	Preparar todas as extrusoras de impressão	Prime all printing extruders						
-single_loop_draft_shield	P	Bool	Volta única depois da primeira camada	Single loop after first layer						
-skeleton_infill_density	P	Percent	Densidade de preenchimento de esqueleto	Skeleton infill density	Intensidade	%	0	100		o
-skeleton_infill_line_width	P	FloatOrPercent	Largura da linha do esqueleto	Skeleton line width	Intensidade	mm	0			o
-skin_infill_density	P	Percent	Densidade de preenchimento de textura	Skin infill density	Intensidade	%	0	100		o
-skin_infill_depth	P	Float	Profundidade de preenchimento de textura	Skin infill depth	Intensidade	mm	0	100		o
-skin_infill_line_width	P	FloatOrPercent	Largura da linha da textura	Skin line width	Intensidade	mm	0			o
-skirt_distance	P	Float	Distância da saia	Skirt distance		mm	0	60		
-skirt_height	P	Int	Altura da saia	Skirt height		layers		10000		
-skirt_loops	P	Int	Voltas da saia	Skirt loops			0	10		
-skirt_per_object	P	Bool	Uma saia para cada peça	Skirt per object						
-skirt_speed	P	Float	Velocidade da saia	Skirt speed		mm/s	0			
-skirt_start_angle	P	Float	Ponto de partida da saia	Skirt start point	Suporte	°	-180	180		o
-skirt_type	P	Enum	Tipo de saia	Skirt type					combined=Combinado|perobject=Por objeto	
-slice_closing_radius	P	Float	Raio de fechamento de vãos de fatiamento	Slice gap closing radius	Qualidade	mm	0			o
-slicing_mode	P	Enum	Modo de Fatiamento	Slicing Mode	Outras				regular=Padrão|even_odd=Par-impar|close_holes=Fechar buracos	o
-slicing_pipeline_plugin	P	Strings	Plugin de Pipeline de Fatiamento	Slicing Pipeline Plugin						
-slow_down_for_layer_cooling	F	Bools	Diminuir a velocidade de impressão para melhor resfriamento de camada	Slow printing down for better layer cooling						
-slow_down_layer_time	F	Floats	Tempo mínimo de camada	Layer time		ssecond	0	1000		
-slow_down_layer_time_BRASS	F	Floats	Tempo de camada para desacelerar (bico de latão)	slow down layer time BRASS						
-slow_down_layer_time_HS	F	Floats	Tempo de camada para desacelerar (bico de aço)	slow down layer time HS						
-slow_down_layers	P	Int	Número de camadas lentas	Number of slow layers	Velocidade	layers	0			
-slow_down_min_speed	F	Floats	Velocidade de impressão mínima	Min print speed		mm/s	0			
-slowdown_end_acc	P	Floats	Desacelerar com a altura: aceleração final	Acceleration at ending height	Velocidade	mm/s²	0			o
-slowdown_end_height	P	Floats	Desacelerar com a altura: altura final	Ending height	Velocidade	mm	0			o
-slowdown_end_speed	P	Floats	Desacelerar com a altura: velocidade final	Speed at ending height	Velocidade	mm/s	0			o
-slowdown_for_curled_perimeters	P	Bools	Reduzir vel. para perímetros encurvados	Slow down for curled perimeters	Velocidade					o
-slowdown_start_acc	P	Floats	Desacelerar com a altura: aceleração inicial	Acceleration at starting height	Velocidade	mm/s²	0			o
-slowdown_start_height	P	Floats	Desacelerar com a altura: altura inicial	Starting height	Velocidade	mm	0			o
-slowdown_start_speed	P	Floats	Desacelerar com a altura: velocidade inicial	Speed at starting height	Velocidade	mm/s	0			o
-small_area_infill_flow_compensation	P	Bool	Compensação de fluxo de área pequena (beta)	Small area flow compensation (beta)	Qualidade					o
-small_area_infill_flow_compensation_model	P	Strings	Modelo de Compensação de Fluxo	Flow Compensation Model						
-small_perimeter_speed	P	FloatsOrPercents	Pequenos perímetros	Small perimeters	Velocidade	mm/s or %	1			o
-small_perimeter_threshold	P	Floats	Limiar de pequenos perímetros	Small perimeters threshold	Velocidade	mm	0			o
-small_support_perimeter_speed	P	FloatsOrPercents	Pequenos perímetros de suporte	Small support perimeters	Velocidade	mm/s or %	1			o
-small_support_perimeter_threshold	P	Floats	Limiar de pequenos perímetros de suporte	Small support perimeters threshold	Velocidade	mm	0			o
-smart_cooling_zones	P	String	Zonas de resfriamento inteligente	Smart cooling zones						
-smooth_coefficient	P	Float	Coeficiente de suavização da velocidade	Smooth coefficient	Qualidade		0			o
-smooth_speed_discontinuity_area	P	Bool	Suavizar mudanças bruscas de velocidade	Smooth speed discontinuity area	Qualidade					o
-solid_infill_direction	P	Float	Direção do preenchimento sólido	Solid infill direction	Intensidade	°	0	360		o
-solid_infill_filament	P	Int	Filamento do preenchimento sólido (nome antigo)	Solid infill	Extrusoras		0			o
-solid_infill_rotate_template	P	String	Gabarito de rotação de preenchimento sólido	Solid infill rotation template	Intensidade	°				o
-sparse_infill_acceleration	P	FloatsOrPercents	Aceleração do preenchimento esparso	Sparse infill	Velocidade	mm/s² or %	0			o
-sparse_infill_anchor	P	FloatOrPercent	Âncora do preenchimento esparso	Length of sparse infill anchor		mm or %			0=0 (sem âncoras abertas)|1=1 mm|2=2 mm|5=5 mm|10=10 mm|1000=1000 (ilimitado)	o
-sparse_infill_anchor_max	P	FloatOrPercent	Âncora máxima do preenchimento esparso	Maximum length of sparse infill anchor					0=0 (não ancorado)|1=1 mm|2=2 mm|5=5 mm|10=10 mm|1000=1000 (ilimitado)	o
-sparse_infill_density	P	Percent	Densidade do preenchimento esparso	Sparse infill density	Intensidade	%	0	100		o
-sparse_infill_filament	P	Int	Filamento do preenchimento esparso (nome antigo)	Sparse infill filament	Extrusoras		0			o
-sparse_infill_filament_id	P	Int	Filamento do preenchimento	Infill	Extrusoras		0			o
-sparse_infill_flow_ratio	P	Float	Taxa de fluxo em preenchimento esparso	Sparse infill flow ratio	Avançado		0	2		o
-sparse_infill_lattice_angle_1	P	Float	Primeiro ângulo da malha do preenchimento	Lattice angle 1		°	-75	75		o
-sparse_infill_lattice_angle_2	P	Float	Segundo ângulo da malha do preenchimento	Lattice angle 2		°	-75	75		o
-sparse_infill_line_width	P	FloatOrPercent	Largura da linha do preenchimento esparso	Sparse infill	Qualidade	mm or %	0	1000		o
-sparse_infill_pattern	P	Enum	Padrão de preenchimento esparso	Sparse infill pattern	Intensidade				rectilinear=Retilíneo|alignedrectilinear=Retilíneo alinhado|zigzag=Zigue-Zague|crosszag=Zague Cruzado|lockedzag=Zague Travado|line=Linha|grid=Grade|triangles=Triângulos|tri-hexagon=Tri-hexágono|cubic=Cúbico|adaptivecubic=Cúbico Adaptativo|quartercubic=Quarto Cúbico|supportcubic=Cúbico de Suporte|lightning=Relâmpago|honeycomb=Favo de Mel|3dhoneycomb=Favo de Mel 3D|lateral-honeycomb=Favo de Mel Lateral|lateral-lattice=Treliça Lateral|crosshatch=Hachura Cruzada|tpmsd=TPMS-D|tpmsfk=TPMS-FK|gyroid=Giroide|concentric=Concêntrico|hilbertcurve=Curva de Hilbert|archimedeanchords=Cordas Arquimedeanas|octagramspiral=Espiral de Octagrama	o
-sparse_infill_rotate_template	P	String	Gabarito de rotação de preenchimento esparso	Sparse infill rotation template	Intensidade	°				o
-sparse_infill_smooth_factor	P	Percent	Fator de suavização do preenchimento esparso	Sparse infill smooth factor	Intensidade	%	0	100		o
-sparse_infill_speed	P	Floats	Velocidade do preenchimento esparso	Sparse infill	Velocidade	mm/s	1			o
-sparse_infill_strategy	P	String	Estratégia do preenchimento esparso	sparse infill strategy						o
-sparse_infill_volumetric_flow	P	String	Fluxo volumétrico do preenchimento esparso	sparse infill volumetric flow						o
-speed_limit_to_height	P	String	Limites de velocidade por altura	Speed limit by height						
-speed_limit_to_height_enable	P	String	Limitar a velocidade pela altura	Enable speed limit by height						
-spiral_finishing_flow_ratio	P	Float	Taxa de fluxo de acabamento de espiral	Spiral finishing flow ratio			0	1		
-spiral_mode	P	Bool	Vaso espiral	Spiral vase						
-spiral_mode_max_xy_smoothing	P	FloatOrPercent	Suavização Máxima XY	Max XY Smoothing		mm or %	0	1000		
-spiral_mode_smooth	P	Bool	Espiral Suave	Smooth Spiral						
-spiral_starting_flow_ratio	P	Float	Taxa de fluxo inicial de espiral	Spiral starting flow ratio			0	1		
-staggered_inner_seams	P	Bool	Costuras internas escalonadas	Staggered inner seams	Qualidade					o
-standby_temperature_delta	P	Int	Variação de temperatura	Temperature variation						
-start_end_points	M	Points	Pontos de início e fim	Start end points						
-sub_top_surface_pattern	P	String	Padrão da camada abaixo da superfície superior	Sub-top surface pattern						o
-supertack_plate_temp	F	Ints	Temperatura da mesa: placa fria SuperTack	Bed temperature			0	120		
-supertack_plate_temp_initial_layer	F	Ints	Temperatura da mesa na primeira camada: placa fria SuperTack	First layer bed temperature			0	120		
-support_air_filtration	M	Bool	Filtragem de ar de suporte	Support air filtration						
-support_angle	P	Float	Ângulo do padrão do suporte	Pattern angle	Suporte	°	0	359		o
-support_base_pattern	P	Enum	Padrão da base do suporte	Base pattern	Suporte				default=Padrão|rectilinear=Retilíneo|rectilinear-grid=Grade reticulada|honeycomb=Favo de Mel|lightning=Relâmpago|hollow=Oco	o
-support_base_pattern_spacing	P	Float	Espaçamento do padrão de base	Base pattern spacing	Suporte	mm	0			o
-support_base_pattern_tree	P	String	Padrão da base do suporte em árvore	Tree support base pattern						
-support_bottom_interface_spacing	P	Float	Espaçamento da interface inferior	Bottom interface spacing	Suporte	mm	0			o
-support_bottom_z_distance	P	Float	Distância Z inferior	Bottom Z distance	Suporte	mm	0			o
-support_chamber_temp_control	M	Bool	Suporta controle da temperatura da câmara	Support controlling chamber temperature						
-support_cooling_filter	M	Bool	Tem filtro na ventoinha de resfriamento	support cooling filter						
-support_critical_regions_only	P	Bool	Suportar apenas regiões críticas	Support critical regions only	Suporte					o
-support_expansion	P	Float	Expansão normal de suporte	Normal support expansion	Suporte	mm				o
-support_fast_purge_mode	M	Bool	Suporte ao modo de purga rápida	Support fast purge mode						
-support_filament	P	Int	Base de suporte/jangada	Support/raft base	Suporte		0			o
-support_flow_ratio	P	Float	Taxa de fluxo em suporte	Support flow ratio	Avançado		0	2		o
-support_interface_bottom_layers	P	Int	Camadas de interface inferior	Bottom interface layers	Suporte	layers	-1		-1=Mesmo que superior	o
-support_interface_filament	P	Int	Interface de suporte/jangada	Support/raft interface	Suporte		0			o
-support_interface_flow_ratio	P	Float	Taxa de fluxo em interface de suporte	Support interface flow ratio	Avançado		0	2		o
-support_interface_loop_pattern	P	Bool	Interface do padrão de volta	Loop pattern interface	Suporte					o
-support_interface_min_area	P	String	Área mínima da interface do suporte	Minimum support interface area						
-support_interface_not_for_body	P	Bool	Evitar o filamento da interface para a base	Avoid interface filament for base	Suporte					o
-support_interface_pattern	P	Enum	Padrão de interface	Interface pattern	Suporte				auto=Padrão|rectilinear=Retilíneo|concentric=Concêntrico|spiralinset=Espiral interna|rectilinear_interlaced=Reticulado Interligado|grid=Grade	o
-support_interface_spacing	P	Float	Espaçamento da interface superior	Top interface spacing	Suporte	mm	0			o
-support_interface_speed	P	Floats	Interface de suporte	Support interface	Velocidade	mm/s	1			o
-support_interface_top_layers	P	Int	Camadas de interface superior	Top interface layers	Suporte	layers	0		0=0|1=1|2=2|3=3	o
-support_interface_volumetric_flow	P	String	Fluxo volumétrico da interface do suporte	support interface volumetric flow						o
-support_ironing	P	Bool	Alisamento da Interface de Suporte	Ironing Support Interface	Suporte					o
-support_ironing_direction	P	Float	Direção do alisamento do suporte	Support ironing direction	Suporte	°	0	360		o
-support_ironing_flow	P	Percent	Fluxo de Alisamento de Suporte	Support Ironing flow	Suporte	%	0	100		o
-support_ironing_inset	P	Float	Recuo do alisamento do suporte	Support ironing inset	Suporte	mm	0	100		o
-support_ironing_pattern	P	Enum	Padrão de Alisamento de Suporte	Support Ironing Pattern	Suporte				rectilinear=Retilíneo|concentric=Concêntrico	o
-support_ironing_spacing	P	Float	Espaçamento linhas no Alisamento de Suporte	Support Ironing line spacing	Suporte	mm	0	1		o
-support_ironing_speed	P	Float	Velocidade do alisamento do suporte	Support ironing speed	Suporte	mm/s	0			o
-support_line_width	P	FloatOrPercent	Largura da linha do suporte	Support	Qualidade	mm or %	0	1000		o
-support_material_interface_fan_speed	F	Ints	Velocidade da ventoinha para interface de suporte	Support interface fan speed		%	-1	100		
-support_multi_bed_types	M	Bool	Suportar vários tipos de placa	Support multi bed types						
-support_object_first_layer_gap	P	Float	Vão na primeira camada entre suporte e objeto	Support/object first layer gap	Suporte	mm	0	10		o
-support_object_skip_flush	M	Bool	Aceita pular a purga de peças canceladas	support object skip flush						
-support_object_xy_distance	P	Float	Distância XY entre suporte e objeto	Support/object XY distance	Suporte	mm	0	10		o
-support_on_build_plate_only	P	Bool	Apenas na placa de impressão	On build plate only	Suporte					o
-support_parallel_printheads	M	Bool	Suportar cabeçotes paralelos	Support parallel printheads						
-support_remove_small_overhang	P	Bool	Ignorar pequenas saliências	Ignore small overhangs	Suporte					o
-support_speed	P	Floats	Velocidade do suporte	Support	Velocidade	mm/s	1			o
-support_style	P	Enum	Estilo do suporte	Style	Suporte				default=Padrão (Grade/Orgânico)|grid=Grade|snug=Ajustado|organic=Orgânico|tree_slim=Árvore Estreita|tree_strong=Árvore Forte|tree_hybrid=Árvore Híbrida	o
-support_threshold_angle	P	Int	Ângulo a partir do qual usa suporte	Threshold angle	Suporte	°	0	90		o
-support_threshold_overlap	P	FloatOrPercent	Sobreposição de limiar	Threshold overlap	Suporte	mm or %	0	100		o
-support_top_z_distance	P	Float	Distância Z superior	Top Z distance	Suporte	mm	0		0=0 (soluble)|0.1=0.1 (semi-detachable)|0.2=0.2 (detachable)	o
-support_type	P	Enum	Tipo de suporte	Type	Suporte				normal(auto)=Normal (automático)|tree(auto)=Árvore (automático)|normal(manual)=Normal (manual)|tree(manual)=Árvore (manual)	o
-support_volumetric_flow	P	String	Fluxo volumétrico do suporte	support volumetric flow						o
-support_xy_overrides_z	P	String	Distância lateral do suporte vale mais que a vertical	Support XY overrides Z						
-symmetric_infill_y_axis	P	Bool	Preenchimento simétrico no eixo Y	Symmetric infill Y axis	Intensidade					o
-sync_auxiliary_fan_to_second_fan	M	Bool	Ventoinha auxiliar acompanha a segunda ventoinha	Sync auxiliary fan to second fan						
-temperature_vitrification	F	Ints	Temperatura de amolecimento	Softening temperature						
-template_custom_gcode	M	String	G-code Personalizado	Custom G-code						
-textured_cool_plate_temp	F	Ints	Temperatura da mesa: placa fria texturizada	Bed temperature			0	300		
-textured_cool_plate_temp_initial_layer	F	Ints	Temperatura da mesa na primeira camada: placa fria texturizada	First layer bed temperature			0	120		
-textured_plate_temp	F	Ints	Temperatura da mesa: placa texturizada	Bed temperature			0	300		
-textured_plate_temp_initial_layer	F	Ints	Temperatura da mesa na primeira camada: placa texturizada	First layer bed temperature			0	300		
-thick_bridges	P	Bool	Pontes externas grossas	Thick external bridges	Qualidade					o
-thick_internal_bridges	P	Bool	Pontes internas grossas	Thick internal bridges	Qualidade					o
-thick_wave_bridges	P	String	Pontes em onda grossas	thick wave bridges						o
-thumbnail_size	M	Points	Tamanho da miniatura	Thumbnail size						
-thumbnails	M	String	Miniaturas de G-code	G-code thumbnails						
-thumbnails_format	M	Enum	Formato das miniaturas de G-code	Format of G-code thumbnails					PNG=PNG|JPG=JPG|QOI=QOI|BTT_TFT=BTT TT|COLPIC=ColPic	
-thumbnails_internal	M	String	Miniaturas internas	thumbnails internal						
-thumbnails_internal_switch	M	Float	Gravar miniaturas internas	thumbnails internal switch						
-time_cost	M	Float	Custo de tempo	Time cost		money/h	0			
-time_lapse_gcode	M	String	G-code de timelapse	Timelapse G-code						
-timelapse_type	P	Enum	Vídeo acelerado da impressão	Timelapse					0=Tradicional|1=Suave	
-tool_change_on_wipe_tower	M	Bool	Troca de ferramenta na torre de purga	Tool change on wipe tower						
-toolchange_cyclic_first_layer	P	Bool	Aplicar a ordem cíclica à primeira camada	Apply cyclic order to first layer	Avançado					
-toolchange_cyclic_order	P	String	Ordem cíclica das cores	Cyclic order	Avançado					
-toolchange_cyclic_reduce_purge	P	String	Reduzir a purga mantendo a ordem das cores	toolchange cyclic reduce purge						
-toolchange_ordering	P	Enum	Ordenação de troca de ferramenta	Toolchange ordering	Avançado				default=Padrão|cyclic=Cíclico	
-top_area_threshold	P	Percent	Área mínima da superfície superior	Top area threshold		%	0	500		o
-top_bottom_infill_wall_overlap	P	Percent	Sobreposição Superior/Inferior de preenchimento sólido/parede	Top/Bottom solid infill/wall overlap	Intensidade	%				o
-top_color_penetration_layers	P	Int	Camadas de penetração da pintura do topo	Top paint penetration layers	Intensidade	layers	0			o
-top_layer_direction	P	Float	Direção da camada superior	Top layer direction	Intensidade	°	-1	360		o
-top_one_wall_type	P	Enum	Uma parede só nas superfícies superiores	Only one wall on top surfaces	Qualidade				not apply=Não aplicado|all top=Superfícies superiores|topmost=Superfície superior	o
-top_shell_layers	P	Int	Camadas sólidas superiores	Top solid layers	Intensidade	layers	0			o
-top_shell_thickness	P	Float	Espessura da casca do topo	Top shell thickness	Intensidade	mm	0			o
-top_solid_infill_flow_ratio	P	Floats	Taxa de fluxo em superfície superior	Top surface flow ratio	Avançado		0	2		o
-top_surface_acceleration	P	Floats	Aceleração da superfície superior	Top surface	Velocidade	mm/s²	0			o
-top_surface_density	P	Percent	Densidade da superfície superior	Top surface density	Intensidade	%	0	100		o
-top_surface_expansion	P	Float	Expansão da superfície superior	Top surface expansion	Intensidade	mm	0			o
-top_surface_expansion_direction	P	Enum	Direção da expansão superior	Top expansion direction	Intensidade				inward_and_outward=Para Dentro e Para Fora|inward=Para Dentro|outward=Para Fora	o
-top_surface_expansion_margin	P	Float	Margem de parede da expansão superior	Top expansion wall margin	Intensidade	mm	0	10		o
-top_surface_filament_id	P	Int	Filamento da superfície superior	Top surface	Extrusoras		0			o
-top_surface_fill_order	P	Enum	Ordem de preenchimento da superfície superior	Top surface fill order	Intensidade				default=Padrão|outward=Para Fora|inward=Para Dentro	o
-top_surface_global_fill	P	String	Preencher a superfície superior como uma área só	top surface global fill						o
-top_surface_jerk	P	Floats	Jerk da superfície superior	Top surface	Velocidade	mm/s	0			o
-top_surface_line_width	P	FloatOrPercent	Largura da linha da superfície superior	Top surface	Qualidade	mm or %	0	1000		o
-top_surface_pattern	P	Enum	Padrão de superfície superior	Top surface pattern	Intensidade				monotonic=Monótono|monotonicline=Linha monótona|rectilinear=Retilíneo|alignedrectilinear=Retilíneo alinhado|concentric=Concêntrico|spiralinset=Espiral interna|hilbertcurve=Curva de Hilbert|archimedeanchords=Cordas Arquimedeanas|octagramspiral=Espiral de Octagrama	o
-top_surface_speed	P	Floats	Velocidade da superfície superior	Top surface	Velocidade	mm/s	1			o
-top_surface_volumetric_flow	P	String	Fluxo volumétrico da superfície superior	top surface volumetric flow						o
-top_z_overrides_xy_distance	P	Bool	Distância em Z do suporte vale mais que a lateral	Z overrides X/Y	Suporte					
-tpms_end_infill_density	P	String	Preenchimento gradual: densidade final	TPMS end infill density						
-tpms_gradual_direction	P	String	Preenchimento gradual: direção	TPMS gradual direction						
-tpms_start_infill_density	P	String	Preenchimento gradual: densidade inicial	TPMS start infill density						
-travel_acceleration	P	Floats	Aceleração dos deslocamentos	Travel	Velocidade	mm/s²	0			o
-travel_jerk	P	Floats	Jerk dos deslocamentos	Travel	Velocidade	mm/s	0			o
-travel_short_distance_acceleration	P	Floats	Aceleração nos deslocamentos curtos	Short travel		mm/s²	0			
-travel_slope	M	Floats	Ângulo de deslocamento	Traveling angle		°	1	90		
-travel_speed	P	Floats	Velocidade dos deslocamentos	Travel		mm/s	1			
-travel_speed_z	P	Floats	Velocidade dos deslocamentos na altura	Z travel		mm/s	0			
-tree_hybrid_cross_height	P	String	Altura do cruzamento no suporte híbrido	Hybrid tree cross height						
-tree_support_adaptive_layer_height	P	Bool	Altura de camada adaptável no suporte em árvore	Adaptive layer height	Qualidade					o
-tree_support_angle_slow	P	Float	Ângulo preferido da ramificação	Preferred Branch Angle	Suporte	°	10	85		o
-tree_support_auto_brim	P	Bool	Largura de borda automática	Auto brim width	Qualidade					o
-tree_support_branch_angle	P	Float	Ângulo dos galhos do suporte em árvore	Tree support branch angle	Suporte	°	0	60		o
-tree_support_branch_angle_organic	P	Float	Ângulo dos galhos do suporte orgânico	Tree support branch angle	Suporte	°	0	60		o
-tree_support_branch_diameter	P	Float	Diâmetro dos galhos do suporte em árvore	Tree support branch diameter	Suporte	mm	1.0	10		o
-tree_support_branch_diameter_angle	P	Float	Ângulo do diâmetro da ramificação	Branch Diameter Angle	Suporte	°	0	15		o
-tree_support_branch_diameter_double_wall	P	String	Galhos do suporte com parede dupla a partir de	Branch diameter with double walls						
-tree_support_branch_diameter_organic	P	Float	Diâmetro dos galhos do suporte orgânico	Tree support branch diameter	Suporte	mm	1.0	10		o
-tree_support_branch_distance	P	Float	Distância entre os galhos do suporte em árvore	Tree support branch distance	Suporte	mm	1.0	10		o
-tree_support_branch_distance_organic	P	Float	Distância entre os galhos do suporte orgânico	Tree support branch distance	Suporte	mm	1.0	10		o
-tree_support_brim_width	P	Float	Largura da borda de suporte de árvore	Tree support brim width	Qualidade		0.0			o
-tree_support_tip_diameter	P	Float	Diâmetro da ponta	Tip Diameter	Suporte	mm				o
-tree_support_top_rate	P	Percent	Densidade da ramificação	Branch Density	Suporte	%	5			o
-tree_support_wall_count	P	Int	Voltas de parede de suporte	Support wall loops	Suporte		0	2		o
-tree_support_wall_count_tree	P	String	Paredes dos galhos do suporte em árvore	Tree support wall loops						
-unprintable_filament_types	M	Strings	Tipos de filamento que não podem ser usados	unprintable filament types						
-unsupported_wall_last	P	Bool	Imprimir as paredes sem suporte por último	Print unsupported walls last	Qualidade					o
-upward_compatible_machine	M	Strings	uáquina compatível ascendente	upward compatible machine						
-use_3mf	M	Bool	Usar 3MF em vez de G-code	Use 3MF instead of G-code						
-use_firmware_retraction	M	Bool	Usar retração de firmware	Use firmware retraction						
-use_relative_e_distances	M	Bool	Usar distâncias E relativas	Use relative E distances						
-vertical_shell_speed	P	FloatsOrPercents	Velocidade das paredes verticais internas	Vertical shell speed	Velocidade	mm/s or %	0			o
-volumetric_speed_coefficients	F	Strings	Coeficientes multinomiais da velocidade volumétrica máxima	Max volumetric speed multinomial coefficients						
-wait_for_temp_on_wipe_tower	M	Bool	Aguardar a temperatura na torre de purga	Wait for temperature on wipe tower						
-wall_direction	P	Enum	Direção da volta da parede	Wall loop direction	Qualidade				ccw=Anti-horário|cw=Horário	o
-wall_distribution_count	P	Int	Contagem de distribuição de paredes	Wall distribution count	Qualidade		1			o
-wall_filament	P	Int	Filamento das paredes (nome antigo)	Walls	Extrusoras		0			o
-wall_generator	P	Enum	Gerador de paredes	Wall generator	Qualidade				classic=Clássico|arachne=Arachne	o
-wall_loops	P	Int	Voltas da parede	Wall loops	Intensidade		0	1000		o
-wall_maximum_deviation	P	Float	Desvio máximo de parede	Maximum wall deviation	Qualidade	mm				o
-wall_maximum_resolution	P	Float	Resolução máxima de parede	Maximum wall resolution	Qualidade	mm	0.005			o
-wall_sequence	P	Enum	Ordem de impressão das paredes	Walls printing order	Qualidade				inner wall/outer wall=Interior/Exterior|outer wall/inner wall=Exterior/Interior|inner-outer-inner wall=Interior/Exterior/Interior	o
-wall_transition_angle	P	Float	Ângulo limiar de transição de parede	Wall transitioning threshold angle	Qualidade	°				o
-wall_transition_filter_deviation	P	Percent	Margem de filtro de transição de parede	Wall transitioning filter margin	Qualidade	%	0			o
-wall_transition_length	P	Percent	Comprimento da transição de parede	Wall transition length	Qualidade	%	0			o
-wave_bridge_speed	P	String	Velocidade das pontes em onda	wave bridge speed						o
-wipe	M	Bools	Limpar enquanto retrai	Wipe while retracting						
-wipe_before_external_loop	P	Bool	Limpeza antes da volta externa	Wipe before external loop	Qualidade					o
-wipe_distance	M	Floats	Distância de limpeza	Wipe distance		mm	0			
-wipe_inward	P	Bool	Limpeza para dentro	Wipe inward	Qualidade					o
-wipe_inward_distance	P	FloatOrPercent	Distância de limpeza para dentro	Wipe inward distance	Qualidade	mm or %	0	100		o
-wipe_on_loops	P	Bool	Limpeza em voltas	Wipe on loops	Qualidade					o
-wipe_speed	P	FloatOrPercent	Velocidade de limpeza	Wipe speed	Velocidade	mm/s or %	0			o
-wipe_tower_bridging	P	Float	Distância máxima de ponte	Maximal bridging distance		mm				
-wipe_tower_cone_angle	P	Float	Ângulo do ápice do cone de estabilização	Stabilization cone apex angle		°				
-wipe_tower_extra_flow	P	Percent	Fluxo extra para purga	Extra flow for purging		%				
-wipe_tower_extra_rib_length	P	Float	Comprimento extra de nervura	Extra rib length		mm		300		
-wipe_tower_extra_spacing	P	Percent	Espaçamento das linhas de purga da torre de purga	Wipe tower purge lines spacing		%				
-wipe_tower_filament	P	Int	Filamento da torre de purga	Wipe tower	Extrusoras		0			
-wipe_tower_fillet_wall	P	Bool	Parede com filete	Fillet wall						
-wipe_tower_max_purge_speed	P	Float	Velocidade máxima de impressão da torre de purga	Maximum wipe tower print speed		mm/s	10			
-wipe_tower_no_sparse_layers	P	Bool	Sem camadas esparsas (beta)	No sparse layers (beta)						
-wipe_tower_rib_width	P	Float	Largura da nervura	Rib width		mm	0	300		
-wipe_tower_rotation_angle	P	Float	Ângulo de rotação da torre de purga	Wipe tower rotation angle		°				
-wipe_tower_sparse_layers_combination	P	Bool	Combinar camadas esparsas	Combine sparse layers						
-wipe_tower_type	M	Enum	Tipo de torre de purga	Wipe tower type					type1=Tipo 1|type2=Tipo 2	
-wipe_tower_wall_type	P	Enum	Tipo de parede da torre de purga	Wall type					rectangle=Retângulo|cone=Cone|rib=Nervura	
-wipe_tower_x	P	String	Posição da torre de purga: esquerda e direita	Prime tower X position						
-wipe_tower_y	P	String	Posição da torre de purga: frente e fundo	Prime tower Y position						
-wiping_volumes_extruders	P	Floats	Volumes de purga - volumes de carga/descarga	Purging volumes - load/unload volumes						
-wrapping_detection_gcode	M	String	G-code para detecção de aglomeração	Clumping detection G-code						
-wrapping_detection_layers	M	Int	Camadas de detecção de aglomeração	Clumping detection layers			0			
-wrapping_exclude_area	M	Points	Sondagem exclui área de aglomeração	Probing exclude area of clumping						
-xy_contour_compensation	P	Float	Compensação de contornos XY	X-Y contour compensation	Qualidade	mm				o
-xy_hole_compensation	P	Float	Compensação de furos XY	X-Y hole compensation	Qualidade	mm				o
-z_direction_outwall_speed_continuous	P	Bool	Suavizar a velocidade da parede externa na altura (experimental)	Smoothing wall speed along Z(experimental)	Qualidade					
-z_hop	M	Floats	Altura de Z-hop	Z-hop height		mm	0	5		
-z_hop_types	M	Enums	Tipo de Z-hop	Z-hop type					Auto Lift=Auto|Normal Lift=Normal|Slope Lift=Declive|Spiral Lift=Espiral	
-z_offset	M	Float	Deslocamento Z	Z offset		mm				
-zaa_dont_alternate_fill_direction	P	Bool	Não alternar direção de preenchimento	Don't alternate fill direction	Qualidade					o
-zaa_enabled	P	Bool	Contorno em Z habilitado	Z contouring enabled	Qualidade					o
-zaa_min_z	P	Float	Altura Z mínima	Minimum Z height	Qualidade	mm	0	100		o
-zaa_minimize_perimeter_height	P	Float	Minimizar o ângulo de altura das paredes	Minimize wall height angle	Qualidade	°	0	90		o
+accel_to_decel_enable	Ajustar a aceleração antes de frear	Velocidade
+accel_to_decel_factor	Aceleração antes de frear	Velocidade
+acceleration_limit_mess	Limites de aceleração por altura e peso
+acceleration_limit_mess_enable	Limitar a aceleração por altura e peso
+activate_air_filtration	Ativar filtragem de ar
+activate_air_filtration_during_print	Filtrar o ar durante a impressão
+activate_air_filtration_on_completion	Filtrar o ar depois da impressão
+activate_chamber_layer	Camada em que o aquecimento da câmara liga
+activate_chamber_temp_control	Ativar controle de temperatura
+adaptive_bed_mesh_margin	Margem do nivelamento da mesa
+adaptive_infill_gradient	Degradê adaptativo	Intensidade	Linear|Quadrático|Exponencial
+adaptive_infill_interior_density	Densidade interior	Intensidade
+adaptive_infill_mode	Densidade adaptativa (experimental)	Intensidade	Desativado|Distorção por distância|Mistura suave|Cascas escalonadas|Lóbulos|Normal Z|Normal Y|Normal X
+adaptive_layer_height	Altura de camada adaptável	Qualidade
+adaptive_pressure_advance	Habilitar Pressure Advance adaptativo (beta)
+adaptive_pressure_advance_bridges	Avanço de pressão nas pontes
+adaptive_pressure_advance_model	Medidas do Pressure Advance adaptativo (beta)
+adaptive_pressure_advance_overhangs	Avanço de pressão adaptável nas saliências (beta)
+additional_cooling_fan_speed	Velocidade da ventoinha auxiliar
+additional_fan_full_speed_layer	Camada em que a ventoinha auxiliar chega ao máximo
+ai_infill	Preenchimento automático inteligente
+align_infill_direction_to_model	Alinhar direções ao modelo	Intensidade
+allow_overhang_speedup	Permitir acelerar nas saliências
+alternate_extra_wall	Parede extra alternada	Intensidade
+ams_filament_load_time_ams	Tempo para carregar filamento no AMS
+ams_filament_load_time_ams_lite	Tempo para carregar filamento no AMS Lite
+ams_filament_load_time_n3f_s	Tempo para carregar filamento no AMS 2 Pro e AMS HT
+ams_filament_unload_time_ams	Tempo para descarregar filamento do AMS
+ams_filament_unload_time_ams_lite	Tempo para descarregar filamento do AMS Lite
+ams_filament_unload_time_n3f_s	Tempo para descarregar filamento do AMS 2 Pro e AMS HT
+ams_nozzle_idx	Bico ligado a cada AMS
+apply_scarf_seam_on_circles	Emenda em rampa nos furos e círculos
+apply_top_surface_compensation	Compensar a superfície de cima
+arc_tolerance	Tolerância dos arcos
+auto_disable_filter_on_overheat	Desligar o filtro se esquentar demais
+aux_fan_independent_control	Controlar a ventoinha auxiliar opcional separadamente
+aux_fan_standard_side	Lado da ventoinha auxiliar de fábrica		Indefinido|Esquerda|Direita|Ambos
+auxiliary_fan	Ventoinha auxiliar de resfriamento de peças
+avoid_crossing_wall_includes_support	Evitar cruzar paredes também nos suportes	Qualidade
+bbl_calib_mark_logo	Mostrar marcas de autocalibração automática
+bbl_use_printhost	Usar host de impressão de terceiros
+bed_custom_model	Modelo personalizado da mesa
+bed_custom_texture	Textura personalizada da mesa
+bed_exclude_area	Área de exclusão da mesa
+bed_exclude_volume_mode	Comportamento dos volumes de colisão
+bed_exclude_volumes	Volumes de colisão do cabeçote
+bed_heat_soak_area	Área da mesa que precisa aquecer por igual
+bed_mesh_max	Máx da malha da mesa
+bed_mesh_min	Mín da malha da mesa
+bed_mesh_probe_distance	Distância entre pontos de sonda
+bed_temperature_formula	Tipo de temperatura de mesa		Por Primeiro Filamento|Por Maior Temperatura
+before_layer_change_gcode	G-code antes da mudança de camada
+belt_Z_offset	Ajuste de altura da esteira
+belt_frame_tilt_angle	Ângulo de inclinação do referencial da máquina	Espaço de impressão
+belt_frame_tilt_decouple	Desacoplar a inclinação do referencial da máquina	Espaço de impressão
+belt_printer	Ativar impressão em esteira	Espaço de impressão
+belt_printer_infinite_y	Eixo Y infinito	Espaço de impressão
+belt_purge_tower_object	Objeto da torre de purga da esteira	Opções de purga
+belt_purge_tower_width	Largura da torre de purga da esteira	Espaço de impressão
+belt_slice_rotation	Eixo de inclinação da esteira	Espaço de impressão
+belt_slice_rotation_angle	Ângulo de inclinação da esteira	Espaço de impressão
+belt_support_floor_offset	Deslocamento Z do Piso dos Suportes	Espaço de impressão
+best_object_pos	Melhor posição do objeto
+bottom_color_penetration_layers	Camadas de penetração da pintura da base	Intensidade
+bottom_layer_direction	Direção da camada inferior	Intensidade
+bottom_shell_layers	Camadas da casca de base	Intensidade
+bottom_shell_thickness	Espessura da casca de base	Intensidade
+bottom_solid_infill_flow_ratio	Taxa de fluxo em superfície inferior	Avançado
+bottom_surface_density	Densidade da superfície inferior	Intensidade
+bottom_surface_expansion	Expansão da superfície inferior
+bottom_surface_expansion_direction	Direção da expansão da superfície inferior
+bottom_surface_expansion_margin	Margem da expansão da superfície inferior
+bottom_surface_filament_id	Filamento da superfície inferior	Extrusoras
+bottom_surface_fill_order	Ordem de preenchimento da superfície inferior	Intensidade
+bottom_surface_global_fill	Preencher a superfície inferior como uma área só
+bottom_surface_pattern	Padrão de superfície inferior	Intensidade
+bridge_acceleration	Aceleração das pontes	Velocidade
+bridge_angle	Direção de preenchimento de ponte externa	Intensidade
+bridge_density	Densidade de ponte externa	Intensidade
+bridge_fill_order	Ordem de preenchimento das pontes
+bridge_flow	Taxa de fluxo em ponte	Qualidade
+bridge_global_fill	Preencher as pontes como uma área só
+bridge_line_width	Largura da linha das pontes	Qualidade
+bridge_no_support	Não suportar pontes	Suporte
+bridge_pattern	Padrão das pontes
+bridge_speed	Velocidade das pontes externas	Velocidade
+bridge_volumetric_flow	Fluxo volumétrico das pontes
+brim_ears_detection_length	Raio de detecção da orelha da borda	Suporte
+brim_ears_max_angle	Ângulo máximo da orelha da borda	Suporte
+brim_ears_outer_only	Apenas orelhas da borda externas	Suporte
+brim_filament_id	Filamento da borda
+brim_flow_ratio	Taxa de fluxo em borda	Suporte
+brim_object_gap	Espaço entre a borda e objeto	Suporte
+brim_type	Tipo de borda	Suporte	Auto|Orelha de rato|Pintado|Somente borda externa|Somente borda interna|Borda externa e interna|Sem borda|Somente bordo de ataque
+brim_use_efc_outline	Borda segue contorno compensado	Suporte
+brim_width	Largura da borda	Suporte
+build_plate_tilt_x	Inclinação da mesa em X	Suporte
+build_plate_tilt_y	Inclinação da mesa em Y	Suporte
+calib_flowrate_topinfill_special_order	Ordem especial do topo na calibração de fluxo
+cantilever_bridge_pattern	Padrão das pontes sem apoio na ponta
+center_of_surface_pattern	Centralizar padrão de superfície em	Intensidade	Cada Superfície|Cada Modelo|Cada Montagem
+chamber_minimal_temperature	Temperatura mínima da câmara
+chamber_temperature	Temperatura da câmara
+chamber_temperatures	Temperatura da câmara por filamento
+change_extrusion_role_gcode	G-code de mudança de tipo de extrusão
+change_filament_gcode	G-code de mudança de filamento
+circle_compensation_manual_offset	Ajuste manual do tamanho dos furos redondos
+circle_compensation_speed	Velocidade nos furos redondos compensados
+close_additional_fan_first_x_layers	Camadas iniciais com a ventoinha auxiliar desligada
+close_fan_the_first_x_layers	Camadas iniciais sem ventoinha
+close_optional_fan_first_x_layers	Camadas iniciais com a ventoinha opcional desligada
+color_bed_exclude_area	Área da mesa que não pode usar com várias cores
+combine_brims	Combinar bordas	Suporte
+complete_print_exhaust_fan_speed	Velocidade do exaustor depois da impressão
+conformal_hub_radius	Raio do centro do preenchimento que segue a forma
+conformal_infill	Preenchimento que segue a forma da peça
+conformal_link_flip_layers	Camadas para trás do preenchimento que segue a forma
+conformal_link_keep_layers	Camadas para a frente do preenchimento que segue a forma
+conformal_pole	Centro dos raios do preenchimento que segue a forma		Cada camada|Eixo|Curva suave
+conformal_ray_count	Quantidade de raios do preenchimento que segue a forma
+conformal_stagger	Alternar camadas do preenchimento que segue a forma		Desligado|Alternar
+cool_cds_fan_start_at_height	Altura em que a ventoinha lateral começa
+cool_plate_temp	Temperatura da mesa: placa fria
+cool_plate_temp_initial_layer	Temperatura da mesa na primeira camada: placa fria
+cool_special_cds_fan_speed	Velocidade da ventoinha lateral
+cooling_filter_enabled	Usar filtro de resfriamento
+cooling_perimeter_transition_distance	Distância de transição ao desacelerar para esfriar
+cooling_slowdown_logic	Modo de desacelerar para esfriar		Resfriamento uniforme|Superfície consistente
+cooling_tube_length	Comprimento do tubo de resfriamento
+cooling_tube_retraction	Posição do tubo de resfriamento
+counter_coef_1	Compensação de contornos redondos: coeficiente 1
+counter_coef_2	Compensação de contornos redondos: coeficiente 2
+counter_coef_3	Compensação de contornos redondos: coeficiente 3
+counter_limit_max	Compensação de contornos redondos: máximo
+counter_limit_min	Compensação de contornos redondos: mínimo
+counterbore_hole_bridging	Pontes para furos rebaixados	Qualidade	Nenhum|Ponte parcial|Camada de sacrifício
+creality_flush_time	Tempo de purga
+cross_part_color_penetration	Cor atravessa de uma parte para a outra
+customized_plate_temp	Temperatura da mesa: placa personalizada
+customized_plate_temp_initial_layer	Temperatura da mesa na primeira camada: placa personalizada
+default_acceleration	Aceleração normal	Velocidade
+default_ams_type	Tipo de AMS padrão
+default_bed_type	Tipo de placa padrão
+default_filament_colour	Cor padrão do filamento
+default_filament_profile	Perfil de filamento padrão
+default_flush_multiplier	Multiplicador normal da purga
+default_jerk	Jerk normal	Velocidade
+default_junction_deviation	Desvio de Junção	Velocidade
+default_nozzle_volume_type	Tipo de volume do bico padrão
+default_print_profile	Perfil de processo padrão
+default_wipe_tower_pos	Posição padrão da torre de purga
+deretract_speed_extruder_change	Velocidade de desretração (troca de extrusora)
+deretraction_speed	Velocidade de desretração
+detect_floating_vertical_shell	Detectar paredes verticais sem apoio
+detect_narrow_internal_solid_infill	Detectar preenchimentos sólidos internos estreitos	Intensidade
+detect_overhang_wall	Detectar paredes salientes	Qualidade
+detect_thin_wall	Detectar paredes finas	Intensidade
+diameter_limit	Maior diâmetro com compensação de furos
+disable_m73	Desabilitar definir tempo de impressão restante
+dont_filter_internal_bridges	Filtrar pontes internas pequenas	Qualidade	Filtro|Filtragem limitada|Sem filtragem
+dont_slow_down_outer_wall	Não desacelerar as paredes externas
+draft_shield	Escudo de ar		Desativado|Ativado
+during_print_exhaust_fan_speed	Velocidade do exaustor durante a impressão
+effect_plate_temp	Temperatura da mesa: placa com efeito
+effect_plate_temp_initial_layer	Temperatura da mesa na primeira camada: placa com efeito
+elefant_foot_compensation	Compensação de pé de elefante	Qualidade
+elefant_foot_compensation_layers	Camadas de compensação de pé de elefante	Qualidade
+elefant_foot_layers_density	Densidade das camadas do pé de elefante	Qualidade
+embedding_wall_into_infill	Encaixar a parede no preenchimento
+emit_machine_limits_to_gcode	Emitir limites para o G-code	Limites da máquina
+enable_arc_fitting	Ajuste de arco (Arc fitting)		Desativado|Ativado|Somente preenchimento esparso
+enable_belt_purge_tower	Ativar torre de purga da esteira	Multimaterial
+enable_circle_compensation	Compensar automaticamente furos e círculos
+enable_extra_bridge_layer	Camadas extras de ponte (beta)	Qualidade	Desativado|Apenas pontes externas|Apenas pontes internas|Aplicar a todos
+enable_filament_ramming	Habilitar moldeamento de filamento
+enable_height_slowdown	Desacelerar conforme a altura	Velocidade
+enable_long_retraction_when_cut	Permitir retração longa ao cortar
+enable_mixed_color_sublayer	Subcamada de cor mista	Qualidade
+enable_order_independent_overlap_carving	Recortar partes sobrepostas sem depender da ordem
+enable_overhang_bridge_fan	Resfriamento forçado para saliências e pontes
+enable_overhang_speed	Reduzir velocidade em saliências	Velocidade
+enable_power_loss_recovery	Recuperação de Perda de Energia		Configuração da impressora|Ativar|Desativar
+enable_pre_heating	Pré-aquecer os bicos
+enable_pressure_advance	Habilitar Pressure Advance
+enable_prime_tower	Usar torre de purga
+enable_special_area_additional_cooling_fan	Ventoinha auxiliar em áreas especiais
+enable_support	Ativar suporte	Suporte
+enable_support_ironing	Alisar a interface do suporte	Suporte
+enable_tower_interface_cooldown_during_tower	Resfriamento após aquecimento para interface durante a torre de purga
+enable_tower_interface_features	Ativar recursos da interface da torre
+enable_volumetric_speeds	Usar velocidades por volume de plástico
+enable_wrapping_detection	Habilitar detecção de aglomeração
+enforce_support_layers	Forçar suporte nas primeiras camadas	Suporte
+eng_plate_temp	Temperatura da mesa: placa de engenharia
+eng_plate_temp_initial_layer	Temperatura da mesa na primeira camada: placa de engenharia
+ensure_vertical_shell_thickness	Garantir a espessura vertical da casca	Intensidade	Nenhum|Apenas crítico|Moderado|Todos
+epoxy_resin_plate_temp	Temperatura da mesa: placa de epóxi
+epoxy_resin_plate_temp_initial_layer	Temperatura da mesa na primeira camada: placa de epóxi
+exclude_object	Excluir objetos
+exclude_object_tolerance	Tolerância do contorno
+external_infill_margin	Margem do preenchimento externo
+extra_brim_width	Largura extra da borda	Suporte
+extra_loading_move	Distância de carregamento extra
+extra_perimeters_on_overhangs	Paredes extras em saliências	Qualidade
+extra_solid_infills	Inserir camadas sólidas	Intensidade
+extruder_ams_count	Quantidade de AMS por extrusora
+extruder_bed_exclude_volumes	Volumes de colisão da extrusora
+extruder_clearance_dist_to_rod	Distância até a haste
+extruder_clearance_height_to_lid	Altura até a tampa
+extruder_clearance_height_to_rod	Altura até a haste
+extruder_clearance_max_radius	Raio máximo livre em volta do bico
+extruder_clearance_radius	Raio livre em volta do bico
+extruder_colour	Cor da Extrusora
+extruder_height_gap	Diferença de altura entre os bicos
+extruder_max_nozzle_count	Máximo de bicos em cada extrusora
+extruder_nozzle_count	Quantidade de bicos por extrusora
+extruder_nozzle_diameter	Diâmetro do bico de cada extrusora
+extruder_nozzle_slot	Lugar do bico de cada extrusora
+extruder_nozzle_stats	Situação dos bicos de cada extrusora
+extruder_nozzle_stats_new	Bicos instalados em cada extrusora
+extruder_nozzle_volume_type	Tipo de volume do bico de cada extrusora		Norma|Alto Fluxo|TPU Alto fluxo|E3D Alto Fluxo|Fluxo Extra Alto
+extruder_offset	Deslocamento da extrusora
+extruder_printable_area	Área de impressão da extrusora
+extruder_printable_height	Altura de impressão da extrusora
+extruder_type	Tipo de extrusora		Acionamento Direto|Bowden
+extruder_variant_list	Variantes de cada extrusora
+extrusion_rate_smoothing_external_perimeter_only	Aplicar somente em recursos externos
+fan_cooling_layer_time	Tempo de camada para ligar a ventoinha
+fan_cooling_layer_time_BRASS	Tempo de camada para ligar a ventoinha (bico de latão)
+fan_cooling_layer_time_HS	Tempo de camada para ligar a ventoinha (bico de aço)
+fan_direction	Direção da ventoinha		Indefinido|Esquerda|Direita|Ambos
+fan_kickstart	Tempo de inicialização da ventoinha
+fan_max_speed	Velocidade máxima da ventoinha da peça
+fan_max_speed_BRASS	Velocidade máxima da ventoinha da peça (bico de latão)
+fan_max_speed_HS	Velocidade máxima da ventoinha da peça (bico de aço)
+fan_min_speed	Velocidade mínima da ventoinha da peça
+fan_min_speed_BRASS	Velocidade mínima da ventoinha da peça (bico de latão)
+fan_min_speed_HS	Velocidade mínima da ventoinha da peça (bico de aço)
+fan_p2_after_x_layers	Ventoinha 2 depois das camadas iniciais
+fan_p2_before_x_layers	Camadas iniciais da ventoinha 2
+fan_p2_speed_before_x_layers	Velocidade da ventoinha 2 nas camadas iniciais
+fan_p3_speed	Velocidade da ventoinha 3
+fan_p4_speed	Velocidade da ventoinha 4
+fan_speed_after_x_layers	Velocidade da ventoinha depois das camadas iniciais
+fan_speed_before_x_layers	Velocidade da ventoinha nas camadas iniciais
+fan_speedup_overhangs	Adiantar a ventoinha só nas saliências
+fan_speedup_time	Tempo de aceleração da ventoinha
+farthest_point_timelapse	Timelapse no ponto mais distante
+filament_adaptive_volumetric_speed	Velocidade volumétrica adaptativa
+filament_adhesiveness_category	Categoria de Adesão
+filament_bridge_speed	Velocidade das pontes com este filamento
+filament_change_extrusion_role_gcode	G-code de mudança de tipo de extrusão (filamento)
+filament_change_length	Comprimento de moldeamento do filamento
+filament_change_length_nc	Filamento usado na troca de bico
+filament_colour	Cor do filamento
+filament_colour_type	HRC do bico requerido
+filament_cooling_before_tower	Resriamento da torre de purga
+filament_cooling_final_speed	Velocidade do último movimento de resfriamento
+filament_cooling_initial_speed	Velocidade do primeiro movimento de resfriamento
+filament_cooling_moves	Número de movimentos de resfriamento
+filament_cost	Preço do filamento por kg
+filament_density	Densidade do filamento
+filament_deretraction_speed	Velocidade para devolver o filamento (deste filamento)
+filament_dev_ams_drying_ams_limitations	Limites do AMS para secar este filamento
+filament_dev_ams_drying_heat_distortion_temperature	Temperatura em que este filamento deforma ao secar
+filament_dev_ams_drying_temperature	Temperatura de secagem no AMS
+filament_dev_ams_drying_time	Tempo de secagem no AMS
+filament_dev_chamber_drying_bed_temperature	Temperatura da mesa para secar na câmara
+filament_dev_chamber_drying_time	Tempo de secagem na câmara
+filament_dev_drying_cooling_temperature	Temperatura para esfriar depois da secagem
+filament_dev_drying_softening_temperature	Temperatura em que este filamento amolece ao secar
+filament_diameter	Diâmetro do filamento
+filament_enable_overhang_speed	Desacelerar nas saliências com este filamento
+filament_end_gcode	Comandos ao terminar de usar o filamento
+filament_extruder_compatibility	Compatibilidade filamento-extrusora
+filament_extruder_variant	Variante de extrusora do filamento
+filament_flow_ratio	Taxa de fluxo do filamento
+filament_flush_temp	Temperatura de purga
+filament_flush_temp_fast	Temperatura de purga rápida
+filament_flush_volumetric_speed	Velocidade volumétrica de purga
+filament_idle_travel_cooling_enabled	Esfriar nos deslocamentos sem imprimir
+filament_ids	Códigos dos filamentos
+filament_ironing_flow	Fluxo do alisamento com este filamento	Qualidade
+filament_ironing_inset	Recuo do alisamento com este filamento	Qualidade
+filament_ironing_spacing	Distância entre linhas do alisamento com este filamento	Qualidade
+filament_ironing_speed	Velocidade do alisamento com este filamento	Velocidade
+filament_is_mixed	É filamento misto
+filament_is_support	Material de suporte
+filament_load_time	Tempo para carregar este filamento
+filament_loading_speed	Velocidade de carregamento
+filament_loading_speed_start	Velocidade de carregamento no início
+filament_long_retractions_when_cut	Retração longa ao cortar este filamento
+filament_long_retractions_when_ec	Retração longa deste filamento na troca de extrusora
+filament_map	Bico de cada filamento
+filament_map_mode	Como escolher o bico de cada filamento
+filament_max_external_volumetric_speed	Fluxo máximo deste filamento nas paredes externas
+filament_max_volumetric_speed	Velocidade volumétrica máxima
+filament_metal_stickiness	Quanto este filamento gruda no metal		Nenhum|Baixo|Médio|Alto
+filament_minimal_purge_on_wipe_tower	Purga mínima na torre de purga
+filament_mixed_components	Componentes do filamento misto
+filament_mixed_gradient	Degradê do filamento misto
+filament_mixed_gradient_curve	Curva do degradê do filamento misto
+filament_mixed_gradient_per_part	Degradê por peça do filamento misto
+filament_mixed_gradient_range	Faixa do degradê do filamento misto
+filament_mixed_sublayer_ratios	Proporções de subcamada do filamento misto
+filament_multi_colour	Cores do filamento multicolorido
+filament_multitool_ramming	Habilitar moldeamento para configurações de multi-extrusora
+filament_multitool_ramming_flow	Fluxo de esmagamento multi-extrusora
+filament_multitool_ramming_volume	Volume de moldeamento multi-extrusora
+filament_notes	Observações do filamento
+filament_overhang_1_4_speed	Velocidade nas saliências de 10% a 25% com este filamento
+filament_overhang_2_4_speed	Velocidade nas saliências de 25% a 50% com este filamento
+filament_overhang_3_4_speed	Velocidade nas saliências de 50% a 75% com este filamento
+filament_overhang_4_4_speed	Velocidade nas saliências de 75% a 100% com este filamento
+filament_overhang_totally_speed	Velocidade nas saliências sem apoio com este filamento
+filament_plugin_config_overrides	Ajustes de extensões para este filamento
+filament_pre_cooling_temperature	Temperatura para esfriar antes da troca de extrusora
+filament_pre_cooling_temperature_nc	Temperatura para esfriar antes da troca de bico
+filament_pre_heating_enabled	Pré-aquecer antes da troca de extrusora
+filament_preheat_temperature_delta	Delta de temperatura de pré-aquecimento
+filament_prime_tower_speed_factor_curve	Curva de velocidade na torre de purga
+filament_prime_volume	Troca de filamento
+filament_prime_volume_nc	Volume de purga na troca de bico
+filament_printable	Filamento imprimível
+filament_ramming_parameters	Parâmetros de moldeamento
+filament_ramming_travel_time	Tempo expulsando filamento na troca de extrusora
+filament_ramming_travel_time_nc	Tempo expulsando filamento na troca de bico
+filament_ramming_volumetric_speed	Fluxo ao expulsar filamento na troca de extrusora
+filament_ramming_volumetric_speed_nc	Fluxo ao expulsar filamento na troca de bico
+filament_retract_after_wipe	Retração depois da limpeza (deste filamento)
+filament_retract_before_wipe	Retração antes da limpeza (deste filamento)
+filament_retract_length_nc	Retração na troca de bico
+filament_retract_length_toolchange	Retração na troca de ferramenta (deste filamento)
+filament_retract_lift_above	Levantar o bico só acima desta altura (deste filamento)
+filament_retract_lift_below	Levantar o bico só abaixo desta altura (deste filamento)
+filament_retract_lift_enforce	Onde levantar o bico (deste filamento)
+filament_retract_restart_extra	Plástico extra depois da retração (deste filamento)
+filament_retract_restart_extra_toolchange	Plástico extra depois da troca de ferramenta (deste filamento)
+filament_retract_when_changing_layer	Retrair ao mudar de camada (deste filamento)
+filament_retraction_distances_when_cut	Distância de retração ao cortar (deste filamento)
+filament_retraction_distances_when_ec	Distância de retração na troca de extrusora (deste filamento)
+filament_retraction_length	Distância de retração (deste filamento)
+filament_retraction_minimum_travel	Deslocamento mínimo para retrair (deste filamento)
+filament_retraction_speed	Velocidade de retração (deste filamento)
+filament_scarf_gap	Espaço na emenda em rampa deste filamento
+filament_scarf_height	Altura inicial da emenda em rampa deste filamento
+filament_scarf_length	Comprimento da emenda em rampa deste filamento
+filament_scarf_seam_type	Tipo de emenda em rampa deste filamento		Nenhum|Contorno|Contorno e furo
+filament_seam_gap	Espaço na emenda (deste filamento)
+filament_shrink	Encolhimento (XY)
+filament_shrinkage_compensation_z	Encolhimento (Z)
+filament_soluble	Material solúvel
+filament_stamping_distance	Distância de estampagem medida a partir do centro do tubo de resfriamento
+filament_stamping_loading_speed	Velocidade de carregamento de estampagem
+filament_start_gcode	Comandos ao começar a usar o filamento
+filament_toolchange_delay	Atraso após o descarregamento
+filament_tower_interface_pre_extrusion_dist	Distância de pré-extrusão da camada de interface
+filament_tower_interface_pre_extrusion_length	Comprimento de pré-extrusão da camada de interface
+filament_tower_interface_print_temp	Temperatura de impressão da camada de interface
+filament_tower_interface_purge_volume	Comprimento de purga da camada de interface
+filament_tower_ironing_area	Área de alisamento da torre
+filament_type	Tipo de filamento
+filament_unload_time	Tempo para descarregar este filamento
+filament_unloading_speed	Velocidade de descarregamento
+filament_unloading_speed_start	Velocidade de descarregamento no início
+filament_velocity_adaptation_factor	Fator de adaptação da velocidade
+filament_vendor	Marca do filamento
+filament_wipe	Limpar o bico ao retrair (deste filamento)
+filament_wipe_distance	Distância de limpeza do bico (deste filamento)
+filament_z_hop	Altura para levantar o bico (deste filamento)
+filament_z_hop_types	Jeito de levantar o bico (deste filamento)
+file_start_gcode	G-code do cabeçalho do arquivo
+filename_format	Formato do nome do arquivo
+fill_multiline	Multilinhas de Preenchimento	Intensidade
+filter_out_gap_fill	Filtrar vazios pequenos	Camadas e Perímetros
+fins_extrude_safe_temp	Temperatura segura das aletas do extrusor
+first_layer_flow_ratio	Fluxo na primeira camada	Avançado
+first_layer_infill_first	Preenchimento antes das paredes na primeira camada
+first_layer_print_sequence	Ordem das cores na primeira camada
+first_x_layer_fan_speed	Velocidade da ventoinha auxiliar nas camadas iniciais
+first_x_layer_optional_fan_speed	Velocidade da ventoinha opcional nas camadas iniciais
+first_x_layer_part_fan_speed	Velocidade da ventoinha da peça nas camadas iniciais
+flashforge_serial_number	Número de Série
+flush_into_infill	Purgar no preenchimento das peças	Opções de purga
+flush_into_objects	Purgar dentro da peça	Opções de purga
+flush_into_support	Purgar nos suportes	Opções de purga
+flush_multiplier	Multiplicador da purga
+flush_multiplier_fast	Multiplicador da purga rápida
+flush_volumes_chan_multipliers	Multiplicador da purga por canal
+flush_volumes_chan_multipliers_str	Multiplicador da purga por canal (texto)
+flush_volumes_matrix	Purga de cada cor para cada cor
+flush_volumes_vector	Purga ao entrar e sair de cada cor
+full_fan_speed_layer	Camada em que a ventoinha da peça chega ao máximo
+fuzzy_skin	Textura difusa	Outras	Somente pintado|Contorno|Furo|Contorno e furo|Todas as paredes|Desativado
+fuzzy_skin_first_layer	Aplicar textura difusa à primeira camada	Outras
+fuzzy_skin_layers_between_ripple_offset	Camadas entre o deslocamento de ondulação	Outras
+fuzzy_skin_mode	Modo gerador de textura difusa	Outras	Deslocamento|Extrusão|Combinado
+fuzzy_skin_noise_type	Tipo de ruído da textura difusa	Outras	Clássico|Perlin|Billow|Multifractal estriado|Voronoi|Ondulação
+fuzzy_skin_octaves	Oitavas de ruído de textura difusa	Outras
+fuzzy_skin_persistence	Persistência de ruído de textura difusa	Outras
+fuzzy_skin_point_distance	Distância do ponto da textura difusa	Outras
+fuzzy_skin_ripple_offset	Deslocamento das ondulações	Outras
+fuzzy_skin_ripples_per_layer	Número de ondulações por camada	Outras
+fuzzy_skin_scale	Tamanho dos elementos da textura difusa	Outras
+fuzzy_skin_thickness	Espessura da textura difusa	Outras
+gap_fill_flow_ratio	Taxa de fluxo em preenchimento de vãos	Avançado
+gap_fill_target	Aplicar preenchimento de vão	Intensidade	Sempre|Superfícies superior e inferior|Nunca
+gap_infill_speed	Preenchimento de vão	Velocidade
+gap_infill_volumetric_flow	Fluxo volumétrico nos vãos
+gcode_add_line_number	Adicionar número da linha
+gcode_comments	G-code detalhado
+gcode_flavor	Tipo de G-code		Marlin (legado)|Klipper|RepRapFirmware|Repetier|Marlin 2|RepRap/Sprinter|Teacup|MakerWare (MakerBot)|Sailfish (MakerBot)|Mach3/LinuxCNC|Machinekit|Smoothie|No extrusion
+gcode_label_objects	Etiquetar objetos
+gcode_overhangs	Marcar saliências no arquivo da impressora
+gcode_remap_x	Eixo usado como X
+gcode_remap_y	Eixo usado como Y
+gcode_remap_z	Eixo usado como Z
+gcode_skip_config_block	Omitir o bloco de configuração do G-code
+grab_length	Comprimento de pega
+group_algo_with_time	Considerar o tempo ao agrupar filamentos
+gyroid_optimized	Otimização de tendência à flambagem em Z (experimental)	Intensidade
+handle_hotend_as_extruder	Tratar cada bico como uma extrusora
+has_filament_switcher	Tem trocador de filamentos
+has_scarf_joint_seam	Tem emenda em rampa
+head_wrap_detect_zone	Área para detectar plástico enrolado no bico
+high_current_on_filament_swap	Corrente da extrusora alta na troca de filamento
+high_precision_gcode	G-code de alta precisão (experimental)
+hole_coef_1	Compensação de furos: coeficiente 1
+hole_coef_2	Compensação de furos: coeficiente 2
+hole_coef_3	Compensação de furos: coeficiente 3
+hole_limit_max	Compensação de furos: máximo
+hole_limit_min	Compensação de furos: mínimo
+hole_to_polyhole	Converter furos em polifuros	Qualidade
+hole_to_polyhole_max_edges	Contagem máxima de arestas do Polifuro	Qualidade
+hole_to_polyhole_threshold	Margem de detecção de polifuros	Qualidade
+hole_to_polyhole_twisted	Torção de polifuros	Qualidade
+host_type	Tipo de Host		PrusaLink|PrusaConnect|Octo/Klipper|Duet|UltiMaker|FlashAir|AstroBox|Repetier|MKS|ESP3D|CrealityPrint|Obico|Flashforge|SimplyPrint|Elegoo Link|3DPrinterOS|Moonraker (Klipper)
+hot_plate_temp	Temperatura da mesa: placa lisa
+hot_plate_temp_initial_layer	Temperatura da mesa na primeira camada: placa lisa
+hotend_cooling_rate	Velocidade de esfriar o bico
+hotend_cooling_rate_on_rack	Velocidade de esfriar o bico no suporte de troca
+hotend_heating_rate	Velocidade de aquecer o bico
+idle_temperature	Temperatura ociosa
+ignore_inner_color	Ignorar cores escondidas dentro da peça
+imex_carriage_margin	Margem de segurança
+imex_firmware_managed_zones	Zonas gerenciadas pelo firmware
+imex_gantry_count	Número de Pontes
+imex_head_filament_map	Mapa de filamentos por cabeça IDEX/IQEX
+imex_mode_active_tools	Ferramentas ativas dos modos IDEX/IQEX
+imex_mode_gcodes	G-codes dos modos IDEX/IQEX
+imex_mode_names	Nomes dos modos IDEX/IQEX
+imex_nozzle_clearance_x	Folga do Bico X
+imex_nozzle_clearance_y	Folga do bico Y
+imex_parallel_mode	Modo de impressão IDEX/IQEX
+imex_tool_layout	Posição da Ferramenta 1		Frontal esquerda|Frontal direita|Traseira esquerda|Traseira direita
+imex_tools_per_gantry	Ferramentas por Ponte
+imex_viz_theme	Tema de visualização		Norma|Deuteranopia / Protanopia (vermelho-verde)|Tritanopia (azul-amarelo)|Alto contraste
+impact_strength_z	Resistência a impacto entre as camadas
+independent_support_layer_height	Altura independente da camada de suporte	Suporte
+infill_anchor	Comprimento da âncora de preenchimento esparso	Intensidade	0 (sem âncoras abertas)|1 mm|2 mm|5 mm|10 mm|1000 (ilimitado)
+infill_anchor_max	Comprimento máximo da âncora de preenchimento	Intensidade
+infill_combination	Combinar preenchimento	Intensidade
+infill_combination_max_layer_height	Combinação de preenchimento - Altura máx da camada	Intensidade
+infill_complete_top	Preencher os topos do padrão	Intensidade
+infill_direction	Direção do preenchimento esparso	Intensidade
+infill_instead_top_bottom_surfaces	Usar preenchimento no lugar das superfícies de cima e de baixo
+infill_jerk	Jerk do preenchimento	Velocidade
+infill_lock_depth	Profundade de travamento do preenchimento	Intensidade
+infill_overhang_angle	Ângulo de saliência do preenchimento	Intensidade
+infill_rotate_step	Giro do preenchimento a cada camada
+infill_shift_step	Passo de deslocamento de preenchimento	Intensidade
+infill_wall_overlap	Sobreposição de preenchimento/parede	Intensidade
+initial_layer_acceleration	Aceleração na primeira camada	Velocidade
+initial_layer_fan_speed	Velocidade da ventoinha na primeira camada
+initial_layer_flow_ratio	Fluxo do plástico na primeira camada	Qualidade
+initial_layer_infill_line_width	Largura da linha do preenchimento na primeira camada	Qualidade
+initial_layer_infill_speed	Preenchimento da primeira camada
+initial_layer_infill_volumetric_flow	Fluxo volumétrico do preenchimento na primeira camada
+initial_layer_jerk	Jerk na primeira camada	Velocidade
+initial_layer_line_width	Largura da linha na primeira camada	Qualidade
+initial_layer_min_bead_width	Largura mínima de parede da primeira camada	Qualidade
+initial_layer_print_height	Altura da primeira camada	Qualidade
+initial_layer_speed	Velocidade na primeira camada
+initial_layer_travel_acceleration	Aceleração dos deslocamentos na primeira camada
+initial_layer_travel_jerk	Jerk dos deslocamentos na primeira camada
+initial_layer_travel_speed	Velocidade de deslocamento da primeira camada	Velocidade
+initial_layer_volumetric_flow	Fluxo volumétrico na primeira camada
+inner_wall_acceleration	Aceleração da parede interna	Velocidade
+inner_wall_filament_id	Filamento das paredes internas	Extrusoras
+inner_wall_flow_ratio	Taxa de fluxo em parede interna	Avançado
+inner_wall_jerk	Jerk da parede interna	Velocidade
+inner_wall_line_width	Largura da linha da parede interna	Qualidade
+inner_wall_speed	Velocidade da parede interna	Velocidade
+inner_wall_volumetric_flow	Fluxo volumétrico da parede interna
+input_shaping_damp_x	Amortecimento da vibração no eixo X
+input_shaping_damp_y	Amortecimento da vibração no eixo Y
+input_shaping_emit	Emitir modelagem de entrada
+input_shaping_freq_x	Frequência da vibração no eixo X
+input_shaping_freq_y	Frequência da vibração no eixo Y
+input_shaping_type	Tipo de modelador de entrada
+interface_shells	Cascas de interface	Qualidade
+interlocking_beam	Usar intertravamento de viga	Avançado
+interlocking_beam_layer_count	Camadas do intertravamento de viga	Avançado
+interlocking_beam_width	Largura do intertravamento de viga	Avançado
+interlocking_boundary_avoidance	Prevenção de fronteiras intertravadas	Avançado
+interlocking_depth	Profundidade do intertravamento	Avançado
+interlocking_orientation	Direção do intertravamento	Avançado
+internal_bridge_angle	Direção de preenchimento de ponte interna	Intensidade
+internal_bridge_density	Densidade de ponte interna	Intensidade
+internal_bridge_fan_speed	Velocidade da ventoinha para pontes internas
+internal_bridge_flow	Taxa de fluxo em ponte interna	Qualidade
+internal_bridge_speed	Velocidade das pontes internas	Velocidade
+internal_bridge_support_thickness	Espessura do apoio das pontes internas
+internal_bridge_volumetric_flow	Fluxo volumétrico das pontes internas
+internal_solid_filament_id	Filamento do preenchimento sólido	Extrusoras
+internal_solid_infill_acceleration	Aceleração do preenchimento sólido	Velocidade
+internal_solid_infill_flow_ratio	Taxa de fluxo em preenchimento sólido interno	Avançado
+internal_solid_infill_line_width	Largura da linha do preenchimento sólido	Qualidade
+internal_solid_infill_pattern	Padrão de preenchimento sólido interno	Intensidade
+internal_solid_infill_speed	Velocidade do preenchimento sólido	Velocidade
+internal_solid_infill_volumetric_flow	Fluxo volumétrico do preenchimento sólido
+ironing_angle	Ângulo do alisamento	Qualidade
+ironing_angle_fixed	Ângulo fixo para alisamento	Qualidade
+ironing_direction	Direção do alisamento	Qualidade
+ironing_expansion	Expansão de alisamento	Qualidade
+ironing_fan_speed	Velocidade da ventoinha para alisamento
+ironing_flow	Fluxo do alisamento	Qualidade
+ironing_inset	Inserção do alisamento	Qualidade
+ironing_pattern	Padrão do Alisamento	Qualidade	Retilíneo|Concêntrico
+ironing_spacing	Espaçamento de linha do alisamento	Qualidade
+ironing_speed	Velocidade do alisamento	Qualidade
+ironing_support_layer	Alisar as camadas do suporte
+ironing_type	Tipo de alisamento	Qualidade	Sem alisamento|Todas as superfícies superiores|Apenas superfície superior mais alta|Todas as camadas sólidas
+is_custom_defined	Impressora criada pela pessoa
+is_imex	Impressora IDEX/IQEX
+is_infill_first	Preenchimento primeiro	Qualidade
+lane_feeds	Entradas de filamento
+lateral_lattice_angle_1	Ângulo 1 de treliça lateral	Intensidade
+lateral_lattice_angle_2	Ângulo 2 de treliça lateral	Intensidade
+lattice_angle_1	Primeiro ângulo do preenchimento em treliça
+lattice_angle_2	Segundo ângulo do preenchimento em treliça
+layer_change_gcode	G-code de mudança de camada
+layer_height	Altura da camada	Qualidade
+leading_brim_length	Comprimento da borda dianteira	Suporte
+lightning_overhang_angle	Ângulo de saliência de Relâmpago	Intensidade
+lightning_prune_angle	Ângulo de poda	Intensidade
+lightning_straightening_angle	Ângulo de retificação	Intensidade
+line_width	Largura da linha padrão	Qualidade
+locked_skeleton_infill_pattern	Padrão do miolo no preenchimento em duas zonas		Concêntrico|Retilíneo|Grade|Linha|Cúbico|Triângulos|Tri-hexágono|Giroide|Colmeia|Retilíneo alinhado|Favo de mel 3D|Curva de Hilbert|Acordes de Arquimedes|Espiral do octagrama|Escotilha cruzada|Zig Zag|Cruz Zag
+locked_skin_infill_pattern	Padrão da casca no preenchimento em duas zonas		Concêntrico|Retilíneo|Grade|Linha|Cúbico|Triângulos|Tri-hexágono|Giroide|Colmeia|Retilíneo alinhado|Favo de mel 3D|Curva de Hilbert|Acordes de Arquimedes|Espiral do octagrama|Escotilha cruzada|Zig Zag|Cruz Zag
+long_retractions_when_cut	Retração longa quando cortado (beta)
+long_retractions_when_ec	Retração longa na troca de extrusora
+machine_LED_light_exist	A impressora tem luz
+machine_bed_mass_Y	Peso da mesa que se move no eixo Y
+machine_end_gcode	Comandos no final da impressão
+machine_hotend_change_time	Tempo de troca do hotend
+machine_is_belt	Impressora de esteira
+machine_load_filament_time	Tempo de carga do filamento
+machine_max_acceleration_e	Aceleração máxima da extrusora
+machine_max_acceleration_extruding	Aceleração máxima para extrusão	Limites da máquina
+machine_max_acceleration_retracting	Aceleração máxima para retrair	Limites da máquina
+machine_max_acceleration_travel	Aceleração máxima para deslocamento	Limites da máquina
+machine_max_acceleration_x	Aceleração máxima no eixo X
+machine_max_acceleration_y	Aceleração máxima no eixo Y
+machine_max_acceleration_z	Aceleração máxima no eixo Z
+machine_max_force_Y	Força máxima do motor do eixo Y
+machine_max_jerk_e	Jerk máximo da extrusora
+machine_max_jerk_x	Jerk máximo no eixo X
+machine_max_jerk_y	Jerk máximo no eixo Y
+machine_max_jerk_z	Jerk máximo no eixo Z
+machine_max_junction_deviation	Desvio de Junção Máximo	Limites da máquina
+machine_max_printed_mass	Massa máxima de impressão permitida	Limites da máquina
+machine_max_speed_e	Velocidade máxima da extrusora
+machine_max_speed_x	Velocidade máxima no eixo X
+machine_max_speed_y	Velocidade máxima no eixo Y
+machine_max_speed_z	Velocidade máxima no eixo Z
+machine_min_extruding_rate	Velocidade mínima para extrusão	Limites da máquina
+machine_min_travel_rate	Velocidade mínima de movimento	Limites da máquina
+machine_pause_gcode	G-code de pausa
+machine_platform_motion_enable	A mesa se move durante a impressão
+machine_prepare_compensation_time	Tempo extra de preparação da impressora
+machine_ptc_exist	A impressora tem aquecedor de câmara
+machine_start_gcode	Comandos no começo da impressão
+machine_switch_extruder_time	Tempo para trocar de extrusora
+machine_tool_change_time	Tempo de troca de ferramenta
+machine_unload_filament_time	Tempo de descarga do filamento
+make_overhang_printable	Tornar saliências imprimíveis	Qualidade
+make_overhang_printable_angle	Tornar saliências imprimíveis - Ângulo máximo	Qualidade
+make_overhang_printable_hole_size	Tornar saliências imprimíveis - Área do furo	Qualidade
+manual_filament_change	Troca Manual de Filamento
+master_extruder_id	Extrusora principal
+material_flow_dependent_temperature	Ajustar a temperatura conforme o fluxo
+material_flow_temp_graph	Temperatura para cada fluxo de plástico
+max_bridge_length	Comprimento máximo de ponte	Suporte
+max_layer_height	Altura de camada máxima
+max_resonance_avoidance_speed	Velocidade máxima a evitar por vibração
+max_travel_detour_distance	Evitar atravessar paredes - Distância máximo do desvio	Qualidade
+max_volumetric_extrusion_rate_slope	Suavização da extrusão
+max_volumetric_extrusion_rate_slope_negative	Redução máxima do fluxo por segundo
+max_volumetric_extrusion_rate_slope_positive	Aumento máximo do fluxo por segundo
+max_volumetric_extrusion_rate_slope_segment_length	Comprimento do segmento de suavização
+min_bead_width	Largura mínima de parede	Qualidade
+min_feature_size	Tamanho mínimo do elemento	Qualidade
+min_layer_height	Altura de camada mínima
+min_length_factor	Comprimento mínimo da parede	Qualidade
+min_resonance_avoidance_speed	Velocidade mínima a evitar por vibração
+min_skirt_length	Comprimento mínimo de extrusão da saia
+min_temperature_when_ec	Temperatura mínima na troca de extrusora
+min_width_top_surface	Limiar de parede única	Qualidade
+minimum_sparse_infill_area	Limiar mínimo de preenchimento esparso	Intensidade
+minimum_support_area	Área mínima para ter suporte
+mmu_segmented_region_interlocking_depth	Profundidade de intertravamento de uma região segmentada	Avançado
+mmu_segmented_region_max_width	Largura máxima de uma região segmentada	Avançado
+modifier_ignore_infill	O modificador não muda o preenchimento
+monotonic_travel_into_wall	Quanto a linha monotônica entra na parede
+multi_nozzle_diameter_mode	Usar bicos de diâmetros diferentes
+multicolor_method	Modo de várias cores
+no_slow_down_for_cooling_on_outwalls	Não desacelerar as paredes externas para esfriar
+notes	Notas de configuração
+nozzle_diameter	Diâmetro do bico
+nozzle_flush_dataset	Tabela de purga do bico
+nozzle_height	Altura do bico
+nozzle_hrc	Dureza do bico (HRC)
+nozzle_temperature	Temperatura do bico
+nozzle_temperature_BRASS	Temperatura do bico (latão)
+nozzle_temperature_HS	Temperatura do bico (aço)
+nozzle_temperature_initial_layer	Temperatura do bico na primeira camada
+nozzle_temperature_initial_layer_BRASS	Temperatura do bico na primeira camada (latão)
+nozzle_temperature_initial_layer_HS	Temperatura do bico na primeira camada (aço)
+nozzle_temperature_range_high	Temperatura máxima do bico para o filamento
+nozzle_temperature_range_low	Temperatura mínima do bico para o filamento
+nozzle_type	Tipo de bico		Indefinido|Aço endurecido|Aço inoxidável|Carbeto de tungstênio|Latão
+nozzle_volume	Volume do bico
+nozzle_volume_type	Tipo de volume do bico
+only_one_wall_bottom	Uma parede só na superfície inferior
+only_one_wall_first_layer	Parede única na primeira camada	Qualidade
+only_one_wall_top	Parede única em superfícies superiores	Qualidade
+ooze_prevention	Evitar que o bico parado pingue
+optional_cooling_fan_speed	Velocidade da ventoinha opcional
+optional_fan_full_speed_layer	Camada em que a ventoinha opcional chega ao máximo
+other_layers_print_sequence	Ordem das cores nas outras camadas
+other_layers_print_sequence_nums	Quantidade de ordens das outras camadas
+outer_wall_acceleration	Aceleração da parede externa	Velocidade
+outer_wall_filament_id	Filamento das paredes externas	Extrusoras
+outer_wall_flow_ratio	Taxa de fluxo em parede externa	Avançado
+outer_wall_jerk	Jerk da parede externa	Velocidade
+outer_wall_line_width	Largura da linha da parede externa	Qualidade
+outer_wall_speed	Velocidade da parede externa	Velocidade
+outer_wall_volumetric_flow	Fluxo volumétrico da parede externa
+overhang_0_4_speed	Velocidade nas saliências até 10%
+overhang_1_4_speed	Velocidade nas saliências de 10% a 25%	Velocidade
+overhang_2_4_speed	Velocidade nas saliências de 25% a 50%	Velocidade
+overhang_3_4_speed	Velocidade nas saliências de 50% a 75%	Velocidade
+overhang_4_4_speed	Velocidade nas saliências de 75% a 100%	Velocidade
+overhang_fan_speed	Velocidade da ventoinha para saliências e pontes externas
+overhang_fan_threshold	Limiar de ativação de resfriamento de saliência		0%|10%|25%|50%|75%|95%
+overhang_flow_ratio	Taxa de fluxo em saliência	Avançado
+overhang_optimization	Melhorar as saliências
+overhang_reverse	Reversão de saliência	Qualidade
+overhang_reverse_internal_only	Reverter apenas os perímetros internos	Qualidade
+overhang_reverse_threshold	Limiar de reversão de saliência	Qualidade
+overhang_speed_classic	Velocidade das saliências: modo clássico
+overhang_threshold_participating_cooling	Saliência a partir da qual a ventoinha reforça		0%|10%|25%|50%|75%|100%
+overhang_totally_speed	Velocidade nas saliências sem apoio	Velocidade
+override_filament_scarf_seam_setting	Usar a emenda em rampa da mesa, não a do filamento	Qualidade
+override_process_overhang_speed	Usar as velocidades de saliência do filamento
+parallel_printheads_bed_exclude_areas	Áreas de exclusão da mesa para cabeçotes de impressão paralelos
+parallel_printheads_count	Contagem de cabeçotes paralelos
+parking_pos_retraction	Posição de estacionamento do filamento
+part_cooling_fan_min_pwm	Velocidade mínima não-zero da ventoinha de resfriamento da peça
+pellet_flow_coefficient	Coeficiente de fluxo de pellets
+pellet_modded_printer	Impressora Modificada para Pellets
+periodic_modifier	Modificador que se repete
+periodic_modifier_apply_layers	Camadas com o modificador que se repete
+periodic_modifier_skip_layers	Camadas sem o modificador que se repete
+physical_extruder_map	Qual extrusora real corresponde a cada extrusora
+plugins	Plugins Utilizados
+post_process	Scripts de pós-processamento
+pre_start_fan_time	Tempo para ligar a ventoinha antes
+precise_outer_wall	Parede precisa	Qualidade
+precise_z_height	Altura Z precisa	Qualidade
+preferred_orientation	Orientação preferida
+preheat_steps	Passos de pré-aquecimento
+preheat_time	Tempo de pré-aquecimento
+pressure_advance	Avanço de pressão
+prime_tower_acceleration	Aceleração na torre de purga
+prime_tower_brim_width	Largura da borda da torre de purga		Auto
+prime_tower_enable_framework	Nervuras internas da torre de purga
+prime_tower_enhance_type	Reforço da torre de purga
+prime_tower_extra_rib_length	Comprimento extra das nervuras da torre de purga
+prime_tower_feedrate_factor	Fator de velocidade da torre de purga
+prime_tower_fillet_wall	Cantos arredondados na torre de purga
+prime_tower_flat_ironing	Alisar a torre de purga inteira
+prime_tower_infill_gap	Espaço entre as linhas da torre de purga
+prime_tower_ironing_speed	Velocidade do alisamento na torre de purga
+prime_tower_lift_height	Altura para levantar o bico na torre de purga
+prime_tower_lift_speed	Velocidade para levantar o bico na torre de purga
+prime_tower_line_ironing	Alisar as linhas da torre de purga
+prime_tower_line_width	Largura da linha da torre de purga
+prime_tower_max_speed	Velocidade máxima na torre de purga
+prime_tower_position_type	Modo de posição da torre de purga
+prime_tower_ramming_line_width	Largura da linha ao expulsar o filamento na torre
+prime_tower_rib_wall	Parede com nervuras na torre de purga
+prime_tower_rib_width	Largura das nervuras da torre de purga
+prime_tower_side_scrape	Raspar o bico na lateral da torre depois da troca
+prime_tower_side_scrape_along_length	Raspagem lateral: comprimento ao longo da parede
+prime_tower_side_scrape_face	Raspagem lateral: lados da torre		Esquerda e direita|Frente e trás
+prime_tower_side_scrape_height	Raspagem lateral: altura
+prime_tower_side_scrape_length	Raspagem lateral: comprimento
+prime_tower_side_scrape_point_spacing	Raspagem lateral: distância entre os pontos
+prime_tower_side_scrape_speed	Raspagem lateral: velocidade
+prime_tower_side_scrape_wall_gap	Raspagem lateral: distância da parede
+prime_tower_skip_points	Pular pontos na torre de purga
+prime_tower_tail_slowdown_volume	Volume final mais lento na torre de purga
+prime_tower_tail_speed_factor	Velocidade no final da purga na torre
+prime_tower_width	Largura da torre de purga
+prime_tower_wipe_distance	Distância de limpeza do bico na torre de purga
+prime_tower_wipe_speed	Velocidade de limpeza do bico na torre de purga
+prime_volume	Volume de preparo
+prime_volume_mode	Modo do volume de limpeza na torre
+print_extruder_id	Extrusora destes ajustes
+print_extruder_variant	Variante de extrusora destes ajustes
+print_flow_ratio	Taxa de fluxo da mesa	Qualidade
+print_host	Nome do host, IP ou URL
+print_host_webui	Interface do dispositivo
+print_in_clockwise	Imprimir os contornos no sentido horário
+print_order	Ordem intra-camada		Padrão|Como lista de objetos|Melhor de todas (caminho mais curto)|Serpentina
+print_plugin_config_overrides	Ajustes de extensões para esta mesa
+print_sequence	Sequência de impressão		Por camada|Por objeto
+printable_area	Área de impressão
+printable_height	Altura de impressão
+printer_agent	Agente de Impressora
+printer_asset_plugins	Arquivos de extensões da impressora
+printer_extruder_id	Extrusora da impressora
+printer_extruder_variant	Variante de extrusora da impressora
+printer_flush_multiplier	Multiplicador da purga desta impressora
+printer_model	Tipo de impressora
+printer_notes	Notas da impressora
+printer_nozzle_diameter_mode	Modo de diâmetros de bico da impressora
+printer_plugin_config_overrides	Ajustes de extensões para a impressora
+printer_plugins	Extensões da impressora
+printer_select_mac	Endereço de rede da impressora escolhida
+printer_structure	Estrutura da impressora		Indefinido|CoreXY|I3|Hbot|Delta
+printer_technology	Tecnologia da impressora		FFF|SLA
+printer_variant	Variante da impressora
+printhost_apikey	Chave da API / Senha
+printhost_authorization_type	Tipo de autorização		API Key|Digest HTTP
+printhost_cafile	Arquivo CA HTTPS
+printhost_password	Senha da impressora na rede
+printhost_port	Porta da impressora na rede
+printhost_ssl_ignore_revoke	Ignorar verificações de revogação de certificado HTTPS
+printhost_user	Usuário da impressora na rede
+printing_by_object_gcode	G-code entre objetos
+process_change_extrusion_role_gcode	G-code de mudança de tipo de extrusão (processo)
+process_notes	Notas sobre os ajustes da mesa
+process_nozzle_diameter_mode	Modo de diâmetros de bico da mesa
+purge_in_prime_tower	Purgar na torre de purga
+raft_contact_distance	Distância Z de contato da jangada	Suporte
+raft_expansion	Expansão da jangada	Suporte
+raft_first_layer_density	Densidade da primeira camada	Suporte
+raft_first_layer_expansion	Expansão da primeira camada	Suporte
+raft_layers	Camadas da jangada	Suporte
+range_spiral_finishing_flow_ratio	Vaso espiral por faixa: fluxo no final
+range_spiral_max_xy_smoothing	Vaso espiral por faixa: suavização máxima
+range_spiral_mode	Vaso espiral numa faixa de altura
+range_spiral_mode_smooth	Vaso espiral por faixa: suavizar
+range_spiral_starting_flow_ratio	Vaso espiral por faixa: fluxo no começo
+reduce_crossing_wall	Evitar atravessar paredes	Qualidade
+reduce_fan_stop_start_freq	Manter a ventoinha sempre ligado
+reduce_infill_retraction	Reduzir retração durante o preenchimento
+reduce_infill_retraction_mode	Modo de reduzir a retração no preenchimento		Desativado|Automático|Ativado
+relative_bridge_angle	Ângulo relativo de ponte	Intensidade
+required_nozzle_HRC	Dureza mínima do bico (HRC)
+resolution	Resolução do contorno
+resonance_avoidance	Prevenção de ressonância
+retract_after_outer_wall	Retrair depois da parede externa
+retract_before_wipe	Quantidade de retração antes da limpeza
+retract_length_toolchange	Comprimento da Retração (Troca de ferramenta)
+retract_lift_above	Limite inferior do Z-hop
+retract_lift_below	Limite superior do Z-hop
+retract_lift_enforce	Onde levantar o bico		Todas as superfícies|Somente a parte superior|Somente a parte inferior|Parte superior e inferior
+retract_on_top_layer	Retrair na camada de cima
+retract_restart_extra	Comprimento extra na retração
+retract_restart_extra_toolchange	Comprimento extra no reinício (Troca de ferramenta)
+retract_when_changing_layer	Retrair ao mudar de camada
+retraction_distances_when_cut	Distância de retração ao cortar
+retraction_distances_when_ec	Distância de retração na troca de extrusora
+retraction_length	Distância de retração
+retraction_minimum_travel	Limiar de distância de deslocamento
+retraction_speed	Velocidade de retração
+role_base_wipe_speed	Limpar o bico na velocidade da linha atual	Qualidade
+role_based_wipe_speed	Velocidade de limpeza baseada na função	Velocidade
+rotate_solid_infill_direction	Girar o preenchimento sólido a cada camada
+scan_first_layer	Escanear primeira camada
+scarf_angle_threshold	Limiar de ângulo condicional	Qualidade
+scarf_joint_flow_ratio	Taxa de fluxo da costura em bisel	Qualidade
+scarf_joint_speed	Velocidade da costura em bisel	Qualidade
+scarf_overhang_threshold	Limiar de saliência condicional	Qualidade
+seam_embedded_headroom	Folga da emenda embutida	Qualidade
+seam_gap	Vão entre costuras	Qualidade
+seam_placement_away_from_overhangs	Emenda longe das saliências (experimental)	Qualidade
+seam_position	Posição da costura	Qualidade	Mais próximo|Alinhada|Alinhada atrás|Atrás|Aleatória
+seam_slope_conditional	Costura em bisel condicional	Qualidade
+seam_slope_entire_loop	Bisel em torno de toda a parede	Qualidade
+seam_slope_gap	Espaço na emenda em rampa	Qualidade
+seam_slope_inner_walls	Costura em bisel em paredes internas	Qualidade
+seam_slope_min_length	Comprimento do bisel	Qualidade
+seam_slope_start_height	Altura inicial do bisel	Qualidade
+seam_slope_steps	Degraus do bisel	Qualidade
+seam_slope_type	Costura em bisel (beta)	Qualidade	Nenhum|Contorno|Contorno e furo
+separated_infills	Preenchimentos separados	Intensidade
+set_other_flow_ratios	Definir outros fluxos	Avançado
+silent_mode	Aceita o modo silencioso
+single_extruder_multi_material	Multimaterial com Extrusora Única
+single_extruder_multi_material_priming	Preparar todas as extrusoras de impressão
+single_loop_draft_shield	Volta única depois da primeira camada
+skeleton_infill_density	Densidade de preenchimento de esqueleto	Intensidade
+skeleton_infill_line_width	Largura da linha do esqueleto	Intensidade
+skin_infill_density	Densidade de preenchimento de textura	Intensidade
+skin_infill_depth	Profundidade de preenchimento de textura	Intensidade
+skin_infill_line_width	Largura da linha da textura	Intensidade
+skirt_distance	Distância da saia
+skirt_height	Altura da saia
+skirt_loops	Voltas da saia
+skirt_per_object	Uma saia para cada peça
+skirt_speed	Velocidade da saia
+skirt_start_angle	Ponto de partida da saia	Suporte
+skirt_type	Tipo de saia		Combinado|Por objeto
+slice_closing_radius	Raio de fechamento de vãos de fatiamento	Qualidade
+slicing_mode	Modo de Fatiamento	Outras	Padrão|Par-impar|Fechar buracos
+slicing_pipeline_plugin	Plugin de Pipeline de Fatiamento
+slow_down_for_layer_cooling	Diminuir a velocidade de impressão para melhor resfriamento de camada
+slow_down_layer_time	Tempo mínimo de camada
+slow_down_layer_time_BRASS	Tempo de camada para desacelerar (bico de latão)
+slow_down_layer_time_HS	Tempo de camada para desacelerar (bico de aço)
+slow_down_layers	Número de camadas lentas	Velocidade
+slow_down_min_speed	Velocidade de impressão mínima
+slowdown_end_acc	Desacelerar com a altura: aceleração final	Velocidade
+slowdown_end_height	Desacelerar com a altura: altura final	Velocidade
+slowdown_end_speed	Desacelerar com a altura: velocidade final	Velocidade
+slowdown_for_curled_perimeters	Reduzir vel. para perímetros encurvados	Velocidade
+slowdown_start_acc	Desacelerar com a altura: aceleração inicial	Velocidade
+slowdown_start_height	Desacelerar com a altura: altura inicial	Velocidade
+slowdown_start_speed	Desacelerar com a altura: velocidade inicial	Velocidade
+small_area_infill_flow_compensation	Compensação de fluxo de área pequena (beta)	Qualidade
+small_area_infill_flow_compensation_model	Modelo de Compensação de Fluxo
+small_perimeter_speed	Pequenos perímetros	Velocidade
+small_perimeter_threshold	Limiar de pequenos perímetros	Velocidade
+small_support_perimeter_speed	Pequenos perímetros de suporte	Velocidade
+small_support_perimeter_threshold	Limiar de pequenos perímetros de suporte	Velocidade
+smart_cooling_zones	Zonas de resfriamento inteligente
+smooth_coefficient	Coeficiente de suavização da velocidade	Qualidade
+smooth_speed_discontinuity_area	Suavizar mudanças bruscas de velocidade	Qualidade
+solid_infill_direction	Direção do preenchimento sólido	Intensidade
+solid_infill_filament	Filamento do preenchimento sólido (nome antigo)	Extrusoras
+solid_infill_rotate_template	Gabarito de rotação de preenchimento sólido	Intensidade
+sparse_infill_acceleration	Aceleração do preenchimento esparso	Velocidade
+sparse_infill_anchor	Âncora do preenchimento esparso		0 (sem âncoras abertas)|1 mm|2 mm|5 mm|10 mm|1000 (ilimitado)
+sparse_infill_anchor_max	Âncora máxima do preenchimento esparso		0 (não ancorado)|1 mm|2 mm|5 mm|10 mm|1000 (ilimitado)
+sparse_infill_density	Densidade do preenchimento esparso	Intensidade
+sparse_infill_filament	Filamento do preenchimento esparso (nome antigo)	Extrusoras
+sparse_infill_filament_id	Filamento do preenchimento	Extrusoras
+sparse_infill_flow_ratio	Taxa de fluxo em preenchimento esparso	Avançado
+sparse_infill_lattice_angle_1	Primeiro ângulo da malha do preenchimento
+sparse_infill_lattice_angle_2	Segundo ângulo da malha do preenchimento
+sparse_infill_line_width	Largura da linha do preenchimento esparso	Qualidade
+sparse_infill_pattern	Padrão de preenchimento esparso	Intensidade	Retilíneo|Retilíneo alinhado|Zigue-Zague|Zague Cruzado|Zague Travado|Linha|Grade|Triângulos|Tri-hexágono|Cúbico|Cúbico Adaptativo|Quarto Cúbico|Cúbico de Suporte|Relâmpago|Favo de Mel|Favo de Mel 3D|Favo de Mel Lateral|Treliça Lateral|Hachura Cruzada|TPMS-D|TPMS-FK|Giroide|Concêntrico|Curva de Hilbert|Cordas Arquimedeanas|Espiral de Octagrama
+sparse_infill_rotate_template	Gabarito de rotação de preenchimento esparso	Intensidade
+sparse_infill_smooth_factor	Fator de suavização do preenchimento esparso	Intensidade
+sparse_infill_speed	Velocidade do preenchimento esparso	Velocidade
+sparse_infill_strategy	Estratégia do preenchimento esparso
+sparse_infill_volumetric_flow	Fluxo volumétrico do preenchimento esparso
+speed_limit_to_height	Limites de velocidade por altura
+speed_limit_to_height_enable	Limitar a velocidade pela altura
+spiral_finishing_flow_ratio	Taxa de fluxo de acabamento de espiral
+spiral_mode	Vaso espiral
+spiral_mode_max_xy_smoothing	Suavização Máxima XY
+spiral_mode_smooth	Espiral Suave
+spiral_starting_flow_ratio	Taxa de fluxo inicial de espiral
+staggered_inner_seams	Costuras internas escalonadas	Qualidade
+standby_temperature_delta	Variação de temperatura
+start_end_points	Pontos de início e fim
+sub_top_surface_pattern	Padrão da camada abaixo da superfície superior
+supertack_plate_temp	Temperatura da mesa: placa fria SuperTack
+supertack_plate_temp_initial_layer	Temperatura da mesa na primeira camada: placa fria SuperTack
+support_air_filtration	Filtragem de ar de suporte
+support_angle	Ângulo do padrão do suporte	Suporte
+support_base_pattern	Padrão da base do suporte	Suporte	Padrão|Retilíneo|Grade reticulada|Favo de Mel|Relâmpago|Oco
+support_base_pattern_spacing	Espaçamento do padrão de base	Suporte
+support_base_pattern_tree	Padrão da base do suporte em árvore
+support_bottom_interface_spacing	Espaçamento da interface inferior	Suporte
+support_bottom_z_distance	Distância Z inferior	Suporte
+support_chamber_temp_control	Suporta controle da temperatura da câmara
+support_cooling_filter	Tem filtro na ventoinha de resfriamento
+support_critical_regions_only	Suportar apenas regiões críticas	Suporte
+support_expansion	Expansão normal de suporte	Suporte
+support_fast_purge_mode	Suporte ao modo de purga rápida
+support_filament	Base de suporte/jangada	Suporte
+support_flow_ratio	Taxa de fluxo em suporte	Avançado
+support_interface_bottom_layers	Camadas de interface inferior	Suporte	Mesmo que superior
+support_interface_filament	Interface de suporte/jangada	Suporte
+support_interface_flow_ratio	Taxa de fluxo em interface de suporte	Avançado
+support_interface_loop_pattern	Interface do padrão de volta	Suporte
+support_interface_min_area	Área mínima da interface do suporte
+support_interface_not_for_body	Evitar o filamento da interface para a base	Suporte
+support_interface_pattern	Padrão de interface	Suporte	Padrão|Retilíneo|Concêntrico|Espiral interna|Reticulado Interligado|Grade
+support_interface_spacing	Espaçamento da interface superior	Suporte
+support_interface_speed	Interface de suporte	Velocidade
+support_interface_top_layers	Camadas de interface superior	Suporte	0|1|2|3
+support_interface_volumetric_flow	Fluxo volumétrico da interface do suporte
+support_ironing	Alisamento da Interface de Suporte	Suporte
+support_ironing_direction	Direção do alisamento do suporte	Suporte
+support_ironing_flow	Fluxo de Alisamento de Suporte	Suporte
+support_ironing_inset	Recuo do alisamento do suporte	Suporte
+support_ironing_pattern	Padrão de Alisamento de Suporte	Suporte	Retilíneo|Concêntrico
+support_ironing_spacing	Espaçamento linhas no Alisamento de Suporte	Suporte
+support_ironing_speed	Velocidade do alisamento do suporte	Suporte
+support_line_width	Largura da linha do suporte	Qualidade
+support_material_interface_fan_speed	Velocidade da ventoinha para interface de suporte
+support_multi_bed_types	Suportar vários tipos de placa
+support_object_first_layer_gap	Vão na primeira camada entre suporte e objeto	Suporte
+support_object_skip_flush	Aceita pular a purga de peças canceladas
+support_object_xy_distance	Distância XY entre suporte e objeto	Suporte
+support_on_build_plate_only	Apenas na placa de impressão	Suporte
+support_parallel_printheads	Suportar cabeçotes paralelos
+support_remove_small_overhang	Ignorar pequenas saliências	Suporte
+support_speed	Velocidade do suporte	Velocidade
+support_style	Estilo do suporte	Suporte	Padrão (Grade/Orgânico)|Grade|Ajustado|Orgânico|Árvore Estreita|Árvore Forte|Árvore Híbrida
+support_threshold_angle	Ângulo a partir do qual usa suporte	Suporte
+support_threshold_overlap	Sobreposição de limiar	Suporte
+support_top_z_distance	Distância Z superior	Suporte	0 (soluble)|0.1 (semi-detachable)|0.2 (detachable)
+support_type	Tipo de suporte	Suporte	Normal (automático)|Árvore (automático)|Normal (manual)|Árvore (manual)
+support_volumetric_flow	Fluxo volumétrico do suporte
+support_xy_overrides_z	Distância lateral do suporte vale mais que a vertical
+symmetric_infill_y_axis	Preenchimento simétrico no eixo Y	Intensidade
+sync_auxiliary_fan_to_second_fan	Ventoinha auxiliar acompanha a segunda ventoinha
+temperature_vitrification	Temperatura de amolecimento
+template_custom_gcode	G-code Personalizado
+textured_cool_plate_temp	Temperatura da mesa: placa fria texturizada
+textured_cool_plate_temp_initial_layer	Temperatura da mesa na primeira camada: placa fria texturizada
+textured_plate_temp	Temperatura da mesa: placa texturizada
+textured_plate_temp_initial_layer	Temperatura da mesa na primeira camada: placa texturizada
+thick_bridges	Pontes externas grossas	Qualidade
+thick_internal_bridges	Pontes internas grossas	Qualidade
+thick_wave_bridges	Pontes em onda grossas
+thumbnail_size	Tamanho da miniatura
+thumbnails	Miniaturas de G-code
+thumbnails_format	Formato das miniaturas de G-code		PNG|JPG|QOI|BTT TT|ColPic
+thumbnails_internal	Miniaturas internas
+thumbnails_internal_switch	Gravar miniaturas internas
+time_cost	Custo de tempo
+time_lapse_gcode	G-code de timelapse
+timelapse_type	Vídeo acelerado da impressão		Tradicional|Suave
+tool_change_on_wipe_tower	Troca de ferramenta na torre de purga
+toolchange_cyclic_first_layer	Aplicar a ordem cíclica à primeira camada	Avançado
+toolchange_cyclic_order	Ordem cíclica das cores	Avançado
+toolchange_cyclic_reduce_purge	Reduzir a purga mantendo a ordem das cores
+toolchange_ordering	Ordenação de troca de ferramenta	Avançado	Padrão|Cíclico
+top_area_threshold	Área mínima da superfície superior
+top_bottom_infill_wall_overlap	Sobreposição Superior/Inferior de preenchimento sólido/parede	Intensidade
+top_color_penetration_layers	Camadas de penetração da pintura do topo	Intensidade
+top_layer_direction	Direção da camada superior	Intensidade
+top_one_wall_type	Uma parede só nas superfícies superiores	Qualidade	Não aplicado|Superfícies superiores|Superfície superior
+top_shell_layers	Camadas sólidas superiores	Intensidade
+top_shell_thickness	Espessura da casca do topo	Intensidade
+top_solid_infill_flow_ratio	Taxa de fluxo em superfície superior	Avançado
+top_surface_acceleration	Aceleração da superfície superior	Velocidade
+top_surface_density	Densidade da superfície superior	Intensidade
+top_surface_expansion	Expansão da superfície superior	Intensidade
+top_surface_expansion_direction	Direção da expansão superior	Intensidade	Para Dentro e Para Fora|Para Dentro|Para Fora
+top_surface_expansion_margin	Margem de parede da expansão superior	Intensidade
+top_surface_filament_id	Filamento da superfície superior	Extrusoras
+top_surface_fill_order	Ordem de preenchimento da superfície superior	Intensidade	Padrão|Para Fora|Para Dentro
+top_surface_global_fill	Preencher a superfície superior como uma área só
+top_surface_jerk	Jerk da superfície superior	Velocidade
+top_surface_line_width	Largura da linha da superfície superior	Qualidade
+top_surface_pattern	Padrão de superfície superior	Intensidade	Monótono|Linha monótona|Retilíneo|Retilíneo alinhado|Concêntrico|Espiral interna|Curva de Hilbert|Cordas Arquimedeanas|Espiral de Octagrama
+top_surface_speed	Velocidade da superfície superior	Velocidade
+top_surface_volumetric_flow	Fluxo volumétrico da superfície superior
+top_z_overrides_xy_distance	Distância em Z do suporte vale mais que a lateral	Suporte
+tpms_end_infill_density	Preenchimento gradual: densidade final
+tpms_gradual_direction	Preenchimento gradual: direção
+tpms_start_infill_density	Preenchimento gradual: densidade inicial
+travel_acceleration	Aceleração dos deslocamentos	Velocidade
+travel_jerk	Jerk dos deslocamentos	Velocidade
+travel_short_distance_acceleration	Aceleração nos deslocamentos curtos
+travel_slope	Ângulo de deslocamento
+travel_speed	Velocidade dos deslocamentos
+travel_speed_z	Velocidade dos deslocamentos na altura
+tree_hybrid_cross_height	Altura do cruzamento no suporte híbrido
+tree_support_adaptive_layer_height	Altura de camada adaptável no suporte em árvore	Qualidade
+tree_support_angle_slow	Ângulo preferido da ramificação	Suporte
+tree_support_auto_brim	Largura de borda automática	Qualidade
+tree_support_branch_angle	Ângulo dos galhos do suporte em árvore	Suporte
+tree_support_branch_angle_organic	Ângulo dos galhos do suporte orgânico	Suporte
+tree_support_branch_diameter	Diâmetro dos galhos do suporte em árvore	Suporte
+tree_support_branch_diameter_angle	Ângulo do diâmetro da ramificação	Suporte
+tree_support_branch_diameter_double_wall	Galhos do suporte com parede dupla a partir de
+tree_support_branch_diameter_organic	Diâmetro dos galhos do suporte orgânico	Suporte
+tree_support_branch_distance	Distância entre os galhos do suporte em árvore	Suporte
+tree_support_branch_distance_organic	Distância entre os galhos do suporte orgânico	Suporte
+tree_support_brim_width	Largura da borda de suporte de árvore	Qualidade
+tree_support_tip_diameter	Diâmetro da ponta	Suporte
+tree_support_top_rate	Densidade da ramificação	Suporte
+tree_support_wall_count	Voltas de parede de suporte	Suporte
+tree_support_wall_count_tree	Paredes dos galhos do suporte em árvore
+unprintable_filament_types	Tipos de filamento que não podem ser usados
+unsupported_wall_last	Imprimir as paredes sem suporte por último	Qualidade
+upward_compatible_machine	uáquina compatível ascendente
+use_3mf	Usar 3MF em vez de G-code
+use_firmware_retraction	Usar retração de firmware
+use_relative_e_distances	Usar distâncias E relativas
+vertical_shell_speed	Velocidade das paredes verticais internas	Velocidade
+volumetric_speed_coefficients	Coeficientes multinomiais da velocidade volumétrica máxima
+wait_for_temp_on_wipe_tower	Aguardar a temperatura na torre de purga
+wall_direction	Direção da volta da parede	Qualidade	Anti-horário|Horário
+wall_distribution_count	Contagem de distribuição de paredes	Qualidade
+wall_filament	Filamento das paredes (nome antigo)	Extrusoras
+wall_generator	Gerador de paredes	Qualidade	Clássico|Arachne
+wall_loops	Voltas da parede	Intensidade
+wall_maximum_deviation	Desvio máximo de parede	Qualidade
+wall_maximum_resolution	Resolução máxima de parede	Qualidade
+wall_sequence	Ordem de impressão das paredes	Qualidade	Interior/Exterior|Exterior/Interior|Interior/Exterior/Interior
+wall_transition_angle	Ângulo limiar de transição de parede	Qualidade
+wall_transition_filter_deviation	Margem de filtro de transição de parede	Qualidade
+wall_transition_length	Comprimento da transição de parede	Qualidade
+wave_bridge_speed	Velocidade das pontes em onda
+wipe	Limpar enquanto retrai
+wipe_before_external_loop	Limpeza antes da volta externa	Qualidade
+wipe_distance	Distância de limpeza
+wipe_inward	Limpeza para dentro	Qualidade
+wipe_inward_distance	Distância de limpeza para dentro	Qualidade
+wipe_on_loops	Limpeza em voltas	Qualidade
+wipe_speed	Velocidade de limpeza	Velocidade
+wipe_tower_bridging	Distância máxima de ponte
+wipe_tower_cone_angle	Ângulo do ápice do cone de estabilização
+wipe_tower_extra_flow	Fluxo extra para purga
+wipe_tower_extra_rib_length	Comprimento extra de nervura
+wipe_tower_extra_spacing	Espaçamento das linhas de purga da torre de purga
+wipe_tower_filament	Filamento da torre de purga	Extrusoras
+wipe_tower_fillet_wall	Parede com filete
+wipe_tower_max_purge_speed	Velocidade máxima de impressão da torre de purga
+wipe_tower_no_sparse_layers	Sem camadas esparsas (beta)
+wipe_tower_rib_width	Largura da nervura
+wipe_tower_rotation_angle	Ângulo de rotação da torre de purga
+wipe_tower_sparse_layers_combination	Combinar camadas esparsas
+wipe_tower_type	Tipo de torre de purga		Tipo 1|Tipo 2
+wipe_tower_wall_type	Tipo de parede da torre de purga		Retângulo|Cone|Nervura
+wipe_tower_x	Posição da torre de purga: esquerda e direita
+wipe_tower_y	Posição da torre de purga: frente e fundo
+wiping_volumes_extruders	Volumes de purga - volumes de carga/descarga
+wrapping_detection_gcode	G-code para detecção de aglomeração
+wrapping_detection_layers	Camadas de detecção de aglomeração
+wrapping_exclude_area	Sondagem exclui área de aglomeração
+xy_contour_compensation	Compensação de contornos XY	Qualidade
+xy_hole_compensation	Compensação de furos XY	Qualidade
+z_direction_outwall_speed_continuous	Suavizar a velocidade da parede externa na altura (experimental)	Qualidade
+z_hop	Altura de Z-hop
+z_hop_types	Tipo de Z-hop		Auto|Normal|Declive|Espiral
+z_offset	Deslocamento Z
+zaa_dont_alternate_fill_direction	Não alternar direção de preenchimento	Qualidade
+zaa_enabled	Contorno em Z habilitado	Qualidade
+zaa_min_z	Altura Z mínima	Qualidade
+zaa_minimize_perimeter_height	Minimizar o ângulo de altura das paredes	Qualidade

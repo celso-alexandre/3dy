@@ -5,6 +5,7 @@ edition.workspace = true
 publish.workspace = true
 
 [dependencies]
+slicer-language.workspace = true
 slicer-engine.workspace = true
 slicer-guard.workspace = true
 slicer-mcp.workspace = true

@@ -12,6 +12,7 @@ name = "takeover"
 required-features = ["commands"]
 
 [dependencies]
+slicer-language.workspace = true
 slicer-model.workspace = true
 slicer-package.workspace = true
 slicer-threemf.workspace = true

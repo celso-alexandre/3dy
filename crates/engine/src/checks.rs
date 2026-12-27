@@ -86,7 +86,7 @@ pub struct Beyond {
 impl Beyond {
     fn values(&self) -> Vec<(&'static str, String)> {
         let tenths = f64::from(self.hundredths.div_ceil(10).max(1)) / 10.0;
-        vec![("side", self.side.words()), ("over", format!("{tenths:.1}").replace('.', ","))]
+        vec![("side", self.side.words()), ("over", slicer_language::decimal(&format!("{tenths:.1}")))]
     }
 }
 

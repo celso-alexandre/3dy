@@ -181,8 +181,6 @@ reinforcement = "reforço"
 
 [nickname]
 small_words = "o a os as um uma de do da dos das arquivo projeto modelo"
-shop_catalog = ".claude/scripts/catalogo/catalogo.sql"
-shop_row = "insert into apelidos values("
 
 [doing]
 open = "Abrindo um arquivo"
@@ -201,3 +199,7 @@ export = "Gravando o arquivo fatiado"
 print = "Preparando a impressão"
 edit = "Mudando o projeto"
 work = "Trabalhando"
+
+[machine]
+with_ace = "Kobra X com ACE"
+single_place = "Rolo"

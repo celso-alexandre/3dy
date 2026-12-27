@@ -377,7 +377,7 @@ impl Slicer {
         let ours: f64 = tools.iter().map(|used| used.grams.total()).sum();
         let official = pass.output.grams.or_else(|| sliced.setting("total filament used [g]")?.parse().ok());
         if let Some(official) = official.filter(|official| !scale(&mut tools, *official)) {
-            let text = |grams: f64| format!("{grams:.1}").replace('.', ",");
+            let text = |grams: f64| slicer_language::decimal(&format!("{grams:.1}"));
             findings.push(Finding::WeightDiffers { ours: text(ours), official: text(official) });
         }
         let mut by_piece = vec![None; job.pieces.len()];

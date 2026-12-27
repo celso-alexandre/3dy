@@ -1,12 +1,21 @@
 use std::collections::{BTreeMap, BTreeSet};
-use std::sync::LazyLock;
+use std::sync::OnceLock;
+
+use slicer_language::LANGUAGES;
 
 use crate::knowledge::{Knowledge, plain};
 
-static EVERYDAY: LazyLock<Vec<(Vec<String>, Vec<&'static str>)>> = LazyLock::new(|| {
-    let lines = include_str!("../text/everyday.pt-BR.tsv").lines().filter_map(|line| line.split_once('\t'));
-    lines.map(|(words, keys)| (words.split('|').map(plain).collect(), keys.split(' ').collect())).collect()
-});
+type Everyday = Vec<(Vec<String>, Vec<&'static str>)>;
+
+static SOURCES: [&str; LANGUAGES.len()] = slicer_language::every_language!("text/everyday.", ".tsv");
+static EVERYDAY: [OnceLock<Everyday>; LANGUAGES.len()] = [const { OnceLock::new() }; LANGUAGES.len()];
+
+fn everyday_of(position: usize) -> &'static Everyday {
+    EVERYDAY[position].get_or_init(|| {
+        let lines = SOURCES[position].lines().filter_map(|line| line.split_once('\t'));
+        lines.map(|(words, keys)| (words.split('|').map(plain).collect(), keys.split(' ').collect())).collect()
+    })
+}
 
 const PLATES: [(&str, &str); 9] = [
     ("Cool Plate", "cool"),
@@ -48,7 +57,7 @@ pub fn fits_plate(key: &str, plate_type: &str) -> bool {
 
 fn everyday(query: &str, plate_type: &str) -> Vec<String> {
     let query = plain(query.trim());
-    let found = EVERYDAY.iter().filter(|(phrases, _)| phrases.contains(&query)).flat_map(|(_, keys)| keys);
+    let found = everyday_of(slicer_language::position()).iter().filter(|(phrases, _)| phrases.contains(&query)).flat_map(|(_, keys)| keys);
     let named = |key: &&str| match key.strip_prefix('@') {
         Some(end) => plate_prefix(plate_type).map(|prefix| format!("{prefix}_{end}")),
         None => Some((*key).to_owned()),
@@ -63,7 +72,7 @@ fn loose_everyday(query: &str, plate_type: &str) -> Vec<String> {
         let words: Vec<&str> = phrase.split(' ').collect();
         words.iter().all(|word| own.contains(word))
     };
-    let phrases = EVERYDAY.iter().flat_map(|(phrases, _)| phrases).filter(has);
+    let phrases = everyday_of(slicer_language::position()).iter().flat_map(|(phrases, _)| phrases).filter(has);
     let longest = phrases.max_by_key(|phrase| phrase.split(' ').count());
     longest.map(|phrase| everyday(phrase, plate_type)).unwrap_or_default()
 }
@@ -159,7 +168,7 @@ mod tests {
     #[test]
     fn every_everyday_word_leads_to_known_settings() {
         let knowledge = Knowledge::standard();
-        for key in EVERYDAY.iter().flat_map(|(_, keys)| keys) {
+        for key in (0..LANGUAGES.len()).flat_map(everyday_of).flat_map(|(_, keys)| keys) {
             let is_known = match key.strip_prefix('@') {
                 Some(end) => PLATES.iter().all(|(_, prefix)| knowledge.get(&format!("{prefix}_{end}")).is_some()),
                 None => knowledge.get(key).is_some(),

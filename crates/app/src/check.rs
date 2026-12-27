@@ -129,7 +129,7 @@ fn label_of(fix: Fix) -> &'static str {
 }
 
 fn model_words(doubt: &Doubt) -> String {
-    let number = |value: f64| format!("{value:.1}").replace('.', ",");
+    let number = |value: f64| slicer_language::decimal(&format!("{value:.1}"));
     match doubt {
         Doubt::Thin { width, needed, is_neck } => fill(if *is_neck { "check.model_neck" } else { "check.model_joint" }, &[("width", &number(*width)), ("needed", &number(*needed))]),
         Doubt::Specks { count, .. } => fill("check.model_specks", &[("count", &count.to_string())]),
@@ -166,7 +166,7 @@ pub struct HandedOver {
 }
 
 pub fn weight(grams: f64) -> String {
-    fill("totals.grams", &[("grams", &if grams < 100.0 { format!("{grams:.1}").replace('.', ",") } else { format!("{grams:.0}") })])
+    fill("totals.grams", &[("grams", &if grams < 100.0 { slicer_language::decimal(&format!("{grams:.1}")) } else { format!("{grams:.0}") })])
 }
 
 impl App {
@@ -293,7 +293,7 @@ impl App {
             app.work.is_measuring = false;
             let left = app.desk.workspace_mut().measured_again(&tab, &fixed, checks.unwrap_or_default());
             app.ui.notice = Some(match (left.map(|left| left.doubt), &fixed.check.doubt) {
-                (Some(Doubt::Thin { width, .. }), _) => fill("check.still_thin", &[("width", &format!("{width:.1}").replace('.', ","))]),
+                (Some(Doubt::Thin { width, .. }), _) => fill("check.still_thin", &[("width", &slicer_language::decimal(&format!("{width:.1}")))]),
                 (Some(_), _) => text("check.still_there").to_owned(),
                 (None, Doubt::Falls { .. }) => text("check.brim_done").to_owned(),
                 (None, _) => text("check.solved").to_owned(),
@@ -750,6 +750,15 @@ impl App {
         };
         if key == "check.handed" {
             self.handed.iter_mut().filter(|given| given.id == id).for_each(|given| given.is_open = true);
+            if let Some(given) = self.handed.iter().find(|given| given.id == id) {
+                let tab = self.tabs.iter().find(|tab| tab.id == given.tab);
+                let view = tab.and_then(|tab| Some((tab, tab.plates.iter().position(|plate| plate.id == given.plate)?)));
+                if let Some((tab, plate)) = view {
+                    let printer = tab.plates[plate].machine.and_then(|machine| self.machines.get(machine)).map_or("", |machine| machine.name.as_str());
+                    let id = format!("official-{}-{id}", slicer_mcp::now());
+                    self.desk.workspace().note_print(&id, &given.tab, &given.plate, &tab.label(plate), printer, slicer_mcp::PrintState::OpenedInOfficialProgram);
+                }
+            }
         } else {
             self.handed.retain(|given| given.id != id);
         }
@@ -882,7 +891,7 @@ impl App {
             }
         }
         ui.painter().circle(pos2(x, y(at)), 8.0, theme.accent, Stroke::new(2.0, theme.raised));
-        let height = format!("{:.2}", paths.heights.get(at).copied().unwrap_or(0.0)).replace('.', ",");
+        let height = slicer_language::decimal(&format!("{:.2}", paths.heights.get(at).copied().unwrap_or(0.0)));
         let words = fill("layers.at", &[("layer", &(at + 1).to_string()), ("count", &paths.count().to_string()), ("height", &height)]);
         let galley = ui.painter().layout_no_wrap(words, medium(12.5), theme.text);
         let label = Rect::from_min_size(pos2(x - 22.0 - galley.size().x - 16.0, y(at) - 13.0), galley.size() + vec2(16.0, 11.0));

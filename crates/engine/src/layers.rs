@@ -84,6 +84,6 @@ pub fn lost(asked: &AtLayers, sliced: &Sliced, gcode: &Path) -> Result<Option<Fi
     }
     heights.sort_by(f32::total_cmp);
     heights.dedup();
-    let words = |height: &f32| height.to_string().replace('.', ",");
+    let words = |height: &f32| slicer_language::decimal(&height.to_string());
     Ok((!heights.is_empty()).then(|| Finding::LayerChangeLost { heights: heights.iter().map(words).collect() }))
 }

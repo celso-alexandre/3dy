@@ -156,7 +156,7 @@ pub fn shown(entry: &Entry) -> String {
     if let Some((_, name)) = known.and_then(|known| known.options.iter().find(|(option, _)| *option == value)) {
         return (*name).to_owned();
     }
-    if known.is_some_and(KnownSetting::is_number) { value.replace('.', ",") } else { value }
+    if known.is_some_and(KnownSetting::is_number) { slicer_language::decimal(&value) } else { value }
 }
 
 pub fn unit_words(entry: &Entry, value: &str) -> String {
@@ -178,7 +178,7 @@ pub fn typed(entry: &Entry, text: &str) -> Option<SettingValue> {
     let one = |text: &str| {
         let mut text = text.trim().to_owned();
         if known.is_some_and(KnownSetting::is_number) {
-            text = text.replace(',', ".").replace(' ', "");
+            text = slicer_language::plain_number(&text);
             if current.ends_with('%') && known.is_some_and(|known| known.kind.starts_with("Percent")) && !text.ends_with('%') {
                 text.push('%');
             }

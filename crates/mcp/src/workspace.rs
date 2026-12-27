@@ -23,7 +23,7 @@ use crate::prices::{Cents, PriceFile, PriceFor, PriceJob, Prices};
 use crate::tower::Towers;
 use crate::changed::{Behind, Newer};
 use crate::project::{OpenError, Opened, SaveDone, SaveFailure, SaveJob, SavedState, Stamp};
-use crate::text::fail;
+use crate::text::{fail, say};
 use crate::tools;
 
 pub type Finish = Box<dyn FnOnce(&mut Workspace) -> Step + Send>;
@@ -193,6 +193,7 @@ pub struct Workspace {
     on_screen: Option<Option<String>>,
     pub(crate) folders: Folders,
     pub(crate) outside: Outside,
+    pub(crate) prints: Option<crate::prints::PrintLog>,
     pub(crate) knowledge: &'static Knowledge,
     pub(crate) measures: Measures,
     pub(crate) denser: Option<crate::full::Denser>,
@@ -223,16 +224,24 @@ pub fn default_machines() -> Vec<Machine> {
         machine("kobra_x", "Kobra X", kobra, &["Kobra 1", "Kobra 2", "Kobra 3", "Kobra 4"], [260; 3]),
         machine(
             "kobra_x7",
-            "Kobra X com ACE",
+            &say!("machine.with_ace"),
             kobra,
             &["Kobra 1", "Kobra 2", "Kobra 3", "ACE 1", "ACE 2", "ACE 3", "ACE 4"],
             [260; 3],
         ),
-        machine("a1_mini", "A1 mini", "Bambu Lab A1 mini", &["Rolo"], [180; 3]),
+        machine("a1_mini", "A1 mini", "Bambu Lab A1 mini", &[&say!("machine.single_place")], [180; 3]),
     ]
 }
 
 impl Workspace {
+    pub fn keep_prints(&mut self, log: crate::prints::PrintLog) {
+        self.prints = Some(log);
+    }
+
+    pub fn follow_language(&mut self) {
+        self.knowledge = Knowledge::standard();
+    }
+
     pub fn new(options: Options) -> std::io::Result<Self> {
         let (prices, prices_kept) = Prices::rescued(&options.prices);
         Ok(Self {
@@ -252,6 +261,7 @@ impl Workspace {
             on_screen: None,
             folders: options.folders,
             outside: options.outside,
+            prints: None,
             knowledge: Knowledge::standard(),
             measures: Measures::default(),
             denser: None,

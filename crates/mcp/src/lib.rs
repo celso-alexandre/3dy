@@ -27,6 +27,7 @@ mod outside;
 mod plates;
 mod prices;
 mod prepared;
+mod prints;
 mod printer;
 mod profiles;
 mod project;
@@ -65,6 +66,7 @@ pub use outside::{
     SliceResult, Sliced, Slicing, Subject, View, WasteCause,
 };
 pub use prices::{Cents, PriceFor, Prices, material};
+pub use prints::{PrintLog, PrintState, now};
 pub use prepared::{NumberedPart, Prepared, known_mesh, numbered_parts, prepare_mesh};
 pub use printer::{PrinterChange, PrinterRefusal, printer_change};
 pub use profiles::{prepare_profiles, printer_catalog};

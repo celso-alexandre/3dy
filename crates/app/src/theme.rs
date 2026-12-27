@@ -1,5 +1,7 @@
 use eframe::egui::{self, Align2, Color32, FontFamily, FontId, Painter, Pos2, Rect, Shape, Stroke, StrokeKind, Vec2, pos2, vec2};
-use std::sync::Arc;
+use slicer_language::{ENGLISH, LANGUAGES, Language, Script};
+use std::path::PathBuf;
+use std::sync::{Arc, OnceLock};
 
 #[derive(Clone, Copy)]
 pub struct Theme {
@@ -85,8 +87,57 @@ pub const DARK: Theme = Theme {
     bed_edge: part(0x7B8581),
 };
 
+fn system_font(script: Script) -> Option<(PathBuf, u32)> {
+    const FOLDERS: [&str; 3] = ["/usr/share/fonts", "/usr/local/share/fonts", "/run/host/fonts"];
+    let (names, index): (&[&str], u32) = match script {
+        Script::Common => return None,
+        Script::Japanese => (&["NotoSansCJK", "NotoSansJP", "NotoSansCJKjp"], 0),
+        Script::Korean => (&["NotoSansCJK", "NotoSansKR", "NotoSansCJKkr"], 1),
+        Script::SimplifiedChinese => (&["NotoSansCJK", "NotoSansSC", "NotoSansCJKsc"], 2),
+        Script::TraditionalChinese => (&["NotoSansCJK", "NotoSansTC", "NotoSansCJKtc"], 3),
+        Script::Thai => (&["NotoSansThai"], 0),
+    };
+    let mut waiting: Vec<PathBuf> = FOLDERS.map(PathBuf::from).to_vec();
+    let mut found: Vec<(usize, bool, PathBuf)> = Vec::new();
+    while let Some(folder) = waiting.pop() {
+        for entry in std::fs::read_dir(folder).into_iter().flatten().flatten() {
+            let Ok(kind) = entry.file_type() else { continue };
+            if kind.is_dir() {
+                waiting.push(entry.path());
+                continue;
+            }
+            let name = entry.file_name().to_string_lossy().into_owned();
+            let Some((stem, "ttf" | "otf" | "ttc")) = name.rsplit_once('.') else { continue };
+            let family = stem.split(['-', '[']).next().unwrap_or_default();
+            if let Some(rank) = names.iter().position(|known| *known == family) {
+                let is_plain = ["Regular", "VF", "[wght]", "[wdth,wght]"].iter().any(|end| stem.ends_with(end));
+                found.push((rank, !is_plain, entry.path()));
+            }
+        }
+    }
+    let (_, _, path) = found.into_iter().min()?;
+    let is_collection = path.extension().is_some_and(|end| end == "ttc");
+    Some((path, if is_collection { index } else { 0 }))
+}
+
+pub fn shown_languages() -> impl Iterator<Item = &'static Language> {
+    static SHOWN: OnceLock<Vec<&'static Language>> = OnceLock::new();
+    SHOWN.get_or_init(|| LANGUAGES.iter().filter(|language| language.script == Script::Common || system_font(language.script).is_some()).collect()).iter().copied()
+}
+
 pub fn install_fonts(ctx: &egui::Context) {
     let mut fonts = egui::FontDefinitions::default();
+    let script = slicer_language::current().script;
+    let own = system_font(script).and_then(|(path, index)| Some((std::fs::read(path).ok()?, index)));
+    if own.is_none() && script != Script::Common {
+        slicer_language::choose(&LANGUAGES[ENGLISH]);
+    }
+    if let Some((bytes, index)) = own {
+        let mut data = egui::FontData::from_owned(bytes);
+        data.index = index;
+        fonts.font_data.insert("script".into(), Arc::new(data));
+        fonts.families.entry(FontFamily::Proportional).or_default().insert(0, "script".into());
+    }
     let weights: [(&str, &[u8]); 3] = [
         ("regular", include_bytes!("../assets/Inter-Regular.ttf")),
         ("medium", include_bytes!("../assets/Inter-Medium.ttf")),
@@ -287,6 +338,15 @@ impl Theme {
                 painter.add(Shape::line(arc, stroke));
                 path(&[(-2.6 * side, -5.6), (-5.7 * side, -2.5), (-2.6 * side, 0.6)]);
             }
+            Icon::Language => {
+                painter.circle_stroke(center, 5.6, stroke);
+                painter.line_segment([center - vec2(5.6, 0.0), center + vec2(5.6, 0.0)], stroke);
+                let meridian = (0..=24).map(|i| {
+                    let turn = Vec2::angled(i as f32 / 24.0 * std::f32::consts::TAU) * 5.6;
+                    center + vec2(turn.x * 0.45, turn.y)
+                });
+                painter.add(Shape::line(meridian.collect(), stroke));
+            }
             Icon::Theme => {
                 painter.circle_stroke(center, 5.2, stroke);
                 let half = (0..=16).map(|i| center + Vec2::angled(-std::f32::consts::FRAC_PI_2 + i as f32 / 16.0 * std::f32::consts::PI) * 5.2);
@@ -306,6 +366,7 @@ pub enum Icon {
     Undo,
     Redo,
     Theme,
+    Language,
     Back,
     Forward,
 }

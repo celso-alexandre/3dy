@@ -33,7 +33,7 @@ pub fn value_words(value: &SettingValue) -> String {
         SettingValue::Many(values) => values.join(", "),
     };
     let line = joined.split_whitespace().collect::<Vec<_>>().join(" ");
-    let line = if line.parse::<f64>().is_ok() { line.replace('.', ",") } else { line };
+    let line = if line.parse::<f64>().is_ok() { slicer_language::decimal(&line) } else { line };
     match line.char_indices().nth(LONGEST_VALUE) {
         Some((end, _)) => format!("{}…", &line[..end]),
         None if line.is_empty() => text("notice.nothing").to_owned(),

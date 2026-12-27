@@ -11,7 +11,7 @@ use eframe::egui;
 use slicer_generator::PhotoModels;
 use slicer_links::{Argument, argument};
 use slicer_mcp::{
-    Address, Alone, Bridge, Claim, Desk, Folders, Nicknames, Options, Outside, Patience, Prices, Server, Starter, Waiting, Workspace, claim, default_machines,
+    Address, Alone, Bridge, Claim, Desk, Folders, Nicknames, Options, Outside, Patience, Prices, PrintLog, Server, Starter, Waiting, Workspace, claim, default_machines,
     hand_over,
 };
 use slicer_view::picture::Painter;
@@ -42,7 +42,11 @@ pub fn workspace(painter: &Arc<Painter>, slicing: &Arc<OwnSlicing>) -> std::io::
     let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
     let folders = Folders::new(FOLDERS.map(|folder| home.join(folder)).into_iter().filter(|folder| folder.is_dir())).with_nicknames(Nicknames::standard());
     let outside = Outside { pictures: Arc::clone(painter) as _, slicing: Arc::clone(slicing) as _, generator: Arc::new(PhotoModels::through_the_helper()), ..Outside::default() };
-    Workspace::new(Options { machines: default_machines(), prices, folders, outside })
+    let mut workspace = Workspace::new(Options { machines: default_machines(), prices, folders, outside })?;
+    if let Some(log) = PrintLog::standard() {
+        workspace.keep_prints(log);
+    }
+    Ok(workspace)
 }
 
 pub fn recovery_folder() -> Option<PathBuf> {

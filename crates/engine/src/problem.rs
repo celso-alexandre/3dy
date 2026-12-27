@@ -80,7 +80,7 @@ impl Problem {
     }
 
     fn values(&self) -> Vec<(&'static str, String)> {
-        let memory = |bytes: &u64| format!("{:.1}", *bytes as f64 / GIBIBYTE).replace('.', ",");
+        let memory = |bytes: &u64| slicer_language::decimal(&format!("{:.1}", *bytes as f64 / GIBIBYTE));
         match self {
             Self::EngineMissing { family } => vec![("program", family.program().to_owned())],
             Self::OtherPrinter { settings, machine } => vec![("settings", settings.clone()), ("machine", machine.clone())],

@@ -434,7 +434,7 @@ impl Fault {
         let mut values = vec![("material", material.to_owned()), ("color", (self.tool + 1).to_string())];
         if self.key == "outside" {
             let digits = (1..6).find(|digits| (self.found - self.wanted).abs() * 10_f64.powi(*digits) >= 1.0).unwrap_or(6) as usize;
-            let exact = |value: f64| format!("{value:.digits$}").replace('.', ",");
+            let exact = |value: f64| slicer_language::decimal(&format!("{value:.digits$}"));
             let what = self.kind.map_or_else(|| fill("safety.movement", &[]), |kind| fill(&format!("compare.kind.{}", kind.key()), &[]));
             let side = Side::of(self.axis, self.found < self.wanted).words();
             values.extend([("what", what), ("side", side), ("axis", ["X", "Y", "Z"][self.axis].to_owned()), ("found", exact(self.found)), ("wanted", exact(self.wanted))]);

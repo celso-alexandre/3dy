@@ -1,0 +1,3 @@
+[nickname]
+shop_catalog = ".claude/scripts/catalogo/catalogo.sql"
+shop_row = "insert into apelidos values("

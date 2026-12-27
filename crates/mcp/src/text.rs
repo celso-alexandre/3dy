@@ -1,32 +1,12 @@
-use std::collections::HashMap;
 use std::fmt::Display;
-use std::sync::LazyLock;
 
-static SOURCE: &str = include_str!("../text/pt-BR.toml");
-static ENTRIES: LazyLock<HashMap<String, String>> = LazyLock::new(|| parse(SOURCE));
+use slicer_language::Catalog;
 
-fn parse(source: &str) -> HashMap<String, String> {
-    let mut section = String::new();
-    let mut entries = HashMap::new();
-    for line in source.lines().map(str::trim).filter(|line| !line.is_empty() && !line.starts_with('#')) {
-        if let Some(name) = line.strip_prefix('[').and_then(|line| line.strip_suffix(']')) {
-            section = name.to_owned();
-        } else if let Some((key, value)) = line.split_once('=') {
-            let value = value
-                .trim()
-                .strip_prefix('"')
-                .and_then(|value| value.strip_suffix('"'))
-                .unwrap_or_default()
-                .replace("\\\"", "\"");
-            entries.insert(format!("{section}.{}", key.trim()), value);
-        }
-    }
-    entries
-}
+static TEXTS: Catalog = slicer_language::catalog!();
 
 pub fn fill(key: &str, values: &[(&str, &dyn Display)]) -> String {
-    let Some(text) = ENTRIES.get(key) else { return key.to_owned() };
-    values.iter().fold(text.clone(), |text, (name, value)| text.replace(&format!("{{{name}}}"), &value.to_string()))
+    let Some(text) = TEXTS.known(key) else { return key.to_owned() };
+    values.iter().fold(text.to_owned(), |text, (name, value)| text.replace(&format!("{{{name}}}"), &value.to_string()))
 }
 
 macro_rules! say {
@@ -112,16 +92,22 @@ mod tests {
     }
 
     #[test]
+    fn every_language_has_every_text() {
+        let problems = TEXTS.problems();
+        assert!(problems.is_empty(), "{problems:#?}");
+    }
+
+    #[test]
     fn every_key_exists_with_its_placeholders_and_none_is_left_over() {
         let mut found = Vec::new();
         uses(&Path::new(env!("CARGO_MANIFEST_DIR")).join("src"), &mut found);
         assert!(found.len() > 50);
         for (key, names) in &found {
-            let text = ENTRIES.get(key).unwrap_or_else(|| panic!("{key} is not in pt-BR.toml"));
+            let text = TEXTS.known(key).unwrap_or_else(|| panic!("{key} has no text"));
             assert_eq!(placeholders(text), *names, "{key}");
         }
-        let used: BTreeSet<&String> = found.iter().map(|(key, _)| key).collect();
-        let unused: Vec<&String> = ENTRIES.keys().filter(|key| !used.contains(key)).collect();
+        let used: BTreeSet<&str> = found.iter().map(|(key, _)| key.as_str()).collect();
+        let unused: Vec<&str> = TEXTS.keys().filter(|key| !used.contains(key)).collect();
         assert!(unused.is_empty(), "{unused:?}");
     }
 

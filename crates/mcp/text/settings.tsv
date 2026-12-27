@@ -1,0 +1,1064 @@
+accel_to_decel_enable	P	Bool					
+accel_to_decel_factor	P	Percent	%	1	100		
+acceleration_limit_mess	P	String					
+acceleration_limit_mess_enable	P	String					
+activate_air_filtration	F	Bools					
+activate_air_filtration_during_print	F	Bools					
+activate_air_filtration_on_completion	F	Bools					
+activate_chamber_layer	F	Strings					
+activate_chamber_temp_control	F	Bools					
+adaptive_bed_mesh_margin	M	Float	mm				
+adaptive_infill_gradient	P	Enum				linear|quadratic|exponential	o
+adaptive_infill_interior_density	P	Percent	%	1	100		o
+adaptive_infill_mode	P	Enum				disabled|distance_warp|smooth_blend|stepped_shells|lobes|normal_z|normal_y|normal_x	o
+adaptive_layer_height	P	Bool					
+adaptive_pressure_advance	F	Bools					
+adaptive_pressure_advance_bridges	F	Floats			2		
+adaptive_pressure_advance_model	F	Strings					
+adaptive_pressure_advance_overhangs	F	Bools					
+additional_cooling_fan_speed	F	Ints	%	0	100		
+additional_fan_full_speed_layer	F	Ints		0	1000		
+ai_infill	P	String					
+align_infill_direction_to_model	P	Bool					o
+allow_overhang_speedup	P	String					o
+alternate_extra_wall	P	Bool					o
+ams_filament_load_time_ams	M	Float	s	0			
+ams_filament_load_time_ams_lite	M	Float	s	0			
+ams_filament_load_time_n3f_s	M	Float	s	0			
+ams_filament_unload_time_ams	M	Float	s	0			
+ams_filament_unload_time_ams_lite	M	Float	s	0			
+ams_filament_unload_time_n3f_s	M	Float	s	0			
+ams_nozzle_idx	M	Ints					
+apply_scarf_seam_on_circles	P	Bool					o
+apply_top_surface_compensation	P	String					
+arc_tolerance	P	String					
+auto_disable_filter_on_overheat	F	String					
+aux_fan_independent_control	M	Bool					
+aux_fan_standard_side	M	Enum				undefine|left|right|both	
+auxiliary_fan	M	Bool					
+avoid_crossing_wall_includes_support	P	Bool					
+bbl_calib_mark_logo	M	Bool					
+bbl_use_printhost	M	Bool					
+bed_custom_model	M	String					
+bed_custom_texture	M	String					
+bed_exclude_area	M	Points					
+bed_exclude_volume_mode	M	Enum					
+bed_exclude_volumes	M	String					
+bed_heat_soak_area	M	Points					
+bed_mesh_max	M	Point	mm				
+bed_mesh_min	M	Point	mm				
+bed_mesh_probe_distance	M	Point	mm	0			
+bed_temperature_formula	M	Enum				by_first_filament|by_highest_temp	
+before_layer_change_gcode	M	String					
+belt_Z_offset	M	String					
+belt_frame_tilt_angle	M	Float	°	-89.9	89.9		
+belt_frame_tilt_decouple	M	Bool					
+belt_printer	M	Bool					
+belt_printer_infinite_y	M	Bool					
+belt_purge_tower_object	P	Bool					o
+belt_purge_tower_width	P	Float	mm				
+belt_slice_rotation	M	Enum					
+belt_slice_rotation_angle	M	Float	°				
+belt_support_floor_offset	M	Float	mm	-500	500		
+best_object_pos	M	Point					
+bottom_color_penetration_layers	P	Int	layers	0			o
+bottom_layer_direction	P	Float	°	-1	360		o
+bottom_shell_layers	P	Int	layers	0			o
+bottom_shell_thickness	P	Float	mm	0			o
+bottom_solid_infill_flow_ratio	P	Float		0	2		o
+bottom_surface_density	P	Percent	%	10	100		o
+bottom_surface_expansion	P	String					o
+bottom_surface_expansion_direction	P	String					o
+bottom_surface_expansion_margin	P	String					o
+bottom_surface_filament_id	P	Int		0			o
+bottom_surface_fill_order	P	Enum					o
+bottom_surface_global_fill	P	String					o
+bottom_surface_pattern	P	Enum					o
+bridge_acceleration	P	FloatsOrPercents	mm/s² or %	0			o
+bridge_angle	P	Float	°	0	180		o
+bridge_density	P	Percent	%	10	125		o
+bridge_fill_order	P	String					o
+bridge_flow	P	Float		0	2.0		o
+bridge_global_fill	P	String					o
+bridge_line_width	P	FloatOrPercent	mm or %	0	100		o
+bridge_no_support	P	Bool					o
+bridge_pattern	P	String					o
+bridge_speed	P	Floats	mm/s	1			o
+bridge_volumetric_flow	P	String					o
+brim_ears_detection_length	P	Float	mm	0			o
+brim_ears_max_angle	P	Float	°	0	180		o
+brim_ears_outer_only	P	Bool					o
+brim_filament_id	P	String					o
+brim_flow_ratio	P	Float		0	2		o
+brim_object_gap	P	Float	mm	0	2		o
+brim_type	P	Enum				auto_brim|brim_ears|painted|outer_only|inner_only|outer_and_inner|no_brim|leading_edge_only	o
+brim_use_efc_outline	P	Bool					o
+brim_width	P	Float	mm	0	100		o
+build_plate_tilt_x	M	Float		-89	89		
+build_plate_tilt_y	M	Float		-89	89		
+calib_flowrate_topinfill_special_order	P	Bool					o
+cantilever_bridge_pattern	P	String					o
+center_of_surface_pattern	P	Enum				each_surface|each_model|each_assembly	o
+chamber_minimal_temperature	F	Ints		0			
+chamber_temperature	F	Ints		0			
+chamber_temperatures	F	Ints	°C	0	80		
+change_extrusion_role_gcode	M	String					
+change_filament_gcode	M	String					
+circle_compensation_manual_offset	P	Float	mm				o
+circle_compensation_speed	F	Floats	mm/s	0			
+close_additional_fan_first_x_layers	F	Ints	layers	0	1000		
+close_fan_the_first_x_layers	F	Ints	layers	0	1000		
+close_optional_fan_first_x_layers	F	Ints	layers	0	100000		
+color_bed_exclude_area	M	String					
+combine_brims	P	Bool					
+complete_print_exhaust_fan_speed	F	Ints	%	0	100		
+conformal_hub_radius	P	Float	mm	0	200		o
+conformal_infill	P	Bool					o
+conformal_link_flip_layers	P	Int	layers	0	1000		o
+conformal_link_keep_layers	P	Int	layers	0	1000		o
+conformal_pole	P	Enum				layer|axis|bezier	o
+conformal_ray_count	P	Int		0	1000		o
+conformal_stagger	P	Enum				none|alternate	o
+cool_cds_fan_start_at_height	F	Strings					
+cool_plate_temp	F	Ints		0	300		
+cool_plate_temp_initial_layer	F	Ints		0	120		
+cool_special_cds_fan_speed	F	Strings					
+cooling_filter_enabled	M	Bool					
+cooling_perimeter_transition_distance	F	Floats	mm	0	50		
+cooling_slowdown_logic	F	Enums				uniform_cooling|consistent_surface	
+cooling_tube_length	M	Float	mm	0			
+cooling_tube_retraction	M	Float	mm	0			
+counter_coef_1	F	Floats					
+counter_coef_2	F	Floats					
+counter_coef_3	F	Floats	mm				
+counter_limit_max	F	Floats	mm				
+counter_limit_min	F	Floats	mm				
+counterbore_hole_bridging	P	Enum				none|partiallybridge|sacrificiallayer	o
+creality_flush_time	P	String					
+cross_part_color_penetration	P	Bool					o
+customized_plate_temp	F	Strings					
+customized_plate_temp_initial_layer	F	Strings					
+default_acceleration	P	Floats	mm/s²	0			o
+default_ams_type	M	Int					
+default_bed_type	M	String					
+default_filament_colour	F	Strings					
+default_filament_profile	M	Strings					
+default_flush_multiplier	M	String					
+default_jerk	P	Floats	mm/s	0			o
+default_junction_deviation	P	Floats	mm				o
+default_nozzle_volume_type	M	Enums					
+default_print_profile	M	String					
+default_wipe_tower_pos	M	Point					
+deretract_speed_extruder_change	M	Floats	mm/s				
+deretraction_speed	M	Floats	mm/s				
+detect_floating_vertical_shell	P	Bool					o
+detect_narrow_internal_solid_infill	P	Bool					o
+detect_overhang_wall	P	Bool					o
+detect_thin_wall	P	Bool					o
+diameter_limit	F	Floats	mm				
+disable_m73	M	Bool					
+dont_filter_internal_bridges	P	Enum				disabled|limited|nofilter	o
+dont_slow_down_outer_wall	F	Bools					
+draft_shield	P	Enum				disabled|enabled	
+during_print_exhaust_fan_speed	F	Ints	%	0	100		
+effect_plate_temp	F	Ints	°C	0	120		
+effect_plate_temp_initial_layer	F	Ints	°C	0	120		
+elefant_foot_compensation	P	Float	mm	0			o
+elefant_foot_compensation_layers	P	Int	layers	1			o
+elefant_foot_layers_density	P	Percent	%	50	100		o
+embedding_wall_into_infill	P	Bool					o
+emit_machine_limits_to_gcode	M	Bool					
+enable_arc_fitting	P	Enum				disabled|enabled|sparse_infill	
+enable_belt_purge_tower	M	Bool					
+enable_circle_compensation	P	Bool					o
+enable_extra_bridge_layer	P	Enum				disabled|external_bridge_only|internal_bridge_only|apply_to_all	o
+enable_filament_ramming	M	Bool					
+enable_height_slowdown	P	Bools					o
+enable_long_retraction_when_cut	M	Int					
+enable_mixed_color_sublayer	P	Bool					
+enable_order_independent_overlap_carving	P	Bool					
+enable_overhang_bridge_fan	F	Bools					
+enable_overhang_speed	P	Bools					o
+enable_power_loss_recovery	M	Enum				printer_configuration|enable|disable	
+enable_pre_heating	M	Bool					
+enable_pressure_advance	F	Bools					
+enable_prime_tower	P	Bool					
+enable_special_area_additional_cooling_fan	F	Strings					
+enable_support	P	Bool					o
+enable_support_ironing	P	Bool					o
+enable_tower_interface_cooldown_during_tower	P	Bool					
+enable_tower_interface_features	P	Bool					
+enable_volumetric_speeds	P	String					
+enable_wrapping_detection	P	Bool					
+enforce_support_layers	P	Int	layers	0	5000		o
+eng_plate_temp	F	Ints		0	300		
+eng_plate_temp_initial_layer	F	Ints		0	300		
+ensure_vertical_shell_thickness	P	Enum				none|ensure_critical_only|ensure_moderate|ensure_all	o
+epoxy_resin_plate_temp	F	Strings					
+epoxy_resin_plate_temp_initial_layer	F	Strings					
+exclude_object	P	Bool					
+exclude_object_tolerance	P	Float	mm	0	5		
+external_infill_margin	P	String					
+extra_brim_width	P	Float	mm	0	100		o
+extra_loading_move	M	Float	mm				
+extra_perimeters_on_overhangs	P	Bool					o
+extra_solid_infills	P	String					o
+extruder_ams_count	M	Strings					
+extruder_bed_exclude_volumes	M	Strings					
+extruder_clearance_dist_to_rod	M	Float	mm	0			
+extruder_clearance_height_to_lid	M	Float	mm	0			
+extruder_clearance_height_to_rod	M	Float	mm	0			
+extruder_clearance_max_radius	M	Float	mm	0			
+extruder_clearance_radius	M	Float	mm	0			
+extruder_colour	M	Strings					
+extruder_height_gap	M	Float					
+extruder_max_nozzle_count	M	Ints					
+extruder_nozzle_count	M	Ints					
+extruder_nozzle_diameter	M	Floats					
+extruder_nozzle_slot	M	Ints					
+extruder_nozzle_stats	M	Strings					
+extruder_nozzle_stats_new	M	Strings					
+extruder_nozzle_volume_type	M	Enums				Standard|High Flow|TPU High Flow|E3D High Flow|Extra High Flow	
+extruder_offset	M	Points	mm				
+extruder_printable_area	M	PointsGroups					
+extruder_printable_height	M	Floats	mm	0	1000		
+extruder_type	M	Enums				Direct Drive|Bowden	
+extruder_variant_list	M	Strings					
+extrusion_rate_smoothing_external_perimeter_only	P	Bool					
+fan_cooling_layer_time	F	Floats	s	0	1000		
+fan_cooling_layer_time_BRASS	F	Floats					
+fan_cooling_layer_time_HS	F	Floats					
+fan_direction	M	Enum				undefine|left|right|both	
+fan_kickstart	M	Float	s	0			
+fan_max_speed	F	Floats	%	0	100		
+fan_max_speed_BRASS	F	Floats					
+fan_max_speed_HS	F	Floats					
+fan_min_speed	F	Floats	%	0	100		
+fan_min_speed_BRASS	F	Floats					
+fan_min_speed_HS	F	Floats					
+fan_p2_after_x_layers	F	Floats					
+fan_p2_before_x_layers	F	Floats					
+fan_p2_speed_before_x_layers	F	Floats					
+fan_p3_speed	F	Floats					
+fan_p4_speed	F	Floats					
+fan_speed_after_x_layers	F	Floats					
+fan_speed_before_x_layers	F	Floats					
+fan_speedup_overhangs	M	Bool					
+fan_speedup_time	M	Float	s				
+farthest_point_timelapse	M	Bool					
+filament_adaptive_volumetric_speed	F	Bools					
+filament_adhesiveness_category	F	Ints		0			
+filament_bridge_speed	F	Floats					
+filament_change_extrusion_role_gcode	F	Strings					
+filament_change_length	F	Floats	mm	0			
+filament_change_length_nc	F	Floats	mm	0			
+filament_colour	F	Strings					
+filament_colour_type	F	Strings		0	500		
+filament_cooling_before_tower	F	Floats					
+filament_cooling_final_speed	F	Floats	mm/s	0			
+filament_cooling_initial_speed	F	Floats	mm/s	0			
+filament_cooling_moves	F	Ints		0	20		
+filament_cost	F	Floats	money/kg	0			
+filament_density	F	Floats	g/cm³	0			
+filament_deretraction_speed	F	Floats					
+filament_dev_ams_drying_ams_limitations	F	Strings					
+filament_dev_ams_drying_heat_distortion_temperature	F	Floats					
+filament_dev_ams_drying_temperature	F	Floats					
+filament_dev_ams_drying_time	F	Floats					
+filament_dev_chamber_drying_bed_temperature	F	Floats					
+filament_dev_chamber_drying_time	F	Floats					
+filament_dev_drying_cooling_temperature	F	Floats					
+filament_dev_drying_softening_temperature	F	Floats					
+filament_diameter	F	Floats	mm	0			
+filament_enable_overhang_speed	F	Bools					
+filament_end_gcode	F	Strings					
+filament_extruder_compatibility	F	Ints					
+filament_extruder_variant	F	Strings					
+filament_flow_ratio	F	Floats		0	2		
+filament_flush_temp	F	Ints		0			
+filament_flush_temp_fast	F	Ints		0			
+filament_flush_volumetric_speed	F	Floats	mm³/s	0	200		
+filament_idle_travel_cooling_enabled	F	Bools					
+filament_ids	F	Strings					
+filament_ironing_flow	F	Percents	%	0	100		
+filament_ironing_inset	F	Floats	mm	0	100		
+filament_ironing_spacing	F	Floats	mm	0	1		
+filament_ironing_speed	F	Floats	mm/s	1			
+filament_is_mixed	F	Bools					
+filament_is_support	F	Bools					
+filament_load_time	F	Floats					
+filament_loading_speed	F	Floats	mm/s	0			
+filament_loading_speed_start	F	Floats	mm/s	0			
+filament_long_retractions_when_cut	F	Bools					
+filament_long_retractions_when_ec	F	Bools					
+filament_map	P	String					
+filament_map_mode	P	String					
+filament_max_external_volumetric_speed	F	Strings					
+filament_max_volumetric_speed	F	Floats	mm³/s	0			
+filament_metal_stickiness	F	Enums				None|Low|Medium|High	
+filament_minimal_purge_on_wipe_tower	F	Floats	mm³	0			
+filament_mixed_components	F	Strings					
+filament_mixed_gradient	F	Bools					
+filament_mixed_gradient_curve	F	Strings					
+filament_mixed_gradient_per_part	F	Bools					
+filament_mixed_gradient_range	F	Strings					
+filament_mixed_sublayer_ratios	F	Strings					
+filament_multi_colour	F	Strings					
+filament_multitool_ramming	F	Bools					
+filament_multitool_ramming_flow	F	Floats	mm³/s	0			
+filament_multitool_ramming_volume	F	Floats	mm³	0			
+filament_notes	F	Strings					
+filament_overhang_1_4_speed	F	Floats					
+filament_overhang_2_4_speed	F	Floats					
+filament_overhang_3_4_speed	F	Floats					
+filament_overhang_4_4_speed	F	Floats					
+filament_overhang_totally_speed	F	Floats					
+filament_plugin_config_overrides	F	Strings					
+filament_pre_cooling_temperature	F	Ints		0			
+filament_pre_cooling_temperature_nc	F	Ints		0			
+filament_pre_heating_enabled	F	Bools					
+filament_preheat_temperature_delta	F	Floats					
+filament_prime_tower_speed_factor_curve	F	Strings					
+filament_prime_volume	F	Floats	mm³	1.0			
+filament_prime_volume_nc	F	Floats	mm³	1.0			
+filament_printable	F	Ints					
+filament_ramming_parameters	F	Strings					
+filament_ramming_travel_time	F	Floats	s	0			
+filament_ramming_travel_time_nc	F	Floats	s	0			
+filament_ramming_volumetric_speed	F	Floats	mm³/s	-1	200		
+filament_ramming_volumetric_speed_nc	F	Floats	mm³/s	-1	200		
+filament_retract_after_wipe	F	Strings					
+filament_retract_before_wipe	F	FloatsOrPercents					
+filament_retract_length_nc	F	Floats	mm	0	18		
+filament_retract_length_toolchange	F	Floats					
+filament_retract_lift_above	F	Floats					
+filament_retract_lift_below	F	Floats					
+filament_retract_lift_enforce	F	Strings					
+filament_retract_restart_extra	F	Floats					
+filament_retract_restart_extra_toolchange	F	Floats					
+filament_retract_when_changing_layer	F	Bools					
+filament_retraction_distances_when_cut	F	Floats					
+filament_retraction_distances_when_ec	F	Floats					
+filament_retraction_length	F	Floats					
+filament_retraction_minimum_travel	F	Floats					
+filament_retraction_speed	F	Floats					
+filament_scarf_gap	F	FloatsOrPercents	mm/%	0			
+filament_scarf_height	F	FloatsOrPercents	mm/%	0			
+filament_scarf_length	F	Floats	mm	0			
+filament_scarf_seam_type	F	Enums				none|external|all	
+filament_seam_gap	F	Strings					
+filament_shrink	F	Percents	%	50	150		
+filament_shrinkage_compensation_z	F	Percents	%	50	150		
+filament_soluble	F	Bools					
+filament_stamping_distance	F	Floats		0			
+filament_stamping_loading_speed	F	Floats		0			
+filament_start_gcode	F	Strings					
+filament_toolchange_delay	F	Floats	s	0			
+filament_tower_interface_pre_extrusion_dist	F	Floats	mm	0			
+filament_tower_interface_pre_extrusion_length	F	Floats	mm	0			
+filament_tower_interface_print_temp	F	Ints		-1			
+filament_tower_interface_purge_volume	F	Floats	mm	0			
+filament_tower_ironing_area	F	Floats	mm²	0			
+filament_type	F	Strings					
+filament_unload_time	F	Floats					
+filament_unloading_speed	F	Floats	mm/s	0			
+filament_unloading_speed_start	F	Floats	mm/s	0			
+filament_velocity_adaptation_factor	F	Floats		0			
+filament_vendor	F	Strings					
+filament_wipe	F	Bools					
+filament_wipe_distance	F	Floats					
+filament_z_hop	F	Floats					
+filament_z_hop_types	F	Strings					
+file_start_gcode	M	String					
+filename_format	P	String					
+fill_multiline	P	Int		1	10		o
+filter_out_gap_fill	P	Float	mm				o
+fins_extrude_safe_temp	F	Ints	°C	0	350		
+first_layer_flow_ratio	P	Float		0	2		o
+first_layer_infill_first	P	String					o
+first_layer_print_sequence	P	String					
+first_x_layer_fan_speed	F	Floats	%	0	100		
+first_x_layer_optional_fan_speed	F	Floats	%	0	100		
+first_x_layer_part_fan_speed	F	Ints	%	0	100		
+flashforge_serial_number	M	String					
+flush_into_infill	P	Bool					o
+flush_into_objects	P	Bool					o
+flush_into_support	P	Bool					o
+flush_multiplier	P	String					
+flush_multiplier_fast	P	String					
+flush_volumes_chan_multipliers	M	String					
+flush_volumes_chan_multipliers_str	M	String					
+flush_volumes_matrix	P	String					
+flush_volumes_vector	P	String					
+full_fan_speed_layer	F	Ints	layer	0	1000		
+fuzzy_skin	P	Enum				none|external|hole|all|allwalls|disabled_fuzzy	o
+fuzzy_skin_first_layer	P	Bool					o
+fuzzy_skin_layers_between_ripple_offset	P	Int		1			o
+fuzzy_skin_mode	P	Enum				displacement|extrusion|combined	o
+fuzzy_skin_noise_type	P	Enum				classic|perlin|billow|ridgedmulti|voronoi|ripple	o
+fuzzy_skin_octaves	P	Int		1	10		o
+fuzzy_skin_persistence	P	Float			1		o
+fuzzy_skin_point_distance	P	Float	mm				o
+fuzzy_skin_ripple_offset	P	Percent	%	0	100		o
+fuzzy_skin_ripples_per_layer	P	Int		1			o
+fuzzy_skin_scale	P	Float	mm		500		o
+fuzzy_skin_thickness	P	Float	mm	0	2		o
+gap_fill_flow_ratio	P	Float		0	2		o
+gap_fill_target	P	Enum				everywhere|topbottom|nowhere	o
+gap_infill_speed	P	Floats	mm/s	1			o
+gap_infill_volumetric_flow	P	String					o
+gcode_add_line_number	P	Bool					
+gcode_comments	P	Bool					
+gcode_flavor	M	Enum				marlin|klipper|reprapfirmware|repetier|marlin2|reprap|teacup|makerware|sailfish|mach3|machinekit|smoothie|no-extrusion	
+gcode_label_objects	P	Bool					
+gcode_overhangs	P	String					
+gcode_remap_x	M	String					
+gcode_remap_y	M	String					
+gcode_remap_z	M	String					
+gcode_skip_config_block	M	Bool					
+grab_length	M	Floats	mm	0			
+group_algo_with_time	M	Bool					
+gyroid_optimized	P	Bool					o
+handle_hotend_as_extruder	M	Bool					
+has_filament_switcher	M	Bool					
+has_scarf_joint_seam	P	String					
+head_wrap_detect_zone	M	Points					
+high_current_on_filament_swap	M	Bool					
+high_precision_gcode	P	Bool					
+hole_coef_1	F	Floats					
+hole_coef_2	F	Floats					
+hole_coef_3	F	Floats	mm				
+hole_limit_max	F	Floats	mm				
+hole_limit_min	F	Floats	mm				
+hole_to_polyhole	P	Bool					o
+hole_to_polyhole_max_edges	P	Int		3			o
+hole_to_polyhole_threshold	P	FloatOrPercent	mm or %				o
+hole_to_polyhole_twisted	P	Bool					o
+host_type	M	Enum				prusalink|prusaconnect|octoprint|duet|ultimaker|flashair|astrobox|repetier|mks|esp3d|crealityprint|obico|flashforge|simplyprint|elegoolink|3dprinteros|moonraker	
+hot_plate_temp	F	Ints		0	300		
+hot_plate_temp_initial_layer	F	Ints			300		
+hotend_cooling_rate	M	Floats					
+hotend_cooling_rate_on_rack	M	Floats					
+hotend_heating_rate	M	Floats					
+idle_temperature	F	Ints		0			
+ignore_inner_color	P	String					
+imex_carriage_margin	M	Float	mm	0	200		
+imex_firmware_managed_zones	M	Bool					
+imex_gantry_count	M	Int		1	2		
+imex_head_filament_map	P	String					o
+imex_mode_active_tools	M	Strings					
+imex_mode_gcodes	M	Strings					
+imex_mode_names	M	Strings					
+imex_nozzle_clearance_x	M	Float	mm	0			
+imex_nozzle_clearance_y	M	Float	mm	0			
+imex_parallel_mode	P	String					o
+imex_tool_layout	M	Enum				front-left|front-right|rear-left|rear-right	
+imex_tools_per_gantry	M	Int		1	4		
+imex_viz_theme	M	Enum				standard|deuteranopia|tritanopia|high_contrast	
+impact_strength_z	F	Floats					
+independent_support_layer_height	P	Bool					
+infill_anchor	P	FloatOrPercent	mm or %			0|1|2|5|10|1000	o
+infill_anchor_max	P	FloatOrPercent					o
+infill_combination	P	Bool					o
+infill_combination_max_layer_height	P	FloatOrPercent	mm or %	0			o
+infill_complete_top	P	Bool					o
+infill_direction	P	Float	°	0	360		o
+infill_instead_top_bottom_surfaces	P	Bool					o
+infill_jerk	P	Floats	mm/s	0			o
+infill_lock_depth	P	Float	mm	0	100		o
+infill_overhang_angle	P	Float	°	15	75		o
+infill_rotate_step	P	Float	°	0	360		o
+infill_shift_step	P	Float	mm	0	10		o
+infill_wall_overlap	P	Percent	%				o
+initial_layer_acceleration	P	Floats	mm/s²	0			o
+initial_layer_fan_speed	F	Ints	%	-1	100		
+initial_layer_flow_ratio	P	Float		0	2		o
+initial_layer_infill_line_width	P	Float	mm	0			
+initial_layer_infill_speed	P	Floats	mm/s	1			
+initial_layer_infill_volumetric_flow	P	String					
+initial_layer_jerk	P	Floats	mm/s	0			o
+initial_layer_line_width	P	FloatOrPercent	mm or %	0	1000		
+initial_layer_min_bead_width	P	Percent	%	0			o
+initial_layer_print_height	P	Float	mm	0			
+initial_layer_speed	P	Floats	mm/s	1			
+initial_layer_travel_acceleration	P	FloatsOrPercents	mm/s² or %	0			
+initial_layer_travel_jerk	P	FloatsOrPercents	mm/s or %	0			
+initial_layer_travel_speed	P	FloatsOrPercents	mm/s or %	1			
+initial_layer_volumetric_flow	P	String					
+inner_wall_acceleration	P	Floats	mm/s²	0			o
+inner_wall_filament_id	P	Int		0			o
+inner_wall_flow_ratio	P	Float		0	2		o
+inner_wall_jerk	P	Floats	mm/s	0			o
+inner_wall_line_width	P	FloatOrPercent	mm or %	0	1000		o
+inner_wall_speed	P	Floats	mm/s	1			o
+inner_wall_volumetric_flow	P	String					o
+input_shaping_damp_x	M	Float		0	1		
+input_shaping_damp_y	M	Float		0	1		
+input_shaping_emit	M	Bool					
+input_shaping_freq_x	M	Float	Hz	0	1000		
+input_shaping_freq_y	M	Float	Hz	0	1000		
+input_shaping_type	M	Enum					
+interface_shells	P	Bool					o
+interlocking_beam	P	Bool					o
+interlocking_beam_layer_count	P	Int		1			o
+interlocking_beam_width	P	Float	mm	0.01			o
+interlocking_boundary_avoidance	P	Int		0			o
+interlocking_depth	P	Int		1			o
+interlocking_orientation	P	Float	°	0	360		o
+internal_bridge_angle	P	Float	°	0	180		o
+internal_bridge_density	P	Percent	%	10	125		o
+internal_bridge_fan_speed	F	Ints	%	-1	100		
+internal_bridge_flow	P	Float		0	2.0		o
+internal_bridge_speed	P	FloatsOrPercents	mm/s or %	1			o
+internal_bridge_support_thickness	P	Float	mm	0	2		o
+internal_bridge_volumetric_flow	P	String					o
+internal_solid_filament_id	P	Int		0			o
+internal_solid_infill_acceleration	P	FloatsOrPercents	mm/s² or %	0			o
+internal_solid_infill_flow_ratio	P	Float		0	2		o
+internal_solid_infill_line_width	P	FloatOrPercent	mm or %	0	1000		o
+internal_solid_infill_pattern	P	Enum					o
+internal_solid_infill_speed	P	Floats	mm/s	1			o
+internal_solid_infill_volumetric_flow	P	String					o
+ironing_angle	P	Float	°	0	359		o
+ironing_angle_fixed	P	Bool					o
+ironing_direction	P	Float	°	0	360		o
+ironing_expansion	P	Float	mm	-100	100		
+ironing_fan_speed	F	Ints	%	-1	100		
+ironing_flow	P	Percent	%	0	100		o
+ironing_inset	P	Float	mm	0	100		o
+ironing_pattern	P	Enum				rectilinear|concentric	o
+ironing_spacing	P	Float	mm	0	1		o
+ironing_speed	P	Float	mm/s	1			o
+ironing_support_layer	P	String					
+ironing_type	P	Enum				no ironing|top|topmost|solid	o
+is_custom_defined	M	Bool					
+is_imex	M	Bool					
+is_infill_first	P	Bool					o
+lane_feeds	M	String					
+lateral_lattice_angle_1	P	Float	°	-75	75		o
+lateral_lattice_angle_2	P	Float	°	-75	75		o
+lattice_angle_1	P	String					
+lattice_angle_2	P	String					
+layer_change_gcode	M	String					
+layer_height	P	Float	mm	0			o
+leading_brim_length	P	Float	mm	0	100		o
+lightning_overhang_angle	P	Float	°	5	85		o
+lightning_prune_angle	P	Float	°	5	85		o
+lightning_straightening_angle	P	Float	°	5	85		o
+line_width	P	FloatOrPercent	mm or %	0	1000		o
+locked_skeleton_infill_pattern	P	Enum				concentric|zig-zag|grid|line|cubic|triangles|tri-hexagon|gyroid|honeycomb|alignedrectilinear|3dhoneycomb|hilbertcurve|archimedeanchords|octagramspiral|crosshatch|zigzag|crosszag	o
+locked_skin_infill_pattern	P	Enum				concentric|zig-zag|grid|line|cubic|triangles|tri-hexagon|gyroid|honeycomb|alignedrectilinear|3dhoneycomb|hilbertcurve|archimedeanchords|octagramspiral|crosshatch|zigzag|crosszag	o
+long_retractions_when_cut	M	Bools					
+long_retractions_when_ec	F	Bools					
+machine_LED_light_exist	M	String					
+machine_bed_mass_Y	M	Float					
+machine_end_gcode	M	String					
+machine_hotend_change_time	M	Float	s	0			
+machine_is_belt	M	String					
+machine_load_filament_time	M	Float	s	0			
+machine_max_acceleration_e	M	Floats					
+machine_max_acceleration_extruding	M	Floats	mm/s²	0			
+machine_max_acceleration_retracting	M	Floats	mm/s²	0			
+machine_max_acceleration_travel	M	Floats	mm/s²	0			
+machine_max_acceleration_x	M	Floats					
+machine_max_acceleration_y	M	Floats					
+machine_max_acceleration_z	M	Floats					
+machine_max_force_Y	M	Float					
+machine_max_jerk_e	M	Floats					
+machine_max_jerk_x	M	Floats					
+machine_max_jerk_y	M	Floats					
+machine_max_jerk_z	M	Floats					
+machine_max_junction_deviation	M	Floats	mm				
+machine_max_printed_mass	M	Float	g	0			
+machine_max_speed_e	M	Floats					
+machine_max_speed_x	M	Floats					
+machine_max_speed_y	M	Floats					
+machine_max_speed_z	M	Floats					
+machine_min_extruding_rate	M	Floats	mm/s	0			
+machine_min_travel_rate	M	Floats	mm/s	0			
+machine_pause_gcode	M	String					
+machine_platform_motion_enable	M	String					
+machine_prepare_compensation_time	M	Float					
+machine_ptc_exist	M	String					
+machine_start_gcode	M	String					
+machine_switch_extruder_time	M	Float	s	0			
+machine_tool_change_time	M	Float	s	0			
+machine_unload_filament_time	M	Float	s	0			
+make_overhang_printable	P	Bool					o
+make_overhang_printable_angle	P	Float	°				o
+make_overhang_printable_hole_size	P	Float	mm²				o
+manual_filament_change	M	Bool					
+master_extruder_id	M	Int					
+material_flow_dependent_temperature	F	Strings					
+material_flow_temp_graph	F	String					
+max_bridge_length	P	Float	mm	0			o
+max_layer_height	M	Floats	mm	0			
+max_resonance_avoidance_speed	M	Float	mm/s	0			
+max_travel_detour_distance	P	FloatOrPercent	mm or %	0			
+max_volumetric_extrusion_rate_slope	P	Float	mm³/s²	0			
+max_volumetric_extrusion_rate_slope_negative	P	Float	mm³/s²	0			
+max_volumetric_extrusion_rate_slope_positive	P	Float	mm³/s²	0			
+max_volumetric_extrusion_rate_slope_segment_length	P	Float	mm	0.5	5		
+min_bead_width	P	Percent	%	0			o
+min_feature_size	P	Percent	%	0			o
+min_layer_height	M	Floats	mm	0			
+min_length_factor	P	Float		0.0	25.0		o
+min_resonance_avoidance_speed	M	Float	mm/s	0			
+min_skirt_length	P	Float	mm	0			
+min_temperature_when_ec	F	Floats					
+min_width_top_surface	P	FloatOrPercent	mm or %	0			o
+minimum_sparse_infill_area	P	Float	mm²	0			o
+minimum_support_area	P	String					
+mmu_segmented_region_interlocking_depth	P	Float	mm	0			o
+mmu_segmented_region_max_width	P	Float	mm	0			o
+modifier_ignore_infill	P	Bool					o
+monotonic_travel_into_wall	P	Percent	%	0	200		o
+multi_nozzle_diameter_mode	M	Bool					
+multicolor_method	P	String					
+no_slow_down_for_cooling_on_outwalls	F	Bools					
+notes	P	String					
+nozzle_diameter	M	Floats	mm		100		
+nozzle_flush_dataset	M	Ints					
+nozzle_height	M	Float	mm	0			
+nozzle_hrc	M	Int	HRC	0	500		
+nozzle_temperature	F	Ints		0			
+nozzle_temperature_BRASS	F	Floats					
+nozzle_temperature_HS	F	Floats					
+nozzle_temperature_initial_layer	F	Ints		0			
+nozzle_temperature_initial_layer_BRASS	F	Floats					
+nozzle_temperature_initial_layer_HS	F	Floats					
+nozzle_temperature_range_high	F	Ints		0			
+nozzle_temperature_range_low	F	Ints		0			
+nozzle_type	M	Enums				undefine|hardened_steel|stainless_steel|tungsten_carbide|brass	
+nozzle_volume	M	Floats	mm³				
+nozzle_volume_type	M	Enums					
+only_one_wall_bottom	P	String					o
+only_one_wall_first_layer	P	Bool					o
+only_one_wall_top	P	Bool					o
+ooze_prevention	P	Bool					
+optional_cooling_fan_speed	F	Ints	%	0	100		
+optional_fan_full_speed_layer	F	Ints		0	100000		
+other_layers_print_sequence	P	String					
+other_layers_print_sequence_nums	P	String					
+outer_wall_acceleration	P	Floats	mm/s²	0			o
+outer_wall_filament_id	P	Int		0			o
+outer_wall_flow_ratio	P	Float		0	2		o
+outer_wall_jerk	P	Floats	mm/s	0			o
+outer_wall_line_width	P	FloatOrPercent	mm or %	0	1000		o
+outer_wall_speed	P	Floats	mm/s	1			o
+outer_wall_volumetric_flow	P	String					o
+overhang_0_4_speed	P	String					o
+overhang_1_4_speed	P	FloatsOrPercents	mm/s or %	0			o
+overhang_2_4_speed	P	FloatsOrPercents	mm/s or %	0			o
+overhang_3_4_speed	P	FloatsOrPercents	mm/s or %	0			o
+overhang_4_4_speed	P	FloatsOrPercents	mm/s or %	0			o
+overhang_fan_speed	F	Ints	%	0	100		
+overhang_fan_threshold	F	Enums				0%|10%|25%|50%|75%|95%	
+overhang_flow_ratio	P	Float		0	2		o
+overhang_optimization	P	String					
+overhang_reverse	P	Bool					o
+overhang_reverse_internal_only	P	Bool					o
+overhang_reverse_threshold	P	FloatOrPercent	mm or %	0			o
+overhang_speed_classic	P	String					
+overhang_threshold_participating_cooling	F	Enums				0%|10%|25%|50%|75%|100%	
+overhang_totally_speed	P	Floats	mm/s	0			o
+override_filament_scarf_seam_setting	P	Bool					o
+override_process_overhang_speed	F	Bools					
+parallel_printheads_bed_exclude_areas	M	Strings					
+parallel_printheads_count	M	Int		1	4		
+parking_pos_retraction	M	Float	mm	0			
+part_cooling_fan_min_pwm	M	Int	%	0	100		
+pellet_flow_coefficient	F	Floats		0			
+pellet_modded_printer	M	Bool					
+periodic_modifier	P	Bool					o
+periodic_modifier_apply_layers	P	Int	layers	1	1000		o
+periodic_modifier_skip_layers	P	Int	layers	0	1000		o
+physical_extruder_map	M	Ints					
+plugins	P	Strings					
+post_process	P	Strings					
+pre_start_fan_time	F	Floats	s				
+precise_outer_wall	P	Bool					o
+precise_z_height	P	Bool					o
+preferred_orientation	M	Float	°	-360	360		
+preheat_steps	P	Int		1	10		
+preheat_time	P	Float	s	0	120		
+pressure_advance	F	Floats			2		
+prime_tower_acceleration	P	Float	mm/s²	0			
+prime_tower_brim_width	P	Float	mm	-1		-1	
+prime_tower_enable_framework	P	Bool					
+prime_tower_enhance_type	P	String					
+prime_tower_extra_rib_length	P	Float	mm		300		
+prime_tower_feedrate_factor	P	Float		0.01			
+prime_tower_fillet_wall	P	Bool					
+prime_tower_flat_ironing	P	Bool					
+prime_tower_infill_gap	P	Percent	%	100			
+prime_tower_ironing_speed	P	Float	mm/s	1	100		
+prime_tower_lift_height	P	Float					
+prime_tower_lift_speed	P	Float					
+prime_tower_line_ironing	P	Bool					
+prime_tower_line_width	P	Float	mm	0	5		
+prime_tower_max_speed	P	Float	mm/s	10			
+prime_tower_position_type	P	String					
+prime_tower_ramming_line_width	P	Float	mm	0	5		
+prime_tower_rib_wall	P	Bool					
+prime_tower_rib_width	P	Float	mm	0	300		
+prime_tower_side_scrape	P	Bool					
+prime_tower_side_scrape_along_length	P	Float	mm	0	50		
+prime_tower_side_scrape_face	P	Enum				left_right|front_back	
+prime_tower_side_scrape_height	P	Float	mm	0.1	10		
+prime_tower_side_scrape_length	P	Float	mm	0.1	20		
+prime_tower_side_scrape_point_spacing	P	Float	mm	0.5	50		
+prime_tower_side_scrape_speed	P	Float	mm/s	1	2000		
+prime_tower_side_scrape_wall_gap	P	Float	mm	-2	10		
+prime_tower_skip_points	P	Bool					
+prime_tower_tail_slowdown_volume	P	Float	mm³	0			
+prime_tower_tail_speed_factor	P	Percent	%	10	100		
+prime_tower_width	P	Float	mm	2.0			
+prime_tower_wipe_distance	P	Float	mm	0			
+prime_tower_wipe_speed	P	Float	mm/s	0			
+prime_volume	P	Float	mm³	1.0			
+prime_volume_mode	P	String					
+print_extruder_id	P	Ints					o
+print_extruder_variant	P	Strings					o
+print_flow_ratio	P	Float					o
+print_host	M	String					
+print_host_webui	M	String					
+print_in_clockwise	M	Bool					
+print_order	P	Enum				default|as_obj_list|best_of|snake	
+print_plugin_config_overrides	P	String					
+print_sequence	P	Enum				by layer|by object	
+printable_area	M	Points					
+printable_height	M	Float	mm	0	214700		
+printer_agent	M	String					
+printer_asset_plugins	M	String					
+printer_extruder_id	M	Ints					
+printer_extruder_variant	M	Strings					
+printer_flush_multiplier	M	String					
+printer_model	M	String					
+printer_notes	M	String					
+printer_nozzle_diameter_mode	M	String					
+printer_plugin_config_overrides	M	String					
+printer_plugins	M	String					
+printer_select_mac	M	String					
+printer_structure	M	Enum				undefine|corexy|i3|hbot|delta	
+printer_technology	M	Enum				FFF|SLA	
+printer_variant	M	String					
+printhost_apikey	M	String					
+printhost_authorization_type	M	Enum				key|user	
+printhost_cafile	M	String					
+printhost_password	M	String					
+printhost_port	M	String					
+printhost_ssl_ignore_revoke	M	Bool					
+printhost_user	M	String					
+printing_by_object_gcode	M	String					
+process_change_extrusion_role_gcode	P	String					
+process_notes	P	String					
+process_nozzle_diameter_mode	P	String					
+purge_in_prime_tower	M	Bool					
+raft_contact_distance	P	Float	mm	0			o
+raft_expansion	P	Float	mm	0			o
+raft_first_layer_density	P	Percent	%	10	100		o
+raft_first_layer_expansion	P	Float	mm	0			o
+raft_layers	P	Int	layers	0	100		o
+range_spiral_finishing_flow_ratio	P	String					o
+range_spiral_max_xy_smoothing	P	String					o
+range_spiral_mode	P	String					o
+range_spiral_mode_smooth	P	String					o
+range_spiral_starting_flow_ratio	P	String					o
+reduce_crossing_wall	P	Bool					
+reduce_fan_stop_start_freq	F	Bools					
+reduce_infill_retraction	P	Bool					
+reduce_infill_retraction_mode	P	Enum				Disabled|Auto|Enabled	
+relative_bridge_angle	P	Bool					o
+required_nozzle_HRC	F	Floats					
+resolution	P	Float	mm	0			
+resonance_avoidance	M	Bool					
+retract_after_outer_wall	P	String					o
+retract_before_wipe	M	Percents	%				
+retract_length_toolchange	M	Floats	mm				
+retract_lift_above	M	Floats	mm	0			
+retract_lift_below	M	Floats	mm	0			
+retract_lift_enforce	M	Enums				All Surfaces|Top Only|Bottom Only|Top and Bottom	
+retract_on_top_layer	M	Floats					
+retract_restart_extra	M	Floats	mm				
+retract_restart_extra_toolchange	M	Floats	mm				
+retract_when_changing_layer	M	Bools					
+retraction_distances_when_cut	M	Floats		10	18		
+retraction_distances_when_ec	F	Floats	mm	0	10		
+retraction_length	M	Floats	mm				
+retraction_minimum_travel	M	Floats	mm				
+retraction_speed	M	Floats	mm/s				
+role_base_wipe_speed	P	Bool					o
+role_based_wipe_speed	P	Bool					o
+rotate_solid_infill_direction	P	String					
+scan_first_layer	M	Bool					
+scarf_angle_threshold	P	Int	°	0	180		o
+scarf_joint_flow_ratio	P	Float		0	2		o
+scarf_joint_speed	P	FloatOrPercent	mm/s or %	1			o
+scarf_overhang_threshold	P	Percent	%	0			o
+seam_embedded_headroom	P	Float	mm	0	100		o
+seam_gap	P	FloatOrPercent	mm or %	0			o
+seam_placement_away_from_overhangs	P	Bool					o
+seam_position	P	Enum				nearest|aligned|aligned_back|back|random	o
+seam_slope_conditional	P	Bool					o
+seam_slope_entire_loop	P	Bool					o
+seam_slope_gap	P	FloatOrPercent	mm/%	0			o
+seam_slope_inner_walls	P	Bool					o
+seam_slope_min_length	P	Float	mm	0			o
+seam_slope_start_height	P	FloatOrPercent	mm or %	0			o
+seam_slope_steps	P	Int		1			o
+seam_slope_type	P	Enum				none|external|all	o
+separated_infills	P	Bool					o
+set_other_flow_ratios	P	Bool					o
+silent_mode	M	Bool					
+single_extruder_multi_material	M	Bool					
+single_extruder_multi_material_priming	P	Bool					
+single_loop_draft_shield	P	Bool					
+skeleton_infill_density	P	Percent	%	0	100		o
+skeleton_infill_line_width	P	FloatOrPercent	mm	0			o
+skin_infill_density	P	Percent	%	0	100		o
+skin_infill_depth	P	Float	mm	0	100		o
+skin_infill_line_width	P	FloatOrPercent	mm	0			o
+skirt_distance	P	Float	mm	0	60		
+skirt_height	P	Int	layers		10000		
+skirt_loops	P	Int		0	10		
+skirt_per_object	P	Bool					
+skirt_speed	P	Float	mm/s	0			
+skirt_start_angle	P	Float	°	-180	180		o
+skirt_type	P	Enum				combined|perobject	
+slice_closing_radius	P	Float	mm	0			o
+slicing_mode	P	Enum				regular|even_odd|close_holes	o
+slicing_pipeline_plugin	P	Strings					
+slow_down_for_layer_cooling	F	Bools					
+slow_down_layer_time	F	Floats	s	0	1000		
+slow_down_layer_time_BRASS	F	Floats					
+slow_down_layer_time_HS	F	Floats					
+slow_down_layers	P	Int	layers	0			
+slow_down_min_speed	F	Floats	mm/s	0			
+slowdown_end_acc	P	Floats	mm/s²	0			o
+slowdown_end_height	P	Floats	mm	0			o
+slowdown_end_speed	P	Floats	mm/s	0			o
+slowdown_for_curled_perimeters	P	Bools					o
+slowdown_start_acc	P	Floats	mm/s²	0			o
+slowdown_start_height	P	Floats	mm	0			o
+slowdown_start_speed	P	Floats	mm/s	0			o
+small_area_infill_flow_compensation	P	Bool					o
+small_area_infill_flow_compensation_model	P	Strings					
+small_perimeter_speed	P	FloatsOrPercents	mm/s or %	1			o
+small_perimeter_threshold	P	Floats	mm	0			o
+small_support_perimeter_speed	P	FloatsOrPercents	mm/s or %	1			o
+small_support_perimeter_threshold	P	Floats	mm	0			o
+smart_cooling_zones	P	String					
+smooth_coefficient	P	Float		0			o
+smooth_speed_discontinuity_area	P	Bool					o
+solid_infill_direction	P	Float	°	0	360		o
+solid_infill_filament	P	Int		0			o
+solid_infill_rotate_template	P	String	°				o
+sparse_infill_acceleration	P	FloatsOrPercents	mm/s² or %	0			o
+sparse_infill_anchor	P	FloatOrPercent	mm or %			0|1|2|5|10|1000	o
+sparse_infill_anchor_max	P	FloatOrPercent				0|1|2|5|10|1000	o
+sparse_infill_density	P	Percent	%	0	100		o
+sparse_infill_filament	P	Int		0			o
+sparse_infill_filament_id	P	Int		0			o
+sparse_infill_flow_ratio	P	Float		0	2		o
+sparse_infill_lattice_angle_1	P	Float	°	-75	75		o
+sparse_infill_lattice_angle_2	P	Float	°	-75	75		o
+sparse_infill_line_width	P	FloatOrPercent	mm or %	0	1000		o
+sparse_infill_pattern	P	Enum				rectilinear|alignedrectilinear|zigzag|crosszag|lockedzag|line|grid|triangles|tri-hexagon|cubic|adaptivecubic|quartercubic|supportcubic|lightning|honeycomb|3dhoneycomb|lateral-honeycomb|lateral-lattice|crosshatch|tpmsd|tpmsfk|gyroid|concentric|hilbertcurve|archimedeanchords|octagramspiral	o
+sparse_infill_rotate_template	P	String	°				o
+sparse_infill_smooth_factor	P	Percent	%	0	100		o
+sparse_infill_speed	P	Floats	mm/s	1			o
+sparse_infill_strategy	P	String					o
+sparse_infill_volumetric_flow	P	String					o
+speed_limit_to_height	P	String					
+speed_limit_to_height_enable	P	String					
+spiral_finishing_flow_ratio	P	Float		0	1		
+spiral_mode	P	Bool					
+spiral_mode_max_xy_smoothing	P	FloatOrPercent	mm or %	0	1000		
+spiral_mode_smooth	P	Bool					
+spiral_starting_flow_ratio	P	Float		0	1		
+staggered_inner_seams	P	Bool					o
+standby_temperature_delta	P	Int					
+start_end_points	M	Points					
+sub_top_surface_pattern	P	String					o
+supertack_plate_temp	F	Ints		0	120		
+supertack_plate_temp_initial_layer	F	Ints		0	120		
+support_air_filtration	M	Bool					
+support_angle	P	Float	°	0	359		o
+support_base_pattern	P	Enum				default|rectilinear|rectilinear-grid|honeycomb|lightning|hollow	o
+support_base_pattern_spacing	P	Float	mm	0			o
+support_base_pattern_tree	P	String					
+support_bottom_interface_spacing	P	Float	mm	0			o
+support_bottom_z_distance	P	Float	mm	0			o
+support_chamber_temp_control	M	Bool					
+support_cooling_filter	M	Bool					
+support_critical_regions_only	P	Bool					o
+support_expansion	P	Float	mm				o
+support_fast_purge_mode	M	Bool					
+support_filament	P	Int		0			o
+support_flow_ratio	P	Float		0	2		o
+support_interface_bottom_layers	P	Int	layers	-1		-1	o
+support_interface_filament	P	Int		0			o
+support_interface_flow_ratio	P	Float		0	2		o
+support_interface_loop_pattern	P	Bool					o
+support_interface_min_area	P	String					
+support_interface_not_for_body	P	Bool					o
+support_interface_pattern	P	Enum				auto|rectilinear|concentric|spiralinset|rectilinear_interlaced|grid	o
+support_interface_spacing	P	Float	mm	0			o
+support_interface_speed	P	Floats	mm/s	1			o
+support_interface_top_layers	P	Int	layers	0		0|1|2|3	o
+support_interface_volumetric_flow	P	String					o
+support_ironing	P	Bool					o
+support_ironing_direction	P	Float	°	0	360		o
+support_ironing_flow	P	Percent	%	0	100		o
+support_ironing_inset	P	Float	mm	0	100		o
+support_ironing_pattern	P	Enum				rectilinear|concentric	o
+support_ironing_spacing	P	Float	mm	0	1		o
+support_ironing_speed	P	Float	mm/s	0			o
+support_line_width	P	FloatOrPercent	mm or %	0	1000		o
+support_material_interface_fan_speed	F	Ints	%	-1	100		
+support_multi_bed_types	M	Bool					
+support_object_first_layer_gap	P	Float	mm	0	10		o
+support_object_skip_flush	M	Bool					
+support_object_xy_distance	P	Float	mm	0	10		o
+support_on_build_plate_only	P	Bool					o
+support_parallel_printheads	M	Bool					
+support_remove_small_overhang	P	Bool					o
+support_speed	P	Floats	mm/s	1			o
+support_style	P	Enum				default|grid|snug|organic|tree_slim|tree_strong|tree_hybrid	o
+support_threshold_angle	P	Int	°	0	90		o
+support_threshold_overlap	P	FloatOrPercent	mm or %	0	100		o
+support_top_z_distance	P	Float	mm	0		0|0.1|0.2	o
+support_type	P	Enum				normal(auto)|tree(auto)|normal(manual)|tree(manual)	o
+support_volumetric_flow	P	String					o
+support_xy_overrides_z	P	String					
+symmetric_infill_y_axis	P	Bool					o
+sync_auxiliary_fan_to_second_fan	M	Bool					
+temperature_vitrification	F	Ints					
+template_custom_gcode	M	String					
+textured_cool_plate_temp	F	Ints		0	300		
+textured_cool_plate_temp_initial_layer	F	Ints		0	120		
+textured_plate_temp	F	Ints		0	300		
+textured_plate_temp_initial_layer	F	Ints		0	300		
+thick_bridges	P	Bool					o
+thick_internal_bridges	P	Bool					o
+thick_wave_bridges	P	String					o
+thumbnail_size	M	Points					
+thumbnails	M	String					
+thumbnails_format	M	Enum				PNG|JPG|QOI|BTT_TFT|COLPIC	
+thumbnails_internal	M	String					
+thumbnails_internal_switch	M	Float					
+time_cost	M	Float	money/h	0			
+time_lapse_gcode	M	String					
+timelapse_type	P	Enum				0|1	
+tool_change_on_wipe_tower	M	Bool					
+toolchange_cyclic_first_layer	P	Bool					
+toolchange_cyclic_order	P	String					
+toolchange_cyclic_reduce_purge	P	String					
+toolchange_ordering	P	Enum				default|cyclic	
+top_area_threshold	P	Percent	%	0	500		o
+top_bottom_infill_wall_overlap	P	Percent	%				o
+top_color_penetration_layers	P	Int	layers	0			o
+top_layer_direction	P	Float	°	-1	360		o
+top_one_wall_type	P	Enum				not apply|all top|topmost	o
+top_shell_layers	P	Int	layers	0			o
+top_shell_thickness	P	Float	mm	0			o
+top_solid_infill_flow_ratio	P	Floats		0	2		o
+top_surface_acceleration	P	Floats	mm/s²	0			o
+top_surface_density	P	Percent	%	0	100		o
+top_surface_expansion	P	Float	mm	0			o
+top_surface_expansion_direction	P	Enum				inward_and_outward|inward|outward	o
+top_surface_expansion_margin	P	Float	mm	0	10		o
+top_surface_filament_id	P	Int		0			o
+top_surface_fill_order	P	Enum				default|outward|inward	o
+top_surface_global_fill	P	String					o
+top_surface_jerk	P	Floats	mm/s	0			o
+top_surface_line_width	P	FloatOrPercent	mm or %	0	1000		o
+top_surface_pattern	P	Enum				monotonic|monotonicline|rectilinear|alignedrectilinear|concentric|spiralinset|hilbertcurve|archimedeanchords|octagramspiral	o
+top_surface_speed	P	Floats	mm/s	1			o
+top_surface_volumetric_flow	P	String					o
+top_z_overrides_xy_distance	P	Bool					
+tpms_end_infill_density	P	String					
+tpms_gradual_direction	P	String					
+tpms_start_infill_density	P	String					
+travel_acceleration	P	Floats	mm/s²	0			o
+travel_jerk	P	Floats	mm/s	0			o
+travel_short_distance_acceleration	P	Floats	mm/s²	0			
+travel_slope	M	Floats	°	1	90		
+travel_speed	P	Floats	mm/s	1			
+travel_speed_z	P	Floats	mm/s	0			
+tree_hybrid_cross_height	P	String					
+tree_support_adaptive_layer_height	P	Bool					o
+tree_support_angle_slow	P	Float	°	10	85		o
+tree_support_auto_brim	P	Bool					o
+tree_support_branch_angle	P	Float	°	0	60		o
+tree_support_branch_angle_organic	P	Float	°	0	60		o
+tree_support_branch_diameter	P	Float	mm	1.0	10		o
+tree_support_branch_diameter_angle	P	Float	°	0	15		o
+tree_support_branch_diameter_double_wall	P	String					
+tree_support_branch_diameter_organic	P	Float	mm	1.0	10		o
+tree_support_branch_distance	P	Float	mm	1.0	10		o
+tree_support_branch_distance_organic	P	Float	mm	1.0	10		o
+tree_support_brim_width	P	Float		0.0			o
+tree_support_tip_diameter	P	Float	mm				o
+tree_support_top_rate	P	Percent	%	5			o
+tree_support_wall_count	P	Int		0	2		o
+tree_support_wall_count_tree	P	String					
+unprintable_filament_types	M	Strings					
+unsupported_wall_last	P	Bool					o
+upward_compatible_machine	M	Strings					
+use_3mf	M	Bool					
+use_firmware_retraction	M	Bool					
+use_relative_e_distances	M	Bool					
+vertical_shell_speed	P	FloatsOrPercents	mm/s or %	0			o
+volumetric_speed_coefficients	F	Strings					
+wait_for_temp_on_wipe_tower	M	Bool					
+wall_direction	P	Enum				ccw|cw	o
+wall_distribution_count	P	Int		1			o
+wall_filament	P	Int		0			o
+wall_generator	P	Enum				classic|arachne	o
+wall_loops	P	Int		0	1000		o
+wall_maximum_deviation	P	Float	mm				o
+wall_maximum_resolution	P	Float	mm	0.005			o
+wall_sequence	P	Enum				inner wall/outer wall|outer wall/inner wall|inner-outer-inner wall	o
+wall_transition_angle	P	Float	°				o
+wall_transition_filter_deviation	P	Percent	%	0			o
+wall_transition_length	P	Percent	%	0			o
+wave_bridge_speed	P	String					o
+wipe	M	Bools					
+wipe_before_external_loop	P	Bool					o
+wipe_distance	M	Floats	mm	0			
+wipe_inward	P	Bool					o
+wipe_inward_distance	P	FloatOrPercent	mm or %	0	100		o
+wipe_on_loops	P	Bool					o
+wipe_speed	P	FloatOrPercent	mm/s or %	0			o
+wipe_tower_bridging	P	Float	mm				
+wipe_tower_cone_angle	P	Float	°				
+wipe_tower_extra_flow	P	Percent	%				
+wipe_tower_extra_rib_length	P	Float	mm		300		
+wipe_tower_extra_spacing	P	Percent	%				
+wipe_tower_filament	P	Int		0			
+wipe_tower_fillet_wall	P	Bool					
+wipe_tower_max_purge_speed	P	Float	mm/s	10			
+wipe_tower_no_sparse_layers	P	Bool					
+wipe_tower_rib_width	P	Float	mm	0	300		
+wipe_tower_rotation_angle	P	Float	°				
+wipe_tower_sparse_layers_combination	P	Bool					
+wipe_tower_type	M	Enum				type1|type2	
+wipe_tower_wall_type	P	Enum				rectangle|cone|rib	
+wipe_tower_x	P	String					
+wipe_tower_y	P	String					
+wiping_volumes_extruders	P	Floats					
+wrapping_detection_gcode	M	String					
+wrapping_detection_layers	M	Int		0			
+wrapping_exclude_area	M	Points					
+xy_contour_compensation	P	Float	mm				o
+xy_hole_compensation	P	Float	mm				o
+z_direction_outwall_speed_continuous	P	Bool					
+z_hop	M	Floats	mm	0	5		
+z_hop_types	M	Enums				Auto Lift|Normal Lift|Slope Lift|Spiral Lift	
+z_offset	M	Float	mm				
+zaa_dont_alternate_fill_direction	P	Bool					o
+zaa_enabled	P	Bool					o
+zaa_min_z	P	Float	mm	0	100		o
+zaa_minimize_perimeter_height	P	Float	°	0	90		o

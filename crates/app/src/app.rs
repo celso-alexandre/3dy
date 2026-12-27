@@ -889,6 +889,15 @@ impl App {
         self.plate_to_show = None;
     }
 
+    pub fn speak(&mut self, ctx: &egui::Context, code: &str) {
+        let Some(language) = slicer_language::named(code) else { return };
+        slicer_language::choose(language);
+        theme::install_fonts(ctx);
+        self.preferences.set_language(slicer_language::current().code);
+        self.desk.workspace_mut().follow_language();
+        ctx.request_repaint();
+    }
+
     pub fn follow_theme(&mut self, ctx: &egui::Context) {
         self.system_theme.update();
         self.preferences.remember_system_dark(self.system_theme.is_dark);

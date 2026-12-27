@@ -1,0 +1,21 @@
+[refusal]
+missing = "No hay un programa para hacer modelos 3D desde fotos en este equipo."
+no_protection = "No pude abrir con protección el programa que hace modelos 3D. No cambió nada."
+weak_graphics = "Este equipo no puede hacer modelos 3D: la tarjeta gráfica necesita {needed} GB de memoria y tiene {found} GB."
+weak_memory = "Este equipo no puede hacer modelos 3D: necesita {needed} GB de memoria y tiene {found} GB."
+busy_game = "Hay un juego abierto. Ciérralo para hacer el modelo 3D."
+busy_graphics = "Otro programa ocupa la tarjeta gráfica: hacen falta {needed} GB libres y hay {found} GB."
+busy_memory = "El equipo no tiene memoria libre: hacen falta {needed} GB y hay {found} GB. Cierra algún programa."
+busy_card = "Otro programa está usando la tarjeta gráfica. No cambió nada."
+busy_slicing = "El laminado está usando la memoria. No cambió nada."
+out_of_graphics = "Faltó memoria en la tarjeta gráfica. No cambió nada."
+out_of_memory = "Faltó memoria en el equipo. No cambió nada."
+too_slow = "El modelo 3D tardó demasiado y se detuvo. No cambió nada."
+broken = "El programa que hace modelos 3D se detuvo a la mitad. No cambió nada."
+
+[waiting]
+model = "se está haciendo otro modelo 3D"
+card = "otro programa está usando la tarjeta gráfica"
+graphics = "falta memoria libre en la tarjeta gráfica"
+memory = "falta memoria libre en el equipo"
+slicing = "el laminado tiene que terminar, porque no hay memoria para los dos"

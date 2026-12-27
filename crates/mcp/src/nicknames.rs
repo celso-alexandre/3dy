@@ -1,10 +1,17 @@
+use std::collections::HashMap;
 use std::io;
 use std::path::{Path, PathBuf};
+use std::sync::LazyLock;
 
 use crate::knowledge::plain;
 use crate::text::say;
 
 const LONGEST: usize = 120;
+
+fn outside(key: &str) -> &'static str {
+    static NAMES: LazyLock<HashMap<String, String>> = LazyLock::new(|| slicer_language::parse(include_str!("../text/outside.toml")));
+    NAMES.get(key).map_or("", String::as_str)
+}
 
 #[derive(Clone, Debug, Default)]
 pub struct Nicknames {
@@ -55,7 +62,7 @@ impl Nicknames {
         let home = folder("HOME");
         let data = folder("XDG_DATA_HOME").or_else(|| Some(home.clone()?.join(".local/share")));
         let own = data.map(|data| data.join("3dy/nicknames.tsv"));
-        let shop = home.map(|home| (home.join(say!("nickname.shop_catalog")), home.join("Downloads")));
+        let shop = home.map(|home| (home.join(outside("nickname.shop_catalog")), home.join("Downloads")));
         Self { own, shop }
     }
 
@@ -75,9 +82,9 @@ impl Nicknames {
             own.map(|(name, path)| Nickname { name: name.to_owned(), path: PathBuf::from(path) }).collect();
         found.reverse();
         if let Some((catalog, files)) = &self.shop {
-            let start = say!("nickname.shop_row");
+            let start = outside("nickname.shop_row");
             let text = read(catalog);
-            for line in text.lines().filter(|line| line.starts_with(&start)) {
+            for line in text.lines().filter(|line| line.starts_with(start)) {
                 if let [_, name, path, ..] = &quoted(line)[..] {
                     found.push(Nickname { name: name.clone(), path: files.join(path) });
                 }
@@ -162,7 +169,7 @@ mod tests {
     #[test]
     fn names_of_the_shop_are_read_and_own_ones_win() {
         let folder = folder("shop");
-        let row = say!("nickname.shop_row");
+        let row = outside("nickname.shop_row");
         let catalog = folder.join("catalog.sql");
         std::fs::write(&catalog, format!("{row}'bird','Bird''s nest','toys/nest.3mf','','2026')\nother('x')\n{row}broken\n")).expect("written");
         let names = Nicknames::new(folder.join("names.tsv"), Some((catalog, PathBuf::from("/files"))));

@@ -22,7 +22,7 @@ pub enum Trouble {
 }
 
 fn gigabytes(bytes: u64) -> String {
-    format!("{:.1}", bytes as f64 / f64::from(1 << 30)).replace('.', ",").trim_end_matches(",0").to_owned()
+    slicer_language::decimal(format!("{:.1}", bytes as f64 / f64::from(1 << 30)).trim_end_matches(".0"))
 }
 
 impl Trouble {

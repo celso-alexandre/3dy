@@ -5,6 +5,7 @@ edition.workspace = true
 publish.workspace = true
 
 [dependencies]
+slicer-language.workspace = true
 slicer-model.workspace = true
 slicer-threemf.workspace = true
 slicer-project.workspace = true

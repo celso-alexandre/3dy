@@ -1,8 +1,11 @@
 use std::collections::{BTreeMap, BTreeSet};
-use std::sync::LazyLock;
+use std::sync::OnceLock;
 
-static SOURCE: &str = include_str!("../text/settings.pt-BR.tsv");
-static STANDARD: LazyLock<Knowledge> = LazyLock::new(|| Knowledge::parse(SOURCE));
+use slicer_language::{ENGLISH, LANGUAGES, Script};
+
+static FACTS: &str = include_str!("../text/settings.tsv");
+static NAMES: [&str; LANGUAGES.len()] = slicer_language::every_language!("text/settings.", ".tsv");
+static STANDARD: [OnceLock<Knowledge>; LANGUAGES.len()] = [const { OnceLock::new() }; LANGUAGES.len()];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Owner {
@@ -26,15 +29,21 @@ pub struct KnownSetting {
     pub fits_pieces: bool,
 }
 
+type Names = BTreeMap<&'static str, Vec<&'static str>>;
+
+fn names(source: &'static str) -> Names {
+    source.lines().filter_map(|line| line.split_once('\t')).map(|(key, names)| (key, names.split('\t').collect())).collect()
+}
+
 #[derive(Debug, Default)]
 pub struct Knowledge {
     settings: BTreeMap<&'static str, KnownSetting>,
 }
 
 impl KnownSetting {
-    fn parse(line: &'static str) -> Option<Self> {
+    fn parse(line: &'static str, english: &Names, own: &Names) -> Option<Self> {
         let fields: Vec<&'static str> = line.split('\t').collect();
-        let [key, owner, kind, name, english, category, unit, least, most, options, pieces] = fields[..] else {
+        let [key, owner, kind, unit, least, most, options, pieces] = fields[..] else {
             return None;
         };
         let owner = match owner {
@@ -42,17 +51,21 @@ impl KnownSetting {
             "F" => Owner::Filament,
             _ => Owner::Process,
         };
+        let of = |names: &Names, field: usize| names.get(key).and_then(|fields| fields.get(field)).copied().filter(|name| !name.is_empty());
+        let best = |field: usize| of(own, field).or_else(|| of(english, field)).unwrap_or_default();
+        let label = |names: &Names, place: usize| of(names, 2)?.split('|').nth(place).filter(|label| !label.is_empty());
+        let labeled = |(place, option): (usize, &'static str)| (option, label(own, place).or_else(|| label(english, place)).unwrap_or(option));
         Some(Self {
             key,
             owner,
             kind,
-            name,
-            english,
-            category,
+            name: best(0),
+            english: of(english, 0).unwrap_or_default(),
+            category: best(1),
             unit,
             least: least.parse().ok(),
             most: most.parse().ok(),
-            options: options.split('|').filter_map(|option| option.split_once('=')).collect(),
+            options: options.split('|').filter(|option| !option.is_empty()).enumerate().map(labeled).collect(),
             fits_pieces: pieces == "o",
         })
     }
@@ -95,12 +108,21 @@ impl KnownSetting {
 
 pub fn plain(text: &str) -> String {
     let letters = text.chars().flat_map(char::to_lowercase).map(|letter| match letter {
-        'á' | 'à' | 'â' | 'ã' => 'a',
-        'é' | 'ê' => 'e',
-        'í' => 'i',
-        'ó' | 'ô' | 'õ' => 'o',
-        'ú' | 'ü' => 'u',
-        'ç' => 'c',
+        'á' | 'à' | 'â' | 'ã' | 'ä' | 'å' | 'ă' | 'ą' => 'a',
+        'é' | 'è' | 'ê' | 'ë' | 'ě' | 'ę' => 'e',
+        'í' | 'ì' | 'î' | 'ï' | 'ı' => 'i',
+        'ó' | 'ò' | 'ô' | 'õ' | 'ö' | 'ő' | 'ø' => 'o',
+        'ú' | 'ù' | 'û' | 'ü' | 'ů' | 'ű' => 'u',
+        'ý' | 'ÿ' => 'y',
+        'ç' | 'č' | 'ć' => 'c',
+        'ñ' | 'ň' | 'ń' => 'n',
+        'š' | 'ś' | 'ş' | 'ș' => 's',
+        'ž' | 'ź' | 'ż' => 'z',
+        'ř' => 'r',
+        'ť' | 'ţ' | 'ț' => 't',
+        'ď' => 'd',
+        'ł' => 'l',
+        'ğ' => 'g',
         '_' | '-' | '/' => ' ',
         other => other,
     });
@@ -108,13 +130,15 @@ pub fn plain(text: &str) -> String {
 }
 
 impl Knowledge {
-    fn parse(source: &'static str) -> Self {
-        let settings = source.lines().filter_map(KnownSetting::parse).map(|setting| (setting.key, setting)).collect();
+    fn in_language(position: usize) -> Self {
+        let (english, own) = (names(NAMES[ENGLISH]), names(NAMES[position]));
+        let settings = FACTS.lines().filter_map(|line| KnownSetting::parse(line, &english, &own)).map(|setting| (setting.key, setting)).collect();
         Self { settings }
     }
 
     pub fn standard() -> &'static Self {
-        &STANDARD
+        let position = slicer_language::position();
+        STANDARD[position].get_or_init(|| Self::in_language(position))
     }
 
     pub fn get(&self, key: &str) -> Option<&KnownSetting> {
@@ -127,6 +151,7 @@ impl Knowledge {
 
     pub fn search<'a>(&self, query: &str, keys: impl Iterator<Item = &'a String>) -> Vec<(usize, &'a String)> {
         let query = plain(query.trim());
+        let has_spaces = slicer_language::current().script == Script::Common || slicer_language::current().script == Script::Korean;
         let words: Vec<&str> = query.split_whitespace().filter(|word| word.len() > 1).collect();
         if words.is_empty() {
             return Vec::new();
@@ -141,7 +166,7 @@ impl Knowledge {
                     return Some((1000, key));
                 }
                 let score = |word: &&str| {
-                    let starts = |text: &str| text.split_whitespace().any(|other| other.starts_with(stem(word)));
+                    let starts = |text: &str| !has_spaces && text.contains(word) || text.split_whitespace().any(|other| other.starts_with(stem(word)));
                     let points = [(starts(&name), 5), (starts(&own), 4), (starts(&english), 4), (starts(&category), 2)];
                     points.iter().filter(|(fits, _)| *fits).map(|(_, points)| points).max().copied().unwrap_or(0)
                 };

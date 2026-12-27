@@ -2,31 +2,17 @@ pub use slicer_mcp::Cents;
 
 pub fn parse(text: &str) -> Option<Cents> {
     let text = text.trim().trim_start_matches('$').trim();
-    let (whole, fraction) = text.split_once(',').unwrap_or((text, "0"));
-    let digits = |part: &str| !part.is_empty() && part.bytes().all(|b| b.is_ascii_digit());
-    if !digits(fraction) || fraction.len() > 2 {
+    let (whole, fraction) = slicer_language::read_grouped(text)?;
+    if fraction.len() > 2 || whole >= 1_000_000 {
         return None;
     }
-    let groups: Vec<&str> = whole.split('.').collect();
-    let grouped = groups.len() == 1 || (groups[0].len() <= 3 && groups[1..].iter().all(|g| g.len() == 3));
-    if !groups.iter().all(|g| digits(g)) || !grouped {
-        return None;
-    }
-    let units: u64 = groups.concat().parse().ok().filter(|r| *r < 1_000_000)?;
     let cents = fraction.parse::<u64>().ok()? * if fraction.len() == 1 { 10 } else { 1 };
-    Some(units * 100 + cents).filter(|total| *total > 0)
+    Some(whole * 100 + cents).filter(|total| *total > 0)
 }
 
 pub fn plain(cents: Cents) -> String {
-    let digits = (cents / 100).to_string();
-    let mut whole = String::new();
-    for (index, digit) in digits.chars().enumerate() {
-        if index > 0 && (digits.len() - index).is_multiple_of(3) {
-            whole.push('.');
-        }
-        whole.push(digit);
-    }
-    if cents.is_multiple_of(100) { whole } else { format!("{whole},{:02}", cents % 100) }
+    let whole = slicer_language::grouped(cents / 100);
+    if cents.is_multiple_of(100) { whole } else { format!("{whole}{}", slicer_language::decimal(&format!(".{:02}", cents % 100))) }
 }
 
 #[allow(dead_code)]

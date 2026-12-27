@@ -1,0 +1,21 @@
+[refusal]
+missing = "There is no program on this computer to make 3D models from photos."
+no_protection = "I couldn't open the 3D model program with protection. Nothing was changed."
+weak_graphics = "This computer can't make 3D models: the graphics card needs {needed} GB of memory and has {found} GB."
+weak_memory = "This computer can't make 3D models: it needs {needed} GB of memory and has {found} GB."
+busy_game = "A game is open. Close it to make the 3D model."
+busy_graphics = "Another program is using the graphics card: {needed} GB must be free and there are {found} GB."
+busy_memory = "The computer is out of free memory: it needs {needed} GB and there are {found} GB. Close a program."
+busy_card = "Another program is using the graphics card. Nothing was changed."
+busy_slicing = "Slicing is using the memory. Nothing was changed."
+out_of_graphics = "The graphics card ran out of memory. Nothing was changed."
+out_of_memory = "The computer ran out of memory. Nothing was changed."
+too_slow = "The 3D model took too long and was stopped. Nothing was changed."
+broken = "The program that makes 3D models stopped halfway. Nothing was changed."
+
+[waiting]
+model = "another 3D model is being made"
+card = "another program is using the graphics card"
+graphics = "the graphics card is short of free memory"
+memory = "the computer is short of free memory"
+slicing = "slicing has to finish, because there isn't memory for both"

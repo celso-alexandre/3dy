@@ -156,7 +156,7 @@ impl App {
                 self.run(text("step.settings"), commands, None);
             }
             None => {
-                let number = |value: f64| value.to_string().replace('.', ",");
+                let number = |value: f64| slicer_language::decimal(&value.to_string());
                 self.ui.notice = Some(match settings::limits(&entry.key) {
                     Some((least, most)) => fill("settings.limits", &[("least", &number(least)), ("most", &number(most))]),
                     None => text("settings.wrong").to_owned(),
@@ -329,7 +329,7 @@ impl App {
             }
         }
         let place = Rect::from_center_size(pos2(x + 70.0, middle), vec2(78.0, 28.0));
-        let shown = format!("{}{unit}", current.trim_end_matches('%').replace('.', ","));
+        let shown = format!("{}{unit}", slicer_language::decimal(current.trim_end_matches('%')));
         if let Some(typed) = self.field(ui, place, Field::Setting(key.to_owned()), &shown, semibold(13.5), egui::Align::Center) {
             wanted = Some(typed.trim().trim_end_matches(unit.trim()).trim().to_owned());
         }

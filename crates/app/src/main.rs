@@ -97,6 +97,7 @@ fn limit_memory(arguments: &[OsString]) {
 
 fn main() -> ExitCode {
     let arguments: Vec<OsString> = std::env::args_os().skip(1).collect();
+    slicer_language::start(preferences::Preferences::standard().language());
     let is_asked = |names: [&str; 2]| arguments.first().is_some_and(|word| names.iter().any(|name| word == name));
     if is_asked(["--help", "-h"]) {
         println!("{}", text::text("command_line.help").replace("\\n", "\n"));

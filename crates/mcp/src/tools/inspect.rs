@@ -329,10 +329,27 @@ fn settings(
     Ok(plates.map(|plate| super::settings::describe(document, plate, knowledge, &mut tab.aliases, &asked)).collect())
 }
 
+fn prints(workspace: &Workspace, arguments: &Value) -> Result<Value, Answer> {
+    let days = text(arguments, "days").map(|days| days.split_once("..").unwrap_or((days, days)));
+    let is_wrong = |day: &str| !day.is_empty() && !crate::prints::is_day(day);
+    if days.is_some_and(|(first, last)| is_wrong(first) || is_wrong(last)) {
+        return Err(fail!("bad_arguments").with("where", "days").with("reason", "write YYYY-MM-DD, or first..last"));
+    }
+    let day = |day: &str| (!day.is_empty()).then(|| day.to_owned());
+    let (since, until) = days.map_or((None, None), |(first, last)| (day(first), day(last)));
+    let asked = crate::prints::Asked { query: text(arguments, "query").unwrap_or_default().to_owned(), since, until };
+    let known = match workspace.prints.as_ref().map(crate::prints::PrintLog::read) {
+        Some(Ok(known)) => known,
+        None => Vec::new(),
+        Some(Err(error)) => return Ok(json!({"unreadable": error.to_string()})),
+    };
+    Ok(crate::prints::report(&known, &asked))
+}
+
 pub fn inspect(workspace: &mut Workspace, arguments: &Value) -> Result<Answer, Answer> {
     let what = texts(arguments, "what");
     let has = |wanted: &str| what.iter().any(|what| what == wanted);
-    let is_global = !what.is_empty() && what.iter().all(|what| matches!(what.as_str(), "printers" | "prices"));
+    let is_global = !what.is_empty() && what.iter().all(|what| matches!(what.as_str(), "printers" | "prices" | "prints"));
     let is_empty = workspace.tabs.is_empty() && arguments.get("doc").is_none();
     if is_global || is_empty {
         let mut answer = Answer::new(json!({}));
@@ -341,6 +358,9 @@ pub fn inspect(workspace: &mut Workspace, arguments: &Value) -> Result<Answer, A
         }
         if has("printers") || !is_global {
             answer = answer.with("printers", printers(workspace));
+        }
+        if has("prints") {
+            answer = answer.with("prints", prints(workspace, arguments)?);
         }
         return Ok(if has("prices") { answer.with("prices", prices(workspace)) } else { answer });
     }
@@ -378,6 +398,7 @@ pub fn inspect(workspace: &mut Workspace, arguments: &Value) -> Result<Answer, A
             "cost" => answer.with("cost", workspace.costs(position)),
             "printers" => answer.with("printers", printers(workspace)),
             "prices" => answer.with("prices", prices(workspace)),
+            "prints" => answer.with("prints", prints(workspace, arguments)?),
             "strength" => {
                 let (position, ids, wanted) = super::strength::wanted(workspace, arguments)?;
                 answer.with("strength", super::strength::report(workspace, position, &ids, &wanted))

@@ -1,0 +1,269 @@
+[problem.engine_missing]
+cause = "{program} no está instalado en este equipo."
+advice = "Instala {program} desde la tienda de aplicaciones e inténtalo de nuevo."
+[problem.unknown_plate]
+cause = "Esta placa ya no existe."
+advice = "Elige otra placa."
+[problem.no_machine]
+cause = "Esta placa todavía no tiene impresora."
+advice = "Elige la impresora de esta placa."
+[problem.other_printer]
+cause = "Los ajustes de esta placa son de la {settings}, pero va a la {machine}."
+advice = "Elige de nuevo la impresora para adaptar los ajustes."
+[problem.empty_plate]
+cause = "Esta placa no tiene ninguna pieza para imprimir."
+advice = "Pon una pieza en la placa."
+[problem.blank_purge]
+cause = "Falta calcular la purga del color {from} al color {to}."
+advice = "Pide calcular la purga de esta placa."
+[problem.too_many_colors]
+cause = "Esta placa usa {colors} colores y la impresora solo tiene {places}."
+advice = "Junta colores parecidos o usa la impresora con más colores."
+[problem.broken_mesh]
+cause = "La malla de la pieza {piece} está dañada."
+advice = "Repara la pieza o importa el modelo de nuevo."
+[problem.outside_plate]
+cause = "Estas piezas están fuera de la placa o son demasiado grandes: {pieces}."
+advice = "Mueve, gira o reduce las piezas para que quepan en la placa."
+[problem.unreachable]
+cause = "Alguna parte de la impresión quedó donde la impresora no llega."
+advice = "Aleja las piezas, los soportes y la torre de los bordes de la placa."
+[problem.pieces_collide]
+cause = "Hay piezas demasiado cerca unas de otras."
+advice = "Separa las piezas."
+[problem.tower_collides]
+cause = "La torre de purga toca una pieza."
+advice = "Mueve la torre o las piezas."
+[problem.not_enough_memory]
+cause = "Falta memoria libre: necesita {needed} GB y hay {available} GB."
+advice = "Cierra otros programas e inténtalo de nuevo."
+[problem.out_of_memory]
+cause = "La pieza es demasiado pesada: pasó del límite de {limit} GB de memoria."
+advice = "Simplifica el modelo o divídelo en dos placas."
+[problem.timed_out]
+cause = "El laminado pasó de {minutes} minutos y se detuvo."
+advice = "Simplifica el modelo o usa capas más gruesas."
+[problem.busy]
+cause = "Otro trabajo pesado todavía está usando el equipo: {other}."
+advice = "Espera a que termine e inténtalo de nuevo."
+[problem.cancelled]
+cause = "El laminado se canceló."
+advice = "Lamina de nuevo cuando quieras."
+[problem.settings_refused]
+cause = "El laminador rechazó un ajuste de esta placa: {details}."
+advice = "Vuelve ese ajuste a lo normal."
+[problem.temperatures_differ]
+cause = "Los filamentos de esta placa necesitan temperaturas muy distintas."
+advice = "Usa filamentos del mismo tipo en la misma placa."
+[problem.plate_type_unsuitable]
+cause = "Este filamento no sirve para el tipo de lámina elegido."
+advice = "Cambia el tipo de lámina o el filamento."
+[problem.spiral_impossible]
+cause = "El modo vaso no funciona con esta placa."
+advice = "Desactiva el modo vaso o deja solo una pieza de un color."
+[problem.layers_need_other_support]
+cause = "Esta placa tiene capas de alturas distintas, y el soporte de árbol orgánico no funciona con ellas."
+advice = "Cambia el soporte al de árbol híbrido. Las capas quedan como están."
+[problem.nothing_in_layers]
+cause = "Alguna pieza tiene capas vacías o queda en el aire: {details}."
+advice = "Apoya la pieza en la placa o repara el modelo."
+[problem.crashed]
+cause = "El laminador se cerró solo a mitad del trabajo."
+advice = "Inténtalo de nuevo. Si se repite, revisa si el modelo tiene un defecto."
+[problem.failed]
+cause = "El laminador no pudo laminar esta placa (código {code})."
+advice = "Revisa las piezas y los ajustes de esta placa."
+[problem.bad_result]
+cause = "El archivo laminado salió incompleto."
+advice = "Lamina de nuevo."
+[problem.no_protection]
+cause = "No pude limitar la memoria del laminador, así que no laminé."
+advice = "Reinicia el equipo e inténtalo de nuevo."
+[problem.disk]
+cause = "No pude escribir los archivos del laminado."
+advice = "Mira si hay espacio libre en el disco."
+[finding.merged_pieces]
+cause = "Piezas pegadas en la primera capa: {pieces}."
+advice = "Separa esas piezas para que no salgan pegadas."
+[finding.tower_crosses]
+cause = "La torre de purga pasa por dentro de: {pieces}. Impresa así, arruina la pieza."
+advice = "Aleja la torre de esa pieza y lamina de nuevo."
+[finding.pieces_cross]
+cause = "Piezas impresas una dentro de otra: {pieces}."
+advice = "Separa esas piezas y lamina de nuevo."
+[finding.tower_in_support]
+cause = "La torre de purga pasa por dentro del soporte. Uno puede derribar al otro durante la impresión."
+advice = "Aleja la torre y lamina de nuevo."
+[finding.tower_touches_support]
+cause = "La torre de purga toca el soporte."
+advice = "Suele imprimir bien, pero con más espacio es más seguro."
+[finding.head_hits_piece]
+cause = "Al imprimir una pieza a la vez, el cabezal de la impresora choca con: {pieces}."
+advice = "Separa las piezas o imprímelas todas al mismo tiempo."
+[finding.tower_outside]
+cause = "La torre de purga se sale {over} mm de la placa, {side}."
+advice = "Mueve la torre dentro de la placa."
+[finding.support_outside]
+cause = "El soporte se sale {over} mm de la placa, {side}."
+advice = "Aleja la pieza de ese borde."
+[finding.piece_outside]
+cause = "Parte de la pieza se sale {over} mm de la placa, {side}."
+advice = "Mueve la pieza dentro de la placa."
+[finding.unknown_pieces]
+cause = "No reconocí todas las piezas en el archivo laminado, así que puede faltar el peso por pieza."
+advice = "Revisa las capas antes de imprimir."
+[finding.drawn_pictures]
+cause = "Las fotos del archivo son un dibujo simple, visto desde arriba."
+advice = "Eso no cambia la impresión."
+[finding.weight_differs]
+cause = "El peso que calculé ({ours} g) es distinto del peso del programa oficial ({official} g)."
+advice = "Revisa las capas antes de imprimir."
+[finding.setting_ignored]
+cause = "El programa oficial no usó estos ajustes de esta placa: {settings}."
+advice = "No imprimas. Lamina de nuevo."
+[finding.unused_color]
+cause = "Estos colores de la placa no aparecen en la impresión: {colors}."
+advice = "Si la parte de color es muy fina, agranda un poco el dibujo."
+[finding.roll_not_listed]
+cause = "Anycubic Slicer no va a mostrar el color {color} en la lista de bobinas de la ventana de envío, pero es el primero que se imprime."
+advice = "Antes de enviar, revisa qué bobina va a usar la impresora para ese color."
+[problem.disk_full]
+cause = "El disco está casi lleno: necesita {needed} GB libres y hay {available} GB."
+advice = "Borra archivos que ya no uses e inténtalo de nuevo."
+[finding.setting_unused]
+cause = "El programa de esta impresora no usa estos ajustes: {settings}."
+advice = "Revisa las capas antes de imprimir."
+[problem.dangerous]
+cause = "No laminé esta placa por seguridad. {danger}"
+advice = "Usa los comandos y las temperaturas normales de la impresora."
+[finding.layer_change_lost]
+cause = "Un cambio de color o un comando que el archivo pide a mitad de la impresión no salió. Altura: {heights} mm."
+advice = "No imprimas. Lamina de nuevo. Si sigue igual, el laminador no hace ese cambio en esta pieza."
+[finding.own_commands]
+cause = "{commands} Usé los comandos normales de la impresora."
+advice = "Si confías en el archivo, puedes elegir usar sus comandos."
+
+[compare]
+absent = "no existe"
+setting = "Ajuste {setting}: {ours} en el nuestro, {theirs} en el oficial."
+nozzle = "Temperatura de la boquilla: {ours} °C en el nuestro, {theirs} °C en el oficial."
+bed = "Temperatura de la cama: {ours} °C en el nuestro, {theirs} °C en el oficial."
+purge = "Purga de {from} a {to}: {ours} mm³ en el nuestro, {theirs} mm³ en el oficial."
+changes = "Cambios de color: {ours} en el nuestro, {theirs} en el oficial."
+order = "Los colores entran en otro orden a partir de la capa {layer}."
+colors = "Colores usados: {ours} en el nuestro, {theirs} en el oficial."
+layers = "Capas: {ours} en el nuestro hasta {own_height} mm (la primera de {own_first} mm), {theirs} en el oficial hasta {other_height} mm (la primera de {other_first} mm)."
+weight = "{kind} en {color}: {ours} g en el nuestro, {theirs} g en el oficial."
+moved = "Todas las piezas del nuestro están desplazadas por igual: {across} y {along}."
+right = "{distance} mm a la derecha"
+left = "{distance} mm a la izquierda"
+back = "{distance} mm hacia atrás"
+front = "{distance} mm hacia adelante"
+rearranged = "Las piezas están en otros lugares, hasta a {distance} mm de distancia."
+pieces = "Cantidad de piezas: {ours} en el nuestro, {theirs} en el oficial."
+start = "Comandos del inicio: {ours} líneas solo en el nuestro (como {own_line}), {theirs} solo en el oficial (como {other_line})."
+end = "Comandos del fin: {ours} líneas solo en el nuestro (como {own_line}), {theirs} solo en el oficial (como {other_line})."
+time = "Tiempo: {ours} en el nuestro, {theirs} en el oficial."
+causes = "Puede venir de: {settings}."
+more = "Y {count} diferencias más en {topic}."
+equal = "Igual en los dos: {topics}."
+[compare.topic]
+settings = "ajustes"
+nozzle = "temperatura de la boquilla"
+bed = "temperatura de la cama"
+purge = "purga por cambio"
+color_order = "orden de los colores"
+layers = "capas"
+weight = "peso por color"
+supports = "soportes"
+place = "lugar de las piezas"
+start = "comandos del inicio"
+end = "comandos del fin"
+time = "tiempo"
+[compare.kind]
+outer_wall = "Pared exterior"
+inner_wall = "Pared interior"
+overhang_wall = "Pared en voladizo"
+sparse_infill = "Relleno"
+solid_infill = "Relleno sólido"
+top_surface = "Cara de arriba"
+bottom_surface = "Cara de abajo"
+bridge = "Puente"
+gap_infill = "Relleno de huecos"
+ironing = "Alisado"
+skirt = "Falda"
+brim = "Borde"
+support = "Soporte"
+support_interface = "Interfaz del soporte"
+tower = "Torre de purga"
+start = "Inicio"
+purge = "Purga"
+other = "Otras líneas"
+
+[problem.unsafe]
+cause = "La revisión final encontró un problema en el archivo de impresión. {reasons}"
+advice = "No voy a imprimir así. Revisa los ajustes de la placa y lamina de nuevo."
+[side]
+left = "a la izquierda"
+right = "a la derecha"
+front = "al frente"
+back = "atrás"
+below = "abajo"
+above = "arriba"
+[safety]
+hot_nozzle = "La boquilla llega a {found} °C en el color {color}, y el límite del {material} es {wanted} °C."
+cold_nozzle = "La boquilla imprime a {found} °C en el color {color}, y el {material} necesita al menos {wanted} °C."
+hot_command = "Un comando del archivo pide {found} °C en la boquilla, y el límite de esta impresión es {wanted} °C."
+hot_bed = "La cama llega a {found} °C, y el límite es {wanted} °C."
+outside = "{what} se sale de la placa {side}: llega hasta {axis} = {found} mm, y la impresora solo alcanza {axis} = {wanted} mm. Aleja las piezas de ese lado."
+movement = "Un movimiento"
+unreadable = "Hay un movimiento sin número."
+layers = "El archivo tiene {found} capas en vez de {wanted}."
+pauses = "El archivo tiene {found} pausas en vez de {wanted}."
+colors = "El archivo usa {found} colores en vez de {wanted}, o colores cambiados."
+ending = "Faltan los comandos del fin, que apagan el calentamiento."
+purge = "La tabla de purga del archivo falta o es distinta de la purga de esta placa."
+
+color_list = "La lista de colores del archivo no es igual a los lugares que se muestran aquí: el lugar {color} es distinto."
+color_place = "El archivo imprime con el lugar {color}, que no tiene color de esta placa."
+color_swapped = "Los colores salieron cambiados: lo que es del lugar {color} se imprimiría con el lugar {found}."
+
+[finding.note_floating]
+cause = "Una parte de la pieza empieza en el aire, sin nada debajo."
+advice = "Pon soporte o gira la pieza."
+[finding.note_overhang]
+cause = "Una parte grande de la pieza queda en el aire y puede caerse."
+advice = "Pon soporte o gira la pieza."
+[finding.note_only_from_plate]
+cause = "Una parte de la pieza quedó sin soporte, porque solo puede salir de la placa."
+advice = "Deja que el soporte salga también de la pieza o gira la pieza."
+[finding.note_too_close]
+cause = "Hay piezas demasiado cerca. La boquilla puede chocar con ellas."
+advice = "Separa las piezas."
+[finding.note_keep_out]
+cause = "Una pieza está en una esquina de la placa que usa la impresora."
+advice = "Aleja la pieza de esa esquina."
+[finding.note_too_tall]
+cause = "Una pieza es demasiado alta y la impresora puede chocar con ella."
+advice = "Acuesta o reduce la pieza."
+[finding.note_empty_layer]
+cause = "La pieza tiene una altura sin nada que imprimir."
+advice = "Gira la pieza o pon soporte."
+[finding.note_timelapse]
+cause = "El video de la impresión puede salir distinto o dejar una marca en la pieza."
+advice = "Si no usas el video, no cambia nada."
+[finding.note_clogging]
+cause = "Este filamento se ablanda con el calor de dentro de la impresora y puede atascar la boquilla."
+advice = "Imprime con la puerta abierta o sin la tapa."
+[finding.note_wrong_plate]
+cause = "La lámina elegida no combina con uno de los filamentos."
+advice = "Cambia el tipo de lámina en los ajustes."
+[finding.note_tower]
+cause = "La torre de purga no combina con un ajuste de esta placa."
+advice = "Mira en las capas si la torre salió bien."
+[finding.note_shrinkage]
+cause = "Este filamento se encoge al enfriarse. La medida puede cambiar un poco."
+advice = "Solo importa si la pieza tiene que encajar en otra."
+[finding.note_unknown]
+cause = "El laminador avisó de un problema en esta placa."
+advice = "Mira las capas. Si algo se ve raro, gira la pieza o pon soporte."

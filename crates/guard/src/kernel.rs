@@ -54,6 +54,15 @@ fn checked(result: libc::c_long) -> io::Result<libc::c_long> {
     if result < 0 { Err(io::Error::last_os_error()) } else { Ok(result) }
 }
 
+pub fn local_time(seconds: u64) -> Option<String> {
+    let seconds = libc::time_t::try_from(seconds).ok()?;
+    let mut told: libc::tm = unsafe { std::mem::zeroed() };
+    if unsafe { libc::localtime_r(&seconds, &mut told) }.is_null() {
+        return None;
+    }
+    Some(format!("{:04}-{:02}-{:02} {:02}:{:02}", told.tm_year + 1900, told.tm_mon + 1, told.tm_mday, told.tm_hour, told.tm_min))
+}
+
 pub fn is_being_written(file: BorrowedFd) -> bool {
     let file = file.as_raw_fd();
     let ask = |what: libc::c_int, value: libc::c_int| unsafe { libc::fcntl(file, what, value) };

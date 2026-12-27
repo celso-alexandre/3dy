@@ -14,6 +14,7 @@ use crate::preferences::ThemeChoice;
 use crate::price;
 use slicer_view::scene::{Fit, Roll};
 use crate::text::{count, fill, text};
+use crate::theme;
 use crate::theme::{Icon, inset, medium, regular, semibold};
 use crate::report::{self, Report};
 use crate::{dialogs, edits, files, notices, settings};
@@ -41,6 +42,7 @@ pub enum Popup {
     Notices,
     Recover { is_all: bool },
     Theme { at: Pos2 },
+    Language { at: Pos2 },
     Price { at: Pos2, kind: String },
     PaintRoll { at: Pos2, place: usize },
     NewColor { at: Pos2, piece: usize, regions: Vec<u32>, from: usize },
@@ -172,6 +174,7 @@ impl State {
             Some(Popup::Quit) => "quit",
             Some(Popup::Recover { .. }) => "recover",
             Some(Popup::Theme { .. }) => "theme",
+            Some(Popup::Language { .. }) => "language",
             Some(Popup::Price { .. }) => "price",
             Some(Popup::PaintRoll { .. }) => "paint-roll",
             Some(Popup::NewColor { .. }) => "new-color",
@@ -201,7 +204,7 @@ fn own_price(roll: &Roll) -> PriceFor {
 
 fn millimeters(value: f64) -> String {
     let text = format!("{value:.1}");
-    text.trim_end_matches('0').trim_end_matches('.').replace('.', ",")
+    slicer_language::decimal(text.trim_end_matches('0').trim_end_matches('.'))
 }
 
 impl App {
@@ -415,7 +418,7 @@ impl App {
         }
         self.arriving_cards(&ctx, free);
         self.claude_presence(&ctx, body);
-        if self.tabs.is_empty() && matches!(self.ui.popup, Some(Popup::Path { .. } | Popup::Recover { .. } | Popup::Theme { .. })) {
+        if self.tabs.is_empty() && matches!(self.ui.popup, Some(Popup::Path { .. } | Popup::Recover { .. } | Popup::Theme { .. } | Popup::Language { .. })) {
             self.popups(&ctx, full, body);
         }
         self.ui.last_cursor = ctx.output(|o| o.cursor_icon);
@@ -454,7 +457,7 @@ impl App {
     fn tab_strip(&mut self, ui: &mut Ui, rect: Rect) {
         let theme = self.theme;
         ui.painter().rect_filled(rect, 0.0, theme.chrome);
-        let tools = 244.0;
+        let tools = 276.0;
         const LEAST: f32 = 168.0;
         const SIDES: f32 = 30.0;
         let total = rect.width() - tools - 56.0;
@@ -536,11 +539,15 @@ impl App {
         if dark.on_hover_text(text("app.theme")).clicked() {
             self.show_popup(Popup::Theme { at: at(0.0) + vec2(-196.0, 12.0) });
         }
-        let redo = self.icon_button(ui, at(1.0), 13.0, "redo", Icon::Redo, next.is_some());
+        let tongue = self.icon_button(ui, at(1.0), 13.0, "language", Icon::Language, true);
+        if tongue.on_hover_text(text("app.language")).clicked() {
+            self.show_popup(Popup::Language { at: at(1.0) + vec2(-196.0, 12.0) });
+        }
+        let redo = self.icon_button(ui, at(2.0), 13.0, "redo", Icon::Redo, next.is_some());
         if redo.clicked() {
             self.undo(false);
         }
-        let undo = self.icon_button(ui, at(2.0), 13.0, "undo", Icon::Undo, last.is_some());
+        let undo = self.icon_button(ui, at(3.0), 13.0, "undo", Icon::Undo, last.is_some());
         if undo.clicked() {
             self.undo(true);
         }
@@ -550,7 +557,7 @@ impl App {
         if let Some(last) = last {
             undo.on_hover_text(fill("app.undo", &[("step", &last)]));
         }
-        self.save_controls(ui, pos2(at(2.0).x - 26.0, at(2.0).y));
+        self.save_controls(ui, pos2(at(3.0).x - 26.0, at(3.0).y));
         if let Some(index) = shown {
             self.show_tab(index);
         }
@@ -1270,7 +1277,7 @@ impl App {
             self.fits = None;
             return None;
         };
-        let target = typed.trim().trim_end_matches("mm").trim().replace(',', ".").parse::<f64>().ok().filter(|target| (1.0..=500.0).contains(target))?;
+        let target = slicer_language::plain_number(typed.trim().trim_end_matches("mm")).parse::<f64>().ok().filter(|target| (1.0..=500.0).contains(target))?;
         if let Some((known, count)) = &self.fits
             && known == typed
         {
@@ -1401,7 +1408,7 @@ impl App {
         }
         let middle_of = |i: f32| inset(row(i), 42.0, 5.0);
         if let Some(typed) = self.field(ui, middle_of(0.0), Field::Height, &fill("piece.height", &[("height", &millimeters(height))]), semibold(15.5), egui::Align::Center) {
-            let number = typed.trim().trim_end_matches("mm").trim().replace(',', ".");
+            let number = slicer_language::plain_number(typed.trim().trim_end_matches("mm"));
             wanted = number.parse::<f64>().ok();
             if wanted.is_none() {
                 self.ui.notice = Some(text("piece.wrong_height").to_owned());
@@ -2196,6 +2203,13 @@ impl App {
                     self.follow_theme(ctx);
                 }
             }
+            Popup::Language { at } => {
+                let rows: Vec<(&'static str, &str)> = theme::shown_languages().map(|language| (language.code, language.name)).collect();
+                if let Some(chosen) = self.marked_menu(ctx, screen, *at, &rows, Some(slicer_language::current().code)) {
+                    keep = false;
+                    self.speak(ctx, chosen);
+                }
+            }
             Popup::Price { at, kind } => {
                 let had = self.desk.workspace().prices().normal(kind).is_some();
                 self.popup_frame(ctx, screen, *at - vec2(300.0, 66.0), vec2(300.0, 56.0), |app, ui, rect| app.price_line(ui, pos2(rect.min.x + 16.0, rect.center().y), kind));
@@ -2560,11 +2574,15 @@ impl App {
     }
 
     fn marked_menu(&mut self, ctx: &egui::Context, screen: Rect, at: Pos2, rows: &[(&'static str, &str)], marked: Option<&str>) -> Option<&'static str> {
-        let size = vec2(164.0, rows.len() as f32 * 30.0 + 10.0);
+        const LONGEST: usize = 14;
+        const WIDTH: f32 = 154.0;
+        let columns = rows.len().div_ceil(LONGEST).max(1);
+        let lines = rows.len().div_ceil(columns);
+        let size = vec2(columns as f32 * WIDTH + 10.0, lines as f32 * 30.0 + 10.0);
         let mut chosen = None;
         self.popup_frame(ctx, screen, at + vec2(4.0, 4.0), size, |app, ui, rect| {
             for (row, (name, label)) in rows.iter().enumerate() {
-                let line = Rect::from_min_size(rect.min + vec2(5.0, 5.0 + row as f32 * 30.0), vec2(size.x - 10.0, 30.0));
+                let line = Rect::from_min_size(rect.min + vec2(5.0 + (row / lines) as f32 * WIDTH, 5.0 + (row % lines) as f32 * 30.0), vec2(WIDTH, 30.0));
                 let response = app.click(ui, line, format!("menu {name}"));
                 if response.hovered() {
                     ui.painter().rect_filled(line, 4.0, app.theme.hover);

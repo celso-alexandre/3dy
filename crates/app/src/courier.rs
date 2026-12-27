@@ -164,7 +164,7 @@ pub fn serve(link: OwnedFd) -> Result<(), Box<dyn std::error::Error>> {
 }
 
 pub fn amount(received: u64, total: Option<u64>) -> String {
-    let size = |bytes: u64| format!("{:.1}", bytes as f64 / 1e6).replace('.', ",");
+    let size = |bytes: u64| slicer_language::decimal(&format!("{:.1}", bytes as f64 / 1e6));
     match total {
         Some(total) => fill("links.amount", &[("received", &size(received)), ("total", &size(total))]),
         None => fill("links.received", &[("received", &size(received))]),

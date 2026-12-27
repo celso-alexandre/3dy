@@ -84,7 +84,7 @@ impl OwnCommand {
             _ if matches!(self.place, CommandPlace::Layer(_)) => "one_layer",
             _ => "other",
         };
-        let height = if let CommandPlace::Layer(height) = &self.place { height.replace('.', ",") } else { String::new() };
+        let height = if let CommandPlace::Layer(height) = &self.place { slicer_language::decimal(&height) } else { String::new() };
         fill(&format!("commands.{moment}"), &[("height", &height)])
     }
 

@@ -4,6 +4,7 @@
 ## Crates
 | Crate | Owns | Depends on |
 |---|---|---|
+| `slicer-language` | The list of languages, which one is in use, plural forms, number marks and the texts of every crate | |
 | `slicer-model` | Plain data types. No I/O. | serde |
 | `slicer-layout` | How many units fit on a plate and where: outlines, purge tower, brim and support room. Pure functions, same input same result | model, editor |
 | `slicer-package` | Zip container that preserves untouched entries byte for byte; Orca paint codec (`paint` module) | zip |
@@ -99,11 +100,19 @@ After this, saving with no edit changes nothing.
 6. **Hostile input never panics:** truncated zips, zip bombs, path tricks, deep XML, huge numbers, broken paint all return errors within bounded memory and time.
 
 ## Conventions
-- Text shown to a person never sits in Rust code. Each crate that needs it has `text/pt-BR.toml`, with English keys and `{placeholders}`; code uses the key. The same key gives the same words on screen and in the MCP. A missing key fails the build or a test. Only these files may contain Portuguese.
+- Text shown to a person never sits in Rust code. Each crate that needs it has one `text/<language>.toml` per language, with English keys and `{placeholders}`; code uses the key. English is the model: a test in each crate fails when a language lacks a key, a placeholder or a plural form. The same key gives the same words on screen and in the MCP. A missing key fails the build or a test. Only the files in `text` may contain another language.
 - Everything in code, JSON, logs, errors and test names is English. The Portuguese word "mesa" appears only in text shown to the person; in code it is `Plate`. In `threemf`, a plate as stored by other apps is a `FilePlate` when the two must be told apart.
 - English identifiers, spelled out in full (`identifier`, not `id_str` or `cfg`). No comments in code; explain in this folder when needed.
 - No `unsafe`, no `unwrap` on data from files. Few dependencies.
 - Tests that use generated data run in seconds. Tests that need private files belong in `slicer-corpus`, never in fixtures: no real 3mf enters the repo.
+
+## Languages
+The choice made in the window comes first (`language` in `preferences.tsv`), then the system's locale, then English. `THREEDY_LANGUAGE` overrides both. Tests that do not choose a language run in Portuguese.
+
+To add one: a line in `LANGUAGES` (`crates/language/src/lib.rs`) with its number marks and plural family, its code in `languages!` (`catalog.rs`) at the same position, and in each `text` folder the `.toml`. `crates/mcp/text` also needs `settings.<language>.tsv` (key, name, group, option labels; what is missing shows in English) and `everyday.<language>.tsv` (words people use, and the settings they mean). Setting names come from the translations of Bambu Studio and Anycubic Slicer Next, so they match those programs. Chinese, Japanese, Korean and Thai use a font of the system and are offered only when it is there.
+
+## Print history
+`crates/mcp/src/prints.rs` appends to `prints.jsonl` in the data folder: one line when a print is sent, with the pieces, grams, cost and colors of that moment, and one line for each later state. An end is final. The time of the end is kept only when the window saw the print running before. Claude reads it with `inspect {what: [prints]}`. A plate opened in the official program is noted as such: 3dy cannot know if it was printed.
 
 ## Sandbox and helper
 The window and `serve` (the session without a window) start a helper (`3dy helper`, the same program) and then lock themselves in, before any thread starts (`crates/app/src/protection.rs`). If any step fails, 3dy shows a notification and does not open. Landlock version 9 or newer is required; Fedora 45's kernel has it. The bridge (`3dy mcp`, with or without `--headless`) and `3dy compare` are not locked in.
