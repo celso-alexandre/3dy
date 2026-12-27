@@ -1,14 +1,14 @@
 use std::fs::{File, OpenOptions, TryLockError};
 use std::io::{self, BufReader, Write};
-use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
-use std::os::unix::net::{UnixListener, UnixStream};
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
+use slicer_guard::OnlyForMe;
 
 use crate::address::Address;
 use crate::link::{Frame, encode, read_frame, tagged};
+use crate::stream::{UnixListener, UnixStream};
 use crate::text::say;
 
 const WINDOW_TIME: Duration = Duration::from_secs(30);
@@ -27,7 +27,7 @@ pub enum Claim {
 }
 
 pub fn claim(address: &Address) -> io::Result<Claim> {
-    let lock = OpenOptions::new().write(true).create(true).truncate(false).mode(0o600).open(address.lock())?;
+    let lock = OpenOptions::new().write(true).create(true).truncate(false).only_for_me().open(address.lock())?;
     match lock.try_lock() {
         Ok(()) => {}
         Err(TryLockError::WouldBlock) => return Ok(Claim::AlreadyRunning),
@@ -39,7 +39,8 @@ pub fn claim(address: &Address) -> io::Result<Claim> {
         _ => {}
     }
     let listener = UnixListener::bind(&socket)?;
-    std::fs::set_permissions(&socket, std::fs::Permissions::from_mode(0o600))?;
+    #[cfg(unix)]
+    std::fs::set_permissions(&socket, std::os::unix::fs::PermissionsExt::from_mode(0o600))?;
     Ok(Claim::First(Owner { listener, lock }))
 }
 

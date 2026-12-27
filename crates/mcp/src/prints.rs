@@ -1,9 +1,9 @@
 use std::collections::HashMap;
 use std::io::{self, Write};
-use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use slicer_guard::OnlyForMe;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use slicer_model::PlateId;
@@ -115,9 +115,9 @@ impl PrintLog {
 
     fn append(&self, line: &impl Serialize) -> io::Result<()> {
         let folder = self.path.parent().unwrap_or(Path::new("."));
-        std::fs::DirBuilder::new().recursive(true).mode(0o700).create(folder)?;
+        std::fs::DirBuilder::new().recursive(true).only_for_me().create(folder)?;
         let is_cut = std::fs::read(&self.path).is_ok_and(|bytes| bytes.last().is_some_and(|last| *last != b'\n'));
-        let mut file = std::fs::File::options().create(true).append(true).mode(0o600).open(&self.path)?;
+        let mut file = std::fs::File::options().create(true).append(true).only_for_me().open(&self.path)?;
         let start = if is_cut { "\n" } else { "" };
         file.write_all(format!("{start}{}\n", serde_json::to_string(line)?).as_bytes())?;
         file.sync_data()

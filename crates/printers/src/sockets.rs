@@ -1,9 +1,9 @@
 use std::io;
 use std::net::{Ipv4Addr, SocketAddr, TcpStream};
-use std::os::fd::{AsFd, OwnedFd};
 use std::sync::{Mutex, PoisonError};
 use std::time::Duration;
 
+use slicer_guard::Owned;
 use serde::{Deserialize, Serialize};
 use slicer_guard::Link;
 
@@ -27,7 +27,7 @@ pub fn is_at_home(address: Ipv4Addr) -> bool {
     address.is_private() || address.is_link_local()
 }
 
-pub fn serve_gate(link: OwnedFd) -> Result<(), Box<dyn std::error::Error>> {
+pub fn serve_gate(link: Owned) -> Result<(), Box<dyn std::error::Error>> {
     let link = Link::from_file(link)?;
     let Some((doors, files)) = link.receive::<Doors>()? else { return Err("the host said nothing".into()) };
     if !is_at_home(doors.address) && !doors.address.is_loopback() {
@@ -44,7 +44,7 @@ pub fn serve_gate(link: OwnedFd) -> Result<(), Box<dyn std::error::Error>> {
             Err(io::ErrorKind::PermissionDenied.into())
         };
         match opened {
-            Ok(stream) => worker.send(&true, &[stream.as_fd()])?,
+            Ok(stream) => worker.send(&true, &[slicer_guard::of_stream(&stream)?])?,
             Err(_) => worker.send(&false, &[])?,
         }
     }
@@ -68,6 +68,6 @@ impl Sockets for ThroughGate {
         }
         let (_, files) = gate.receive::<bool>()?.ok_or(io::ErrorKind::UnexpectedEof)?;
         let stream = files.into_iter().next().ok_or(io::ErrorKind::ConnectionRefused)?;
-        Ok(TcpStream::from(stream))
+        slicer_guard::into_stream(stream)
     }
 }

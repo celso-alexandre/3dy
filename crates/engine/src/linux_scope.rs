@@ -1,20 +1,21 @@
 use std::fs;
-use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
+
+use slicer_guard::OwnGroup;
 
 const START: Duration = Duration::from_secs(3);
 const ONE_CORE: &str = "100000 100000";
-
-pub(crate) struct Scope {
-    path: PathBuf,
-}
 
 pub(crate) fn available_memory() -> Option<u64> {
     let text = fs::read_to_string("/proc/meminfo").ok()?;
     let line = text.lines().find_map(|line| line.strip_prefix("MemAvailable:"))?;
     Some(line.trim().trim_end_matches("kB").trim().parse::<u64>().ok()? * 1024)
+}
+
+pub(crate) struct Scope {
+    path: PathBuf,
 }
 
 impl Scope {
@@ -24,6 +25,14 @@ impl Scope {
         let unit = path.rsplit('/').next()?;
         (unit.starts_with(start) && unit.ends_with(".scope"))
             .then(|| Self { path: Path::new("/sys/fs/cgroup").join(path.trim_start_matches('/')) })
+    }
+
+    pub fn around(child: &Child, start: &str, _: u64) -> Option<Self> {
+        Self::of(child.id(), start)
+    }
+
+    pub fn peak_memory(&self) -> u64 {
+        self.number("memory.peak").unwrap_or(0)
     }
 
     fn set(&self, properties: &[&str]) -> bool {
@@ -94,7 +103,7 @@ pub(crate) fn probe_here() -> Result<(), String> {
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null())
-        .process_group(0)
+        .own_group()
         .spawn()
         .map_err(|error| format!("no scope: {error}"))?;
     let started = Instant::now();

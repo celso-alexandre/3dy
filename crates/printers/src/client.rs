@@ -1,8 +1,8 @@
 use std::fs::File;
 use std::io;
-use std::os::fd::AsFd;
 use std::time::{Duration, Instant};
 
+use slicer_guard::{AsOwn};
 use slicer_guard::{Helper, Link};
 
 use crate::approved::Approved;
@@ -116,8 +116,8 @@ impl Following {
         is_news.then_some(Heard::Ended)
     }
 
-    pub fn wait_on(&self) -> impl AsFd + '_ {
-        self.link.as_fd()
+    pub fn wait_on(&self) -> impl AsOwn + '_ {
+        self.link.as_own()
     }
 
     fn say(&self, order: &Order) -> io::Result<()> {
@@ -134,7 +134,7 @@ impl Following {
 
     #[doc(hidden)]
     pub fn upload_raw(&self, load: &Load, file: &File) -> io::Result<()> {
-        self.link.send(&Order::Upload(load.clone()), &[file.as_fd()])
+        self.link.send(&Order::Upload(load.clone()), &[file.as_own()])
     }
 
     pub fn cancel_upload(&self) -> io::Result<()> {

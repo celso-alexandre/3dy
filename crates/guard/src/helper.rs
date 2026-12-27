@@ -13,6 +13,7 @@ use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use crate::common::Work;
 use crate::files::{self, Writing};
 use crate::outside::{self, Notified, program};
 use crate::watching::{self, Shared, Stamp};
@@ -49,19 +50,6 @@ pub(crate) enum Errand {
     CanMake(Value),
     Make(Value),
     Watch,
-}
-
-pub trait Work: Send + Sync {
-    fn support(&self) -> Result<(), String>;
-    fn slice(&self, details: Value, folder: &Path, link: &Link);
-    fn links(&self, _: Value, _: &Link) -> Option<PathBuf> {
-        None
-    }
-    fn printers(&self, _: Value, _: &Link) {}
-    fn can_make(&self, _: Value) -> Value {
-        Value::Null
-    }
-    fn make(&self, _: Value, _: &Path, _: &Link) {}
 }
 
 pub struct Helper {

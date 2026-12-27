@@ -1,6 +1,5 @@
 use std::collections::HashMap;
 use std::io::{self, BufReader, Write};
-use std::os::unix::net::UnixStream;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc::{Receiver, Sender, SyncSender, channel, sync_channel};
@@ -10,6 +9,7 @@ use std::time::Duration;
 
 use serde_json::{Value, json};
 
+use crate::stream::UnixStream;
 use crate::address::check_peer;
 use crate::catalog::{fingerprint, served};
 use crate::instance::Owner;

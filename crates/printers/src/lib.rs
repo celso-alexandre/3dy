@@ -20,9 +20,9 @@ mod tls;
 mod worker;
 
 use std::fs::File;
-use std::os::fd::OwnedFd;
 use std::sync::Arc;
 
+use slicer_guard::{Owned};
 use slicer_guard::Link;
 
 pub use approved::{Approved, NotApproved};
@@ -39,7 +39,7 @@ pub use secret::Secret;
 pub use sockets::{Doors, Sockets, serve_gate};
 pub use worker::run;
 
-pub fn serve_worker(link: OwnedFd) -> Result<(), Box<dyn std::error::Error>> {
+pub fn serve_worker(link: Owned) -> Result<(), Box<dyn std::error::Error>> {
     let keeper = Link::from_file(link)?;
     let (setup, files) = keeper.receive::<Setup>()?.ok_or("the host said nothing")?;
     let mut files = files.into_iter();

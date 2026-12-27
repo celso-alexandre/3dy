@@ -127,8 +127,7 @@ pub(crate) fn is_good_moment(locks: &Locks, folder: &Path) -> Result<(), NotNow>
     if let Some(available) = scope::available_memory().filter(|available| *available < LEAST_MEMORY) {
         return Err(NotNow::LowMemory { available });
     }
-    if let Ok(space) = rustix::fs::statvfs(folder) {
-        let available = space.f_bavail.saturating_mul(space.f_frsize);
+    if let Ok(available) = slicer_guard::free_space(folder) {
         if available < LEAST_DISK {
             return Err(NotNow::LowDisk { available });
         }

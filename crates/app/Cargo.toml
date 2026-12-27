@@ -35,9 +35,11 @@ eframe.workspace = true
 egui-winit = { version = "0.37", default-features = false, features = ["arboard"] }
 glam.workspace = true
 bytemuck.workspace = true
+png.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
 wayland-client.workspace = true
 x11rb = { version = "0.13", default-features = false }
-png.workspace = true
 
 [dev-dependencies]
 rcgen = { version = "0.14", default-features = false, features = ["crypto", "ring", "pem"] }

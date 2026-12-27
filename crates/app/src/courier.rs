@@ -1,11 +1,11 @@
 use std::fs::File;
 use std::io;
-use std::os::fd::{AsFd, OwnedFd};
 use std::path::{Path, PathBuf};
 use std::process::Child;
 use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
+use slicer_guard::AsOwn;
 use serde_json::{Value, json};
 use slicer_engine::EngineWork;
 use slicer_generator::GeneratorWork;
@@ -62,7 +62,7 @@ fn download(address: &str, window: &slicer_guard::Link) -> Result<PathBuf, Value
     let partial = Partial::create(&folder).map_err(on_disk)?;
     let (child, news) = slicer_guard::start_alone(ROLE).map_err(on_disk)?;
     let _child = Downloading(child);
-    news.send(&address, &[partial.file.as_fd()]).map_err(on_disk)?;
+    news.send(&address, &[partial.file.as_own()]).map_err(on_disk)?;
     let mut heard = Instant::now();
     loop {
         if window.is_ready(Duration::ZERO).unwrap_or(true) {
@@ -139,7 +139,7 @@ enum News {
     Done,
 }
 
-pub fn serve(link: OwnedFd) -> Result<(), Box<dyn std::error::Error>> {
+pub fn serve(link: slicer_guard::Owned) -> Result<(), Box<dyn std::error::Error>> {
     slicer_guard::enter_for_downloads(MOST_MEMORY)?;
     let news = slicer_guard::Link::from_file(link)?;
     let (address, files) = news.receive::<String>()?.ok_or("nothing to download")?;

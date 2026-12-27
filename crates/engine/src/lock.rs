@@ -1,9 +1,10 @@
 use std::fs::{File, OpenOptions, TryLockError};
 use std::io::{Read, Seek, SeekFrom, Write};
-use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+
+use slicer_guard::NoLinks;
 
 use crate::engine::{Cancel, Progress};
 use crate::problem::{Problem, disk};
@@ -128,17 +129,16 @@ impl Locks {
 }
 
 fn open(path: &Path, is_own: bool) -> Result<(File, bool), Problem> {
-    let no_link = rustix::fs::OFlags::NOFOLLOW.bits() as i32;
     if is_own {
-        let new = OpenOptions::new().read(true).write(true).create_new(true).mode(0o644).custom_flags(no_link).open(path);
+        let new = OpenOptions::new().read(true).write(true).create_new(true).no_links().open(path);
         if let Ok(file) = new {
             return Ok((file, true));
         }
     }
-    if let Ok(file) = OpenOptions::new().read(true).write(true).custom_flags(no_link).open(path) {
+    if let Ok(file) = OpenOptions::new().read(true).write(true).no_links().open(path) {
         return Ok((file, true));
     }
-    OpenOptions::new().read(true).custom_flags(no_link).open(path).map(|file| (file, false)).map_err(disk)
+    OpenOptions::new().read(true).no_links().open(path).map(|file| (file, false)).map_err(disk)
 }
 
 fn holder(file: &mut File) -> String {

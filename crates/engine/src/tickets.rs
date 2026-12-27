@@ -1,8 +1,9 @@
 use std::fs::{File, OpenOptions, TryLockError};
-use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt, PermissionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
+
+use slicer_guard::NoLinks;
 
 const MOST: usize = 256;
 const NOT_YET: &str = ".";
@@ -17,15 +18,12 @@ fn is_folder(path: &Path) -> bool {
     std::fs::symlink_metadata(path).is_ok_and(|found| found.is_dir())
 }
 
-fn no_link() -> i32 {
-    rustix::fs::OFlags::NOFOLLOW.bits() as i32
-}
-
 impl Ticket {
     pub fn take(folder: &Path) -> Option<Self> {
         static NEXT: AtomicU32 = AtomicU32::new(0);
-        if std::fs::DirBuilder::new().mode(0o1777).create(folder).is_ok() {
-            let _ = std::fs::set_permissions(folder, std::fs::Permissions::from_mode(0o1777));
+        if std::fs::create_dir(folder).is_ok() {
+            #[cfg(unix)]
+            let _ = std::fs::set_permissions(folder, std::os::unix::fs::PermissionsExt::from_mode(0o1777));
         }
         if !is_folder(folder) {
             return None;
@@ -33,7 +31,7 @@ impl Ticket {
         let now = SystemTime::now().duration_since(UNIX_EPOCH).ok()?.as_nanos();
         let name = format!("{now:030}-{}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed));
         let own = folder.join(format!("{NOT_YET}{name}"));
-        let file = OpenOptions::new().read(true).write(true).create_new(true).mode(0o644).custom_flags(no_link()).open(&own).ok()?;
+        let file = OpenOptions::new().read(true).write(true).create_new(true).no_links().open(&own).ok()?;
         if file.try_lock().is_err() || std::fs::rename(&own, folder.join(&name)).is_err() {
             let _ = std::fs::remove_file(own);
             return None;
@@ -56,8 +54,7 @@ fn waiting(folder: &Path) -> impl Iterator<Item = String> {
 }
 
 fn is_waiting(path: &Path) -> bool {
-    let flags = no_link() | rustix::fs::OFlags::NONBLOCK.bits() as i32;
-    let Ok(file) = OpenOptions::new().read(true).custom_flags(flags).open(path) else { return false };
+    let Ok(file) = OpenOptions::new().read(true).no_links().open(path) else { return false };
     match file.try_lock_shared() {
         Err(TryLockError::WouldBlock) => true,
         Err(TryLockError::Error(_)) => false,

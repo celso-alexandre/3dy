@@ -77,6 +77,7 @@ impl Drop for Partial {
 
 impl Partial {
     pub fn create(folder: &Path) -> io::Result<Self> {
+        #[cfg(unix)]
         use std::os::unix::fs::OpenOptionsExt;
         static NEXT: AtomicUsize = AtomicUsize::new(0);
         fs::create_dir_all(folder)?;
@@ -86,13 +87,11 @@ impl Partial {
                 std::process::id(),
                 NEXT.fetch_add(1, Ordering::Relaxed)
             ));
-            match OpenOptions::new()
-                .read(true)
-                .write(true)
-                .create_new(true)
-                .mode(0o644)
-                .open(&path)
-            {
+            let mut options = OpenOptions::new();
+            options.read(true).write(true).create_new(true);
+            #[cfg(unix)]
+            options.mode(0o644);
+            match options.open(&path) {
                 Ok(file) => return Ok(Self { path, file }),
                 Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {}
                 Err(error) => return Err(error),

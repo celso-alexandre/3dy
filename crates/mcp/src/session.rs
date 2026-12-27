@@ -2,6 +2,7 @@ use std::ffi::OsString;
 use std::path::Path;
 use std::process::{Command, Stdio};
 
+#[cfg(target_os = "linux")]
 use crate::address::own_user;
 
 const WANTED: [&str; 9] = [
@@ -27,6 +28,12 @@ fn first_wayland(folder: &Path) -> Option<OsString> {
     entries.filter(|name| name.to_str().is_some_and(|name| name.starts_with("wayland-") && !name.ends_with(".lock"))).min()
 }
 
+#[cfg(not(target_os = "linux"))]
+pub fn missing_variables() -> Vec<(String, OsString)> {
+    Vec::new()
+}
+
+#[cfg(target_os = "linux")]
 pub fn missing_variables() -> Vec<(String, OsString)> {
     let is_set = |name: &str| std::env::var_os(name).is_some_and(|value| !value.is_empty());
     if is_set("WAYLAND_DISPLAY") || is_set("DISPLAY") {

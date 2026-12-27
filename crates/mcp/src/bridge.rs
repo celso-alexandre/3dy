@@ -1,14 +1,14 @@
 use std::collections::BTreeMap;
 use std::io::{self, BufReader, Read, Write};
-use std::os::unix::net::UnixStream;
-use std::os::unix::process::CommandExt;
 use std::process::{Command, Stdio};
 use std::sync::mpsc::{RecvTimeoutError, Sender, channel};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use slicer_guard::OwnGroup;
 use serde_json::{Value, json};
 
+use crate::stream::UnixStream;
 use crate::address::Address;
 use crate::answer::Answer;
 use crate::catalog::{fingerprint, served};
@@ -31,7 +31,7 @@ pub struct Starter {
 impl Starter {
     fn start(&self) -> io::Result<()> {
         let mut command = Command::new(&self.program);
-        command.args(&self.arguments).envs(crate::session::missing_variables()).process_group(0);
+        command.args(&self.arguments).envs(crate::session::missing_variables()).own_group();
         let mut child = command.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).spawn()?;
         thread::Builder::new().name("mcp-app".into()).spawn(move || child.wait())?;
         Ok(())

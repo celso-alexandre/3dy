@@ -1,8 +1,8 @@
 use std::io::{self, Write};
-use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
+use slicer_guard::OnlyForMe;
 use serde::{Deserialize, Serialize};
 
 use crate::kept::{self, KeptTab};
@@ -54,7 +54,7 @@ impl Workspace {
     pub(crate) fn leave(&mut self, folder: &Path) -> io::Result<()> {
         let snapshots = self.protect_now()?;
         forget_left(folder);
-        std::fs::DirBuilder::new().recursive(true).mode(0o700).create(folder)?;
+        std::fs::DirBuilder::new().recursive(true).only_for_me().create(folder)?;
         let mut tabs = Vec::new();
         for tab in &self.tabs {
             let kept = folder.join(format!("{}.kept", tab.id));
@@ -70,7 +70,7 @@ impl Workspace {
         }
         let left = Left { tabs, active: self.active.clone(), next_tab: self.next_tab, next_draft: self.next_draft };
         let partial = folder.join("tabs.partial");
-        let mut file = std::fs::OpenOptions::new().write(true).create(true).truncate(true).mode(0o600).open(&partial)?;
+        let mut file = std::fs::OpenOptions::new().write(true).create(true).truncate(true).only_for_me().open(&partial)?;
         file.write_all(&serde_json::to_vec(&left)?)?;
         file.sync_all()?;
         std::fs::rename(partial, folder.join(LIST))

@@ -34,7 +34,9 @@ mod project;
 mod protocol;
 mod recovery;
 mod server;
+#[cfg_attr(not(target_os = "linux"), allow(dead_code, unused_imports))]
 mod session;
+mod stream;
 mod strength;
 mod takeover;
 mod text;

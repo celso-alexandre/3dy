@@ -10,6 +10,7 @@ mod fingerprint;
 mod finish;
 mod floating;
 pub mod gcode;
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 mod helped;
 mod journal;
 mod layers;
@@ -17,6 +18,7 @@ mod lock;
 mod tickets;
 mod mesh;
 mod notes;
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 mod official;
 mod pace;
 mod picture;
@@ -26,6 +28,8 @@ mod quiet;
 mod report;
 mod room;
 mod safety;
+#[cfg_attr(target_os = "linux", path = "linux_scope.rs")]
+#[cfg_attr(not(target_os = "linux"), path = "group_scope.rs")]
 mod scope;
 mod shown;
 mod slicer;

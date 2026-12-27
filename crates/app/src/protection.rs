@@ -110,7 +110,7 @@ fn enter(files: &[PathBuf], is_test: bool) -> Result<(), Box<dyn std::error::Err
     let mut known: Vec<PathBuf> = own.iter().filter_map(|folder| folder.canonicalize().ok()).chain(own.iter().cloned()).collect();
     known.dedup();
     slicer_guard::start(files)?;
-    if !slicer_package::door::use_door(Box::new(OutsideFiles { own: known })) {
+    if cfg!(target_os = "linux") && !slicer_package::door::use_door(Box::new(OutsideFiles { own: known })) {
         return Err("the files were already open".into());
     }
     let is_old_desktop = std::env::var_os("WAYLAND_DISPLAY").is_none() && std::env::var_os("DISPLAY").is_some();

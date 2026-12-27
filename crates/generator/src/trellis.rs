@@ -1,7 +1,6 @@
 use std::collections::VecDeque;
 use std::fs::{self, File};
 use std::io::{BufRead, BufReader, Read};
-use std::os::unix::process::{CommandExt, ExitStatusExt};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -9,6 +8,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::time::{Duration, Instant};
 
 use slicer_engine::MODEL_SCOPE;
+use slicer_guard::{NoLinks, OwnGroup};
 use slicer_mcp::MakingStage;
 
 use crate::computer::{Detail, is_nearly_full};
@@ -101,7 +101,7 @@ impl Trellis {
     pub fn make(&self, detail: Detail, folder: &Path, cache: &Path, is_cancelled: &dyn Fn() -> bool, heard: &mut dyn FnMut(Heard)) -> Result<File, Trouble> {
         fs::create_dir_all(cache).map_err(|error| Trouble::Broken { details: error.to_string() })?;
         let mut command = self.command(detail, folder, cache);
-        command.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).process_group(0);
+        command.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).own_group();
         let child = command.spawn().map_err(|error| Trouble::NoProtection { reason: error.to_string() })?;
         let mut running = Running(child);
         let (sender, lines) = channel();
@@ -143,12 +143,22 @@ impl Trellis {
             Trouble::OutOfGraphics
         } else if !log.has_begun {
             Trouble::NoProtection { reason: log.tail() }
-        } else if status.signal() == Some(9) || status.code() == Some(137) {
+        } else if was_killed(status) {
             Trouble::OutOfMemory
         } else {
             Trouble::Broken { details: log.tail() }
         })
     }
+}
+
+#[cfg(unix)]
+fn was_killed(status: std::process::ExitStatus) -> bool {
+    std::os::unix::process::ExitStatusExt::signal(&status) == Some(9) || status.code() == Some(137)
+}
+
+#[cfg(windows)]
+fn was_killed(_: std::process::ExitStatus) -> bool {
+    false
 }
 
 struct Running(Child);
@@ -158,6 +168,7 @@ impl Drop for Running {
         if matches!(self.0.try_wait(), Ok(Some(_))) {
             return;
         }
+        #[cfg(unix)]
         if let Some(group) = i32::try_from(self.0.id()).ok().and_then(rustix::process::Pid::from_raw) {
             let _ = rustix::process::kill_process_group(group, rustix::process::Signal::KILL);
         }
@@ -181,9 +192,7 @@ fn follow(input: impl Read + Send + 'static, output: Sender<String>) {
 }
 
 fn own_file(path: &Path, largest: u64) -> Option<File> {
-    use std::os::unix::fs::OpenOptionsExt;
-    let flags = rustix::fs::OFlags::NOFOLLOW | rustix::fs::OFlags::NONBLOCK;
-    let file = File::options().read(true).custom_flags(flags.bits() as i32).open(path).ok()?;
+    let file = File::options().read(true).no_links().open(path).ok()?;
     file.metadata().is_ok_and(|found| found.is_file() && found.len() <= largest).then_some(file)
 }
 

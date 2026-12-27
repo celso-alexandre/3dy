@@ -12,6 +12,7 @@ mod courier;
 mod denser;
 mod dialogs;
 mod direct;
+#[cfg_attr(not(target_os = "linux"), path = "plain_display.rs")]
 mod display;
 mod drawer;
 mod dropping;
@@ -21,6 +22,7 @@ mod gpu;
 mod headless;
 mod known;
 mod layers;
+#[cfg_attr(not(target_os = "linux"), path = "plain_listener.rs")]
 mod listener;
 mod live;
 mod loose;
@@ -78,10 +80,16 @@ fn graphics() -> egui_wgpu::WgpuSetup {
     egui_wgpu::WgpuSetup::CreateNew(setup)
 }
 
+#[cfg(target_os = "linux")]
 const MEMORY_LIMITS: [(&str, &str); 3] = [("MALLOC_ARENA_MAX", "2"), ("MALLOC_TRIM_THRESHOLD_", "1000000"), ("MALLOC_MMAP_THRESHOLD_", "262144")];
 
+#[cfg(target_os = "linux")]
 const GRAPHICS_CACHES: [&str; 2] = ["MESA_SHADER_CACHE_DIR", "__GL_SHADER_DISK_CACHE_PATH"];
 
+#[cfg(not(target_os = "linux"))]
+fn limit_memory(_: &[OsString]) {}
+
+#[cfg(target_os = "linux")]
 fn limit_memory(arguments: &[OsString]) {
     use std::os::unix::process::CommandExt;
     if std::env::var_os(MEMORY_LIMITS[0].0).is_some() {
@@ -96,6 +104,8 @@ fn limit_memory(arguments: &[OsString]) {
 }
 
 fn main() -> ExitCode {
+    #[cfg(not(target_os = "linux"))]
+    slicer_guard::use_folders_of_this_system();
     let arguments: Vec<OsString> = std::env::args_os().skip(1).collect();
     slicer_language::start(preferences::Preferences::standard().language());
     let is_asked = |names: [&str; 2]| arguments.first().is_some_and(|word| names.iter().any(|name| word == name));
@@ -111,8 +121,8 @@ fn main() -> ExitCode {
         return helper();
     }
     if arguments.first().is_some_and(|word| word == courier::ROLE) {
-        use std::os::fd::AsFd;
-        let served = std::io::stdin().as_fd().try_clone_to_owned().map_err(Into::into).and_then(courier::serve);
+        use slicer_guard::AsOwn;
+        let served = std::io::stdin().as_own().try_clone_to_owned().map_err(Into::into).and_then(courier::serve);
         return match served {
             Ok(()) => ExitCode::SUCCESS,
             Err(error) => {
@@ -138,8 +148,8 @@ fn main() -> ExitCode {
 }
 
 fn helper() -> ExitCode {
-    use std::os::fd::AsFd;
-    let served = std::io::stdin().as_fd().try_clone_to_owned().and_then(|link| slicer_guard::serve(link, Box::new(courier::OutsideWork)));
+    use slicer_guard::AsOwn;
+    let served = std::io::stdin().as_own().try_clone_to_owned().and_then(|link| slicer_guard::serve(link, Box::new(courier::OutsideWork)));
     match served {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {

@@ -1,12 +1,12 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs::{self, File};
 use std::io::{self, Write};
-use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+use slicer_guard::OnlyForMe;
 use serde_json::{Value, json};
 use slicer_editor::Revision;
 use slicer_model::Document;
@@ -83,8 +83,7 @@ fn lock(alive: &Mutex<BTreeSet<String>>) -> MutexGuard<'_, BTreeSet<String>> {
 }
 
 fn free_space(folder: &Path) -> io::Result<u64> {
-    let known = rustix::fs::statvfs(folder)?;
-    Ok(known.f_bavail.saturating_mul(known.f_frsize))
+    slicer_guard::free_space(folder)
 }
 
 fn belongs(name: &str, entry: &str) -> bool {
@@ -108,7 +107,7 @@ fn remove_entry(folder: &Path, entry: &str) {
 
 fn write_index(folder: &Path, entry: &str, value: &Value, is_alive: impl FnOnce(&dyn Fn() -> io::Result<()>) -> io::Result<bool>) -> io::Result<bool> {
     let partial = folder.join(format!("{entry}.partial"));
-    let mut file = fs::OpenOptions::new().write(true).create(true).truncate(true).mode(0o600).open(&partial)?;
+    let mut file = fs::OpenOptions::new().write(true).create(true).truncate(true).only_for_me().open(&partial)?;
     file.write_all(value.to_string().as_bytes())?;
     file.sync_all()?;
     let is_kept = is_alive(&|| fs::rename(&partial, folder.join(format!("{entry}.json"))))?;
@@ -176,7 +175,7 @@ impl Job {
 
 impl Recovery {
     pub fn open(folder: PathBuf) -> io::Result<Self> {
-        fs::DirBuilder::new().recursive(true).mode(0o700).create(&folder)?;
+        fs::DirBuilder::new().recursive(true).only_for_me().create(&folder)?;
         let now = SystemTime::now();
         let files: Vec<PathBuf> = fs::read_dir(&folder)?.flatten().map(|file| file.path()).collect();
         let indexes = files.iter().filter(|file| file.extension().is_some_and(|end| end == "json"));

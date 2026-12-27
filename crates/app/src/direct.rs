@@ -1,13 +1,12 @@
 use std::collections::HashMap;
 use std::io;
-use std::os::fd::AsFd;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
 use eframe::egui::{self, Align2, Rect, Stroke, StrokeKind, TextureHandle, TextureOptions, Ui, pos2, vec2};
 use slicer_editor::Revision;
-use slicer_guard::Link;
+use slicer_guard::{AsOwn, Link};
 use slicer_mcp::PrintState;
 use slicer_model::PlateId;
 use slicer_printers::{
@@ -35,7 +34,7 @@ impl Drop for Watch {
 
 fn watch(following: &Following, ctx: egui::Context) -> io::Result<Watch> {
     const CALM: Duration = Duration::from_millis(120);
-    let link = Link::from_file(following.wait_on().as_fd().try_clone_to_owned()?)?;
+    let link = Link::from_file(following.wait_on().as_own().try_clone_to_owned()?)?;
     let is_over = Arc::new(AtomicBool::new(false));
     let is_stopped = Arc::clone(&is_over);
     std::thread::Builder::new().name("printer".to_owned()).spawn(move || {

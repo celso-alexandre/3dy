@@ -1,6 +1,4 @@
 use std::collections::VecDeque;
-use std::ffi::OsString;
-use std::os::unix::ffi::OsStringExt;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
@@ -38,6 +36,17 @@ pub fn is_ours(path: &Path) -> bool {
     path.extension().is_some_and(|ending| ending.eq_ignore_ascii_case("3mf")) || Kind::of(path).is_some() || is_picture(path)
 }
 
+#[cfg(unix)]
+fn path_of(bytes: Vec<u8>) -> PathBuf {
+    <std::ffi::OsString as std::os::unix::ffi::OsStringExt>::from_vec(bytes).into()
+}
+
+#[cfg(windows)]
+fn path_of(bytes: Vec<u8>) -> PathBuf {
+    String::from_utf8_lossy(&bytes).into_owned().into()
+}
+
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 fn decoded(text: &str) -> Option<PathBuf> {
     let mut bytes = Vec::with_capacity(text.len());
     let mut rest = text.bytes();
@@ -49,9 +58,10 @@ fn decoded(text: &str) -> Option<PathBuf> {
         let digit = |byte: Option<u8>| char::from(byte?).to_digit(16);
         bytes.push((digit(rest.next())? * 16 + digit(rest.next())?) as u8);
     }
-    (bytes.starts_with(b"/") && !bytes.contains(&0)).then(|| PathBuf::from(OsString::from_vec(bytes)))
+    (bytes.starts_with(b"/") && !bytes.contains(&0)).then(|| path_of(bytes))
 }
 
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 pub fn paths_in(list: &str) -> Vec<PathBuf> {
     let addresses = list.lines().map(str::trim).filter(|line| !line.is_empty() && !line.starts_with('#'));
     let path = |address: &str| {
@@ -62,7 +72,7 @@ pub fn paths_in(list: &str) -> Vec<PathBuf> {
 }
 
 impl Dropping {
-    pub fn listen(&mut self, connection: Option<wayland_client::Connection>, ctx: &egui::Context) {
+    pub fn listen(&mut self, connection: Option<crate::display::Connection>, ctx: &egui::Context) {
         let Some(connection) = connection else { return };
         match Listener::start(connection, ctx.clone()) {
             Ok(listener) => self.listener = Some(listener),

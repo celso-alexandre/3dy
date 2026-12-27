@@ -1,13 +1,12 @@
 use std::fs::File;
 use std::io;
-use std::os::fd::{AsFd, BorrowedFd};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use slicer_guard::{Helper, Link, Work};
+use slicer_guard::{AsOwn, Borrowed, Helper, Link, Work};
 
 use crate::engine::{Cancel, Engine, Limits, Output, Progress, Run};
 use crate::official::OfficialEngines;
@@ -171,5 +170,5 @@ fn tell_done(output: &Output, link: &Link) -> io::Result<()> {
         peak_memory: output.peak_memory,
         has_package: output.package.is_some(),
     };
-    link.send(&news, &files.iter().map(AsFd::as_fd).collect::<Vec<BorrowedFd>>())
+    link.send(&news, &files.iter().map(AsOwn::as_own).collect::<Vec<Borrowed>>())
 }

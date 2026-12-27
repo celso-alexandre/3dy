@@ -1,25 +1,26 @@
 name: Windows and Mac
 
+# Builds for tests only: 3dy has no sandbox on these systems yet and refuses to open without THREEDY_WITHOUT_PROTECTION
 on:
   push:
     branches: [windows-mac]
-    paths: ["**.rs", "**.toml", Cargo.lock, .github/workflows/ports.yml]
+    paths: ["**.rs", "**.toml", "**.tsv", Cargo.lock, .github/workflows/ports.yml, ".github/ports/**"]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ports
+  group: ports-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  BAMBU: https://github.com/bambulab/BambuStudio/releases/download/v02.09.02.65/Bambu_Studio_v02.09.02.65-20261207204539
+
 jobs:
-  compile:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-2025, macos-15]
-    runs-on: ${{ matrix.os }}
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
     defaults:
       run:
         shell: bash
@@ -28,18 +29,51 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup update stable && rustup default stable && rustc --version
-      - name: Which crates compile
+      - run: cargo build --locked -p slicer-app --features commands
+      - run: cargo test --locked -p slicer-guard -p slicer-language -p slicer-engine --lib
+      - name: It does not open without protection
         run: |
-          failed=0
-          for crate in language model package editor profiles project threemf layout import paint strength guard links engine printers mcp view generator app; do
-            if cargo check --locked -p "slicer-$crate" >"$crate.txt" 2>&1; then
-              echo "ok      $crate"
-            else
-              failed=1
-              echo "FAILED  $crate: $(grep -cE '^error' "$crate.txt") errors, first in $(grep -m1 -oE 'could not compile `[^`]+`' "$crate.txt")"
-            fi
-          done
-          for crate in guard package mcp engine; do
-            echo "::group::$crate"; grep -E '^error' -A4 "$crate.txt" | head -60 || true; echo "::endgroup::"
-          done
-          exit $failed
+          if target/debug/slicer-app.exe .github/ports/cube.3mf; then echo "it opened"; exit 1; fi
+      - name: Official slicers
+        run: |
+          curl -fsSLo bambu.zip "$BAMBU.zip" && 7z x -y -o"C:/Program Files/Bambu Studio" bambu.zip >/dev/null
+          choco install anycubic-slicer-next -y --no-progress >choco.txt || tail -20 choco.txt
+      - run: python .github/ports/drive.py target/debug/slicer-app.exe .github/ports/cube.3mf shots/bambu
+      - run: python .github/ports/drive.py target/debug/slicer-app.exe .github/ports/cube-kobra.3mf shots/anycubic
+        if: always()
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: windows
+          path: shots
+
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup update stable && rustup default stable && rustc --version
+      - run: cargo build --locked -p slicer-app --features commands
+      - run: cargo test --locked -p slicer-guard -p slicer-language -p slicer-engine --lib
+      - name: It does not open without protection
+        run: |
+          if target/debug/slicer-app .github/ports/cube.3mf; then echo "it opened"; exit 1; fi
+      - name: Bambu Studio
+        run: curl -fsSLo bambu.dmg "$BAMBU.dmg" && hdiutil attach -nobrowse -quiet -mountpoint "$PWD/disk" bambu.dmg && cp -R disk/BambuStudio.app /Applications/ && hdiutil detach -quiet disk
+      - name: Anycubic Slicer Next
+        continue-on-error: true
+        run: |
+          curl -fsSL https://anycubic.com/slicerNextDownload -o page.html
+          grep -oE "https?:[^\"' <>]+\.(dmg|exe|pkg|zip)" page.html | sort -u | head -20
+          url=$(grep -oE "https?:[^\"' <>]+\.dmg" page.html | grep -iE 'arm|apple|universal|silicon' | head -1); echo "chosen: $url"
+          curl -fsSLo anycubic.dmg "$url" && hdiutil attach -nobrowse -quiet -mountpoint "$PWD/disk" anycubic.dmg && cp -R disk/*.app /Applications/; ls -d /Applications/*nycubic*/Contents/MacOS/*
+      - run: python3 .github/ports/drive.py target/debug/slicer-app .github/ports/cube.3mf shots/bambu
+      - run: python3 .github/ports/drive.py target/debug/slicer-app .github/ports/cube-kobra.3mf shots/anycubic
+        if: always()
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: mac
+          path: shots

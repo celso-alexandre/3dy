@@ -171,6 +171,7 @@ pub(crate) struct Application {
     pub(crate) name: &'static str,
     pub(crate) vendor: &'static str,
     installed: &'static str,
+    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
     updated: &'static str,
 }
 
@@ -189,15 +190,27 @@ pub(crate) const BAMBU_STUDIO: Application = Application {
 };
 
 impl Application {
+    #[cfg(target_os = "linux")]
     pub(crate) fn folder(&self) -> Option<PathBuf> {
         let home = std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".local/share/flatpak"));
         let roots = home.into_iter().chain([PathBuf::from("/var/lib/flatpak")]);
         roots.map(|root| root.join(self.installed)).find(|folder| folder.is_dir())
     }
 
+    #[cfg(target_os = "linux")]
     pub(crate) fn updated_folder(&self) -> Option<PathBuf> {
         let folder = PathBuf::from(std::env::var_os("HOME")?).join(self.updated);
         folder.is_dir().then_some(folder)
+    }
+
+    #[cfg(not(target_os = "linux"))]
+    pub(crate) fn folder(&self) -> Option<PathBuf> {
+        slicer_guard::official(self.installed.split('/').nth(1)?).map(|official| official.profiles)
+    }
+
+    #[cfg(not(target_os = "linux"))]
+    pub(crate) fn updated_folder(&self) -> Option<PathBuf> {
+        slicer_guard::official(self.installed.split('/').nth(1)?)?.updated_profiles
     }
 
     pub(crate) fn open(&self, folder: &Path) -> Result<Vendor, VendorError> {

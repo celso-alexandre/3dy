@@ -1,6 +1,5 @@
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom, Write};
-use std::os::fd::AsFd;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
@@ -8,7 +7,7 @@ use std::time::{Duration, Instant};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use slicer_engine::{Cancel, Locks, Problem, Progress};
-use slicer_guard::Link;
+use slicer_guard::{AsOwn, Link};
 use slicer_mcp::{Advice, Control, Generator, MakingNews, MakingStage, Refusal};
 
 use crate::computer::{Computer, Detail, FINE, PLAIN};
@@ -64,7 +63,7 @@ impl GeneratorWork {
 
     pub fn make(&self, folder: &Path, link: &Link) {
         let send = |news: News, files: &[&File]| {
-            let files: Vec<_> = files.iter().map(AsFd::as_fd).collect();
+            let files: Vec<_> = files.iter().map(AsOwn::as_own).collect();
             let _ = link.send(&news, &files);
         };
         let made = best(self.trellis.as_ref(), self.finest).and_then(|(trellis, detail)| {
@@ -128,7 +127,7 @@ impl PhotoModels {
         match &self.place {
             Place::Helper => {
                 let helper = slicer_guard::helper().ok_or(Trouble::Missing)?;
-                let mut file = File::from(rustix::fs::memfd_create("picture", rustix::fs::MemfdFlags::CLOEXEC).map_err(lost)?);
+                let mut file = slicer_guard::memory_file("picture").map_err(lost)?;
                 file.write_all(picture).and_then(|()| file.seek(SeekFrom::Start(0))).map_err(lost)?;
                 helper.make(Value::Null, file).map_err(lost)
             }

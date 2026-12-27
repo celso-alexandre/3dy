@@ -1,10 +1,10 @@
-use std::fs::{DirBuilder, File};
+use std::fs::{DirBuilder, File, TryLockError};
 use std::io::{self, Read, Write};
 use std::net::Ipv4Addr;
-use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
+use slicer_guard::{NoLinks, OnlyForMe};
 
 use crate::job;
 use crate::model::{Identity, Model, Setup};
@@ -75,12 +75,12 @@ pub struct Book {
 }
 
 fn private_file(path: &Path) -> io::Result<File> {
-    File::options().read(true).write(true).create(true).truncate(false).mode(0o600).custom_flags(rustix::fs::OFlags::NOFOLLOW.bits() as i32).open(path)
+    File::options().read(true).write(true).create(true).truncate(false).only_for_me().no_links().open(path)
 }
 
 impl Book {
     pub fn open(folder: &Path) -> io::Result<Self> {
-        DirBuilder::new().recursive(true).mode(0o700).create(folder)?;
+        DirBuilder::new().recursive(true).only_for_me().create(folder)?;
         let entries = match File::open(folder.join(BOOK)) {
             Ok(file) => {
                 let mut text = String::new();
@@ -101,7 +101,7 @@ impl Book {
     fn save(&self) -> io::Result<()> {
         let next = self.folder.join(format!("{BOOK}.new"));
         let _ = std::fs::remove_file(&next);
-        let mut file = File::options().write(true).create_new(true).mode(0o600).open(&next)?;
+        let mut file = File::options().write(true).create_new(true).only_for_me().open(&next)?;
         file.write_all(serde_json::to_string_pretty(&self.entries)?.as_bytes())?;
         file.sync_all()?;
         std::fs::rename(next, self.folder.join(BOOK))
@@ -174,10 +174,10 @@ impl Book {
             return Err(io::ErrorKind::NotFound.into());
         }
         let file = private_file(&self.folder.join(format!("starts-{id}.jsonl")))?;
-        match rustix::fs::flock(&file, rustix::fs::FlockOperation::NonBlockingLockExclusive) {
+        match file.try_lock() {
             Ok(()) => Ok(Some(file)),
-            Err(rustix::io::Errno::WOULDBLOCK) => Ok(None),
-            Err(error) => Err(error.into()),
+            Err(TryLockError::WouldBlock) => Ok(None),
+            Err(TryLockError::Error(error)) => Err(error),
         }
     }
 }

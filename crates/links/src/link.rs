@@ -193,8 +193,18 @@ pub enum Argument {
     File(PathBuf),
 }
 
+#[cfg(unix)]
+fn from_bytes(bytes: Vec<u8>) -> std::ffi::OsString {
+    std::os::unix::ffi::OsStringExt::from_vec(bytes)
+}
+
+#[cfg(windows)]
+fn from_bytes(bytes: Vec<u8>) -> std::ffi::OsString {
+    let path = String::from_utf8_lossy(&bytes).into_owned();
+    path.strip_prefix('/').filter(|rest| rest.as_bytes().get(1) == Some(&b':')).map_or(path.clone(), str::to_owned).into()
+}
+
 pub fn argument(given: &OsStr) -> Argument {
-    use std::os::unix::ffi::OsStringExt;
     if is_link(given) {
         return Argument::Link(given.to_string_lossy().into_owned());
     }
@@ -204,7 +214,7 @@ pub fn argument(given: &OsStr) -> Argument {
         .filter(|path| path.starts_with('/'));
     Argument::File(local.map_or_else(
         || given.into(),
-        |path| std::ffi::OsString::from_vec(unescape(path)).into(),
+        |path| from_bytes(unescape(path)).into(),
     ))
 }
 

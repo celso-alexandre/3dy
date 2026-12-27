@@ -1,16 +1,16 @@
 use std::collections::VecDeque;
 use std::fs;
 use std::io::{BufRead, BufReader, Read};
-use std::os::unix::process::{CommandExt, ExitStatusExt};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, ExitStatus, Stdio};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::time::{Duration, Instant};
 
 use serde_json::Value;
+use slicer_guard::OwnGroup;
 use slicer_package::Package;
 
-use crate::engine::{Engine, Output, Run};
+use crate::engine::{Output, Run};
 use crate::pace::Pace;
 use crate::prepare::Family;
 use crate::problem::{Problem, disk};
@@ -55,60 +55,25 @@ const APPLICATIONS: [Application; 2] = [
     Application { family: Family::A1Mini, identifier: "com.bambulab.BambuStudio", program: "bambu-studio", libraries: None },
 ];
 
-#[derive(Clone, Debug)]
-pub struct OfficialEngines {
-    roots: Vec<PathBuf>,
+#[cfg_attr(target_os = "linux", path = "linux_engines.rs")]
+#[cfg_attr(not(target_os = "linux"), path = "installed_engines.rs")]
+mod engines;
+
+pub use engines::OfficialEngines;
+
+#[cfg(unix)]
+fn signal_of(status: ExitStatus) -> Option<i32> {
+    std::os::unix::process::ExitStatusExt::signal(&status)
 }
 
-impl OfficialEngines {
-    pub fn installed() -> Self {
-        let home = std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".local/share/flatpak"));
-        Self { roots: home.into_iter().chain([PathBuf::from("/var/lib/flatpak")]).collect() }
-    }
-
-    fn find(&self, family: Family) -> Result<(Application, PathBuf), Problem> {
-        let missing = Problem::EngineMissing { family };
-        let application = APPLICATIONS.into_iter().find(|known| known.family == family).ok_or(missing.clone())?;
-        let mut folders = self.roots.iter().map(|root| root.join("app").join(application.identifier).join("current/active"));
-        let folder = folders.find(|folder| folder.join("files/bin").join(application.program).exists()).ok_or(missing)?;
-        Ok((application, folder))
-    }
+#[cfg(windows)]
+fn signal_of(status: ExitStatus) -> Option<i32> {
+    const FATAL: u32 = 0xC000_0000;
+    const FAULT: i32 = 11;
+    status.code().filter(|code| code.cast_unsigned() & FATAL == FATAL && code.cast_unsigned() < 0xD000_0000).map(|_| FAULT)
 }
 
-impl Engine for OfficialEngines {
-    fn version(&self, family: Family) -> Result<String, Problem> {
-        let (application, folder) = self.find(family)?;
-        let folder = fs::canonicalize(&folder).map_err(|_| Problem::EngineMissing { family })?;
-        let commit = folder.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
-        Ok(format!("{} {}", application.program, &commit[..commit.len().min(12)]))
-    }
-
-    fn slice(&self, run: Run) -> Result<Output, Problem> {
-        if let Some(helper) = slicer_guard::helper() {
-            return crate::helped::slice(helper, run);
-        }
-        let (application, _) = self.find(run.family)?;
-        let folder = fs::canonicalize(run.folder).map_err(disk)?;
-        let input = fs::canonicalize(run.input).map_err(disk)?;
-        for name in ["config", "data", "cache", "temporary"] {
-            fs::create_dir_all(folder.join(name)).map_err(disk)?;
-        }
-        let mut command = guarded(run.limits.threads);
-        command
-            .args(["flatpak", "run", "--sandbox", "--die-with-parent", "--no-session-bus", "--unshare=network"])
-            .args(["--nosocket=x11", "--nosocket=wayland", "--nosocket=fallback-x11", "--nodevice=all"])
-            .arg(format!("--filesystem={}", folder.display()));
-        if let Some(libraries) = application.libraries {
-            command.arg(format!("--env=LD_LIBRARY_PATH={libraries}"));
-        }
-        command
-            .args(["--command=sh", application.identifier, "-c", SCRIPT])
-            .args([&folder, &input])
-            .arg(format!("/app/bin/{}", application.program));
-        run_process(command, &folder, run)
-    }
-}
-
+#[cfg(target_os = "linux")]
 pub(crate) fn guarded(threads: Option<usize>) -> Command {
     let mut command = Command::new("setpriv");
     command.args(["--pdeathsig", "KILL", "--"]);
@@ -128,6 +93,7 @@ impl Tree {
         if self.is_done {
             return;
         }
+        #[cfg(unix)]
         if let Some(group) = i32::try_from(self.child.id()).ok().and_then(rustix::process::Pid::from_raw) {
             let _ = rustix::process::kill_process_group(group, rustix::process::Signal::KILL);
         }
@@ -175,7 +141,7 @@ fn run_process(mut command: Command, folder: &Path, run: Run) -> Result<Output, 
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .current_dir(folder)
-        .process_group(0)
+        .own_group()
         .spawn()
         .map_err(|error| Problem::NoProtection { reason: error.to_string() })?;
     let mut tree = Tree { child, is_done: false };
@@ -186,7 +152,7 @@ fn run_process(mut command: Command, folder: &Path, run: Run) -> Result<Output, 
     }
     let mut log = Log::default();
     let group = loop {
-        if let Some(group) = Scope::of(tree.child.id(), SCOPE) {
+        if let Some(group) = Scope::around(&tree.child, SCOPE, memory) {
             break group;
         }
         cancel.check()?;
@@ -218,7 +184,7 @@ fn run_process(mut command: Command, folder: &Path, run: Run) -> Result<Output, 
             Err(RecvTimeoutError::Timeout) => {}
         }
         log.drain(&receiver, &mut pace);
-        peak = group.number("memory.peak").unwrap_or(0).max(peak);
+        peak = group.peak_memory().max(peak);
         kills = group.kills().max(kills);
         if kills > 0 {
             return Err(Problem::OutOfMemory { limit: memory });
@@ -344,12 +310,12 @@ fn failure(status: ExitStatus, result: Option<&Value>, log: &Log, limit: u64) ->
     if status.success() && code.unwrap_or(0) == 0 {
         return None;
     }
-    let signal = status.signal().or_else(|| status.code().filter(|code| *code > 128 && *code < 154).map(|code| code - 128));
+    let signal = signal_of(status).or_else(|| status.code().filter(|code| *code > 128 && *code < 154).map(|code| code - 128));
     let details = || {
         let said = result.and_then(|result| result["error_string"].as_str()).unwrap_or_default();
         [said, &log.tail()].join("\n").trim().to_owned()
     };
-    let code = code.filter(|code| *code != 0).or_else(|| status.code().filter(|code| *code >= 154).map(|code| code - 256));
+    let code = code.filter(|code| *code != 0).or_else(|| status.code().filter(|code| *code >= 154).map(|code| code - 256)).or_else(|| status.code().filter(|code| (-200..0).contains(code)));
     let Some(code) = code else {
         let is_full = matches!(signal, Some(9 | 15));
         return Some(if is_full { Problem::OutOfMemory { limit } } else { Problem::Crashed { code: status.code(), details: details() } });
@@ -380,6 +346,11 @@ fn said(log: &Log, result: Option<&Value>) -> String {
 
 #[cfg(test)]
 mod tests {
+    #[cfg(unix)]
+    use std::os::unix::process::ExitStatusExt;
+    #[cfg(windows)]
+    use std::os::windows::process::ExitStatusExt;
+
     use super::*;
 
     #[test]
@@ -415,6 +386,16 @@ mod tests {
         assert!(matches!(refused(&Log::default()), Some(Problem::Failed { code: -51, .. })));
     }
 
+    #[cfg(windows)]
+    #[test]
+    fn windows_endings_become_causes() {
+        let log = Log::default();
+        let end = |code: i32| failure(ExitStatus::from_raw(code.cast_unsigned()), None, &log, 100);
+        assert_eq!((end(0), end(-102)), (None, Some(Problem::Unreachable)));
+        assert!(matches!(end(0xC000_0005_u32.cast_signed()), Some(Problem::Crashed { .. })));
+    }
+
+    #[cfg(unix)]
     #[test]
     fn engine_codes_become_causes() {
         let mut log = Log::default();

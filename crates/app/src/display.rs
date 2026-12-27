@@ -1,6 +1,6 @@
 use eframe::egui;
 use eframe::egui_wgpu::wgpu::rwh::{HasDisplayHandle, HasWindowHandle, RawDisplayHandle, RawWindowHandle};
-use wayland_client::Connection;
+pub use wayland_client::Connection;
 use wayland_client::backend::Backend;
 
 #[allow(unsafe_code)]

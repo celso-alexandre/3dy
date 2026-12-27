@@ -78,8 +78,7 @@ impl Cache {
     }
 
     pub fn check_space(&self, free_disk: u64) -> Result<(), Problem> {
-        let space = rustix::fs::statvfs(&self.folder).map_err(|error| disk(error.into()))?;
-        let available = space.f_bavail.saturating_mul(space.f_frsize);
+        let available = slicer_guard::free_space(&self.folder).map_err(disk)?;
         if available < free_disk {
             return Err(Problem::DiskFull { needed: free_disk, available });
         }
@@ -111,7 +110,7 @@ impl Cache {
         for entry in fs::read_dir(&self.folder).into_iter().flatten().flatten() {
             let name = entry.file_name().to_string_lossy().into_owned();
             let Some(owner) = name.strip_prefix("work-").and_then(|name| name.split('-').next()) else { continue };
-            let is_running = Path::new("/proc").join(owner).exists();
+            let is_running = owner.parse().is_ok_and(slicer_guard::is_running);
             let age = entry.metadata().and_then(|data| data.modified()).ok().and_then(|time| time.elapsed().ok());
             if !is_running || age.is_some_and(|age| age > ABANDONED) {
                 let _ = fs::remove_dir_all(entry.path());

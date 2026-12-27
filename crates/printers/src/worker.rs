@@ -1,12 +1,12 @@
 use std::collections::{BTreeSet, VecDeque};
 use std::fs::File;
 use std::io::{self, Write};
-use std::os::fd::{AsFd, OwnedFd};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, channel};
 use std::time::{Duration, Instant};
 
+use slicer_guard::{AsOwn, Owned};
 use slicer_guard::Link;
 
 use crate::driver::{Driver, Moved, News, Sign};
@@ -95,8 +95,8 @@ fn needs_the_person(reason: &Reason) -> bool {
     matches!(reason, Reason::WrongCode | Reason::CertificateChanged | Reason::OtherPrinter | Reason::WrongModel | Reason::NeedsVendorCertificate)
 }
 
-fn picture_file(bytes: &[u8]) -> io::Result<OwnedFd> {
-    let file = File::from(rustix::fs::memfd_create("picture", rustix::fs::MemfdFlags::CLOEXEC)?);
+fn picture_file(bytes: &[u8]) -> io::Result<Owned> {
+    let file = slicer_guard::memory_file("picture")?;
     (&file).write_all(bytes)?;
     Ok(file.into())
 }
@@ -197,7 +197,7 @@ impl Worker<'_> {
         }
     }
 
-    fn order(&mut self, order: Order, file: Option<OwnedFd>) -> io::Result<()> {
+    fn order(&mut self, order: Order, file: Option<Owned>) -> io::Result<()> {
         match order {
             Order::Refresh => {
                 (self.next_try, self.pause) = (Some(Instant::now()), FIRST_WAIT);
@@ -253,7 +253,7 @@ impl Worker<'_> {
         }
     }
 
-    fn upload(&mut self, load: Load, file: Option<OwnedFd>) -> Result<(), Reason> {
+    fn upload(&mut self, load: Load, file: Option<Owned>) -> Result<(), Reason> {
         if self.uploading.is_some() {
             return Err(Reason::UploadRunning);
         }
@@ -633,7 +633,7 @@ impl Worker<'_> {
                     match picture {
                         Ok(bytes) => {
                             let picture = picture_file(&bytes)?;
-                            self.link.send(&Event::Picture { file, why_not: None }, &[picture.as_fd()])?;
+                            self.link.send(&Event::Picture { file, why_not: None }, &[picture.as_own()])?;
                         }
                         Err(why) => self.tell(&Event::Picture { file, why_not: Some(why) })?,
                     }

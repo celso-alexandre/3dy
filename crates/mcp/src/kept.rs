@@ -1,7 +1,7 @@
 use std::io::{self, Write};
-use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 
+use slicer_guard::OnlyForMe;
 use serde::{Deserialize, Serialize};
 use slicer_editor::{Command, Editor, Item, Revision};
 use slicer_model::shared::{Shared, with_shared};
@@ -93,7 +93,7 @@ pub(crate) fn write<'a>(tab: &Tab, drafts: impl Iterator<Item = &'a Draft>, path
     };
     let (text, shapes) = with_shared(Shared::default(), || serde_json::to_vec(&record));
     let text = text?;
-    let mut file = std::fs::OpenOptions::new().write(true).create(true).truncate(true).mode(0o600).open(path)?;
+    let mut file = std::fs::OpenOptions::new().write(true).create(true).truncate(true).only_for_me().open(path)?;
     file.write_all(&(text.len() as u64).to_le_bytes())?;
     file.write_all(&text)?;
     file.write_all(&shapes.to_bytes())

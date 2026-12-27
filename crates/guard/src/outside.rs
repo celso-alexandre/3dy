@@ -7,8 +7,7 @@ use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 
 use rustix::fs::inotify::{self, ReadFlags, WatchFlags};
-use serde::{Deserialize, Serialize};
-
+pub use crate::common::{Appearance, Chosen, Handed, Notified};
 use crate::helper::{self, Errand};
 
 const OWN_SETTINGS: [&str; 5] =
@@ -29,28 +28,6 @@ const LOOK_AGAIN: Duration = Duration::from_millis(50);
 const RESTS: Duration = Duration::from_millis(700);
 const KEPT_PRINTS: Duration = Duration::from_secs(24 * 3600);
 const ALWAYS_OWN_WINDOW: &str = "com.anycubic.AnycubicSlicer";
-
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Chosen {
-    File(PathBuf),
-    Cancelled,
-    Unavailable,
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Appearance {
-    Dark(bool),
-    Still(bool),
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Notified {
-    pub program: String,
-    pub icon: String,
-    pub action: String,
-    pub title: String,
-    pub body: String,
-}
 
 pub fn installed_program() -> io::Result<PathBuf> {
     let program = std::env::current_exe()?;
@@ -216,21 +193,6 @@ pub(crate) fn remove_old_prints(folder: &Path) {
         if age.is_some_and(|age| age > KEPT_PRINTS) {
             let _ = std::fs::remove_dir_all(entry.path());
         }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Handed {
-    Opening,
-    Opened,
-    Unconfirmed,
-    Missing,
-    Failed { reason: String },
-}
-
-impl Handed {
-    pub fn is_last(&self) -> bool {
-        *self != Self::Opening
     }
 }
 

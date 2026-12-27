@@ -1,4 +1,3 @@
-use std::fmt;
 use std::fs::File;
 use std::io;
 use std::os::fd::AsFd;
@@ -7,16 +6,8 @@ use std::path::{Path, PathBuf};
 
 use rustix::process::{Resource, Rlimit, setrlimit};
 
+pub use crate::common::{Access, Area, SandboxError};
 use crate::kernel::{self, FILE_RIGHTS};
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Access {
-    List,
-    Read,
-    Write,
-    Device,
-    Connect,
-}
 
 impl Access {
     fn rights(self) -> u64 {
@@ -29,39 +20,6 @@ impl Access {
             Self::Device => READ | kernel::WRITE_FILE | kernel::IOCTL_DEV,
             Self::Connect => kernel::RESOLVE_UNIX,
         }
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Area {
-    pub path: PathBuf,
-    pub access: Access,
-}
-
-#[derive(Debug)]
-pub enum SandboxError {
-    OldKernel(i64, i64),
-    NotAlone,
-    Kernel(io::Error),
-    Leaks(&'static str),
-}
-
-impl fmt::Display for SandboxError {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::OldKernel(version, least) => write!(formatter, "the kernel's Landlock is version {version}, at least {least} is needed"),
-            Self::NotAlone => formatter.write_str("another thread is already running"),
-            Self::Kernel(error) => write!(formatter, "the kernel refused the sandbox: {error}"),
-            Self::Leaks(what) => write!(formatter, "the sandbox does not hold: {what}"),
-        }
-    }
-}
-
-impl std::error::Error for SandboxError {}
-
-impl From<io::Error> for SandboxError {
-    fn from(error: io::Error) -> Self {
-        Self::Kernel(error)
     }
 }
 

@@ -1,9 +1,9 @@
-use std::os::fd::AsFd;
 use std::process::ExitCode;
 
+use slicer_guard::{AsOwn};
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     let role = std::env::args().nth(1);
-    let link = std::io::stdin().as_fd().try_clone_to_owned()?;
+    let link = std::io::stdin().as_own().try_clone_to_owned()?;
     match role.as_deref() {
         Some(slicer_printers::GATE) => slicer_printers::serve_gate(link),
         Some(slicer_printers::WORKER) => slicer_printers::serve_worker(link),
