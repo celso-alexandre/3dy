@@ -1,4 +1,5 @@
 param([string]$Program = "bambu/bambu-studio.exe", [string]$Cube = ".github/ports/cube.3mf")
+if (-not (Test-Path $Cube)) { throw "no cube at $Cube" }
 $ErrorActionPreference = "Continue"
 Remove-Item -Recurse -Force out -ErrorAction SilentlyContinue
 $out = (New-Item -ItemType Directory out).FullName
