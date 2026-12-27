@@ -60,3 +60,42 @@ jobs:
         run: |
           set +e; mkdir out; time BambuStudio.app/Contents/MacOS/BambuStudio --debug 2 --outputdir "$PWD/out" --slice 1 --export-3mf sliced.gcode.3mf "$PWD/.github/ports/cube.3mf" >log.txt 2>&1; echo "exit $?"
           tail -5 log.txt; ls -la out; head -c 400 out/result.json; test -s out/plate_1.gcode
+  anycubic-windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Media Foundation
+        shell: pwsh
+        run: Install-WindowsFeature Server-Media-Foundation | Format-List Success, RestartNeeded
+      - name: Install from Anycubic's server, as Chocolatey names it
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          choco install anycubic-slicer-next -y --no-progress | Select-String "http|version|installed|error|v[0-9]" | Select-Object -First 25
+          Get-ChildItem "C:/Program Files", "C:/Program Files (x86)", "$env:LOCALAPPDATA" -Directory -Filter "*nycubic*" -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName; Get-ChildItem $_.FullName -Recurse -Depth 2 -Filter *.exe | ForEach-Object FullName }
+      - name: Slice the cube
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          $program = Get-ChildItem "C:/Program Files", "C:/Program Files (x86)", "$env:LOCALAPPDATA" -Recurse -Depth 3 -Filter "AnycubicSlicerNext*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          .github/ports/slice.ps1 -Program $program.FullName -Cube .github/ports/cube-kobra.3mf
+  anycubic-mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Find the download on Anycubic's page
+        run: |
+          curl -fsSL https://anycubic.com/slicerNextDownload -o page.html; wc -c page.html
+          grep -oE 'https?:[^"'"'"' <>]+\.(dmg|exe|pkg|zip)' page.html | sort -u | head -20
+          url=$(grep -oE 'https://cdn-universe-slicer\.anycubic\.com/[^"'"'"' <>]+\.dmg' page.html | grep -iE 'arm|apple|universal' | head -1); echo "chosen: $url"
+          curl -fsSLo anycubic.dmg "$url" && hdiutil attach -nobrowse -quiet -mountpoint "$PWD/disk" anycubic.dmg && cp -R disk/*.app . && ls -d *.app *.app/Contents/MacOS/*
+      - name: Slice the cube
+        timeout-minutes: 5
+        run: |
+          set +e; mkdir out; program=$(ls *.app/Contents/MacOS/* | grep -i slicer | head -1)
+          time "./$program" --debug 2 --outputdir "$PWD/out" --slice 1 --export-3mf sliced.gcode.3mf "$PWD/.github/ports/cube-kobra.3mf" >log.txt 2>&1; echo "exit $?"
+          tail -5 log.txt; ls -la out; head -c 400 out/result.json; test -s out/plate_1.gcode

@@ -1,8 +1,9 @@
+param([string]$Program = "bambu/bambu-studio.exe", [string]$Cube = ".github/ports/cube.3mf")
 $ErrorActionPreference = "Continue"
 Remove-Item -Recurse -Force out -ErrorAction SilentlyContinue
 $out = (New-Item -ItemType Directory out).FullName
-$cube = (Resolve-Path .github/ports/cube.3mf).Path
-$program = (Resolve-Path bambu/bambu-studio.exe).Path
+$cube = (Resolve-Path $Cube).Path
+$program = (Resolve-Path $Program).Path
 $clock = [Diagnostics.Stopwatch]::StartNew()
 $run = Start-Process $program -ArgumentList "--debug", "2", "--outputdir", $out, "--slice", "1", "--export-3mf", "sliced.gcode.3mf", $cube -PassThru -RedirectStandardOutput log.txt -RedirectStandardError errors.txt
 $null = $run.Handle
