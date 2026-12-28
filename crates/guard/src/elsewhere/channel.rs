@@ -4,7 +4,7 @@ use std::io;
 use std::os::windows::io::{AsHandle, AsRawHandle, BorrowedHandle, FromRawHandle, OwnedHandle};
 use std::ptr::{null, null_mut};
 use std::sync::Arc;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::time::{Duration, Instant};
 
 use serde::Serialize;
@@ -25,6 +25,7 @@ use windows_sys::Win32::System::Threading::{CreateEventW, GetCurrentProcess};
 const LONGEST: usize = 128 << 10;
 const MOST_FILES: usize = 2;
 const HEAD: usize = 1 + MOST_FILES * 8;
+const LISTENS_FOR: Duration = Duration::from_millis(100);
 const LOOK_AGAIN: Duration = Duration::from_millis(4);
 
 #[derive(Debug)]
@@ -101,6 +102,10 @@ impl Link {
     pub(crate) fn with(mut self, process: Arc<OwnedHandle>) -> Self {
         self.peer = Some(process);
         self
+    }
+
+    pub fn to(self, alone: &super::Alone) -> Self {
+        self.with(alone.process())
     }
 
     pub(crate) fn another(&self, pipe: OwnedHandle) -> io::Result<Self> {
@@ -208,6 +213,29 @@ impl Link {
     }
 }
 
+pub fn bridge(one: &Link, other: &Link) {
+    let is_done = AtomicBool::new(false);
+    let carry = |from: &Link, to: &Link| {
+        while !is_done.load(Ordering::Acquire) {
+            match from.is_ready(LISTENS_FOR) {
+                Ok(false) => continue,
+                Ok(true) => {}
+                Err(_) => break,
+            }
+            let Ok(Some((value, files))) = from.receive::<serde_json::Value>() else { break };
+            let files: Vec<BorrowedHandle> = files.iter().map(AsHandle::as_handle).collect();
+            if to.send(&value, &files).is_err() {
+                break;
+            }
+        }
+        is_done.store(true, Ordering::Release);
+    };
+    std::thread::scope(|scope| {
+        scope.spawn(|| carry(one, other));
+        carry(other, one);
+    });
+}
+
 impl AsHandle for Link {
     fn as_handle(&self) -> BorrowedHandle<'_> {
         self.pipe.as_handle()
@@ -263,6 +291,22 @@ mod tests {
         given.send(&7, &[]).expect("sent");
         assert_eq!(inner.receive::<u32>().expect("received").expect("a value").0, 7);
         assert!(Link::from_file(a_file(b"").into()).is_err());
+    }
+
+    #[test]
+    fn a_bridge_carries_both_ways_and_ends_with_either_side() {
+        for ends_first in [true, false] {
+            let ((left, one), (other, right)) = (Link::pair().expect("a pair"), Link::pair().expect("a pair"));
+            let bridging = std::thread::spawn(move || bridge(&one, &other));
+            left.send(&"there", &[a_file(b"a").as_handle()]).expect("sent");
+            let (text, files) = right.receive::<String>().expect("received").expect("a value");
+            assert_eq!((text.as_str(), files.len()), ("there", 1));
+            right.send(&"back", &[]).expect("sent");
+            assert_eq!(left.receive::<String>().expect("received").expect("a value").0, "back");
+            let left_over = if ends_first { drop(left); right } else { drop(right); left };
+            bridging.join().expect("it ends");
+            assert!(left_over.receive::<u32>().expect("the end").is_none());
+        }
     }
 
     #[test]

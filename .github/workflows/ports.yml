@@ -33,6 +33,10 @@ jobs:
       - run: cargo test --locked --no-fail-fast -p slicer-guard -p slicer-language -p slicer-engine -p slicer-mcp -p slicer-package -p slicer-profiles --lib
       - run: cargo test --locked -p slicer-guard --test sandbox
         if: always()
+      - run: cargo test --locked -p slicer-links --lib
+        if: always()
+      - run: cargo test --locked -p slicer-printers --features rehearsal --lib --test confined
+        if: always()
       - run: python -m pip install --quiet pillow
         if: always()
       - name: Break out of the lock

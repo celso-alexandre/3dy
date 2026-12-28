@@ -179,6 +179,7 @@ mod tests {
         assert!(long.len() <= LONGEST_NAME + 4 && long.ends_with("ç.3mf"));
     }
 
+    #[cfg(unix)]
     #[test]
     fn the_folder_comes_from_the_system() {
         let home = Path::new("/home/a");

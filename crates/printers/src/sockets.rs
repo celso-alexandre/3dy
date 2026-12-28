@@ -37,6 +37,15 @@ pub fn serve_gate(link: Owned) -> Result<(), Box<dyn std::error::Error>> {
     slicer_guard::enter_for_ports(MOST_MEMORY, &ports.all())?;
     let worker = Link::from_file(files.into_iter().next().ok_or("no worker")?)?;
     drop(link);
+    open_for(&worker, &doors)?;
+    Ok(())
+}
+
+pub(crate) fn open_for(worker: &Link, doors: &Doors) -> io::Result<()> {
+    if !is_at_home(doors.address) && !doors.address.is_loopback() {
+        return Err(io::ErrorKind::PermissionDenied.into());
+    }
+    let ports = doors.model.ports();
     while let Some((port, _)) = worker.receive::<u16>()? {
         let opened = if ports.allows(port) {
             TcpStream::connect_timeout(&SocketAddr::from((doors.address, port)), CONNECT_TIME)

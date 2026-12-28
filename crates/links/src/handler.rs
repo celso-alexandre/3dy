@@ -1,3 +1,5 @@
+#![cfg_attr(windows, allow(dead_code))]
+
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -260,7 +262,7 @@ fn with_entry(list: &str, scheme: &str, value: Option<&str>) -> String {
     changed
 }
 
-#[cfg(test)]
+#[cfg(all(test, target_os = "linux"))]
 mod tests {
     use super::*;
     use crate::download::tests::Folder;

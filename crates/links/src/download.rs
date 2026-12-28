@@ -567,6 +567,7 @@ pub(crate) mod tests {
         );
     }
 
+    #[cfg(unix)]
     #[test]
     fn a_link_in_the_folder_is_not_followed() {
         let (site, folder, elsewhere) = (site(), Folder::new(), Folder::new());

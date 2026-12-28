@@ -55,7 +55,10 @@ pub use elsewhere::{
 };
 
 #[cfg(windows)]
-pub use elsewhere::{is_inside, run_inside};
+pub use elsewhere::{Alone, Reach, bridge, is_inside, run_inside, settings, start_role};
+
+#[cfg(not(windows))]
+pub type Alone = std::process::Child;
 
 #[cfg(target_os = "macos")]
 pub use elsewhere::{Helper, Replacement, Watching, helper};

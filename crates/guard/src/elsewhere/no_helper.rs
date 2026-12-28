@@ -1,6 +1,7 @@
 use std::fs::File;
 use std::io;
 use std::path::{Path, PathBuf};
+use std::process::Child;
 
 use serde_json::Value;
 
@@ -76,6 +77,18 @@ pub fn enter(_: &[Area], _: bool) -> Result<(), SandboxError> {
     }
     eprintln!("WITHOUT PROTECTION: this build is for tests only, open no file that you do not trust");
     Ok(())
+}
+
+pub fn start_alone(_: &str) -> io::Result<(Child, Link)> {
+    unsupported()
+}
+
+pub fn enter_closed() -> Result<(), SandboxError> {
+    Err(SandboxError::Leaks("this system has no sandbox for 3dy yet"))
+}
+
+pub fn enter_for_downloads(_: u64) -> Result<(), SandboxError> {
+    enter_closed()
 }
 
 #[derive(Debug)]

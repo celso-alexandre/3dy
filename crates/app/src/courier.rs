@@ -1,7 +1,7 @@
 use std::fs::File;
 use std::io;
 use std::path::{Path, PathBuf};
-use std::process::Child;
+use slicer_guard::Alone;
 use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
@@ -24,7 +24,7 @@ const MOST_MEMORY: u64 = 1536 << 20;
 
 pub struct OutsideWork;
 
-struct Downloading(Child);
+struct Downloading(Alone);
 
 impl Drop for Downloading {
     fn drop(&mut self) {

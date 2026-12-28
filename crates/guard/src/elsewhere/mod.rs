@@ -1,7 +1,7 @@
 use std::fs::File;
 use std::io;
 use std::path::{Path, PathBuf};
-use std::process::{Child, Command, Stdio};
+use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -18,6 +18,8 @@ mod system;
 
 pub use system::{Group, free_memory, local_time, official, use_folders_of_this_system};
 
+#[cfg(windows)]
+const MOST_MEMORY_ALONE: u64 = 1536 << 20;
 const LINK_STARTS: [&str; 2] = ["bambustudio://", "bambustudioopen://"];
 const LARGEST_PRINT: u64 = 2 << 30;
 const KEPT_PRINTS: Duration = Duration::from_secs(24 * 3600);
@@ -42,13 +44,15 @@ enum Never {}
 #[cfg(windows)]
 mod channel;
 #[cfg(windows)]
-pub use channel::Link;
+pub use channel::{Link, bridge};
 #[cfg(windows)]
 pub mod files;
 #[cfg(windows)]
 mod locked;
 #[cfg(windows)]
-pub use locked::{enter, is_inside, run_inside, start};
+pub mod settings;
+#[cfg(windows)]
+pub use locked::{Alone, Reach, enter, enter_closed, enter_for_downloads, is_inside, run_inside, start, start_role};
 #[cfg(windows)]
 use crate::helper::{Errand, helper};
 #[cfg(not(windows))]
@@ -58,27 +62,20 @@ mod no_helper;
 #[cfg(not(windows))]
 pub use {
     no_channel::Link,
-    no_helper::{Helper, Replacement, Watching, enter, helper, start},
+    no_helper::{Helper, Replacement, Watching, enter, enter_closed, enter_for_downloads, helper, start, start_alone},
 };
 
 pub fn serve(_: Owned, _: Box<dyn Work>) -> io::Result<()> {
     unsupported()
 }
 
-pub fn start_alone(_: &str) -> io::Result<(Child, Link)> {
-    unsupported()
-}
-
-pub fn enter_closed() -> Result<(), SandboxError> {
-    Err(SandboxError::Leaks("this system has no sandbox for 3dy yet"))
+#[cfg(windows)]
+pub fn start_alone(role: &str) -> io::Result<(Alone, Link)> {
+    start_role(&std::env::current_exe()?, role, Reach::Internet, MOST_MEMORY_ALONE)
 }
 
 pub fn enter_for_ports(_: u64, _: &[u16]) -> Result<(), SandboxError> {
-    enter_closed()
-}
-
-pub fn enter_for_downloads(_: u64) -> Result<(), SandboxError> {
-    enter_closed()
+    Err(SandboxError::Leaks("this system has no program for this"))
 }
 
 fn kinds_of(filter: &str) -> Vec<String> {

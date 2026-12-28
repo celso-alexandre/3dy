@@ -91,10 +91,53 @@ fn window() {
     println!("inside: everything held");
 }
 
+pub fn alone(role: &str) {
+    let link = Link::from_file(std::os::windows::io::AsHandle::as_handle(&std::io::stdin()).try_clone_to_owned().expect("a channel")).expect("a channel");
+    let (port, files) = link.receive::<u16>().expect("received").expect("a value");
+    let mut files = files.into_iter();
+    let closed = slicer_guard::enter_closed();
+    let mut stream = slicer_guard::into_stream(files.next().expect("a connection")).expect("a connection before any other use of the network");
+    let can_connect = TcpStream::connect_timeout(&([127, 0, 0, 1], port).into(), Duration::from_secs(2)).is_ok();
+    let can_look = std::fs::read_dir(folder()).is_ok() || std::fs::read(folder().join("a.3mf")).is_ok();
+    stream.set_read_timeout(Some(Duration::from_secs(5))).expect("a limit");
+    stream.write_all(b"hello printer").expect("spoken");
+    let mut answer = [0; 5];
+    stream.read_exact(&mut answer).expect("heard");
+    let mut file = std::fs::File::from(files.next().expect("a file"));
+    file.write_all(&answer).expect("written");
+    drop((stream, file));
+    link.send(&json!({"role": role, "is_closed": closed.is_ok(), "can_connect": can_connect, "can_look": can_look}), &[]).expect("told");
+}
+
+fn small_programs_get_only_what_they_need(folder: &Path) {
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("a port");
+    let port = listener.local_addr().expect("known").port();
+    let program = std::env::current_exe().expect("known");
+    for (role, reach) in [("closed", slicer_guard::Reach::Nothing), ("internet", slicer_guard::Reach::Internet)] {
+        let (mut child, link) = slicer_guard::start_role(&program, role, reach, 256 << 20).expect("started");
+        let stream = TcpStream::connect(("127.0.0.1", port)).expect("connected");
+        let (mut printer, _) = listener.accept().expect("accepted");
+        let made = folder.join(format!("{role}.txt"));
+        let file = std::fs::File::create(&made).expect("made");
+        link.send(&port, &[slicer_guard::of_stream(&stream).expect("a connection"), slicer_guard::AsOwn::as_own(&file)]).expect("sent");
+        drop((stream, file));
+        let mut heard = [0; 13];
+        printer.read_exact(&mut heard).expect("heard through a connection it was given");
+        printer.write_all(b"ready").expect("answered");
+        let (told, _) = link.receive::<Value>().expect("received").expect("an answer");
+        assert_eq!(told, json!({"role": role, "is_closed": reach == slicer_guard::Reach::Nothing, "can_connect": false, "can_look": false}));
+        assert_eq!((&heard, std::fs::read(&made).expect("written")), (b"hello printer", b"ready".to_vec()));
+        assert_eq!(child.wait().expect("ended"), 0);
+        std::fs::remove_file(made).expect("removed");
+    }
+}
+
 pub fn main() {
     slicer_guard::use_folders_of_this_system();
-    if std::env::args().nth(1).as_deref() == Some(WINDOW) {
-        return window();
+    match std::env::args().nth(1).as_deref() {
+        Some(WINDOW) => return window(),
+        Some(role @ ("closed" | "internet")) => return alone(role),
+        _ => {}
     }
     let folder = folder();
     let own = PathBuf::from(std::env::var_os("LOCALAPPDATA").expect("a folder")).join("3dy-sandbox-test");
@@ -108,6 +151,8 @@ pub fn main() {
     std::fs::write(folder.join(".hidden").join("there.3mf"), "hidden").expect("written");
     std::fs::write(folder.join("a.3mf"), "model").expect("written");
     std::fs::write(folder.join("secret.txt"), "secret").expect("written");
+    small_programs_get_only_what_they_need(&folder);
+    println!("small programs: everything held");
     let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("a port");
     let port = listener.local_addr().expect("known").port().to_string();
     let (model, wish) = (folder.join("a.3mf"), own.join("change me"));

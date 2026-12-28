@@ -1,29 +1,23 @@
 mod common;
 
 use std::net::Ipv4Addr;
-use std::os::fd::AsFd;
+#[cfg(target_os = "linux")]
 use std::path::Path;
-use std::process::{Child, Command, Stdio};
+use std::path::PathBuf;
 use std::sync::{Arc, LazyLock, Mutex};
 use std::time::Duration;
 
 use common::kobra::Printer;
-use common::{CLICK, Journal, Local, load, locked, red, setup};
+use common::{Local, locked};
 use slicer_guard::Link;
-use slicer_printers::{Contact, Doors, Event, Following, GATE, Heard, Identity, JobState, Kind, Model, WORKER};
+use slicer_printers::{Contact, Event, Following, Heard, Model};
 
 const PROGRAM: &str = env!("CARGO_BIN_EXE_3dy-printer");
 static PRINTER: LazyLock<Mutex<Arc<Printer>>> = LazyLock::new(|| Mutex::new(Printer::at(Local { fixed: Some(Ipv4Addr::LOCALHOST), ..Local::default() })));
 
-fn start(role: &str) -> (Child, Link) {
-    let (own, other) = Link::pair().expect("a pair");
-    let child = Command::new(PROGRAM).arg(role).env_clear().stdin(Stdio::from(other.into_file())).spawn().expect("started");
-    (child, own)
-}
-
-fn status(child: &Child, key: &str) -> String {
-    let text = std::fs::read_to_string(Path::new("/proc").join(child.id().to_string()).join("status")).expect("a status");
-    text.lines().find_map(|line| line.strip_prefix(key)?.strip_prefix(':')).expect("a line").trim().to_owned()
+fn program() -> PathBuf {
+    let built = PathBuf::from(PROGRAM);
+    if built.exists() { built } else { std::env::current_exe().expect("known").with_file_name("3dy-printer.exe") }
 }
 
 fn next(following: &mut Following, what: &str, find: impl Fn(&Event) -> bool) -> Event {
@@ -37,65 +31,86 @@ fn next(following: &mut Following, what: &str, find: impl Fn(&Event) -> bool) ->
     panic!("{what} never came");
 }
 
-#[test]
-fn both_programs_run_confined_and_reach_only_the_added_printer() {
-    let printer = locked(&PRINTER);
-    let address = Ipv4Addr::LOCALHOST;
-    printer.finish();
-    let before = locked(&printer.machine).starts.len();
-    let journal = Journal::new();
-    let (for_worker, for_gate) = Link::pair().expect("a pair");
-    let (window, other) = Link::pair().expect("a pair");
-    let (mut gate, gate_link) = start(GATE);
-    gate_link.send(&Doors { address, model: Model::KobraX }, &[for_gate.as_fd()]).expect("sent");
-    drop(for_gate);
-    let (mut worker, link) = start(WORKER);
-    link.send(&setup(Model::KobraX, None), &[other.as_fd(), for_worker.as_fd()]).expect("sent");
-    link.send(&true, &[journal.file().as_fd()]).expect("sent");
-    drop((other, for_worker));
-    let mut following = Following::new(window);
-    let event = next(&mut following, "a ready printer", |event| matches!(event, Event::Seen(seen) if seen.contact == Contact::Here && seen.state.phase.is_quiet() && !seen.rolls.is_empty()));
-    let Event::Seen(seen) = event else { panic!("{event:?}") };
-    let (identity, _) = link.receive::<Identity>().expect("heard").expect("an identity");
-    assert_eq!(identity.device, common::kobra::DEVICE);
-    for child in [&gate, &worker] {
-        assert_eq!((status(child, "Seccomp"), status(child, "NoNewPrivs")), ("2".to_owned(), "1".to_owned()));
-    }
-    let load = load(Kind::Gcode, 300_000, vec![red()]);
-    following.upload_raw(&load.0, &load.1).expect("sent");
-    next(&mut following, "the upload", |event| matches!(event, Event::Uploaded { .. }));
-    following.start(&load.0.job, common::pairs(&load.0, &seen), CLICK).expect("sent");
-    next(&mut following, "the print", |event| matches!(event, Event::Seen(seen) if seen.job.as_ref().is_some_and(|job| job.is == JobState::Running)));
-    assert_eq!(locked(&printer.machine).starts.len(), before + 1);
-    drop(following);
-    assert!(worker.wait().expect("ended").success() && gate.wait().expect("ended").success());
-}
+#[cfg(target_os = "linux")]
+mod on_linux {
+    use std::os::fd::AsFd;
+    use std::process::{Child, Command, Stdio};
 
-#[test]
-fn a_gate_refuses_addresses_outside_the_home() {
-    let (for_worker, for_gate) = Link::pair().expect("a pair");
-    let (mut gate, link) = start(GATE);
-    link.send(&Doors { address: Ipv4Addr::new(8, 8, 8, 8), model: Model::KobraX }, &[for_gate.as_fd()]).expect("sent");
-    drop((for_gate, for_worker));
-    assert!(!gate.wait().expect("ended").success());
-}
+    use super::common::{CLICK, Journal, load, red, setup};
+    use super::*;
+    use slicer_printers::{Doors, GATE, Identity, JobState, Kind, WORKER};
 
-#[test]
-fn a_gate_opens_only_the_printers_ports() {
-    let _printer = locked(&PRINTER);
-    let address = Ipv4Addr::LOCALHOST;
-    let other = std::net::TcpListener::bind((address, 9884)).expect("a port");
-    let (own, for_gate) = Link::pair().expect("a pair");
-    let (mut gate, link) = start(GATE);
-    link.send(&Doors { address, model: Model::KobraX }, &[for_gate.as_fd()]).expect("sent");
-    drop(for_gate);
-    for (port, wanted) in [(9883_u16, true), (9884, false), (22, false), (0, false), (18910, true)] {
-        own.send(&port, &[]).expect("sent");
-        let (is_open, files) = own.receive::<bool>().expect("heard").expect("an answer");
-        assert_eq!((is_open, files.len()), (wanted, usize::from(wanted)), "{port}");
+    fn start(role: &str) -> (Child, Link) {
+        let (own, other) = Link::pair().expect("a pair");
+        let child = Command::new(PROGRAM).arg(role).env_clear().stdin(Stdio::from(other.into_file())).spawn().expect("started");
+        (child, own)
     }
-    drop((own, link, other));
-    assert!(gate.wait().expect("ended").success());
+
+    fn status(child: &Child, key: &str) -> String {
+        let text = std::fs::read_to_string(Path::new("/proc").join(child.id().to_string()).join("status")).expect("a status");
+        text.lines().find_map(|line| line.strip_prefix(key)?.strip_prefix(':')).expect("a line").trim().to_owned()
+    }
+
+    #[test]
+    fn both_programs_run_confined_and_reach_only_the_added_printer() {
+        let printer = locked(&PRINTER);
+        let address = Ipv4Addr::LOCALHOST;
+        printer.finish();
+        let before = locked(&printer.machine).starts.len();
+        let journal = Journal::new();
+        let (for_worker, for_gate) = Link::pair().expect("a pair");
+        let (window, other) = Link::pair().expect("a pair");
+        let (mut gate, gate_link) = start(GATE);
+        gate_link.send(&Doors { address, model: Model::KobraX }, &[for_gate.as_fd()]).expect("sent");
+        drop(for_gate);
+        let (mut worker, link) = start(WORKER);
+        link.send(&setup(Model::KobraX, None), &[other.as_fd(), for_worker.as_fd()]).expect("sent");
+        link.send(&true, &[journal.file().as_fd()]).expect("sent");
+        drop((other, for_worker));
+        let mut following = Following::new(window);
+        let event = next(&mut following, "a ready printer", |event| matches!(event, Event::Seen(seen) if seen.contact == Contact::Here && seen.state.phase.is_quiet() && !seen.rolls.is_empty()));
+        let Event::Seen(seen) = event else { panic!("{event:?}") };
+        let (identity, _) = link.receive::<Identity>().expect("heard").expect("an identity");
+        assert_eq!(identity.device, common::kobra::DEVICE);
+        for child in [&gate, &worker] {
+            assert_eq!((status(child, "Seccomp"), status(child, "NoNewPrivs")), ("2".to_owned(), "1".to_owned()));
+        }
+        let load = load(Kind::Gcode, 300_000, vec![red()]);
+        following.upload_raw(&load.0, &load.1).expect("sent");
+        next(&mut following, "the upload", |event| matches!(event, Event::Uploaded { .. }));
+        following.start(&load.0.job, common::pairs(&load.0, &seen), CLICK).expect("sent");
+        next(&mut following, "the print", |event| matches!(event, Event::Seen(seen) if seen.job.as_ref().is_some_and(|job| job.is == JobState::Running)));
+        assert_eq!(locked(&printer.machine).starts.len(), before + 1);
+        drop(following);
+        assert!(worker.wait().expect("ended").success() && gate.wait().expect("ended").success());
+    }
+
+    #[test]
+    fn a_gate_refuses_addresses_outside_the_home() {
+        let (for_worker, for_gate) = Link::pair().expect("a pair");
+        let (mut gate, link) = start(GATE);
+        link.send(&Doors { address: Ipv4Addr::new(8, 8, 8, 8), model: Model::KobraX }, &[for_gate.as_fd()]).expect("sent");
+        drop((for_gate, for_worker));
+        assert!(!gate.wait().expect("ended").success());
+    }
+
+    #[test]
+    fn a_gate_opens_only_the_printers_ports() {
+        let _printer = locked(&PRINTER);
+        let address = Ipv4Addr::LOCALHOST;
+        let other = std::net::TcpListener::bind((address, 9884)).expect("a port");
+        let (own, for_gate) = Link::pair().expect("a pair");
+        let (mut gate, link) = start(GATE);
+        link.send(&Doors { address, model: Model::KobraX }, &[for_gate.as_fd()]).expect("sent");
+        drop(for_gate);
+        for (port, wanted) in [(9883_u16, true), (9884, false), (22, false), (0, false), (18910, true)] {
+            own.send(&port, &[]).expect("sent");
+            let (is_open, files) = own.receive::<bool>().expect("heard").expect("an answer");
+            assert_eq!((is_open, files.len()), (wanted, usize::from(wanted)), "{port}");
+        }
+        drop((own, link, other));
+        assert!(gate.wait().expect("ended").success());
+    }
 }
 
 #[test]
@@ -110,7 +125,7 @@ fn the_keeper_starts_both_programs_learns_the_printer_and_lets_one_window_in() {
         let (window, other) = Link::pair()?;
         let ask: Ask = serde_json::from_value(details)?;
         let folder = own.clone();
-        std::thread::spawn(move || serve(ask, &other, &folder, Path::new(PROGRAM)));
+        std::thread::spawn(move || serve(ask, &other, &folder, &program()).inspect_err(|error| eprintln!("keeper: {error}")));
         Ok(window)
     };
     let far = Added { name: "far".to_owned(), model: Model::KobraX, address: "8.8.8.8".to_owned(), code: None };
@@ -140,8 +155,8 @@ fn the_keeper_starts_both_programs_learns_the_printer_and_lets_one_window_in() {
 #[cfg(feature = "rehearsal")]
 #[test]
 fn an_a1_mini_is_followed_and_printed_on_through_the_confined_programs() {
-    use common::mini;
-    use slicer_printers::{Ask, follow, serve};
+    use common::{CLICK, load, mini, red};
+    use slicer_printers::{Ask, JobState, Kind, follow, serve};
     let printer = mini::Printer::at(mini::SERIAL, Local { fixed: Some(Ipv4Addr::LOCALHOST), ..Local::default() });
     let folder = std::env::temp_dir().join(format!("3dy-mini-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&folder);
@@ -153,7 +168,7 @@ fn an_a1_mini_is_followed_and_printed_on_through_the_confined_programs() {
         let (window, other) = Link::pair()?;
         let ask: Ask = serde_json::from_value(details)?;
         let folder = own.clone();
-        std::thread::spawn(move || serve(ask, &other, &folder, Path::new(PROGRAM)));
+        std::thread::spawn(move || serve(ask, &other, &folder, &program()).inspect_err(|error| eprintln!("keeper: {error}")));
         Ok(window)
     };
     let mut following = follow(&door, "simulated").expect("answered").expect("followed");

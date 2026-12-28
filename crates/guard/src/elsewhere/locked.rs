@@ -10,17 +10,17 @@ use std::process::{Command, Stdio};
 use std::ptr::{null, null_mut};
 use std::sync::Arc;
 
-use windows_sys::Win32::Foundation::{HANDLE, HANDLE_FLAG_INHERIT, LocalFree, SetHandleInformation};
-use windows_sys::Win32::Security::Authorization::ConvertSidToStringSidW;
+use windows_sys::Win32::Foundation::{HANDLE, HANDLE_FLAG_INHERIT, LocalFree, SetHandleInformation, WAIT_FAILED, WAIT_TIMEOUT};
+use windows_sys::Win32::Security::Authorization::{ConvertSidToStringSidW, ConvertStringSidToSidW};
 use windows_sys::Win32::Security::Isolation::{CreateAppContainerProfile, DeriveAppContainerSidFromAppContainerName, GetAppContainerFolderPath};
-use windows_sys::Win32::Security::{FreeSid, GetTokenInformation, PSID, SECURITY_CAPABILITIES, TOKEN_QUERY, TokenIsAppContainer};
+use windows_sys::Win32::Security::{FreeSid, GetTokenInformation, PSID, SECURITY_CAPABILITIES, SID_AND_ATTRIBUTES, TOKEN_GROUPS, TOKEN_QUERY, TokenCapabilities, TokenIsAppContainer};
 use windows_sys::Win32::System::Com::CoTaskMemFree;
 use windows_sys::Win32::System::Console::{GetStdHandle, STD_ERROR_HANDLE, STD_INPUT_HANDLE, STD_OUTPUT_HANDLE};
 use windows_sys::Win32::System::JobObjects::{
-    AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE, JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectExtendedLimitInformation, SetInformationJobObject,
+    AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_JOB_MEMORY, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE, JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectExtendedLimitInformation, SetInformationJobObject,
 };
 use windows_sys::Win32::System::Threading::{
-    CREATE_NO_WINDOW, CREATE_SUSPENDED, CreateProcessW, DeleteProcThreadAttributeList, EXTENDED_STARTUPINFO_PRESENT, GetCurrentProcess, GetExitCodeProcess, INFINITE,
+    CREATE_NO_WINDOW, CREATE_SUSPENDED, CreateProcessW, DETACHED_PROCESS, DeleteProcThreadAttributeList, EXTENDED_STARTUPINFO_PRESENT, GetCurrentProcess, GetExitCodeProcess, INFINITE,
     InitializeProcThreadAttributeList, OpenProcessToken, PROC_THREAD_ATTRIBUTE_CHILD_PROCESS_POLICY, PROC_THREAD_ATTRIBUTE_HANDLE_LIST, PROC_THREAD_ATTRIBUTE_SECURITY_CAPABILITIES,
     PROCESS_INFORMATION, ResumeThread, STARTF_USESTDHANDLES, STARTUPINFOEXW, TerminateProcess, UpdateProcThreadAttribute, WaitForSingleObject,
 };
@@ -30,6 +30,8 @@ use crate::common::{Access, Area, SandboxError, Work};
 use crate::helper;
 
 const NAME: &str = "io.github.celso_alexandre.threedy";
+const INTERNET: &str = "S-1-15-3-1";
+const ENABLED: u32 = 4;
 const CHANNEL: &str = "THREEDY_CHANNEL";
 const NO_CHILDREN: u32 = 1;
 
@@ -74,6 +76,12 @@ pub fn is_inside() -> bool {
     answer != 0 && is_inside != 0
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Reach {
+    Nothing,
+    Internet,
+}
+
 struct Container {
     sid: PSID,
     name: String,
@@ -87,8 +95,8 @@ impl Drop for Container {
 }
 
 impl Container {
-    fn open() -> io::Result<Self> {
-        let (name, title) = (wide(NAME), wide("3dy"));
+    fn open(role: &str) -> io::Result<Self> {
+        let (name, title) = (wide(format!("{NAME}{role}")), wide("3dy"));
         let mut sid: PSID = null_mut();
         if unsafe { CreateAppContainerProfile(name.as_ptr(), title.as_ptr(), title.as_ptr(), null(), 0, &mut sid) } < 0 {
             let known = unsafe { DeriveAppContainerSidFromAppContainerName(name.as_ptr(), &mut sid) };
@@ -157,7 +165,7 @@ impl Drop for Attributes {
     }
 }
 
-fn ending_with_this_process() -> io::Result<OwnedHandle> {
+fn ending_with_this_process(memory: Option<u64>) -> io::Result<OwnedHandle> {
     let job = unsafe { CreateJobObjectW(null(), null()) };
     if job.is_null() {
         return Err(io::Error::last_os_error());
@@ -165,32 +173,69 @@ fn ending_with_this_process() -> io::Result<OwnedHandle> {
     let job = unsafe { OwnedHandle::from_raw_handle(job) };
     let mut limits: JOBOBJECT_EXTENDED_LIMIT_INFORMATION = unsafe { std::mem::zeroed() };
     limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+    if let Some(memory) = memory {
+        limits.BasicLimitInformation.LimitFlags |= JOB_OBJECT_LIMIT_JOB_MEMORY;
+        limits.JobMemoryLimit = usize::try_from(memory).unwrap_or(usize::MAX);
+    }
     check(unsafe { SetInformationJobObject(job.as_raw_handle(), JobObjectExtendedLimitInformation, (&raw const limits).cast(), size_of_val(&limits) as u32) })?;
     Ok(job)
 }
 
-struct Window {
+#[derive(Debug)]
+pub struct Alone {
     process: Arc<OwnedHandle>,
     _job: OwnedHandle,
 }
 
-impl Window {
-    fn start(container: &Container, program: &Path, arguments: &[OsString], channel: &Link) -> io::Result<Self> {
+struct Way<'a> {
+    program: &'a Path,
+    arguments: &'a [OsString],
+    channel: &'a Link,
+    is_window: bool,
+    reach: Reach,
+    memory: Option<u64>,
+}
+
+struct Capability(PSID);
+
+impl Capability {
+    fn new(name: &str) -> io::Result<Self> {
+        let mut sid: PSID = null_mut();
+        check(unsafe { ConvertStringSidToSidW(wide(name).as_ptr(), &mut sid) })?;
+        Ok(Self(sid))
+    }
+}
+
+impl Drop for Capability {
+    fn drop(&mut self) {
+        unsafe { LocalFree(self.0) };
+    }
+}
+
+impl Alone {
+    fn start(container: &Container, way: &Way) -> io::Result<Self> {
+        let Way { program, arguments, channel, is_window, reach, memory } = *way;
         let mut line: Vec<u16> = Vec::new();
         for word in std::iter::once(program.as_os_str()).chain(arguments.iter().map(OsString::as_os_str)) {
             line.extend(quoted(word));
             line.push(b' '.into());
         }
         line.push(0);
-        let streams: [HANDLE; 3] = [STD_INPUT_HANDLE, STD_OUTPUT_HANDLE, STD_ERROR_HANDLE].map(|stream| unsafe { GetStdHandle(stream) });
         let channel = std::os::windows::io::AsHandle::as_handle(channel).as_raw_handle();
+        let mut streams: [HANDLE; 3] = [STD_INPUT_HANDLE, STD_OUTPUT_HANDLE, STD_ERROR_HANDLE].map(|stream| unsafe { GetStdHandle(stream) });
+        if !is_window {
+            (streams[0], streams[1]) = (channel, null_mut());
+        }
         let mut given: Vec<HANDLE> = streams.into_iter().chain([channel]).filter(|handle| !handle.is_null()).collect();
         given.sort_unstable();
         given.dedup();
         for handle in &given {
             check(unsafe { SetHandleInformation(*handle, HANDLE_FLAG_INHERIT, HANDLE_FLAG_INHERIT) })?;
         }
-        let capabilities = SECURITY_CAPABILITIES { AppContainerSid: container.sid, Capabilities: null_mut(), CapabilityCount: 0, Reserved: 0 };
+        let internet = if reach == Reach::Internet { Some(Capability::new(INTERNET)?) } else { None };
+        let mut allowed: Vec<SID_AND_ATTRIBUTES> = internet.iter().map(|own| SID_AND_ATTRIBUTES { Sid: own.0, Attributes: ENABLED }).collect();
+        let first = if allowed.is_empty() { null_mut() } else { allowed.as_mut_ptr() };
+        let capabilities = SECURITY_CAPABILITIES { AppContainerSid: container.sid, Capabilities: first, CapabilityCount: allowed.len() as u32, Reserved: 0 };
         let mut attributes = Attributes::new(3)?;
         unsafe {
             attributes.add(PROC_THREAD_ATTRIBUTE_SECURITY_CAPABILITIES, std::slice::from_ref(&capabilities))?;
@@ -202,11 +247,13 @@ impl Window {
         startup.StartupInfo.dwFlags = STARTF_USESTDHANDLES;
         [startup.StartupInfo.hStdInput, startup.StartupInfo.hStdOutput, startup.StartupInfo.hStdError] = streams;
         startup.lpAttributeList = attributes.list();
-        let job = ending_with_this_process()?;
+        let job = ending_with_this_process(memory)?;
         let (program, folder) = (wide(program), wide(&container.folder));
         let mut made: PROCESS_INFORMATION = unsafe { std::mem::zeroed() };
-        let flags = EXTENDED_STARTUPINFO_PRESENT | CREATE_SUSPENDED;
-        unsafe { std::env::set_var(CHANNEL, (channel as usize).to_string()) };
+        let flags = EXTENDED_STARTUPINFO_PRESENT | CREATE_SUSPENDED | if is_window { 0 } else { DETACHED_PROCESS };
+        if is_window {
+            unsafe { std::env::set_var(CHANNEL, (channel as usize).to_string()) };
+        }
         let started = check(unsafe { CreateProcessW(program.as_ptr(), line.as_mut_ptr(), null(), null(), 1, flags, null(), folder.as_ptr(), (&raw const startup).cast(), &mut made) });
         unsafe { std::env::remove_var(CHANNEL) };
         started?;
@@ -219,19 +266,35 @@ impl Window {
         Ok(Self { process: Arc::new(process), _job: job })
     }
 
-    fn wait(&self) -> i32 {
+    pub(crate) fn process(&self) -> Arc<OwnedHandle> {
+        Arc::clone(&self.process)
+    }
+
+    pub fn try_wait(&mut self) -> io::Result<Option<i32>> {
+        match unsafe { WaitForSingleObject(self.process.as_raw_handle(), 0) } {
+            WAIT_TIMEOUT => Ok(None),
+            WAIT_FAILED => Err(io::Error::last_os_error()),
+            _ => self.wait().map(Some),
+        }
+    }
+
+    pub fn kill(&mut self) -> io::Result<()> {
+        check(unsafe { TerminateProcess(self.process.as_raw_handle(), 1) })
+    }
+
+    pub fn wait(&mut self) -> io::Result<i32> {
         let mut code = 1;
         unsafe {
             WaitForSingleObject(self.process.as_raw_handle(), INFINITE);
             GetExitCodeProcess(self.process.as_raw_handle(), &mut code);
         }
-        code as i32
+        Ok(code as i32)
     }
 }
 
 pub fn run_inside(arguments: &[OsString], told: &[(&str, String)], areas: &[Area], work: Box<dyn Work>) -> io::Result<i32> {
     let program = std::env::current_exe()?;
-    let container = Container::open()?;
+    let container = Container::open("")?;
     container.allow(&Area { path: program.clone(), access: Access::Read })?;
     for area in areas {
         container.allow(area)?;
@@ -242,18 +305,52 @@ pub fn run_inside(arguments: &[OsString], told: &[(&str, String)], areas: &[Area
     let usual = ["TEMP", "TMP"].map(|name| (name, std::env::var_os(name)));
     usual.iter().for_each(|(name, _)| unsafe { std::env::set_var(name, &temporary) });
     let (own, other) = Link::pair()?;
-    let window = Window::start(&container, &program, arguments, &other);
+    let window = Alone::start(&container, &Way { program: &program, arguments, channel: &other, is_window: true, reach: Reach::Nothing, memory: None });
     for (name, value) in usual {
         unsafe { value.map_or_else(|| std::env::remove_var(name), |value| std::env::set_var(name, value)) };
     }
-    let window = window?;
+    let mut window = window?;
     drop(other);
-    let own = own.with(Arc::clone(&window.process));
+    let own = own.with(window.process());
     if let Err(error) = helper::serve_through(&own, work) {
         eprintln!("helper: {error}");
     }
     drop(own);
-    Ok(window.wait())
+    window.wait()
+}
+
+pub fn start_role(program: &Path, role: &str, reach: Reach, memory: u64) -> io::Result<(Alone, Link)> {
+    let container = Container::open(&format!(".{role}"))?;
+    container.allow(&Area { path: program.into(), access: Access::Read })?;
+    let (own, other) = Link::pair()?;
+    let alone = Alone::start(&container, &Way { program, arguments: &[role.into()], channel: &other, is_window: false, reach, memory: Some(memory) })?;
+    let own = own.with(alone.process());
+    Ok((alone, own))
+}
+
+pub fn enter_closed() -> Result<(), SandboxError> {
+    if !is_inside() {
+        return Err(SandboxError::Leaks("this program is not in its container"));
+    }
+    match reach_of_this_program()? {
+        0 => Ok(()),
+        _ => Err(SandboxError::Leaks("the network")),
+    }
+}
+
+pub fn enter_for_downloads(_: u64) -> Result<(), SandboxError> {
+    if is_inside() { Ok(()) } else { Err(SandboxError::Leaks("this program is not in its container")) }
+}
+
+fn reach_of_this_program() -> io::Result<u32> {
+    let mut token = null_mut();
+    check(unsafe { OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &mut token) })?;
+    let token = unsafe { OwnedHandle::from_raw_handle(token) };
+    let mut size = 0;
+    unsafe { GetTokenInformation(token.as_raw_handle(), TokenCapabilities, null_mut(), 0, &mut size) };
+    let mut room = vec![0_usize; (size as usize).div_ceil(size_of::<usize>()).max(4)];
+    check(unsafe { GetTokenInformation(token.as_raw_handle(), TokenCapabilities, room.as_mut_ptr().cast(), size, &mut size) })?;
+    Ok(unsafe { (*room.as_ptr().cast::<TOKEN_GROUPS>()).GroupCount })
 }
 
 pub fn start(files: &[PathBuf]) -> io::Result<()> {

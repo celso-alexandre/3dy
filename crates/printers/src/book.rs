@@ -169,22 +169,29 @@ impl Book {
         })
     }
 
-    pub fn journal(&self, id: &str) -> io::Result<Option<File>> {
+    pub fn journal(&self, id: &str) -> io::Result<Option<Journal>> {
         if self.setup(id).is_none() {
             return Err(io::ErrorKind::NotFound.into());
         }
         let file = private_file(&self.folder.join(format!("starts-{id}.jsonl")))?;
-        match file.try_lock() {
-            Ok(()) => Ok(Some(file)),
+        let turn = if cfg!(windows) { private_file(&self.folder.join(format!("starts-{id}.lock")))? } else { file.try_clone()? };
+        match turn.try_lock() {
+            Ok(()) => Ok(Some(Journal { file, _turn: turn })),
             Err(TryLockError::WouldBlock) => Ok(None),
             Err(TryLockError::Error(error)) => Err(error),
         }
     }
 }
 
+#[derive(Debug)]
+pub struct Journal {
+    pub file: File,
+    _turn: File,
+}
+
 #[cfg(test)]
 mod tests {
-    use std::os::unix::fs::PermissionsExt;
+    use std::io::Write;
 
     use super::*;
 
@@ -210,9 +217,16 @@ mod tests {
         let setup = again.setup(&id).expect("a printer");
         assert_eq!((setup.known, setup.code.is_some()), (Some(identity("first")), true));
         assert!(!format!("{:?} {:?}", again.printers(), again.entries).contains("87654321"));
-        let mode = |name: &str| std::fs::metadata(folder.join(name)).expect("there").permissions().mode() & 0o777;
-        assert_eq!((mode(""), mode(BOOK)), (0o700, 0o600));
+        #[cfg(unix)]
+        for (name, wanted) in [("", 0o700), (BOOK, 0o600)] {
+            use std::os::unix::fs::PermissionsExt;
+            assert_eq!(std::fs::metadata(folder.join(name)).expect("there").permissions().mode() & 0o777, wanted);
+        }
         let held = again.journal(&id).expect("opened").expect("free");
+        let given = held.file.try_clone().expect("given to the other program");
+        (&given).write_all(b"started").expect("it may write while the printer is held");
+        assert_eq!(std::fs::read_to_string(folder.join(format!("starts-{id}.jsonl"))).expect("and it may be read"), "started");
+        drop(given);
         assert!(book.journal(&id).expect("opened").is_none());
         drop(held);
         assert!(book.journal(&id).expect("opened").is_some());

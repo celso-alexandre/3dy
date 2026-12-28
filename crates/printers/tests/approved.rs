@@ -150,6 +150,7 @@ fn a_slice_with_a_problem_or_changed_on_disk_is_never_approved() {
     let mut package = Package::read(&slice.package).expect("a package");
     let code = String::from_utf8(package.bytes("Metadata/plate_1.gcode").expect("the code")).expect("text");
     package.set("Metadata/plate_1.gcode", code.replacen("G90", "G90\nM104 S400", 1).into_bytes());
+    #[cfg(unix)]
     std::fs::set_permissions(&slice.package, std::os::unix::fs::PermissionsExt::from_mode(0o600)).expect("writable");
     package.write(&slice.package).expect("written");
     let result = Approved::of(&slice, Model::A1Mini, &folder.0);
