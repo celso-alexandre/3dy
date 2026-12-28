@@ -2,13 +2,13 @@
 
 A 3D printing slicer for Linux, in Rust, for one-nozzle printers of Anycubic and Bambu Lab, alone or with their multicolor box (ACE, AMS).
 
-**State: new, on trial.** It was tested on many files on a computer, but no real print was made from its files yet. Compare its result with the official slicer before you print.
+**State: new, on trial.** It was tested on many files on a computer, but little was printed for real from its files yet. Compare its result with the official slicer before you print, and watch the first print.
 
 - Printers: Kobra X, 4, 3, 3 V2, 3 Max, 3 Max V2, S1 and S1 Max; A1, A1 mini, P1P, P1S, X1, X1 Carbon and X1E; with nozzles from 0.2 to 0.8 mm, where the maker has settings for them. The Kobra X and the A1 mini, with 0.4 mm, are the best tested. 3dy prints by network on those two only.
 - Normal `.3mf` files that still open in Bambu Studio and Anycubic Slicer Next.
 - Many plates per file, each with its own name, printer, colors and settings.
 - Linked copies and units, with the real cost per unit.
-- Each printer's official engine does the slicing: 3dy starts the installed Bambu Studio or Anycubic Slicer Next. It opens the finished file there, and you press print.
+- Each printer's official engine does the slicing: 3dy starts the installed Bambu Studio or Anycubic Slicer Next. It can open the finished file there, where you press print, or send it to a Kobra X or an A1 mini in LAN mode.
 - Claude can work in the same open window, over a private local socket.
 - A history of what was printed, with grams and cost, that Claude can read. It stays on the computer, in `~/.local/share/3dy/prints.jsonl`.
 

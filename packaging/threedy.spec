@@ -108,6 +108,13 @@ cargo test --release --locked --offline -p slicer-package -p slicer-model -p sli
 %{_metainfodir}/io.github.celso_alexandre.threedy.metainfo.xml
 
 %changelog
+* Mon Dec 28 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.3.0-1
+- 24 languages: 3dy follows the system, and the globe at the top changes it
+- 15 printers of Anycubic and Bambu Lab, with nozzles from 0.2 to 0.8 mm; the first start asks which ones the person has
+- Printers with the ACE count the plastic they purge, and filaments follow the nozzle material
+- A history of what was printed, with grams and cost, that Claude can read
+- Messages stay where they help, say why, and offer the next step
+
 * Sat Dec 26 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.2.10-1
 - Taking units off a full plate gives the others wider gaps, two seconds after the last change
 - A switch in the file menu turns this off, and "Organizar peças" in the plate menu does it at any time

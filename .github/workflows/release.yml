@@ -231,6 +231,6 @@ jobs:
           VERSION: ${{ github.ref_name }}
         run: |
           gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --verify-tag --title "3dy $VERSION" --prerelease \
-            --notes "On trial: no real print was made from 3dy's files yet. Compare with the official slicer before printing. Install through the dnf repository or the Flatpak remote (see README) to get updates." \
+            --notes "On trial: little was printed for real from 3dy's files yet. Compare with the official slicer before printing, and watch the first print. Install through the dnf repository or the Flatpak remote (see README) to get updates." \
             *.rpm *.AppImage 3dy.flatpak
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
