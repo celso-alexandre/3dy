@@ -1,5 +1,5 @@
 use std::collections::{BTreeMap, BTreeSet};
-use std::fs::{self, File};
+use std::fs;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
@@ -112,7 +112,7 @@ fn write_index(folder: &Path, entry: &str, value: &Value, is_alive: impl FnOnce(
     file.sync_all()?;
     let is_kept = is_alive(&|| fs::rename(&partial, folder.join(format!("{entry}.json"))))?;
     if is_kept {
-        File::open(folder)?.sync_all()?;
+        slicer_guard::flush_folder(folder)?;
     }
     Ok(is_kept)
 }

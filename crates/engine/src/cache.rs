@@ -71,7 +71,7 @@ impl Cache {
             let _ = fs::remove_dir_all(&folder);
             return None;
         }
-        if let Ok(file) = fs::File::open(folder.join(REPORT)) {
+        if let Ok(file) = fs::File::options().read(true).write(cfg!(windows)).open(folder.join(REPORT)) {
             let _ = file.set_modified(SystemTime::now());
         }
         Some((stored.report, folder))
@@ -123,7 +123,7 @@ impl Cache {
         for entry in fs::read_dir(finished).map_err(disk)? {
             let entry = entry.map_err(disk)?;
             sizes.push((entry.file_name().to_string_lossy().into_owned(), entry.metadata().map_err(disk)?.len()));
-            fs::File::open(entry.path()).and_then(|file| file.sync_all()).map_err(disk)?;
+            slicer_guard::flush(&entry.path()).map_err(disk)?;
         }
         let mut sums = Vec::new();
         for name in [GCODE, PACKAGE].into_iter().filter(|name| finished.join(name).is_file()) {
@@ -133,7 +133,7 @@ impl Cache {
         let stored = Stored { format: FORMAT, report: report.clone(), sizes, sums };
         let bytes = serde_json::to_vec(&stored).map_err(|error| Problem::Disk { reason: error.to_string() })?;
         fs::write(finished.join(REPORT), bytes).map_err(disk)?;
-        fs::File::open(finished.join(REPORT)).and_then(|file| file.sync_all()).map_err(disk)?;
+        slicer_guard::flush(&finished.join(REPORT)).map_err(disk)?;
         let folder = self.place(key);
         if folder.exists() {
             fs::remove_dir_all(&folder).map_err(disk)?;

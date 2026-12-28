@@ -24,7 +24,7 @@ mod elsewhere;
 
 pub use common::{Access, Appearance, Area, Chosen, Handed, Notified, SandboxError, Work};
 pub use handles::{AsOwn, Borrowed, Owned, into_stream, of_stream};
-pub use portable::{NoLinks, OnlyForMe, OwnGroup, free_space, is_running, memory_file};
+pub use portable::{NoLinks, OnlyForMe, OwnGroup, flush, flush_folder, free_space, is_running, memory_file};
 
 #[cfg(target_os = "linux")]
 pub use {

@@ -131,7 +131,7 @@ impl Nicknames {
         std::fs::create_dir_all(own.parent().unwrap_or(Path::new(".")))?;
         let partial = own.with_extension(format!("partial-{}", std::process::id()));
         let written = std::fs::write(&partial, text)
-            .and_then(|()| std::fs::File::open(&partial)?.sync_all())
+            .and_then(|()| slicer_guard::flush(&partial))
             .and_then(|()| std::fs::rename(&partial, own));
         if written.is_err() {
             let _ = std::fs::remove_file(&partial);

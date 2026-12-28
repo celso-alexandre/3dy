@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
       - run: rustup update stable && rustup default stable && rustc --version
       - run: cargo build --locked -p slicer-app --features commands
-      - run: cargo test --locked -p slicer-guard -p slicer-language -p slicer-engine --lib
+      - run: cargo test --locked --no-fail-fast -p slicer-guard -p slicer-language -p slicer-engine -p slicer-mcp -p slicer-package -p slicer-profiles --lib
       - name: It does not open without protection
         if: always()
         run: |
@@ -61,7 +61,7 @@ jobs:
           persist-credentials: false
       - run: rustup update stable && rustup default stable && rustc --version
       - run: cargo build --locked -p slicer-app --features commands
-      - run: cargo test --locked -p slicer-guard -p slicer-language -p slicer-engine --lib
+      - run: cargo test --locked --no-fail-fast -p slicer-guard -p slicer-language -p slicer-engine -p slicer-mcp -p slicer-package -p slicer-profiles --lib
       - name: It does not open without protection
         if: always()
         run: |
@@ -83,7 +83,17 @@ jobs:
             case "$script" in https://*anycubic*) echo "== $script" >> all.txt; curl -fsSL "$script" >> all.txt || true; echo >> all.txt;; esac
           done
           grep -oE "https?:[^\"' <>\\]+\.dmg" all.txt | sort -u | head -10
-          grep -oiE '.{80}(dmg|slicerNext|getVersion|/api/[a-z/]+).{80}' all.txt | sort -u | head -25 | cut -c1-240
+          python3 - <<'P'
+          import re
+          text = open('all.txt', errors='replace').read()
+          for word in ('slicerNextDownload.macOSdownload")', 'slicerNextDownload.windowsdownload")'):
+              for found in list(re.finditer(re.escape(word), text))[:1]:
+                  print('AROUND', word, text[max(0, found.start() - 1100):found.start()].replace('\n', ' '))
+          for found in list(re.finditer(r'window\.open\(|location\.href\s*=|\$axios\.(get|post)\(', text))[:40]:
+              piece = text[max(0, found.start() - 60):found.end() + 170].replace('\n', ' ')
+              if re.search('soft|slicer|version|download|fdm|mac', piece, re.I):
+                  print('CALL', piece)
+          P
           url=$(grep -oE "https?:[^\"' <>\\]+\.dmg" all.txt | grep -iE 'arm|apple|universal|silicon' | head -1); echo "chosen: $url"; test -n "$url"
           curl -fsSLo anycubic.dmg "$url"
           yes | PAGER=cat hdiutil attach -nobrowse -mountpoint /tmp/anycubic anycubic.dmg | tail -3

@@ -166,7 +166,7 @@ impl Prices {
         std::fs::create_dir_all(folder)?;
         let partial = path.with_extension(format!("partial-{}", std::process::id()));
         let written = std::fs::write(&partial, text)
-            .and_then(|()| std::fs::File::open(&partial)?.sync_all())
+            .and_then(|()| slicer_guard::flush(&partial))
             .and_then(|()| std::fs::rename(&partial, path));
         if written.is_err() {
             let _ = std::fs::remove_file(&partial);

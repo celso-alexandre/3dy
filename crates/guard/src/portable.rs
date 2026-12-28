@@ -123,6 +123,14 @@ mod system {
 
 pub use system::{free_space, is_running};
 
+pub fn flush(path: &Path) -> io::Result<()> {
+    OpenOptions::new().read(true).write(cfg!(windows)).open(path)?.sync_all()
+}
+
+pub fn flush_folder(folder: &Path) -> io::Result<()> {
+    if cfg!(windows) { Ok(()) } else { File::open(folder)?.sync_all() }
+}
+
 #[cfg(target_os = "linux")]
 pub fn memory_file(name: &str) -> io::Result<File> {
     Ok(File::from(rustix::fs::memfd_create(name, rustix::fs::MemfdFlags::CLOEXEC)?))
@@ -146,6 +154,10 @@ mod tests {
         let file = OpenOptions::new().write(true).create_new(true).only_for_me().no_links().open(folder.join("a"));
         assert!(file.is_ok());
         drop(file);
+        std::fs::write(folder.join("a"), "kept").expect("written");
+        flush(&folder.join("a")).and_then(|()| flush_folder(&folder)).expect("on the disk");
+        assert_eq!(std::fs::read_to_string(folder.join("a")).expect("read"), "kept");
+        assert!(flush(&folder.join("none")).is_err() && !folder.join("none").exists());
         std::fs::remove_dir_all(folder).expect("removed");
     }
 }
