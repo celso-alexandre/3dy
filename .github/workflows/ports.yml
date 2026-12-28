@@ -44,16 +44,12 @@ jobs:
           mkdir -p /c/3dy-test; cp target/debug/examples/locked.exe target/debug/slicer-app.exe /c/3dy-test/
           /c/3dy-test/locked.exe probes | tee probes.txt
           sed '1,/with the lock/d' probes.txt | tr -d '\r' > inside.txt
-          test "$(grep -c possible inside.txt)" = 1; grep -q "own folder: possible" inside.txt; test "$(grep -c refused inside.txt)" = 6
+          test "$(grep -c possible inside.txt)" = 2; grep -q "own folder: possible" inside.txt; grep -q "real name: possible" inside.txt; test "$(grep -c refused inside.txt)" = 6
       - name: The window inside the lock
         if: always()
         run: |
           place="$(/c/3dy-test/locked.exe folder | tr -d '\r' | tr '\\' /)"; echo "$place"; mkdir -p "$place/shots"; cp .github/ports/cube.3mf "$place/cube.3mf"
-          for way in "start" "start-with-children" "start no-dropping"; do
-            set -- $way; name="locked-${2:-$1}"
-            echo "=== $name"; if [ -n "${2:-}" ]; then export THREEDY_NO_DROPPING=1; fi
-            LOCKED="C:/3dy-test/locked.exe|$1" timeout 150 python .github/ports/drive.py C:/3dy-test/slicer-app.exe "$place/cube.3mf" "$place/shots/$name" || echo "FAILED $name"
-          done
+          LOCKED="C:/3dy-test/locked.exe|start" timeout 150 python .github/ports/drive.py C:/3dy-test/slicer-app.exe "$place/cube.3mf" "$place/shots/locked"
       - name: Official slicers
         if: always()
         run: |

@@ -56,13 +56,13 @@ impl Folders {
     }
 
     pub fn nicknamed(&self, text: &str) -> Vec<Nickname> {
-        let real = |known: Nickname| Some(Nickname { path: known.path.canonicalize().ok()?, ..known });
+        let real = |known: Nickname| Some(Nickname { path: slicer_guard::real_path(&known.path).ok()?, ..known });
         let is_open_to_us = |known: &Nickname| self.is_allowed(&known.path) && is_project(&known.path) && known.path.is_file();
         self.nicknames.like(text).into_iter().filter_map(real).filter(is_open_to_us).collect()
     }
 
     pub fn allow(&mut self, folder: &Path) {
-        if let Ok(folder) = folder.canonicalize() {
+        if let Ok(folder) = slicer_guard::real_path(&folder) {
             self.allow_real(folder);
         }
     }
@@ -92,14 +92,14 @@ impl Folders {
     pub fn picture(&self, text: &str) -> Result<PathBuf, Answer> {
         let path = expand(text);
         let places = if path.is_absolute() { vec![path] } else { self.folders.iter().map(|folder| folder.join(&path)).collect() };
-        let real = places.iter().find_map(|place| place.canonicalize().ok()).ok_or_else(|| self.missing(text))?;
+        let real = places.iter().find_map(|place| slicer_guard::real_path(&place).ok()).ok_or_else(|| self.missing(text))?;
         if self.is_allowed(&real) && real.is_file() { Ok(real) } else { Err(self.refused()) }
     }
 
     pub fn reading(&self, text: &str) -> Result<PathBuf, Answer> {
         let path = expand(text);
         if path.is_absolute() {
-            let real = path.canonicalize().map_err(|_| self.missing(text))?;
+            let real = slicer_guard::real_path(&path).map_err(|_| self.missing(text))?;
             return if !self.is_allowed(&real) {
                 Err(self.refused())
             } else if is_openable(&real) && real.is_file() {
@@ -109,7 +109,7 @@ impl Folders {
             };
         }
         if let Some(known) = self.nicknames.find(text)
-            && let Ok(real) = known.path.canonicalize()
+            && let Ok(real) = slicer_guard::real_path(&known.path)
             && self.is_allowed(&real)
             && is_project(&real)
             && real.is_file()
@@ -140,7 +140,7 @@ impl Folders {
     pub fn sliced(&self, text: &str) -> Result<PathBuf, Answer> {
         let path = expand(text);
         let places = std::iter::once(path.clone()).chain(self.folders.iter().map(|folder| folder.join(&path)));
-        let Some(real) = places.filter(|place| place.is_absolute()).find_map(|place| place.canonicalize().ok()) else {
+        let Some(real) = places.filter(|place| place.is_absolute()).find_map(|place| slicer_guard::real_path(&place).ok()) else {
             return self.reading(text);
         };
         let is_gcode = real.extension().is_some_and(|extension| extension.eq_ignore_ascii_case("gcode"));
@@ -175,9 +175,9 @@ impl Folders {
             return Err(fail!("wrong_file_kind"));
         }
         let (Some(folder), Some(name)) = (path.parent(), path.file_name()) else { return Err(self.refused()) };
-        let folder = folder.canonicalize().map_err(|_| fail!("not_found.folder"))?;
+        let folder = slicer_guard::real_path(&folder).map_err(|_| fail!("not_found.folder"))?;
         let target = folder.join(name);
-        let real = target.canonicalize().unwrap_or_else(|_| target.clone());
+        let real = slicer_guard::real_path(&target).unwrap_or_else(|_| target.clone());
         if self.is_allowed(&real) && self.is_allowed(&target) { Ok(real) } else { Err(self.refused()) }
     }
 

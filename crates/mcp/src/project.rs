@@ -178,7 +178,7 @@ pub(crate) fn empty_project(path: PathBuf, machine: Option<&MachineId>) -> Optio
 }
 
 fn read(path: &Path, machine: Option<&MachineId>) -> Result<Opened, OpenError> {
-    let path = path.canonicalize().map_err(|_| OpenError::Unreadable)?;
+    let path = slicer_guard::real_path(path).map_err(|_| OpenError::Unreadable)?;
     let stamp = Stamp::of(&path);
     if slicer_import::Kind::of(&path).is_some() {
         return import(path, stamp, machine, None);

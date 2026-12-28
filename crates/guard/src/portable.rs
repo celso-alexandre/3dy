@@ -2,7 +2,7 @@
 
 use std::fs::{DirBuilder, File, OpenOptions};
 use std::io;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 pub trait OnlyForMe {
@@ -123,6 +123,17 @@ mod system {
 
 pub use system::{free_space, is_running};
 
+pub fn real_path(path: &Path) -> io::Result<PathBuf> {
+    real_or_given(path, path.canonicalize())
+}
+
+fn real_or_given(path: &Path, real: io::Result<PathBuf>) -> io::Result<PathBuf> {
+    match real {
+        Err(error) if cfg!(windows) && error.kind() == io::ErrorKind::PermissionDenied => std::path::absolute(path),
+        real => real,
+    }
+}
+
 pub fn flush(path: &Path) -> io::Result<()> {
     OpenOptions::new().read(true).write(cfg!(windows)).open(path)?.sync_all()
 }
@@ -157,6 +168,10 @@ mod tests {
         std::fs::write(folder.join("a"), "kept").expect("written");
         flush(&folder.join("a")).and_then(|()| flush_folder(&folder)).expect("on the disk");
         assert_eq!(std::fs::read_to_string(folder.join("a")).expect("read"), "kept");
+        assert_eq!(real_path(&folder.join("a")).expect("a real path"), folder.join("a").canonicalize().expect("a real path"));
+        assert!(real_path(&folder.join("none")).is_err());
+        let refused = real_or_given(&folder.join("a"), Err(io::ErrorKind::PermissionDenied.into()));
+        assert_eq!(refused.ok(), cfg!(windows).then(|| folder.join("a")));
         assert!(flush(&folder.join("none")).is_err() && !folder.join("none").exists());
         std::fs::remove_dir_all(folder).expect("removed");
     }

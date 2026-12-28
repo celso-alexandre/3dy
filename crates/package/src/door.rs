@@ -26,7 +26,7 @@ pub(crate) fn door(path: &Path) -> Option<&'static dyn Door> {
 
 pub fn open(path: &Path) -> io::Result<File> {
     match door(path) {
-        Some(door) => door.open(&path.canonicalize()?),
+        Some(door) => door.open(&slicer_guard::real_path(path)?),
         None => File::open(path),
     }
 }

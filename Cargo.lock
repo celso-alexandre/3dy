@@ -2823,6 +2823,7 @@ dependencies = [
 name = "slicer-package"
 version = "0.2.10"
 dependencies = [
+ "slicer-guard",
  "zip",
 ]
 

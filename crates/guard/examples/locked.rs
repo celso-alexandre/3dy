@@ -36,7 +36,7 @@ mod windows {
         STARTF_USESTDHANDLES, STARTUPINFOEXW, UpdateProcThreadAttribute, WaitForSingleObject,
     };
 
-    const NAME: &str = "io.github.celso-alexandre.threedy.test";
+    const NAME: &str = "3dy.test";
     const NO_CHILDREN: u32 = 1;
 
     fn wide(text: impl AsRef<OsStr>) -> Vec<u16> {
@@ -148,6 +148,7 @@ mod windows {
         };
         let reach = |address: SocketAddr| TcpStream::connect_timeout(&address, Duration::from_secs(5)).map(drop);
         show("write in its own folder", std::env::current_dir().and_then(|own| std::fs::write(own.join("own.txt"), "own")));
+        show("open its own file by its real name", std::env::current_dir().and_then(|own| slicer_guard::real_path(&own.join("own.txt"))).and_then(std::fs::read).map(drop));
         show("read a private file", std::fs::read(secret).map(drop));
         show("change a private file", std::fs::OpenOptions::new().append(true).open(secret).map(drop));
         show("list the home folder", secret.parent().map_or(Ok(()), |home| std::fs::read_dir(home).map(drop)));

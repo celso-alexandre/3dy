@@ -312,7 +312,7 @@ pub fn open_by_person(path: PathBuf) -> Step {
     Step::Work {
         blocks: true,
         run: Box::new(move |_| {
-            let found = match path.canonicalize() {
+            let found = match slicer_guard::real_path(&path) {
                 Ok(real) if real.is_file() && is_openable(&real) => Ok(real),
                 Ok(_) => Err(OpenError::NotAProject),
                 Err(_) => Err(OpenError::Unreadable),
@@ -326,7 +326,7 @@ pub fn open_by_person(path: PathBuf) -> Step {
 }
 
 pub fn open_picture_by_person(workspace: &mut Workspace, path: PathBuf) -> Step {
-    let path = path.canonicalize().unwrap_or(path);
+    let path = slicer_guard::real_path(&path).unwrap_or(path);
     if let Some(folder) = path.parent() {
         workspace.folders.allow_real(folder.to_path_buf());
     }
@@ -402,8 +402,8 @@ fn exact(path: &Path) -> Option<PathBuf> {
         name.push(".3mf");
     }
     let folder = path.parent().filter(|folder| !folder.as_os_str().is_empty()).unwrap_or(Path::new("."));
-    let target = folder.canonicalize().ok()?.join(name);
-    Some(target.canonicalize().unwrap_or(target))
+    let target = slicer_guard::real_path(&folder).ok()?.join(name);
+    Some(slicer_guard::real_path(&target).unwrap_or(target))
 }
 
 impl Saving {

@@ -217,9 +217,6 @@ pub fn show_window(launches: &Launches, takes_focus: bool, start: impl FnOnce(Cr
         .with_title(text::text("app.title"))
         .with_inner_size([1440.0, 860.0])
         .with_min_inner_size([1000.0, 640.0]);
-    if remote::IS_AVAILABLE && std::env::var_os("THREEDY_NO_DROPPING").is_some() {
-        viewport = viewport.with_drag_and_drop(false);
-    }
     if let Ok(icon) = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon-128.png")) {
         viewport = viewport.with_icon(icon);
     }
