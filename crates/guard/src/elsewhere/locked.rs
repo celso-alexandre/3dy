@@ -12,7 +12,7 @@ use std::sync::Arc;
 
 use windows_sys::Win32::Foundation::{HANDLE, HANDLE_FLAG_INHERIT, LocalFree, SetHandleInformation, WAIT_FAILED, WAIT_TIMEOUT};
 use windows_sys::Win32::Security::Authorization::{ConvertSidToStringSidW, ConvertStringSidToSidW};
-use windows_sys::Win32::Security::Isolation::{CreateAppContainerProfile, DeriveAppContainerSidFromAppContainerName, GetAppContainerFolderPath};
+use windows_sys::Win32::Security::Isolation::{CreateAppContainerProfile, DeleteAppContainerProfile, DeriveAppContainerSidFromAppContainerName, GetAppContainerFolderPath};
 use windows_sys::Win32::Security::{FreeSid, GetTokenInformation, PSID, SECURITY_CAPABILITIES, SID_AND_ATTRIBUTES, TOKEN_GROUPS, TOKEN_QUERY, TokenCapabilities, TokenIsAppContainer};
 use windows_sys::Win32::System::Com::CoTaskMemFree;
 use windows_sys::Win32::System::Console::{GetStdHandle, STD_ERROR_HANDLE, STD_INPUT_HANDLE, STD_OUTPUT_HANDLE};
@@ -326,6 +326,13 @@ pub fn start_role(program: &Path, role: &str, reach: Reach, memory: u64) -> io::
     let alone = Alone::start(&container, &Way { program, arguments: &[role.into()], channel: &other, is_window: false, reach, memory: Some(memory) })?;
     let own = own.with(alone.process());
     Ok((alone, own))
+}
+
+pub fn forget_containers(roles: &[&str]) -> bool {
+    roles.iter().fold(true, |is_done, role| {
+        let name = if role.is_empty() { NAME.to_owned() } else { format!("{NAME}.{role}") };
+        (unsafe { DeleteAppContainerProfile(wide(name).as_ptr()) }) >= 0 && is_done
+    })
 }
 
 pub fn enter_closed() -> Result<(), SandboxError> {

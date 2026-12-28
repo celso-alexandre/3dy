@@ -51,11 +51,11 @@ pub use {
 #[cfg(not(target_os = "linux"))]
 pub use elsewhere::{
     Group, Link, Official, choose_open, choose_save, enter, enter_closed, enter_for_downloads, enter_for_ports, follow_appearance, free_memory, hand_to_program, installed_program,
-    local_time, notify, official, open_page, open_page_of, open_program, reopen, serve, start, start_alone, use_folders_of_this_system,
+    language, local_time, notify, official, room_on_screen, open_page, open_page_of, open_program, reopen, serve, start, start_alone, use_folders_of_this_system,
 };
 
 #[cfg(windows)]
-pub use elsewhere::{Alone, Reach, bridge, is_inside, run_inside, settings, start_role};
+pub use elsewhere::{Alone, Reach, bridge, forget_containers, is_inside, run_inside, settings, start_role};
 
 #[cfg(not(windows))]
 pub type Alone = std::process::Child;

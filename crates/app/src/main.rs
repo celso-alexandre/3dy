@@ -1,3 +1,5 @@
+#![cfg_attr(all(windows, not(feature = "commands")), windows_subsystem = "windows")]
+
 mod adding;
 mod ahead;
 mod apart;
@@ -111,7 +113,10 @@ fn limit_memory(arguments: &[OsString]) {
 
 fn main() -> ExitCode {
     #[cfg(not(target_os = "linux"))]
-    slicer_guard::use_folders_of_this_system();
+    {
+        slicer_guard::use_folders_of_this_system();
+        slicer_language::told_by_the_system(slicer_guard::language());
+    }
     let arguments: Vec<OsString> = std::env::args_os().skip(1).collect();
     slicer_language::start(preferences::Preferences::standard().language());
     mine::look_for_first_start();
@@ -137,6 +142,10 @@ fn main() -> ExitCode {
                 ExitCode::FAILURE
             }
         };
+    }
+    #[cfg(windows)]
+    if is_asked(["forget", "forget"]) {
+        return courier::forget();
     }
     #[cfg(windows)]
     if !slicer_guard::is_inside() && !arguments.first().is_some_and(|word| word == "mcp" || word == "compare") {
@@ -214,12 +223,31 @@ fn reopen_late(launches: &Launches) -> std::io::Result<()> {
 pub type Creation<'a> = &'a eframe::CreationContext<'a>;
 pub type Failure = Box<dyn Error + Send + Sync>;
 
+const USUAL_SIZE: [f32; 2] = [1440.0, 860.0];
+const AROUND: [f32; 2] = [40.0, 60.0];
+
+fn fills_the_screen(room: Option<[f32; 2]>) -> bool {
+    room.is_some_and(|room| room[0] < USUAL_SIZE[0] + AROUND[0] || room[1] < USUAL_SIZE[1] + AROUND[1])
+}
+
+#[cfg(target_os = "linux")]
+fn first_room() -> Option<[f32; 2]> {
+    None
+}
+
+#[cfg(not(target_os = "linux"))]
+fn first_room() -> Option<[f32; 2]> {
+    slicer_guard::room_on_screen()
+}
+
 pub fn show_window(launches: &Launches, takes_focus: bool, start: impl FnOnce(Creation) -> Result<app::App, Failure>) -> Result<(), Box<dyn Error>> {
+    let room = first_room();
     let mut viewport = egui::ViewportBuilder::default()
         .with_app_id(APPLICATION_ID)
         .with_active(takes_focus)
         .with_title(text::text("app.title"))
-        .with_inner_size([1440.0, 860.0])
+        .with_inner_size(USUAL_SIZE)
+        .with_maximized(fills_the_screen(room))
         .with_min_inner_size([1000.0, 640.0]);
     if let Ok(icon) = eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon-128.png")) {
         viewport = viewport.with_icon(icon);
@@ -259,4 +287,15 @@ fn window(arguments: &[OsString]) -> Result<(), Box<dyn Error>> {
         server.listen(owner)?;
         Ok(app)
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_window_that_does_not_fit_fills_the_screen() {
+        assert!(fills_the_screen(Some([1280.0, 752.0])) && fills_the_screen(Some([1920.0, 900.0])) && fills_the_screen(Some([1440.0, 1040.0])));
+        assert!(!fills_the_screen(Some([1920.0, 1040.0])) && !fills_the_screen(None));
+    }
 }

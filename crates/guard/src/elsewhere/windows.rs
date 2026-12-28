@@ -8,7 +8,8 @@ use std::path::{Path, PathBuf};
 use std::process::Child;
 use std::ptr::{null, null_mut};
 
-use windows_sys::Win32::Foundation::{FILETIME, SYSTEMTIME};
+use windows_sys::Win32::Foundation::{FILETIME, RECT, SYSTEMTIME};
+use windows_sys::Win32::Globalization::{GetUserPreferredUILanguages, MUI_LANGUAGE_NAME};
 use windows_sys::Win32::System::JobObjects::{
     AssignProcessToJobObject, CreateJobObjectW, JOB_OBJECT_LIMIT_JOB_MEMORY, JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE, JOBOBJECT_BASIC_ACCOUNTING_INFORMATION,
     JOBOBJECT_EXTENDED_LIMIT_INFORMATION, JobObjectBasicAccountingInformation, JobObjectExtendedLimitInformation, QueryInformationJobObject, SetInformationJobObject,
@@ -21,7 +22,7 @@ use windows_sys::Win32::UI::Controls::Dialogs::{
     CommDlgExtendedError, GetOpenFileNameW, GetSaveFileNameW, OFN_EXPLORER, OFN_FILEMUSTEXIST, OFN_NOCHANGEDIR, OFN_OVERWRITEPROMPT, OFN_PATHMUSTEXIST, OPENFILENAMEW,
 };
 use windows_sys::Win32::UI::Shell::ShellExecuteW;
-use windows_sys::Win32::UI::WindowsAndMessaging::SW_SHOWNORMAL;
+use windows_sys::Win32::UI::WindowsAndMessaging::{SPI_GETWORKAREA, SW_SHOWNORMAL, SystemParametersInfoW};
 
 use super::{Chosen, Notified, Official, kinds_of};
 
@@ -55,6 +56,24 @@ pub fn use_folders_of_this_system() {
     if let Some(runtime) = folder("XDG_RUNTIME_DIR") {
         let _ = std::fs::create_dir_all(runtime);
     }
+}
+
+pub fn language() -> Option<String> {
+    let (mut count, mut size) = (0, 0);
+    let ask = |names: *mut u16, count: &mut u32, size: &mut u32| unsafe { GetUserPreferredUILanguages(MUI_LANGUAGE_NAME, count, names, size) } != 0;
+    if !ask(null_mut(), &mut count, &mut size) {
+        return None;
+    }
+    let mut names = vec![0_u16; size as usize];
+    let is_known = ask(names.as_mut_ptr(), &mut count, &mut size);
+    let first = names.split(|unit| *unit == 0).next().filter(|name| is_known && !name.is_empty())?;
+    String::from_utf16(first).ok()
+}
+
+pub fn room_on_screen() -> Option<[f32; 2]> {
+    let mut room = RECT { left: 0, top: 0, right: 0, bottom: 0 };
+    let is_known = unsafe { SystemParametersInfoW(SPI_GETWORKAREA, 0, (&raw mut room).cast(), 0) } != 0;
+    is_known.then(|| [(room.right - room.left) as f32, (room.bottom - room.top) as f32]).filter(|size| size[0] > 0.0 && size[1] > 0.0)
 }
 
 pub fn official(identifier: &str) -> Option<Official> {

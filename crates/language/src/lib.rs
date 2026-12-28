@@ -6,7 +6,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 pub use catalog::{Catalog, filled, parse};
 pub use number::{decimal, grouped, plain_number, read_grouped};
-pub use system::{VARIABLE, of_system};
+pub use system::{VARIABLE, of_system, told_by_the_system};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Plural {

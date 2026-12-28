@@ -16,7 +16,7 @@ mod system;
 #[path = "windows.rs"]
 mod system;
 
-pub use system::{Group, free_memory, local_time, official, use_folders_of_this_system};
+pub use system::{Group, free_memory, language, local_time, room_on_screen, official, use_folders_of_this_system};
 
 #[cfg(windows)]
 const MOST_MEMORY_ALONE: u64 = 1536 << 20;
@@ -52,7 +52,7 @@ mod locked;
 #[cfg(windows)]
 pub mod settings;
 #[cfg(windows)]
-pub use locked::{Alone, Reach, enter, enter_closed, enter_for_downloads, is_inside, run_inside, start, start_role};
+pub use locked::{Alone, Reach, enter, enter_closed, enter_for_downloads, forget_containers, is_inside, run_inside, start, start_role};
 #[cfg(windows)]
 use crate::helper::{Errand, helper};
 #[cfg(not(windows))]
@@ -259,6 +259,7 @@ mod tests {
     #[test]
     fn the_time_and_the_free_memory_are_known() {
         assert!(local_time(1_798_000_000).is_some_and(|text| text.starts_with("2026-12-2") && text.len() == 16));
+        assert!(language().is_none_or(|name| name.len() >= 2 && !name.contains(char::is_whitespace)));
         assert!(free_memory().is_some_and(|free| free > 64 << 20));
     }
 }

@@ -11,6 +11,19 @@ const PROGRAMS: [(&str, &str, &str); 2] =
 
 pub fn use_folders_of_this_system() {}
 
+pub fn language() -> Option<String> {
+    let told = std::process::Command::new("/usr/bin/defaults").args(["read", "-g", "AppleLanguages"]).output().ok()?;
+    first_quoted(&String::from_utf8_lossy(&told.stdout))
+}
+
+fn first_quoted(text: &str) -> Option<String> {
+    text.split('"').nth(1).filter(|name| !name.is_empty()).map(str::to_owned)
+}
+
+pub fn room_on_screen() -> Option<[f32; 2]> {
+    None
+}
+
 pub fn official(identifier: &str) -> Option<Official> {
     let (_, name, settings) = PROGRAMS.into_iter().find(|(known, ..)| *known == identifier)?;
     let home = std::env::var_os("HOME").map(PathBuf::from);

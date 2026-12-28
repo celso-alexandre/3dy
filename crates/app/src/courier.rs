@@ -47,6 +47,17 @@ fn switch(is_on: bool) -> Value {
     handler_state(done.and_then(Result::err).map(|problem| problem.message()))
 }
 
+#[cfg(windows)]
+pub fn forget() -> std::process::ExitCode {
+    let is_off = Handler::standard().is_none_or(|handler| handler.turn_off().is_ok());
+    let is_forgotten = slicer_guard::forget_containers(&["", slicer_printers::WORKER, ROLE]);
+    if is_off && is_forgotten { std::process::ExitCode::SUCCESS } else { std::process::ExitCode::FAILURE }
+}
+
+fn printer_program(own: &Path) -> PathBuf {
+    own.with_file_name(format!("{PRINTER_PROGRAM}{}", std::env::consts::EXE_SUFFIX))
+}
+
 fn is_page(address: &str) -> bool {
     address.len() <= LONGEST_ADDRESS && address.starts_with(SITE) && address.bytes().all(|byte| byte.is_ascii_graphic())
 }
@@ -105,7 +116,7 @@ impl Work for OutsideWork {
     }
 
     fn printers(&self, details: Value, window: &slicer_guard::Link) {
-        let program = std::env::current_exe().map(|own| own.with_file_name(PRINTER_PROGRAM));
+        let program = std::env::current_exe().map(|own| printer_program(&own));
         let (Ok(ask), Some(folder), Ok(program)) = (serde_json::from_value(details), slicer_printers::Book::standard_folder(), program) else { return };
         if let Err(error) = slicer_printers::serve(ask, window, &folder, &program) {
             eprintln!("printer: {error}");
@@ -174,6 +185,12 @@ pub fn amount(received: u64, total: Option<u64>) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_printing_program_is_beside_this_one_with_the_name_the_system_gives() {
+        let beside = printer_program(&Path::new("folder").join("3dy"));
+        assert_eq!(beside, Path::new("folder").join(if cfg!(windows) { "3dy-printer.exe" } else { "3dy-printer" }));
+    }
 
     #[test]
     fn only_pages_of_the_site_are_opened() {

@@ -4,7 +4,7 @@ name: Windows and Mac
 on:
   push:
     branches: [windows-mac]
-    paths: ["**.rs", "**.toml", "**.tsv", Cargo.lock, .github/workflows/ports.yml, ".github/ports/**"]
+    paths: ["**.rs", "**.toml", "**.tsv", Cargo.lock, .github/workflows/ports.yml, ".github/ports/**", "windows/**"]
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ env:
 jobs:
   windows:
     runs-on: windows-2025
-    timeout-minutes: 45
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
@@ -58,6 +58,13 @@ jobs:
         if: always()
       - run: python .github/ports/drive.py target/debug/slicer-app.exe .github/ports/cube-kobra.3mf shots/anycubic
         if: always()
+      - name: The installer
+        if: always()
+        run: |
+          command -v makensis || export PATH="$PATH:/c/Program Files (x86)/NSIS"; command -v makensis || { choco install nsis -y --no-progress >nsis.txt; export PATH="$PATH:/c/Program Files (x86)/NSIS"; }
+          cargo build --locked --release -p slicer-app -p slicer-printers --bins
+          windows/build.sh target/release shots/3dy-setup.exe; ls -la shots/3dy-setup.exe
+          powershell -NoProfile -ExecutionPolicy Bypass -File .github/ports/setup.ps1 shots/3dy-setup.exe .github/ports/cube.3mf
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
