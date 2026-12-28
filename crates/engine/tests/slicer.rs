@@ -375,7 +375,7 @@ fn problems_of_the_engine_reach_the_caller_and_leave_nothing_behind() {
     let mini = target(&catalog, A1_MINI);
     let document = document(vec![plate("a", mini, 1, vec![placement("p", 20.0, 20.0, &[(1, 0)])])], &catalog);
     let print = Print { pieces: vec![square(20.0, 20.0)], layers: vec![vec![0]; 3], seconds: 600, height: 10.0, ..Print::default() };
-    for problem in [Problem::Unreachable, Problem::OutOfMemory { limit: 1 }, Problem::EngineMissing { family: Family::A1Mini }] {
+    for problem in [Problem::Unreachable, Problem::OutOfMemory { limit: 1 }, Problem::EngineMissing { family: Family::Bambu }] {
         let engine = Fake { problem: Some(problem.clone()), ..Fake::new(print.clone()) };
         assert_eq!(run(&slicer(&folder, Arc::new(engine)), request(&document, &catalog, 0)).map(|_| ()), Err(problem));
     }

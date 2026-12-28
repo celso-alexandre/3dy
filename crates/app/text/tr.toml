@@ -161,6 +161,10 @@ save_colors = "Bir dosyaya en fazla {limit} renk sığar, tablalar ise {needed} 
 price = "Fiyatı kaydedemedim"
 
 [machine]
+mine = "Yazıcıların"
+mine_hint = "Sende olanları seç"
+add = "{machine} ekle"
+in_use = "{machine} kalıyor: tek yazıcı bu ya da açık bir dosya onu kullanıyor"
 bambu_short = "Bambu"
 where = "Nerede yazdıracaksınız?"
 all_one = "Hepsi tek renk çıkacak: {color}"

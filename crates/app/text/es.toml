@@ -161,6 +161,10 @@ save_colors = "Un archivo admite hasta {limit} colores, y las placas usan {neede
 price = "No pude guardar el precio"
 
 [machine]
+mine = "Tus impresoras"
+mine_hint = "Elige las que tienes"
+add = "Añadir {machine}"
+in_use = "{machine} se queda: es la única, o la usa un archivo abierto"
 bambu_short = "Bambu"
 where = "¿Dónde vas a imprimir?"
 all_one = "Va a salir toda en {color}"

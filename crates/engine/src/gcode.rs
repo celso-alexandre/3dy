@@ -212,6 +212,12 @@ impl Hidden {
     }
 }
 
+fn pulled_before_the_cut(text: &[u8]) -> Option<f64> {
+    let words = text.strip_prefix(b"M620.11 S1")?.split(|byte| *byte == b' ');
+    let length = words.filter_map(|word| number(word.strip_prefix(b"E")?)).next()?;
+    (length < 0.0).then_some(-length)
+}
+
 struct Reader {
     sliced: Sliced,
     position: [f64; 3],
@@ -399,6 +405,10 @@ impl Reader {
     }
 
     fn command(&mut self, text: &[u8]) {
+        if let Some(pulled) = pulled_before_the_cut(text) {
+            self.owed += pulled;
+            return;
+        }
         let code = text.split(|byte| *byte == b';').next().unwrap_or_default();
         let mut words = code.split(|byte| *byte == b' ').filter(|word| !word.is_empty());
         let Some(command) = words.next() else { return };
@@ -562,5 +572,23 @@ impl Sliced {
         };
         let (diameter, density) = (pick("filament_diameter", 1.75), pick("filament_density", 1.24));
         std::f64::consts::PI / 4.0 * diameter * diameter * density / 1000.0 * millimeters
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn plastic_pulled_back_before_a_cut_is_not_counted_twice() {
+        assert_eq!(pulled_before_the_cut(b"M620.11 S1 I1 E-18 F1200"), Some(18.0));
+        for other in [&b"M620.11 S1 I1 E18 F523.843"[..], b"M620.11 S0", b"M620.1 E F523.843 T240", b"G1 E-2 F1800"] {
+            assert_eq!(pulled_before_the_cut(other), None);
+        }
+        let laid = |pull: &str| {
+            let text = format!("; CHANGE_LAYER\nT0\nM83\n{pull}T1\nG1 E18 F500\n; FLUSH_START\nG1 E30 F500\n; FLUSH_END\n");
+            read(text.as_bytes()).expect("read").laid.values().sum::<f64>()
+        };
+        assert_eq!((laid(""), laid("M620.11 S1 I1 E-18 F1200\n")), (48.0, 30.0));
     }
 }

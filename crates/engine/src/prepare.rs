@@ -67,22 +67,23 @@ const EDGE_TOLERANCE: f64 = 0.01;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum Family {
     KobraX,
-    A1Mini,
+    #[serde(alias = "A1Mini")]
+    Bambu,
 }
 
 impl Family {
     pub fn program(self) -> &'static str {
         match self {
             Self::KobraX => "Anycubic Slicer Next",
-            Self::A1Mini => "Bambu Studio",
+            Self::Bambu => "Bambu Studio",
         }
     }
 
     pub fn of(printer_model: &str) -> Option<Self> {
         if printer_model.contains("Kobra X") {
             Some(Self::KobraX)
-        } else if printer_model.contains("A1 mini") {
-            Some(Self::A1Mini)
+        } else if printer_model.contains("Bambu Lab") {
+            Some(Self::Bambu)
         } else {
             None
         }
@@ -148,6 +149,7 @@ pub struct Job {
     pub asked: Vec<Asked>,
     pub own_commands: Vec<OwnCommand>,
     pub safety: Safety,
+    pub model_code: Option<String>,
     document: Document,
 }
 
@@ -389,7 +391,8 @@ impl Job {
         let plate = document.plates.iter().find(|plate| plate.id == *id).ok_or_else(|| Problem::UnknownPlate(id.clone()))?;
         let model = effective(document, &plate.settings.printer, "printer_model").unwrap_or_default();
         let family = Family::of(target.printer.model()).ok_or(Problem::NoMachine)?;
-        if Family::of(model) != Some(family) {
+        let is_other = family == Family::Bambu && !model.eq_ignore_ascii_case(target.printer.model());
+        if Family::of(model) != Some(family) || is_other {
             return Err(Problem::OtherPrinter { settings: model.to_owned(), machine: target.machine.name.clone() });
         }
         let mut plate = plate.clone();
@@ -445,7 +448,7 @@ impl Job {
             .map(|(number, (id, object))| (id.clone(), with_plain_names(object, number)))
             .collect();
         let prints_one_by_one = effective(document, &plate.settings.process, "print_sequence") == Some("by object");
-        let objects = if family == Family::A1Mini && prints_one_by_one { with_own_object_each(objects, &mut plate) } else { objects };
+        let objects = if family == Family::Bambu && prints_one_by_one { with_own_object_each(objects, &mut plate) } else { objects };
         let single = Document {
             id: DocumentId("engine".into()),
             objects,
@@ -475,6 +478,7 @@ impl Job {
             asked,
             own_commands,
             safety: Safety::of(target),
+            model_code: target.printer.model_code.clone(),
             document: single,
         })
     }
@@ -729,7 +733,7 @@ impl Job {
                 values.insert(key.into(), value.into());
             }
         }
-        if self.family == Family::A1Mini && values.get("brim_type").and_then(Value::as_str) == Some("painted") {
+        if self.family == Family::Bambu && values.get("brim_type").and_then(Value::as_str) == Some("painted") {
             values.insert("brim_type".into(), "brim_ears".into());
         }
         let bytes = serde_json::to_vec_pretty(&values).map_err(|error| Problem::BadResult { reason: error.to_string() })?;

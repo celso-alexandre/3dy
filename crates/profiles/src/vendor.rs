@@ -68,6 +68,7 @@ pub struct Vendor {
     pub version: String,
     entries: [BTreeMap<String, Entry>; 3],
     renamed: [BTreeMap<String, String>; 3],
+    models: BTreeMap<String, PathBuf>,
 }
 
 fn index(kind: ProfileKind) -> usize {
@@ -91,14 +92,28 @@ impl Vendor {
         ] {
             for entry in list.get(key).and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_object) {
                 let relative = PathBuf::from(text(entry, "sub_path"));
-                let stays_inside = relative.components().all(|part| matches!(part, std::path::Component::Normal(_)));
-                if stays_inside {
+                if stays_inside(&relative) {
                     vendor.entries[index(kind)]
                         .insert(text(entry, "name"), Entry::File(profiles.join(name).join(relative)));
                 }
             }
         }
+        for entry in list.get("machine_model_list").and_then(Value::as_array).into_iter().flatten().filter_map(Value::as_object) {
+            let relative = PathBuf::from(text(entry, "sub_path"));
+            if stays_inside(&relative) {
+                vendor.models.insert(text(entry, "name"), profiles.join(name).join(relative));
+            }
+        }
         Ok(vendor)
+    }
+
+    pub fn models(&self) -> impl Iterator<Item = &str> {
+        self.models.keys().map(String::as_str)
+    }
+
+    pub fn model_code(&self, model: &str) -> Option<String> {
+        let code = text(&read_json(self.models.get(model)?).ok()?, "model_id");
+        (!code.is_empty()).then_some(code)
     }
 
     pub fn from_presets(source: &str, version: &str, presets: Vec<(ProfileKind, Preset)>) -> Self {
@@ -110,7 +125,7 @@ impl Vendor {
     }
 
     fn empty(source: String, version: String) -> Self {
-        Self { source, version, entries: Default::default(), renamed: Default::default() }
+        Self { source, version, entries: Default::default(), renamed: Default::default(), models: BTreeMap::new() }
     }
 
     fn insert(&mut self, kind: ProfileKind, preset: Preset) {
@@ -166,6 +181,10 @@ impl Vendor {
 
 pub fn is_bookkeeping(key: &str) -> bool {
     BOOKKEEPING.contains(&key)
+}
+
+fn stays_inside(relative: &Path) -> bool {
+    relative.components().all(|part| matches!(part, std::path::Component::Normal(_)))
 }
 
 fn read_file(path: &Path) -> Result<Vec<u8>, VendorError> {

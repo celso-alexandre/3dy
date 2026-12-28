@@ -11,7 +11,7 @@ use eframe::egui;
 use slicer_generator::PhotoModels;
 use slicer_links::{Argument, argument};
 use slicer_mcp::{
-    Address, Alone, Bridge, Claim, Desk, Folders, Nicknames, Options, Outside, Patience, Prices, PrintLog, Server, Starter, Waiting, Workspace, claim, default_machines,
+    Address, Alone, Bridge, Claim, Desk, Folders, Nicknames, Options, Outside, Patience, Prices, PrintLog, Server, Starter, Waiting, Workspace, claim, my_machines,
     hand_over,
 };
 use slicer_view::picture::Painter;
@@ -34,7 +34,7 @@ pub fn links(arguments: &[OsString]) -> Vec<String> {
 }
 
 pub fn slicing(painter: &Arc<Painter>, has_fake_engine: bool) -> Arc<OwnSlicing> {
-    Arc::new(OwnSlicing::new(Arc::clone(painter), default_machines(), has_fake_engine))
+    Arc::new(OwnSlicing::new(Arc::clone(painter), has_fake_engine))
 }
 
 pub fn workspace(painter: &Arc<Painter>, slicing: &Arc<OwnSlicing>) -> std::io::Result<Workspace> {
@@ -42,7 +42,7 @@ pub fn workspace(painter: &Arc<Painter>, slicing: &Arc<OwnSlicing>) -> std::io::
     let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
     let folders = Folders::new(FOLDERS.map(|folder| home.join(folder)).into_iter().filter(|folder| folder.is_dir())).with_nicknames(Nicknames::standard());
     let outside = Outside { pictures: Arc::clone(painter) as _, slicing: Arc::clone(slicing) as _, generator: Arc::new(PhotoModels::through_the_helper()), ..Outside::default() };
-    let mut workspace = Workspace::new(Options { machines: default_machines(), prices, folders, outside })?;
+    let mut workspace = Workspace::new(Options { machines: my_machines(), prices, folders, outside })?;
     if let Some(log) = PrintLog::standard() {
         workspace.keep_prints(log);
     }
@@ -111,7 +111,7 @@ pub fn serve(arguments: &[OsString]) -> Result<(), Box<dyn Error>> {
         }
     };
     let (server, inbox) = Server::new(Arc::new(wake));
-    let painter = Arc::new(Painter::new(default_machines()));
+    let painter = Arc::new(Painter::new(my_machines()));
     let has_fake_engine = crate::remote::IS_AVAILABLE && std::env::var_os("SLICER_FAKE_ENGINE").is_some();
     let slicing = slicing(&painter, has_fake_engine);
     let mut desk = Desk::new(workspace(&painter, &slicing)?, inbox, Patience::default());
@@ -158,7 +158,7 @@ fn become_window(place: &Rc<RefCell<Option<Desk>>>, screen: &Mutex<Option<egui::
         let mut desk = place.take().ok_or(crate::NO_GRAPHICS)?;
         *screen.lock().unwrap_or_else(PoisonError::into_inner) = Some(creation.egui_ctx.clone());
         desk.window_is_open();
-        let app = App::new(creation, desk, default_machines(), Arc::clone(painter), Arc::clone(slicing), Arc::clone(&launches), false);
+        let app = App::new(creation, desk, my_machines(), Arc::clone(painter), Arc::clone(slicing), Arc::clone(&launches), false);
         app.ok_or_else(|| crate::NO_GRAPHICS.into())
     })
 }

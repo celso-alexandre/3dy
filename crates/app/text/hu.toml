@@ -161,6 +161,10 @@ save_colors = "Egy fájlba legfeljebb {limit} szín fér, a tálcákon viszont {
 price = "Nem sikerült elmenteni az árat"
 
 [machine]
+mine = "Nyomtatóid"
+mine_hint = "Válaszd ki, melyek vannak meg"
+add = "Hozzáadás: {machine}"
+in_use = "{machine} marad: ez az egyetlen, vagy egy nyitott fájl használja"
 bambu_short = "Bambu"
 where = "Min fogsz nyomtatni?"
 all_one = "Minden egy színnel készül: {color}"

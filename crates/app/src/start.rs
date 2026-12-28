@@ -8,7 +8,7 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use eframe::egui::{self, Align2, Color32, ColorImage, Pos2, Rect, Shape, Stroke, StrokeKind, TextureHandle, TextureOptions, Ui, pos2, vec2};
-use slicer_mcp::{Folders, Prices, default_machines, open_project};
+use slicer_mcp::{Folders, Prices, my_machines, open_project};
 use slicer_model::Document;
 use slicer_package::Package;
 use slicer_view::picture::Painter;
@@ -162,7 +162,7 @@ fn draw(path: &Path) -> Option<Vec<u8>> {
     let opened = open_project(path).ok()?;
     let document = opened.editor.document();
     let plate = document.plates.iter().find(|plate| !plate.placements.is_empty())?;
-    Painter::new(default_machines()).thumbnail(document, &plate.id, &Thumbnail { size: SIDE, from_above: false, has_light: true })
+    Painter::new(my_machines()).thumbnail(document, &plate.id, &Thumbnail { size: SIDE, from_above: false, has_light: true })
 }
 
 fn embedded(path: &Path) -> Option<Vec<u8>> {

@@ -161,6 +161,10 @@ save_colors = "Un file può avere fino a {limit} colori, e i piatti ne usano {ne
 price = "Non riesco a salvare il prezzo"
 
 [machine]
+mine = "Le tue stampanti"
+mine_hint = "Scegli quelle che hai"
+add = "Aggiungi {machine}"
+in_use = "{machine} resta: è l’unica, o un file aperto la usa"
 bambu_short = "Bambu"
 where = "Dove vuoi stampare?"
 all_one = "Verrà tutto in {color}"

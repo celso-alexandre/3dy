@@ -161,6 +161,10 @@ save_colors = "En fil rymmer högst {limit} färger, och plattorna använder {ne
 price = "Jag kunde inte spara priset"
 
 [machine]
+mine = "Dina skrivare"
+mine_hint = "Välj dem du har"
+add = "Lägg till {machine}"
+in_use = "{machine} är kvar: den är den enda, eller så används den av en öppen fil"
 bambu_short = "Bambu"
 where = "Var ska du skriva ut?"
 all_one = "Allt skrivs ut i en färg: {color}"

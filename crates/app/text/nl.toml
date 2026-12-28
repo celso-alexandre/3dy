@@ -161,6 +161,10 @@ save_colors = "In een bestand passen maximaal {limit} kleuren, en de platen gebr
 price = "Ik kon de prijs niet bewaren"
 
 [machine]
+mine = "Jouw printers"
+mine_hint = "Kies de printers die je hebt"
+add = "{machine} toevoegen"
+in_use = "{machine} blijft: het is de enige, of een open bestand gebruikt hem"
 bambu_short = "Bambu"
 where = "Waar ga je printen?"
 all_one = "Alles wordt in één kleur geprint: {color}"

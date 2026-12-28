@@ -238,6 +238,13 @@ impl Workspace {
         self.prints = Some(log);
     }
 
+    pub fn use_machines(&mut self, machines: Vec<Machine>) {
+        for tab in &mut self.tabs {
+            tab.editor.set_machines(machines.clone());
+        }
+        self.machines = machines;
+    }
+
     pub fn follow_language(&mut self) {
         self.knowledge = Knowledge::standard();
     }

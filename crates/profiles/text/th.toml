@@ -4,6 +4,8 @@ kobra_x_ace = "Kobra X พร้อม ACE"
 a1_mini = "A1 mini"
 kobra_place = "Kobra {number}"
 ace_place = "ACE {number}"
+ams_place = "AMS {number}"
+with_ams = "{printer} พร้อม AMS"
 single_place = "ม้วนวัสดุ"
 [commands]
 start = "ไฟล์นี้มีคำสั่งของตัวเองสำหรับตอนเริ่มพิมพ์"

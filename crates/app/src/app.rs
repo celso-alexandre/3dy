@@ -114,6 +114,10 @@ impl Tab {
         true
     }
 
+    pub fn look_again(&mut self) {
+        self.seen = None;
+    }
+
     pub fn view(&self) -> &PlateView {
         &self.plates[self.plate]
     }
@@ -360,7 +364,8 @@ pub struct App {
     pub makings: crate::making::Makings,
     pub dropping: crate::dropping::Dropping,
     pub apart: crate::apart::Apart,
-    painter: Arc<Painter>,
+    pub painter: Arc<Painter>,
+    pub printer_to_use: Option<((String, PlateId), slicer_model::MachineId)>,
     launches: crate::Launches,
     pub arriving: crate::arriving::Arriving,
     pub showing: crate::showing::Showing,
@@ -457,6 +462,7 @@ impl App {
             counting: false,
             fits: None,
             painter,
+            printer_to_use: None,
             launches,
             reveal: None,
             showing: crate::showing::Showing::default(),
@@ -707,7 +713,10 @@ impl App {
                         self.save_tab(tab, Some(path), was_confirmed);
                     }
                 }
-                Message::Profiles(Ok(catalog)) => self.profiles = Profiles::Ready(catalog),
+                Message::Profiles(Ok(catalog)) => {
+                    self.profiles = Profiles::Ready(catalog);
+                    self.use_added_printer();
+                }
                 Message::Profiles(Err(error)) => {
                     eprintln!("no printer profiles: {error}");
                     self.profiles = Profiles::Missing;
@@ -824,6 +833,7 @@ impl App {
         let at = self.tabs.iter().take_while(|tab| is_before(tab)).count();
         let tab = Tab::new(id.clone(), shapes, &file.editor, &self.machines);
         self.tabs.insert(at, tab);
+        self.know_printers_of(&id);
         if self.tabs.len() > 1 && at <= self.active {
             self.active += 1;
         }

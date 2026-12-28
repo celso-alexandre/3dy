@@ -232,7 +232,7 @@ pub fn unit_count(document: &Document, object: &ObjectId) -> usize {
 type Room = (Vec<Command>, Vec<MemberPositions>);
 
 fn make_room(document: &Document, missing: &[MissingPlacements]) -> Option<Room> {
-    slicer_layout::make_room(document, &slicer_mcp::default_machines(), missing, None, 0.0).ok()
+    slicer_layout::make_room(document, &slicer_mcp::my_machines(), missing, None, 0.0).ok()
 }
 
 fn with_room(editor: &Editor, before: &[Command], last: impl Fn(Vec<MemberPositions>) -> Command) -> Option<Vec<Command>> {

@@ -4,6 +4,8 @@ kobra_x_ace = "Kobra X dengan ACE"
 a1_mini = "A1 mini"
 kobra_place = "Kobra {number}"
 ace_place = "ACE {number}"
+ams_place = "AMS {number}"
+with_ams = "{printer} dengan AMS"
 single_place = "Gulungan"
 [commands]
 start = "File ini membawa perintah sendiri untuk awal cetakan."

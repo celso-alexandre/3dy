@@ -4,6 +4,8 @@ kobra_x_ace = "Kobra X ACE-szel"
 a1_mini = "A1 mini"
 kobra_place = "Kobra {number}"
 ace_place = "ACE {number}"
+ams_place = "AMS {number}"
+with_ams = "{printer} AMS-szel"
 single_place = "Tekercs"
 [commands]
 start = "Ennek a fájlnak saját parancsai vannak a nyomtatás kezdetéhez."

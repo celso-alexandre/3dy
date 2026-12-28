@@ -183,7 +183,7 @@ impl App {
         }
         let Some(file) = self.file_mut() else { return };
         let batch = Batch::new(Origin::Person, text("step.replace"), replaced.commands);
-        let batch = slicer_mcp::kept_clear(&file.editor, &slicer_mcp::default_machines(), batch);
+        let batch = slicer_mcp::kept_clear(&file.editor, &slicer_mcp::my_machines(), batch);
         if let Err(error) = file.editor.run(batch) {
             eprintln!("refused {error}");
             self.ui.notice = Some(text("app.not_done").to_owned());
@@ -325,7 +325,7 @@ impl App {
         for commands in replaced.steps {
             let Some(file) = self.file_mut() else { return };
             let batch = Batch::new(Origin::Person, text("step.replace_project"), commands).in_gesture(gesture);
-            let batch = slicer_mcp::kept_clear(&file.editor, &slicer_mcp::default_machines(), batch);
+            let batch = slicer_mcp::kept_clear(&file.editor, &slicer_mcp::my_machines(), batch);
             if let Err(error) = file.editor.run(batch) {
                 eprintln!("refused {error}");
                 self.ui.notice = Some(text("app.not_done").to_owned());

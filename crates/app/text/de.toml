@@ -161,6 +161,10 @@ save_colors = "Eine Datei fasst bis zu {limit} Farben, die Platten brauchen {nee
 price = "Ich konnte den Preis nicht speichern"
 
 [machine]
+mine = "Deine Drucker"
+mine_hint = "Wähle die, die du hast"
+add = "{machine} hinzufügen"
+in_use = "{machine} bleibt: Es ist der einzige, oder eine offene Datei nutzt ihn"
 bambu_short = "Bambu"
 where = "Wo willst du drucken?"
 all_one = "Alles wird in einer Farbe gedruckt: {color}"

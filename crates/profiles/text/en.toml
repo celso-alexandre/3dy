@@ -4,6 +4,8 @@ kobra_x_ace = "Kobra X with ACE"
 a1_mini = "A1 mini"
 kobra_place = "Kobra {number}"
 ace_place = "ACE {number}"
+ams_place = "AMS {number}"
+with_ams = "{printer} with AMS"
 single_place = "Spool"
 [commands]
 start = "This file brings its own commands for the start of the print."

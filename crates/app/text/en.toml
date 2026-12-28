@@ -161,6 +161,10 @@ save_colors = "A file holds up to {limit} colors, and the plates use {needed}"
 price = "I couldn't store the price"
 
 [machine]
+mine = "Your printers"
+mine_hint = "Choose the ones you have"
+add = "Add {machine}"
+in_use = "{machine} stays: it is the only one, or an open file uses it"
 bambu_short = "Bambu"
 where = "Where will you print?"
 all_one = "It will all come out in {color}"

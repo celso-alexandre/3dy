@@ -52,7 +52,7 @@ const APPLICATIONS: [Application; 2] = [
         program: "AnycubicSlicerNext",
         libraries: Some("/app/lib"),
     },
-    Application { family: Family::A1Mini, identifier: "com.bambulab.BambuStudio", program: "bambu-studio", libraries: None },
+    Application { family: Family::Bambu, identifier: "com.bambulab.BambuStudio", program: "bambu-studio", libraries: None },
 ];
 
 #[cfg_attr(target_os = "linux", path = "linux_engines.rs")]

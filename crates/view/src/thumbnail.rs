@@ -20,7 +20,7 @@ impl Painter {
     pub fn thumbnail(&self, document: &Document, plate: &PlateId, wanted: &Thumbnail) -> Option<Vec<u8>> {
         let shapes = self.shapes(document);
         let own = document.plates.iter().find(|own| own.id == *plate)?;
-        let view = PlateView::new(document, own, &shapes, self.machines(), |_| String::new());
+        let view = PlateView::new(document, own, &shapes, &self.machines(), |_| String::new());
         if view.pieces.is_empty() {
             return None;
         }

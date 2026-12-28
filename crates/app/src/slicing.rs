@@ -5,7 +5,7 @@ use std::time::{Duration, Instant};
 use slicer_engine::fake::{Fake, Print};
 use slicer_engine::{Cache, Cancel, Finding, Limits, Locks, NotNow, Original, Pictures, Problem, Progress, Quiet, Request, Slice, Slicer, Stopped};
 use slicer_mcp::{Control, Details, FilamentUse, FoundWarning, Refusal, SliceRequest, SliceResult, Sliced, Slicing, WasteCause};
-use slicer_model::{Machine, ObjectId, Plate};
+use slicer_model::{ObjectId, Plate};
 use slicer_profiles::Target;
 
 use slicer_view::picture::Painter;
@@ -18,7 +18,6 @@ type Result<T> = std::result::Result<T, Refusal>;
 
 pub struct OwnSlicing {
     painter: Arc<Painter>,
-    machines: Vec<Machine>,
     is_fake: bool,
     slicer: OnceLock<Slicer>,
     starting: Mutex<()>,
@@ -109,8 +108,8 @@ pub fn is_worth_showing(finding: &Finding) -> bool {
 }
 
 impl OwnSlicing {
-    pub fn new(painter: Arc<Painter>, machines: Vec<Machine>, is_fake: bool) -> Self {
-        Self { painter, machines, is_fake, slicer: OnceLock::new(), starting: Mutex::new(()) }
+    pub fn new(painter: Arc<Painter>, is_fake: bool) -> Self {
+        Self { painter, is_fake, slicer: OnceLock::new(), starting: Mutex::new(()) }
     }
 
     pub fn is_fake(&self) -> bool {
@@ -132,8 +131,9 @@ impl OwnSlicing {
             let mut colors: Vec<_> = plate.placements.iter().flat_map(|placement| placement.color_map.values()).collect();
             colors.sort_unstable();
             colors.dedup();
-            let machine = slicer_view::scene::suggest_machine(&self.machines, model, colors.len())?;
-            Some(self.machines[machine].id.clone())
+            let machines = slicer_mcp::my_machines();
+            let machine = slicer_view::scene::suggest_machine(&machines, model, colors.len())?;
+            Some(machines[machine].id.clone())
         };
         let machine = request.machine.clone().or_else(suggested).ok_or_else(|| refusal(&Problem::NoMachine))?;
         let catalog = slicer_mcp::printer_catalog().ok();
@@ -164,7 +164,7 @@ impl OwnSlicing {
     pub fn known(&self, request: &SliceRequest) -> Option<SliceResult> {
         let plate = request.document.plates.iter().find(|plate| plate.id == request.plate)?;
         let target = self.target(request, plate).ok()?;
-        let made = self.is_fake.then(|| fake(&PlateView::new(&request.document, plate, &self.painter.shapes(&request.document), &self.machines, |_| String::new())));
+        let made = self.is_fake.then(|| fake(&PlateView::new(&request.document, plate, &self.painter.shapes(&request.document), &slicer_mcp::my_machines(), |_| String::new())));
         let slicer = match &made {
             Some(fake) => fake,
             None => self.slicer().ok()?,
@@ -178,7 +178,7 @@ impl OwnSlicing {
         let plate = request.document.plates.iter().find(|plate| plate.id == request.plate);
         let plate = plate.ok_or_else(|| refusal(&Problem::UnknownPlate(request.plate.clone())))?;
         let target = self.target(request, plate)?;
-        let made = self.is_fake.then(|| fake(&PlateView::new(&request.document, plate, &self.painter.shapes(&request.document), &self.machines, |_| String::new())));
+        let made = self.is_fake.then(|| fake(&PlateView::new(&request.document, plate, &self.painter.shapes(&request.document), &slicer_mcp::my_machines(), |_| String::new())));
         let slicer = match &made {
             Some(fake) => fake,
             None => self.slicer()?,

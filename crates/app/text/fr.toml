@@ -161,6 +161,10 @@ save_colors = "Un fichier contient au maximum {limit} couleurs, et les plateaux 
 price = "Je n'ai pas pu enregistrer le prix"
 
 [machine]
+mine = "Vos imprimantes"
+mine_hint = "Choisissez celles que vous avez"
+add = "Ajouter {machine}"
+in_use = "{machine} reste : c’est la seule, ou un fichier ouvert l’utilise"
 bambu_short = "Bambu"
 where = "Où allez-vous imprimer ?"
 all_one = "Tout sortira en {color}"

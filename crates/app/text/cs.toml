@@ -167,6 +167,10 @@ save_colors = "Do souboru se vejde nejvýš tolik barev: {limit}. Na podložkác
 price = "Cenu se nepodařilo uložit"
 
 [machine]
+mine = "Vaše tiskárny"
+mine_hint = "Vyberte ty, které máte"
+add = "Přidat {machine}"
+in_use = "{machine} zůstává: je jediná, nebo ji používá otevřený soubor"
 bambu_short = "Bambu"
 where = "Na čem budete tisknout?"
 all_one = "Všechno bude v jedné barvě: {color}"

@@ -161,6 +161,10 @@ save_colors = "Um arquivo aguenta até {limit} cores, e as mesas usam {needed}"
 price = "Não consegui guardar o preço"
 
 [machine]
+mine = "Suas impressoras"
+mine_hint = "Escolha as que você tem"
+add = "Adicionar {machine}"
+in_use = "{machine} fica: é a única, ou um arquivo aberto usa ela"
 bambu_short = "Bambu"
 where = "Onde vai imprimir?"
 all_one = "Vai sair toda em {color}"

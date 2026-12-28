@@ -11,7 +11,10 @@ fn main() -> Result<(), Failure> {
     let [file, folder, machine @ ..] = &arguments[..] else { return Err("usage: slice FILE FOLDER [MACHINE or =MACHINE to keep the settings of the file]".into()) };
     let folder = Path::new(folder);
     std::fs::create_dir_all(folder)?;
-    let catalog = Catalog::installed()?;
+    let mut catalog = Catalog::installed()?;
+    let chosen = slicer_profiles::KNOWN.iter().flat_map(|known| [1, 4].map(|places| slicer_profiles::Choice { model: known.model.to_owned(), places }));
+    let chosen: Vec<_> = chosen.filter(|choice| machine.first().is_some_and(|name| name.trim_start_matches('=') == choice.id().0)).collect();
+    catalog.add_installed(&chosen).iter().for_each(|(choice, problem)| eprintln!("{}: {problem}", choice.model));
     let loaded = slicer_threemf::load(Package::read(Path::new(file))?)?;
     let mut document = match loaded.project {
         Some(project) => slicer_project::reconcile(loaded.document, &project, &loaded.evidence).document,

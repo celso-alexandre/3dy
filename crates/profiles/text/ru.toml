@@ -4,6 +4,8 @@ kobra_x_ace = "Kobra X с ACE"
 a1_mini = "A1 mini"
 kobra_place = "Kobra {number}"
 ace_place = "ACE {number}"
+ams_place = "AMS {number}"
+with_ams = "{printer} с AMS"
 single_place = "Катушка"
 [commands]
 start = "В этом файле свои команды для начала печати."

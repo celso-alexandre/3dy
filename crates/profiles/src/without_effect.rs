@@ -7,6 +7,7 @@ use crate::catalog::A1_MINI;
 use crate::text::{fill, text};
 
 const PURGE_TARGETS: [&str; 3] = ["flush_into_infill", "flush_into_objects", "flush_into_support"];
+const BAMBU: &str = "bambu_lab_";
 const KOBRA_X_FAMILY: &str = "kobra_x";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -33,7 +34,7 @@ fn read(source: &'static str) -> HashMap<&'static str, WithoutEffect> {
 fn list(machine: &MachineId) -> Option<&'static HashMap<&'static str, WithoutEffect>> {
     if machine.0.starts_with(KOBRA_X_FAMILY) {
         Some(&KOBRA_X)
-    } else if machine.0 == A1_MINI {
+    } else if machine.0 == A1_MINI || machine.0.starts_with(BAMBU) {
         Some(&MINI)
     } else {
         None

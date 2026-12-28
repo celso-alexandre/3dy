@@ -167,6 +167,10 @@ save_colors = "Prea multe culori: plăcile folosesc {needed}, iar un fișier acc
 price = "Nu am putut salva prețul"
 
 [machine]
+mine = "Imprimantele tale"
+mine_hint = "Alege-le pe cele pe care le ai"
+add = "Adaugă {machine}"
+in_use = "{machine} rămâne: e singura sau o folosește un fișier deschis"
 bambu_short = "Bambu"
 where = "Unde vrei să imprimi?"
 all_one = "Totul va ieși într-o culoare: {color}"

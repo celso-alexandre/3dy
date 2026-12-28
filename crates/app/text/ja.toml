@@ -155,6 +155,10 @@ save_colors = "1つのファイルに入れられるのは{limit}色までです
 price = "価格を保存できませんでした"
 
 [machine]
+mine = "お使いのプリンター"
+mine_hint = "お持ちのものを選んでください"
+add = "{machine}を追加"
+in_use = "{machine}は残ります。唯一のプリンターか、開いているファイルで使用中です"
 bambu_short = "Bambu"
 where = "どのプリンターで印刷しますか？"
 all_one = "すべて{color}で印刷されます"

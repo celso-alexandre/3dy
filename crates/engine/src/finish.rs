@@ -81,7 +81,7 @@ impl Finish<'_> {
         let gcode = folder.join(GCODE);
         match self.job.family {
             Family::KobraX => with_thumbnails(raw, &gcode, &drawn).map_err(disk)?,
-            Family::A1Mini => drop(std::fs::copy(raw, &gcode).map_err(disk)?),
+            Family::Bambu => drop(std::fs::copy(raw, &gcode).map_err(disk)?),
         }
         let package = package.ok_or_else(|| Problem::BadResult { reason: "the engine did not write a 3mf".into() })?;
         self.package(package, folder, &drawn)
@@ -146,7 +146,7 @@ impl Finish<'_> {
     fn information(&self, text: &str) -> String {
         let model = match self.job.family {
             Family::KobraX => "Anycubic Kobra X",
-            Family::A1Mini => "N1",
+            Family::Bambu => self.job.model_code.as_deref().unwrap_or("N1"),
         };
         let is_model = |line: &str| line.contains("key=\"printer_model_id\"");
         let named = |line: &str| if is_model(line) { with_attribute(line, "value", model) } else { line.to_owned() };

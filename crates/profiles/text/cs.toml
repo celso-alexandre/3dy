@@ -4,6 +4,8 @@ kobra_x_ace = "Kobra X s ACE"
 a1_mini = "A1 mini"
 kobra_place = "Kobra {number}"
 ace_place = "ACE {number}"
+ams_place = "AMS {number}"
+with_ams = "{printer} s AMS"
 single_place = "Cívka"
 [commands]
 start = "Tento soubor má vlastní příkazy pro začátek tisku."

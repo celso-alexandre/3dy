@@ -209,7 +209,7 @@ fn read(path: &Path, machine: Option<&MachineId>) -> Result<Opened, OpenError> {
     let linked = if has_project { 0 } else { crate::copies::link_equal(&mut editor, &source) };
     let purge_raised = if has_project { Vec::new() } else { raise_purge(&mut editor) };
     editor.set_known_settings(crate::knowledge::Knowledge::standard().keys());
-    let towers = crate::tower::settle(&mut editor, &crate::default_machines());
+    let towers = crate::tower::settle(&mut editor, &crate::my_machines());
     Ok(Opened { path, editor, source: Some(source), imported: None, carried, notices, warnings: loaded.warnings, has_project, saved, purge_raised, towers, linked, file_filaments: loaded.evidence.filaments, stamp })
 }
 

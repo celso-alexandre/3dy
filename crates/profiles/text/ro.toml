@@ -4,6 +4,8 @@ kobra_x_ace = "Kobra X cu ACE"
 a1_mini = "A1 mini"
 kobra_place = "Kobra {number}"
 ace_place = "ACE {number}"
+ams_place = "AMS {number}"
+with_ams = "{printer} cu AMS"
 single_place = "Rolă"
 [commands]
 start = "Acest fișier are comenzi proprii pentru începutul imprimării."

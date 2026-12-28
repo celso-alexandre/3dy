@@ -299,6 +299,16 @@ impl Theme {
                 block(9.0, 42.0, 28.0, 2.6, ink);
                 reel(53.0, 20.0, 6.0);
             }
+            3 => {
+                block(11.0, 14.0, 38.0, 42.0, body);
+                block(15.0, 19.0, 30.0, 29.0, self.raised);
+                block(16.0, 26.0, 28.0, 3.0, body);
+                block(26.0, 23.5, 8.0, 9.0, body);
+                line((30.0, 32.5), (30.0, 35.5), 2.0);
+                block(18.0, 43.0, 24.0, 2.6, ink);
+                block(14.0, 4.0, 32.0, 9.0, body);
+                (0..4).for_each(|i| reel(18.8 + i as f32 * 7.5, 8.5, 2.9));
+            }
             _ => {
                 let shift = if printer == 1 { -6.0 } else { 0.0 };
                 block(10.0 + shift, 49.0, 40.0, 7.0, body);

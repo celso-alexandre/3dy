@@ -4,6 +4,8 @@ kobra_x_ace = "Kobra X + ACE"
 a1_mini = "A1 mini"
 kobra_place = "Kobra {number}"
 ace_place = "ACE {number}"
+ams_place = "AMS {number}"
+with_ams = "{printer} + AMS"
 single_place = "料卷"
 [commands]
 start = "这个文件自带打印开始时的指令。"

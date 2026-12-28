@@ -443,7 +443,7 @@ impl App {
         self.close_right();
         let known = instead_of.and_then(|id| self.direct.own.iter().find(|own| own.printer.id == id)).map(|own| own.printer.clone());
         let machine = self.tabs[self.active].view().machine.unwrap_or(0);
-        let model = known.as_ref().and_then(|known| MODELS.iter().position(|(model, _)| *model == known.model)).unwrap_or(machine.min(MODELS.len() - 1));
+        let model = known.as_ref().and_then(|known| MODELS.iter().position(|(model, _)| *model == known.model)).unwrap_or_else(|| self.machines.get(machine).and_then(|machine| Model::of_machine(&machine.id.0)).and_then(|own| MODELS.iter().position(|(model, _)| *model == own)).unwrap_or(0));
         let address = known.as_ref().map(|known| known.address.to_string()).unwrap_or_default();
         self.direct.panel = Some(Panel::Add(Adding { model, address, instead_of: known.map(|known| known.id), ..Adding::default() }));
     }
@@ -464,7 +464,7 @@ impl App {
 
     fn add_printer(&mut self, adding: &Adding) {
         let (model, machine) = MODELS[adding.model];
-        let added = Added { name: self.machines[machine].name.clone(), model, address: adding.address.clone(), code: Secret::new(adding.code.trim()) };
+        let added = Added { name: slicer_mcp::default_machines()[machine].name.clone(), model, address: adding.address.clone(), code: Secret::new(adding.code.trim()) };
         let instead_of = adding.instead_of.clone();
         let work = move || {
             from_helper(|door| {
@@ -555,7 +555,7 @@ impl App {
             let edge = if is_chosen { Stroke::new(2.0, theme.accent) } else { Stroke::new(1.0, theme.line) };
             ui.painter().rect(card, 6.0, if is_chosen { theme.raised } else if response.hovered() { theme.hover } else { theme.panel }, edge, StrokeKind::Inside);
             theme.printer(ui.painter(), Rect::from_center_size(card.center() - vec2(0.0, 12.0), vec2(54.0, 54.0)), *machine, theme.muted);
-            theme.text(ui.painter(), pos2(card.center().x, card.max.y - 14.0), Align2::CENTER_CENTER, &self.machines[*machine].name, semibold(12.0), theme.text, width - 6.0);
+            theme.text(ui.painter(), pos2(card.center().x, card.max.y - 14.0), Align2::CENTER_CENTER, &slicer_mcp::default_machines()[*machine].name, semibold(12.0), theme.text, width - 6.0);
             if response.clicked() {
                 adding.model = at;
             }

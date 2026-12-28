@@ -155,6 +155,10 @@ save_colors = "一個檔案最多 {limit} 種顏色，但各盤總共用了 {nee
 price = "無法儲存價格"
 
 [machine]
+mine = "我的印表機"
+mine_hint = "選擇您擁有的印表機"
+add = "新增 {machine}"
+in_use = "{machine} 會保留：它是唯一的印表機，或正被開啟的檔案使用"
 bambu_short = "Bambu"
 where = "要用哪台印表機？"
 all_one = "全部會印成{color}"

@@ -27,6 +27,7 @@ mod listener;
 mod live;
 mod loose;
 mod making;
+mod mine;
 mod navigation;
 mod notices;
 mod organize;
@@ -61,7 +62,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 use eframe::{egui, egui_wgpu, wgpu};
-use slicer_mcp::{Address, Claim, Desk, Handed, Launch, Owner, Patience, Server, claim, default_machines, hand_over};
+use slicer_mcp::{Address, Claim, Desk, Handed, Launch, Owner, Patience, Server, claim, my_machines, hand_over};
 use slicer_view::picture::Painter;
 
 const APPLICATION_ID: &str = "io.github.celso_alexandre.threedy";
@@ -113,6 +114,7 @@ fn main() -> ExitCode {
     slicer_guard::use_folders_of_this_system();
     let arguments: Vec<OsString> = std::env::args_os().skip(1).collect();
     slicer_language::start(preferences::Preferences::standard().language());
+    slicer_mcp::load_mine();
     let is_asked = |names: [&str; 2]| arguments.first().is_some_and(|word| names.iter().any(|name| word == name));
     if is_asked(["--help", "-h"]) {
         println!("{}", text::text("command_line.help").replace("\\n", "\n"));
@@ -237,7 +239,7 @@ fn window(arguments: &[OsString]) -> Result<(), Box<dyn Error>> {
     show_window(&launches, true, move |creation| {
         let ctx = creation.egui_ctx.clone();
         let (server, inbox) = Server::new(Arc::new(move || ctx.request_repaint()));
-        let painter = Arc::new(Painter::new(default_machines()));
+        let painter = Arc::new(Painter::new(my_machines()));
         let slicing = headless::slicing(&painter, listen && std::env::var_os("SLICER_FAKE_ENGINE").is_some());
         let mut desk = Desk::new(headless::workspace(&painter, &slicing)?, inbox, Patience::default());
         headless::keep_recovery(&mut desk);
@@ -245,7 +247,7 @@ fn window(arguments: &[OsString]) -> Result<(), Box<dyn Error>> {
         headless::watch_files(&mut desk);
         desk.window_is_open();
         files.into_iter().for_each(|file| desk.open(file));
-        let mut app = app::App::new(creation, desk, default_machines(), painter, slicing, known, listen).ok_or(NO_GRAPHICS)?;
+        let mut app = app::App::new(creation, desk, my_machines(), painter, slicing, known, listen).ok_or(NO_GRAPHICS)?;
         links.iter().for_each(|link| app.accept_link(link));
         server.listen(owner)?;
         Ok(app)

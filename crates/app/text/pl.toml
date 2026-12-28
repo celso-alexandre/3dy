@@ -167,6 +167,10 @@ save_colors = "Limit kolorów w pliku to {limit}, a na płytach jest ich {needed
 price = "Nie udało się zapisać ceny"
 
 [machine]
+mine = "Twoje drukarki"
+mine_hint = "Wybierz te, które masz"
+add = "Dodaj: {machine}"
+in_use = "{machine} zostaje: to jedyna drukarka albo używa jej otwarty plik"
 bambu_short = "Bambu"
 where = "Na czym drukujesz?"
 all_one = "Wszystko wyjdzie w jednym kolorze: {color}"

@@ -559,7 +559,7 @@ impl App {
         let card = Rect::from_min_size(pos2(left, y), vec2(width, if missing.is_some() { 176.0 } else { 122.0 }));
         ui.painter().rect(card, 6.0, theme.raised, Stroke::new(1.0, theme.line), StrokeKind::Inside);
         if let Some(machine) = machine {
-            theme.printer(ui.painter(), Rect::from_min_size(card.min + vec2(12.0, 9.0), vec2(46.0, 46.0)), machine, theme.muted);
+            theme.printer(ui.painter(), Rect::from_min_size(card.min + vec2(12.0, 9.0), vec2(46.0, 46.0)), crate::mine::picture_of(&self.machines[machine]), theme.muted);
             theme.text(ui.painter(), pos2(card.min.x + 68.0, card.min.y + 32.0), Align2::LEFT_CENTER, &self.machines[machine].name, medium(13.0), theme.muted, width - 80.0);
         }
         let numbers = card.min.y + 88.0;

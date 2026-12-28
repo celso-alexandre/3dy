@@ -56,7 +56,7 @@ impl Approved {
         if let Some(finding) = slice.report.findings.iter().find(|finding| finding.stops_printing()) {
             return Err(NotApproved::StopsPrinting(finding.key().to_owned()));
         }
-        let family = if model == Model::A1Mini { Family::A1Mini } else { Family::KobraX };
+        let family = if model == Model::A1Mini { Family::Bambu } else { Family::KobraX };
         if slice.report.family != family {
             return Err(NotApproved::OtherPrinter);
         }

@@ -160,7 +160,7 @@ pub(crate) fn take_model_step(workspace: &mut Workspace, tab: &str, object: &Obj
                 let label = say!("step.model_changed", file = crate::folders::shown(&model.path));
                 let batch = commands.filter(|_| is_free).map(|commands| Batch::new(Origin::Person, label, commands).based_on(revision));
                 let is_taken = batch.is_some_and(|batch| {
-                    let batch = crate::tower::kept_clear(&tab.editor, &crate::default_machines(), batch);
+                    let batch = crate::tower::kept_clear(&tab.editor, &crate::my_machines(), batch);
                     tab.editor.run(batch).is_ok()
                 });
                 if is_taken {

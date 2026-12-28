@@ -155,6 +155,10 @@ save_colors = "Một tệp chứa tối đa {limit} màu, mà các tấm in dùn
 price = "Không lưu được giá"
 
 [machine]
+mine = "Máy in của bạn"
+mine_hint = "Chọn những máy bạn có"
+add = "Thêm {machine}"
+in_use = "{machine} được giữ lại: đây là máy duy nhất, hoặc một tệp đang mở dùng nó"
 bambu_short = "Bambu"
 where = "Bạn sẽ in bằng máy nào?"
 all_one = "Tất cả sẽ in ra: {color}"

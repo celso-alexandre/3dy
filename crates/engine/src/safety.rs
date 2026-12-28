@@ -610,7 +610,7 @@ mod tests {
     #[test]
     fn the_real_start_commands_of_both_printers_pass_and_a_wrong_heat_in_them_does_not() {
         let Ok(catalog) = Catalog::installed() else { return };
-        for (name, family) in [(KOBRA_X, Family::KobraX), (A1_MINI, Family::A1Mini)] {
+        for (name, family) in [(KOBRA_X, Family::KobraX), (A1_MINI, Family::Bambu)] {
             let target = catalog.target(&MachineId(name.into())).expect("the printer");
             let code = |key: &str| {
                 let value = target.printer.profiles().find_map(|own| own.profile.values.get(key)).expect("the commands");

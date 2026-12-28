@@ -4,6 +4,8 @@ kobra_x_ace = "Kobra X ve ACE"
 a1_mini = "A1 mini"
 kobra_place = "Kobra {number}"
 ace_place = "ACE {number}"
+ams_place = "AMS {number}"
+with_ams = "{printer} ve AMS"
 single_place = "Makara"
 [commands]
 start = "Bu dosya, baskının başlangıcı için kendi komutlarını getiriyor."

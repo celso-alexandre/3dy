@@ -28,6 +28,7 @@ pub enum Popup {
     FillOthers { unit: UnitId, others: String },
     PrinterMenu { at: Pos2, id: String },
     WhichPrinter { button: Rect },
+    MyPrinters { at: Pos2 },
     TidyOver { plate: PlateId, units: usize, fit: usize },
     PickPlate { tab: String, plate: PlateId, other: std::sync::Arc<slicer_model::Document>, plates: Vec<(PlateId, String)> },
     PickPart { swap: Box<crate::replacing::Swap>, parts: Vec<(slicer_model::PartId, String)> },
@@ -160,6 +161,7 @@ impl State {
             Some(Popup::PickModel { .. }) => "pick-model",
             Some(Popup::PrinterMenu { .. }) => "printer",
             Some(Popup::WhichPrinter { .. }) => "which_printer",
+            Some(Popup::MyPrinters { .. }) => "my_printers",
             Some(Popup::TidyOver { .. }) => "tidy-over",
             Some(Popup::PickPlate { .. }) => "pick-plate",
             Some(Popup::PickPart { .. }) => "pick-part",
@@ -816,6 +818,7 @@ impl App {
             }
             let first = theme.paragraph(ui.painter(), pos2(rect.min.x + 12.0, y + 2.0), &words, regular(13.0), theme.muted, width);
             y = first.max.y + 12.0;
+            y = self.offer_printer(ui, rect.min.x + 10.0, y, rect.width() - 20.0);
         }
         for index in 0..self.machines.len() {
             let view = self.tabs[self.active].view();
@@ -835,7 +838,7 @@ impl App {
             };
             ui.painter().rect(card, 7.0, surface, edge, StrokeKind::Inside);
             let ink = if fits || selected { theme.text } else { theme.muted };
-            theme.printer(ui.painter(), Rect::from_min_size(card.min + vec2(9.0, 12.0), vec2(60.0, 60.0)), index, if fits { theme.muted } else { theme.strong_line });
+            theme.printer(ui.painter(), Rect::from_min_size(card.min + vec2(9.0, 12.0), vec2(60.0, 60.0)), crate::mine::picture_of(&self.machines[index]), if fits { theme.muted } else { theme.strong_line });
             let left = card.min.x + 78.0;
             let width = card.max.x - left - 8.0;
             theme.text(ui.painter(), pos2(left, card.min.y + 14.0), Align2::LEFT_TOP, &self.machines[index].name, semibold(14.5), ink, width);
@@ -873,6 +876,10 @@ impl App {
                 self.choose_printer(index);
             }
         }
+        if self.link(ui, pos2(rect.min.x + 14.0, y + 2.0), "my printers", text("machine.mine")) {
+            self.show_my_printers(pos2(rect.min.x - 410.0, rect.min.y + 10.0));
+        }
+        y += 30.0;
         if !self.direct.own.is_empty() && self.button(ui, Rect::from_min_size(pos2(rect.min.x + 10.0, y), vec2(rect.width() - 20.0, 34.0)), "add a printer", text("direct.add"), false) {
             self.show_adding(None);
         }
@@ -2191,6 +2198,7 @@ impl App {
             }
             Popup::PrinterMenu { at, id } => keep = self.printer_menu(ctx, screen, *at, id),
             Popup::WhichPrinter { button } => keep = self.which_printer(ctx, screen, *button),
+            Popup::MyPrinters { at } => keep = self.printers_popup(ctx, screen, *at),
             Popup::PickPlate { tab, plate, other, plates } => keep = self.pick_plate_popup(ctx, screen, (tab, plate), other, plates),
             Popup::PickPart { swap, parts } => keep = self.pick_part_popup(ctx, screen, swap, parts),
             Popup::PickModel { swap, models } => keep = self.pick_model_popup(ctx, screen, swap, models),

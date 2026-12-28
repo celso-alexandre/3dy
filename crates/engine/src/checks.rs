@@ -382,7 +382,7 @@ fn unused_settings(sliced: &Sliced, job: &Job, is_vase: bool) -> Vec<String> {
     let is_listed = |key: &str| without_effect(&job.machine.id, key).is_some();
     let has_brim = || sliced.segments.iter().any(|segment| segment.kind == Kind::Brim);
     let lost_ears = |key: &str, value: &str| {
-        job.family == Family::A1Mini && key == "brim_type" && matches!(value, "brim_ears" | "painted") && !has_brim()
+        job.family == Family::Bambu && key == "brim_type" && matches!(value, "brim_ears" | "painted") && !has_brim()
     };
     let is_unused = |asked: &&Asked| match asked {
         Asked::OfPiece { key } | Asked::OfPlate { key, .. } | Asked::OfColor { key, .. } if is_listed(key) => true,

@@ -4,6 +4,8 @@ kobra_x_ace = "Kobra X amb ACE"
 a1_mini = "A1 mini"
 kobra_place = "Kobra {number}"
 ace_place = "ACE {number}"
+ams_place = "AMS {number}"
+with_ams = "{printer} amb AMS"
 single_place = "Bobina"
 [commands]
 start = "Aquest fitxer porta ordres pròpies per a l'inici de la impressió."

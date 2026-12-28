@@ -1,6 +1,6 @@
 use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError, RwLock};
 
 use glam::{DAffine3, DVec2, DVec3};
 use slicer_mcp::{
@@ -278,7 +278,7 @@ impl Shown {
 }
 
 pub struct Painter {
-    machines: Vec<Machine>,
+    machines: RwLock<Arc<[Machine]>>,
     shapes: Mutex<Shapes>,
     views: Mutex<VecDeque<(String, Arc<PictureMap>)>>,
     next: AtomicU64,
@@ -452,11 +452,15 @@ impl Look<'_> {
 
 impl Painter {
     pub fn new(machines: Vec<Machine>) -> Self {
-        Self { machines, shapes: Mutex::default(), views: Mutex::default(), next: AtomicU64::new(1) }
+        Self { machines: RwLock::new(machines.into()), shapes: Mutex::default(), views: Mutex::default(), next: AtomicU64::new(1) }
     }
 
-    pub(crate) fn machines(&self) -> &[Machine] {
-        &self.machines
+    pub fn use_machines(&self, machines: Vec<Machine>) {
+        *self.machines.write().unwrap_or_else(PoisonError::into_inner) = machines.into();
+    }
+
+    pub(crate) fn machines(&self) -> Arc<[Machine]> {
+        Arc::clone(&self.machines.read().unwrap_or_else(PoisonError::into_inner))
     }
 
     pub fn shapes(&self, document: &Document) -> Shapes {
@@ -583,7 +587,8 @@ impl Painter {
         }
         let shapes = self.shapes(&request.document);
         let plates = request.document.plates.iter();
-        let views: Vec<PlateView> = plates.map(|plate| PlateView::new(&request.document, plate, &shapes, &self.machines, |_| String::new())).collect();
+        let machines = self.machines();
+        let views: Vec<PlateView> = plates.map(|plate| PlateView::new(&request.document, plate, &shapes, &machines, |_| String::new())).collect();
         let zoom = request.zoom.as_deref().map(|words| self.read_zoom(words)).transpose()?;
         let mut panels = self.panels(request, &views, zoom.as_ref())?;
         if let Some((camera, panel)) = camera.zip(panels.first_mut()) {

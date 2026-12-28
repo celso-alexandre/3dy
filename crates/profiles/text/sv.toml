@@ -4,6 +4,8 @@ kobra_x_ace = "Kobra X med ACE"
 a1_mini = "A1 mini"
 kobra_place = "Kobra {number}"
 ace_place = "ACE {number}"
+ams_place = "AMS {number}"
+with_ams = "{printer} med AMS"
 single_place = "Rulle"
 [commands]
 start = "Filen har egna kommandon för utskriftens start."

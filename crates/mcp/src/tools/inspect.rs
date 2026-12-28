@@ -14,7 +14,8 @@ use crate::bounds::{Measures, linear};
 use crate::messages::{author, item_name, problem, slot_number};
 use crate::prices::amount;
 use crate::text::fail;
-use crate::workspace::{Workspace, default_machines};
+use crate::mine::my_machines;
+use crate::workspace::Workspace;
 
 const MOST_PROBLEMS: usize = 20;
 const MOST_PIECES: usize = 60;
@@ -38,7 +39,7 @@ fn more(count: usize, most: usize) -> Value {
 
 fn numbered_colors(document: &Document, plate: &Plate) -> Vec<Value> {
     let unused = unused_colors(document, plate);
-    let machines = default_machines();
+    let machines = my_machines();
     let machine = plate.machine.as_ref().and_then(|id| machines.iter().find(|machine| machine.id == *id));
     let places = machine.map_or_else(Vec::new, |machine| slicer_project::roll_places(document, plate, machine.places.len()));
     let describe = |(index, slot): (usize, &PaletteSlot)| {
