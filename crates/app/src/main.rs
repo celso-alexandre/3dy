@@ -138,6 +138,10 @@ fn main() -> ExitCode {
             }
         };
     }
+    #[cfg(windows)]
+    if !slicer_guard::is_inside() && !arguments.first().is_some_and(|word| word == "mcp" || word == "compare") {
+        return protection::run_inside(&arguments);
+    }
     limit_memory(&arguments);
     let result = match arguments.first().and_then(|word| word.to_str()) {
         Some("mcp") => headless::connect(&arguments[1..]),
@@ -232,6 +236,8 @@ fn window(arguments: &[OsString]) -> Result<(), Box<dyn Error>> {
     let listen = remote::IS_AVAILABLE && arguments.iter().any(|argument| argument == "--commands");
     let (files, links) = (headless::files(arguments), headless::links(arguments));
     let address = Address::standard()?;
+    #[cfg(windows)]
+    slicer_guard::start(&files)?;
     let Some(owner) = become_first(&address, &files, &links)? else { return Ok(()) };
     protection::protect(&files, listen)?;
     let launches = Launches::default();

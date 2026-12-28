@@ -2122,16 +2122,16 @@ impl App {
         let path = dialogs::typed_path(&typed);
         let problem = if save.is_some() {
             let path = files::with_extension(&path.to_string_lossy());
-            if !path.parent().is_some_and(std::path::Path::is_dir) {
+            if !path.parent().is_some_and(slicer_guard::is_folder) {
                 text("file.path_folder")
-            } else if path.exists() {
+            } else if slicer_guard::may_exist(&path) {
                 text("file.path_exists")
             } else {
                 self.save_tab(self.active, Some(path), false);
                 ctx.request_repaint();
                 return None;
             }
-        } else if path.is_file() {
+        } else if slicer_guard::is_file(&path) {
             self.open(path, ctx);
             return None;
         } else {

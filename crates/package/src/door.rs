@@ -31,6 +31,20 @@ pub fn open(path: &Path) -> io::Result<File> {
     }
 }
 
+pub fn open_plain(path: &Path) -> io::Result<(File, u64)> {
+    let plain = |found: std::fs::Metadata| if found.is_file() { Ok(found.len()) } else { Err(io::Error::new(io::ErrorKind::InvalidInput, "it is not a regular file")) };
+    match std::fs::metadata(path) {
+        Err(error) if error.kind() != io::ErrorKind::PermissionDenied => return Err(error),
+        Ok(found) => {
+            plain(found)?;
+        },
+        Err(_) => {}
+    }
+    let file = open(path)?;
+    let size = plain(file.metadata()?)?;
+    Ok((file, size))
+}
+
 pub fn read(path: &Path) -> io::Result<Vec<u8>> {
     let mut bytes = Vec::new();
     io::Read::read_to_end(&mut open(path)?, &mut bytes)?;

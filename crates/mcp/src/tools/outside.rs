@@ -373,7 +373,7 @@ pub fn export(workspace: &mut Workspace, arguments: &Value) -> Step {
             None => path.with_file_name(name),
         };
         let target = workspace.folders.writing(&target.to_string_lossy(), Some(path))?;
-        if target.exists() && !is_on(arguments, "person_said_yes") {
+        if slicer_guard::may_exist(&target) && !is_on(arguments, "person_said_yes") {
             return Err(super::files::needs_yes(fail!("needs_yes.replace", file = crate::folders::shown(&target))));
         }
         Ok((SliceRequest { document, source: tab_source, plate, machine }, target))

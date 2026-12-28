@@ -71,7 +71,7 @@ pub struct Loaded {
 pub fn load_picture(path: &Path) -> Result<Loaded, Answer> {
     const LARGEST: u64 = 256 << 20;
     let stamp = Stamp::of(path);
-    let is_small = std::fs::metadata(path).is_ok_and(|details| details.len() <= LARGEST);
+    let is_small = slicer_guard::details(path).is_ok_and(|details| details.size <= LARGEST);
     let picture = slicer_package::door::read(path).ok().filter(|_| is_small).ok_or_else(|| fail!("not_found.file"))?;
     let document = Document { id: slicer_model::DocumentId(String::new()), objects: Default::default(), profiles: Default::default(), plates: Vec::new(), unplaced: Vec::new(), detached: Vec::new(), shelf: Vec::new(), units: Default::default() };
     Ok(Loaded { document, as_written: None, picture: Some(picture), has_attachments: false, size_note: None, stamp })
@@ -313,7 +313,7 @@ pub fn open_by_person(path: PathBuf) -> Step {
         blocks: true,
         run: Box::new(move |_| {
             let found = match slicer_guard::real_path(&path) {
-                Ok(real) if real.is_file() && is_openable(&real) => Ok(real),
+                Ok(real) if slicer_guard::is_file(&real) && is_openable(&real) => Ok(real),
                 Ok(_) => Err(OpenError::NotAProject),
                 Err(_) => Err(OpenError::Unreadable),
             };

@@ -128,7 +128,7 @@ struct Picture {
 }
 
 fn picture(path: &Path) -> Result<Picture, Answer> {
-    let is_small = std::fs::metadata(path).is_ok_and(|details| details.is_file() && details.len() <= LARGEST_PICTURE);
+    let is_small = slicer_guard::details(path).is_ok_and(|details| details.is_file && details.size <= LARGEST_PICTURE);
     let bytes = slicer_package::door::read(path).ok().filter(|_| is_small).ok_or_else(|| fail!("not_found.file"))?;
     prepared(Photo::read(&bytes).ok_or_else(|| fail!("making.not_a_picture"))?)
 }
@@ -247,7 +247,7 @@ fn unused(picture: &Path, is_taken: impl Fn(&Path) -> bool) -> PathBuf {
     let stem = picture.file_stem().unwrap_or_default().to_string_lossy();
     let numbered = (2_u64..).map(|number| picture.with_file_name(format!("{stem} {number}.3mf")));
     let mut names = std::iter::once(picture.with_file_name(format!("{stem}.3mf"))).chain(numbered);
-    names.find(|name| !name.exists() && !is_taken(name)).unwrap_or_else(|| picture.with_extension("3mf"))
+    names.find(|name| !slicer_guard::may_exist(name) && !is_taken(name)).unwrap_or_else(|| picture.with_extension("3mf"))
 }
 
 fn shown_again(workspace: &mut Workspace, tab: &str, path: PathBuf, origin: Origin) -> Answer {

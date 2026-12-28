@@ -93,6 +93,10 @@ fn open_folder(folder: &Path) -> io::Result<OwnedFd> {
     Ok(openat2(CWD, folder, flags, Mode::empty(), ResolveFlags::NO_SYMLINKS)?)
 }
 
+pub fn is_being_written(_: &Path, file: &File) -> bool {
+    crate::kernel::is_being_written(file.as_fd())
+}
+
 #[derive(Debug)]
 pub struct Writing {
     folder: OwnedFd,
@@ -105,6 +109,10 @@ pub struct Writing {
 impl Writing {
     pub fn file(&self) -> std::os::fd::BorrowedFd<'_> {
         self.file.as_fd()
+    }
+
+    pub fn details(&self) -> &File {
+        &self.file
     }
 
     pub fn finish(mut self) -> io::Result<()> {

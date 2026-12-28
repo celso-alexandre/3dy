@@ -32,6 +32,9 @@ impl Engine for OfficialEngines {
     }
 
     fn slice(&self, run: Run) -> Result<Output, Problem> {
+        if let Some(helper) = slicer_guard::helper() {
+            return crate::helped::slice(helper, run);
+        }
         let program = self.find(run.family)?.program;
         let folder = std::path::absolute(run.folder).map_err(disk)?;
         let input = std::path::absolute(run.input).map_err(disk)?;

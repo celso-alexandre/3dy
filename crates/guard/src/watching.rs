@@ -1,62 +1,21 @@
 use std::collections::{HashMap, HashSet};
 use std::fs::File;
 use std::io::{self, Read, Seek, SeekFrom};
-use std::os::fd::{AsFd, BorrowedFd};
-use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
-use serde::{Deserialize, Serialize};
-
-use crate::files::Chosen;
+use crate::Link;
+use crate::files::{Chosen, is_being_written};
 use crate::helper::{self, Errand};
-use crate::kernel;
-use crate::wire::Link;
+use crate::stamp::{MOST_WATCHED, Stamp, Watched};
 
-pub const MOST_WATCHED: usize = 64;
 const STEP: Duration = Duration::from_millis(500);
 const RESTS: Duration = Duration::from_millis(1500);
 const ZIP_TAIL: u64 = 66_000;
 const STL_HEAD: u64 = 84;
 const STL_TRIANGLE: u64 = 50;
 const TEXT_TAIL: u64 = 512;
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub struct Stamp {
-    device: u64,
-    file: u64,
-    size: u64,
-    seconds: i64,
-    nanoseconds: i64,
-}
-
-impl Stamp {
-    pub fn of(path: &Path) -> Option<Self> {
-        Self::from_details(&std::fs::metadata(path).ok()?)
-    }
-
-    pub(crate) fn of_file(file: BorrowedFd) -> Option<Self> {
-        Self::from_details(&File::from(file.try_clone_to_owned().ok()?).metadata().ok()?)
-    }
-
-    fn from_details(found: &std::fs::Metadata) -> Option<Self> {
-        let is_plain = found.is_file();
-        is_plain.then(|| Self { device: found.dev(), file: found.ino(), size: found.size(), seconds: found.mtime(), nanoseconds: found.mtime_nsec() })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Watched {
-    pub path: PathBuf,
-    pub stamp: Option<Stamp>,
-}
-
-impl Watched {
-    pub fn is_current(&self) -> bool {
-        self.stamp.is_some() && Stamp::of(&self.path) == self.stamp
-    }
-}
 
 #[derive(Debug, Default)]
 pub(crate) struct Known {
@@ -159,12 +118,12 @@ impl Watcher {
 }
 
 fn is_whole(chosen: &Chosen, path: &Path, stamp: Stamp) -> bool {
-    let Ok(file) = chosen.open(path) else { return false };
-    if Stamp::of_file(file.as_fd()) != Some(stamp) || kernel::is_being_written(file.as_fd()) {
+    let Ok(mut file) = chosen.open(path).map(File::from) else { return false };
+    if Stamp::of_file(&file) != Some(stamp) || is_being_written(path, &file) {
         return false;
     }
     let kind = path.extension().map(|kind| kind.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
-    ends_well(&mut File::from(file), &kind, stamp.size).unwrap_or(false) && Stamp::of(path) == Some(stamp)
+    ends_well(&mut file, &kind, stamp.size()).unwrap_or(false) && Stamp::of(path) == Some(stamp)
 }
 
 pub(crate) fn serve(link: &Link, chosen: &dyn Fn() -> Chosen, known: &Shared) -> io::Result<()> {
@@ -320,6 +279,7 @@ mod tests {
         assert!(place.later(500).is_empty() && place.later(5000).is_empty());
         std::fs::write(place.folder.join("secret.txt"), "x").expect("written");
         std::fs::remove_file(&path).expect("removed");
+        #[cfg(unix)]
         std::os::unix::fs::symlink(place.folder.join("secret.txt"), &path).expect("linked");
         place.watcher.follow(vec![Watched { path, stamp: None }]);
         assert!(place.later(500).is_empty() && place.later(5000).is_empty());

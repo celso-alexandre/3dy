@@ -83,20 +83,14 @@ impl Package {
     }
 
     pub fn read_with_limits(path: &Path, limits: &Limits) -> Result<Self, PackageError> {
-        let metadata = fs::metadata(path)?;
-        if !metadata.is_file() {
-            return Err(
-                io::Error::new(io::ErrorKind::InvalidInput, "it is not a regular file").into(),
-            );
-        }
-        archive::check_limit("package size", metadata.len(), limits.package_bytes)?;
+        let (file, size) = crate::door::open_plain(path)?;
+        archive::check_limit("package size", size, limits.package_bytes)?;
         let mut data = Vec::with_capacity(
-            usize::try_from(metadata.len())
+            usize::try_from(size)
                 .unwrap_or(0)
                 .saturating_add(1),
         );
-        crate::door::open(path)?
-            .take(limits.package_bytes.saturating_add(1))
+        file.take(limits.package_bytes.saturating_add(1))
             .read_to_end(&mut data)?;
         Self::from_bytes(data, limits)
     }

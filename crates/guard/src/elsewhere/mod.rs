@@ -5,12 +5,9 @@ use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use serde::de::DeserializeOwned;
-use serde::{Deserialize, Serialize};
-use serde_json::Value;
-
-use crate::common::{Appearance, Area, Chosen, Handed, Notified, SandboxError, Work};
-use crate::handles::{Borrowed, Owned};
+use crate::common::{SandboxError, Work};
+pub use crate::common::{Appearance, Chosen, Handed, Notified};
+use crate::handles::Owned;
 
 #[cfg(target_os = "macos")]
 #[path = "mac.rs"]
@@ -19,10 +16,8 @@ mod system;
 #[path = "windows.rs"]
 mod system;
 
-pub use system::{Group, choose_open, choose_save, free_memory, local_time, notify, official, use_folders_of_this_system};
+pub use system::{Group, free_memory, local_time, official, use_folders_of_this_system};
 
-pub const MOST_WATCHED: usize = 64;
-const ALLOWED: &str = "THREEDY_WITHOUT_PROTECTION";
 const LINK_STARTS: [&str; 2] = ["bambustudio://", "bambustudioopen://"];
 const LARGEST_PRINT: u64 = 2 << 30;
 const KEPT_PRINTS: Duration = Duration::from_secs(24 * 3600);
@@ -40,102 +35,31 @@ fn unsupported<T>() -> io::Result<T> {
     Err(io::Error::new(io::ErrorKind::Unsupported, "this needs the helper, which this system does not have yet"))
 }
 
+#[cfg(not(windows))]
 #[derive(Debug)]
 enum Never {}
 
-#[derive(Debug)]
-pub struct Link(Never);
-
-impl Link {
-    pub fn pair() -> io::Result<(Self, Self)> {
-        unsupported()
-    }
-
-    pub fn from_file(_: Owned) -> io::Result<Self> {
-        unsupported()
-    }
-
-    pub fn into_file(self) -> Owned {
-        match self.0 {}
-    }
-
-    pub fn send(&self, _: &impl Serialize, _: &[Borrowed]) -> io::Result<()> {
-        match self.0 {}
-    }
-
-    pub fn receive<T: DeserializeOwned>(&self) -> io::Result<Option<(T, Vec<Owned>)>> {
-        match self.0 {}
-    }
-
-    pub fn is_ready(&self, _: Duration) -> io::Result<bool> {
-        match self.0 {}
-    }
-}
-
-#[cfg(unix)]
-impl std::os::fd::AsFd for Link {
-    fn as_fd(&self) -> Borrowed<'_> {
-        match self.0 {}
-    }
-}
-
 #[cfg(windows)]
-impl std::os::windows::io::AsHandle for Link {
-    fn as_handle(&self) -> Borrowed<'_> {
-        match self.0 {}
-    }
-}
-
-pub struct Helper(Never);
-
-pub struct Replacement {
-    pub file: File,
-    never: Never,
-}
-
-impl Replacement {
-    pub fn replace(self) -> io::Result<()> {
-        match self.never {}
-    }
-}
-
-impl Helper {
-    pub fn support(&self) -> Result<(), String> {
-        match self.0 {}
-    }
-
-    pub fn slice(&self, _: Value, _: File) -> io::Result<Link> {
-        match self.0 {}
-    }
-
-    pub fn links(&self, _: Value) -> io::Result<Link> {
-        match self.0 {}
-    }
-
-    pub fn printers(&self, _: Value) -> io::Result<Link> {
-        match self.0 {}
-    }
-
-    pub fn can_make(&self, _: Value) -> io::Result<Value> {
-        match self.0 {}
-    }
-
-    pub fn make(&self, _: Value, _: File) -> io::Result<Link> {
-        match self.0 {}
-    }
-
-    pub fn open(&self, _: &Path) -> io::Result<File> {
-        match self.0 {}
-    }
-
-    pub fn write(&self, _: &Path) -> io::Result<Replacement> {
-        match self.0 {}
-    }
-}
-
-pub fn helper() -> Option<&'static Helper> {
-    None
-}
+mod channel;
+#[cfg(windows)]
+pub use channel::Link;
+#[cfg(windows)]
+pub mod files;
+#[cfg(windows)]
+mod locked;
+#[cfg(windows)]
+pub use locked::{enter, is_inside, run_inside, start};
+#[cfg(windows)]
+use crate::helper::{Errand, helper};
+#[cfg(not(windows))]
+mod no_channel;
+#[cfg(not(windows))]
+mod no_helper;
+#[cfg(not(windows))]
+pub use {
+    no_channel::Link,
+    no_helper::{Helper, Replacement, Watching, enter, helper, start},
+};
 
 pub fn serve(_: Owned, _: Box<dyn Work>) -> io::Result<()> {
     unsupported()
@@ -143,22 +67,6 @@ pub fn serve(_: Owned, _: Box<dyn Work>) -> io::Result<()> {
 
 pub fn start_alone(_: &str) -> io::Result<(Child, Link)> {
     unsupported()
-}
-
-pub fn start(_: &[PathBuf]) -> io::Result<()> {
-    if is_allowed() { Ok(()) } else { unsupported() }
-}
-
-fn is_allowed() -> bool {
-    std::env::var(ALLOWED).is_ok_and(|value| value == "for tests only")
-}
-
-pub fn enter(_: &[Area], _: bool) -> Result<(), SandboxError> {
-    if !is_allowed() {
-        return Err(SandboxError::Leaks("this system has no sandbox for 3dy yet"));
-    }
-    eprintln!("WITHOUT PROTECTION: this build is for tests only, open no file that you do not trust");
-    Ok(())
 }
 
 pub fn enter_closed() -> Result<(), SandboxError> {
@@ -173,50 +81,6 @@ pub fn enter_for_downloads(_: u64) -> Result<(), SandboxError> {
     enter_closed()
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub struct Stamp {
-    created: u128,
-    changed: u128,
-    size: u64,
-}
-
-impl Stamp {
-    pub fn of(path: &Path) -> Option<Self> {
-        let found = std::fs::metadata(path).ok().filter(std::fs::Metadata::is_file)?;
-        let since = |time: io::Result<SystemTime>| time.ok()?.duration_since(UNIX_EPOCH).ok().map(|time| time.as_nanos());
-        Some(Self { created: since(found.created()).unwrap_or(0), changed: since(found.modified())?, size: found.len() })
-    }
-}
-
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Watched {
-    pub path: PathBuf,
-    pub stamp: Option<Stamp>,
-}
-
-impl Watched {
-    pub fn is_current(&self) -> bool {
-        self.stamp.is_some() && Stamp::of(&self.path) == self.stamp
-    }
-}
-
-#[derive(Debug)]
-pub struct Watching(Never);
-
-impl Watching {
-    pub fn start() -> io::Result<Self> {
-        unsupported()
-    }
-
-    pub fn follow(&self, _: &[Watched]) -> io::Result<()> {
-        match self.0 {}
-    }
-
-    pub fn next(&self) -> Option<Watched> {
-        match self.0 {}
-    }
-}
-
 fn kinds_of(filter: &str) -> Vec<String> {
     let mut kinds: Vec<String> = filter.split_whitespace().filter_map(|kind| kind.strip_prefix("*.")).map(str::to_ascii_lowercase).collect();
     kinds.retain(|kind| kind.bytes().all(|byte| byte.is_ascii_alphanumeric()));
@@ -225,7 +89,41 @@ fn kinds_of(filter: &str) -> Vec<String> {
     kinds
 }
 
+pub fn choose_open(folder: &Path, kinds: &str) -> Chosen {
+    #[cfg(windows)]
+    if let Some(helper) = helper() {
+        return helper.answer(&Errand::ChooseOpen { folder: folder.into(), kinds: kinds.into() }).unwrap_or(Chosen::Unavailable);
+    }
+    system::choose_open(folder, kinds)
+}
+
+pub fn choose_save(suggested: &Path, kinds: &str) -> Chosen {
+    #[cfg(windows)]
+    if let Some(helper) = helper() {
+        return helper.answer(&Errand::ChooseSave { suggested: suggested.into(), kinds: kinds.into() }).unwrap_or(Chosen::Unavailable);
+    }
+    system::choose_save(suggested, kinds)
+}
+
+pub fn notify(notified: &Notified) -> bool {
+    #[cfg(windows)]
+    if let Some(helper) = helper() {
+        return helper.answer(&Errand::Notify(notified.clone())).unwrap_or(false);
+    }
+    system::notify(notified)
+}
+
 pub fn follow_appearance(tell: &mut dyn FnMut(Appearance) -> bool) {
+    #[cfg(windows)]
+    if let Some(helper) = helper() {
+        let Ok(link) = helper.ask(&Errand::Appearance, None) else { return };
+        while let Ok(Some((change, _))) = link.receive() {
+            if !tell(change) {
+                return;
+            }
+        }
+        return;
+    }
     let mut told = None;
     loop {
         let is_dark = system::is_dark();
@@ -294,11 +192,28 @@ fn launch(identifier: &str, file: File, name: &str) -> Handed {
 }
 
 pub fn hand_to_program(identifier: &str, file: File, name: &str, tell: &mut dyn FnMut(Handed)) {
+    #[cfg(windows)]
+    if let Some(helper) = helper() {
+        let Ok(link) = helper.ask(&Errand::HandToProgram { program: identifier.into(), name: name.into() }, Some(file.into())) else { return };
+        while let Ok(Some((step, _))) = link.receive::<Handed>() {
+            let is_last = step.is_last();
+            tell(step);
+            if is_last {
+                return;
+            }
+        }
+        return tell(Handed::Unconfirmed);
+    }
     tell(Handed::Opening);
     tell(launch(identifier, file, name));
 }
 
 pub fn open_program(identifier: &str, file: File, name: &str) -> Result<(), String> {
+    #[cfg(windows)]
+    if let Some(helper) = helper() {
+        let link = helper.ask(&Errand::OpenProgram { program: identifier.into(), name: name.into() }, Some(file.into())).map_err(|error| error.to_string())?;
+        return link.receive().map_err(|error| error.to_string())?.map_or_else(|| Err("the helper ended".into()), |(answer, _)| answer);
+    }
     match launch(identifier, file, name) {
         Handed::Failed { reason } => Err(reason),
         Handed::Missing => Err("the program is not installed".into()),
@@ -312,10 +227,18 @@ pub fn open_page(address: &str) -> bool {
 }
 
 pub fn open_page_of(identifier: &str) -> bool {
+    #[cfg(windows)]
+    if let Some(helper) = helper() {
+        return helper.answer(&Errand::PageOf { program: identifier.into() }).unwrap_or(false);
+    }
     crate::common::page_of(identifier).is_some_and(open_page)
 }
 
 pub fn reopen(files: &[PathBuf], links: &[String]) -> io::Result<()> {
+    #[cfg(windows)]
+    if let Some(helper) = helper() {
+        return if helper.answer(&Errand::Reopen { files: files.into(), links: links.into() })? { Ok(()) } else { Err(io::ErrorKind::PermissionDenied.into()) };
+    }
     let is_link = |link: &String| LINK_STARTS.iter().any(|start| link.starts_with(start));
     if !files.iter().all(|file| file.is_absolute()) || !links.iter().all(is_link) {
         return Err(io::ErrorKind::InvalidInput.into());
@@ -337,23 +260,8 @@ mod tests {
     }
 
     #[test]
-    fn it_does_not_start_without_protection_unless_told() {
-        assert!(std::env::var_os(ALLOWED).is_some() || start(&[]).is_err() && enter(&[], false).is_err());
-    }
-
-    #[test]
     fn the_time_and_the_free_memory_are_known() {
         assert!(local_time(1_798_000_000).is_some_and(|text| text.starts_with("2026-12-2") && text.len() == 16));
         assert!(free_memory().is_some_and(|free| free > 64 << 20));
-    }
-
-    #[test]
-    fn a_changed_file_has_another_stamp() {
-        let path = std::env::temp_dir().join(format!("3dy-stamp-{}", std::process::id()));
-        std::fs::write(&path, "a").expect("written");
-        let first = Stamp::of(&path);
-        std::fs::write(&path, "ab").expect("written");
-        assert!(first.is_some() && first != Stamp::of(&path));
-        std::fs::remove_file(path).expect("removed");
     }
 }

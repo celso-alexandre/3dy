@@ -136,7 +136,7 @@ impl App {
     }
 
     pub fn take_files(&mut self, files: Vec<PathBuf>, at: Option<Pos2>, ctx: &egui::Context) {
-        let (ours, others): (Vec<PathBuf>, Vec<PathBuf>) = files.into_iter().partition(|path| is_ours(path) && path.is_file());
+        let (ours, others): (Vec<PathBuf>, Vec<PathBuf>) = files.into_iter().partition(|path| is_ours(path) && slicer_guard::is_file(path));
         if ours.is_empty() || !others.is_empty() {
             self.ui.notice = Some(text("app.unreadable_drop").to_owned());
         }

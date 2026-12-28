@@ -1,9 +1,7 @@
 use std::fs::File;
 use std::io;
-use std::os::fd::{AsFd, OwnedFd};
-use std::os::unix::fs::DirBuilderExt;
-use std::os::unix::process::CommandExt;
 use std::path::{Path, PathBuf};
+#[cfg(target_os = "linux")]
 use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
@@ -15,9 +13,12 @@ use serde_json::Value;
 
 use crate::common::Work;
 use crate::files::{self, Writing};
-use crate::outside::{self, Notified, program};
-use crate::watching::{self, Shared, Stamp};
-use crate::wire::Link;
+use crate::handles::{AsOwn, Owned};
+use crate::outside::{self, Notified};
+use crate::portable::{OnlyForMe, is_running};
+use crate::stamp::Stamp;
+use crate::watching::{self, Shared};
+use crate::{Borrowed, Link};
 
 const MOST_ERRANDS: usize = 64;
 const MOST_SLICES: usize = 2;
@@ -28,6 +29,12 @@ const START_TIME: Duration = Duration::from_secs(10);
 const END_TIME: Duration = Duration::from_secs(5);
 const LARGEST_INPUT: u64 = 2 << 30;
 const LARGEST_PICTURE: u64 = 64 << 20;
+#[cfg(unix)]
+const CODES: [i32; 3] = [libc::ENOENT, libc::EACCES, libc::EIO];
+#[cfg(windows)]
+const CODES: [i32; 3] = [2, 5, 1117];
+#[cfg(windows)]
+const LISTED_AT_ONCE: usize = 64;
 const FOLDER: &str = "3dy-helper";
 const WORK: &str = "work-";
 
@@ -35,6 +42,11 @@ const WORK: &str = "work-";
 pub(crate) enum Errand {
     Known { files: Vec<PathBuf> },
     Read { path: PathBuf },
+    Stamp { path: PathBuf },
+    #[cfg(windows)]
+    Look { path: PathBuf },
+    #[cfg(windows)]
+    List { folder: PathBuf },
     Write { path: PathBuf },
     ChooseOpen { folder: PathBuf, kinds: String },
     ChooseSave { suggested: PathBuf, kinds: String },
@@ -67,15 +79,15 @@ pub(crate) fn own_folder() -> io::Result<PathBuf> {
     let own = std::env::var_os("XDG_CACHE_HOME").map(PathBuf::from).filter(|path| path.is_absolute());
     let base = own.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".cache")));
     let folder = base.ok_or_else(|| io::Error::other("no home folder"))?.join(FOLDER);
-    std::fs::DirBuilder::new().recursive(true).mode(0o700).create(&folder)?;
+    std::fs::DirBuilder::new().recursive(true).only_for_me().create(&folder)?;
     Ok(folder)
 }
 
 impl Helper {
-    pub(crate) fn ask(&self, errand: &Errand, file: Option<OwnedFd>) -> io::Result<Link> {
+    pub(crate) fn ask(&self, errand: &Errand, file: Option<Owned>) -> io::Result<Link> {
         let (own, other) = Link::pair()?;
-        let mut files = vec![other.as_fd()];
-        files.extend(file.as_ref().map(AsFd::as_fd));
+        let mut files: Vec<Borrowed> = vec![other.as_own()];
+        files.extend(file.as_ref().map(AsOwn::as_own));
         self.control.send(errand, &files)?;
         Ok(own)
     }
@@ -114,6 +126,26 @@ impl Helper {
         file_of(answer)
     }
 
+    #[cfg_attr(target_os = "linux", allow(dead_code))]
+    pub(crate) fn stamp(&self, path: &Path) -> Option<Stamp> {
+        self.answer(&Errand::Stamp { path: path.into() }).ok().flatten()
+    }
+
+    #[cfg(windows)]
+    pub(crate) fn look(&self, path: &Path) -> io::Result<crate::Details> {
+        self.answer::<Result<crate::Details, i32>>(&Errand::Look { path: path.into() })?.map_err(io::Error::from_raw_os_error)
+    }
+
+    #[cfg(windows)]
+    pub(crate) fn list(&self, folder: &Path) -> Vec<crate::look::Listed> {
+        let mut found = Vec::new();
+        let Ok(link) = self.ask(&Errand::List { folder: folder.into() }, None) else { return found };
+        while let Ok(Some((part, _))) = link.receive::<Vec<crate::look::Listed>>() {
+            found.extend(part);
+        }
+        found
+    }
+
     pub fn write(&self, path: &Path) -> io::Result<Replacement> {
         let link = self.ask(&Errand::Write { path: path.into() }, None)?;
         let file = file_of(link.receive::<Result<(), i32>>()?)?;
@@ -121,7 +153,7 @@ impl Helper {
     }
 }
 
-fn file_of(answer: Option<(Result<(), i32>, Vec<OwnedFd>)>) -> io::Result<File> {
+fn file_of(answer: Option<(Result<(), i32>, Vec<Owned>)>) -> io::Result<File> {
     let (result, files) = answer.ok_or(io::ErrorKind::UnexpectedEof)?;
     result.map_err(io::Error::from_raw_os_error)?;
     Ok(files.into_iter().next().ok_or(io::ErrorKind::UnexpectedEof)?.into())
@@ -142,28 +174,37 @@ impl Replacement {
 
 fn code(error: &io::Error) -> i32 {
     error.raw_os_error().unwrap_or(match error.kind() {
-        io::ErrorKind::NotFound => libc::ENOENT,
-        io::ErrorKind::PermissionDenied => libc::EACCES,
-        _ => libc::EIO,
+        io::ErrorKind::NotFound => CODES[0],
+        io::ErrorKind::PermissionDenied => CODES[1],
+        _ => CODES[2],
     })
 }
 
+#[cfg(target_os = "linux")]
 pub fn start(files: &[PathBuf]) -> io::Result<()> {
+    use std::os::unix::process::CommandExt;
     let (control, other) = Link::pair()?;
-    let mut command = program(&std::env::current_exe()?.to_string_lossy());
+    let mut command = outside::program(&std::env::current_exe()?.to_string_lossy());
     command.arg("helper").stdin(Stdio::from(other.into_file())).stdout(Stdio::null()).process_group(0);
     let mut child = command.spawn()?;
+    meet(control, files).inspect_err(|_| {
+        let _ = child.kill();
+        let _ = child.wait();
+    })
+}
+
+pub(crate) fn meet(control: Link, files: &[PathBuf]) -> io::Result<()> {
     let helper = Helper { control };
     let link = helper.ask(&Errand::Known { files: files.into() }, None)?;
     if !link.is_ready(START_TIME)? || link.receive::<bool>()?.is_none() {
-        let _ = child.kill();
-        let _ = child.wait();
         return Err(io::Error::other("the helper did not start"));
     }
     HELPER.set(helper).map_err(|_| io::Error::from(io::ErrorKind::AlreadyExists))
 }
 
+#[cfg(target_os = "linux")]
 pub fn start_alone(role: &str) -> io::Result<(Child, Link)> {
+    use std::os::unix::process::CommandExt;
     let (own, other) = Link::pair()?;
     let mut command = Command::new("/proc/self/exe");
     command.arg(role).env_clear().current_dir("/").stdin(Stdio::from(other.into_file())).stdout(Stdio::null()).process_group(0);
@@ -196,8 +237,12 @@ struct Server {
     folder: PathBuf,
 }
 
-pub fn serve(control: OwnedFd, work: Box<dyn Work>) -> io::Result<()> {
-    let control = Link::from_file(control)?;
+#[cfg(target_os = "linux")]
+pub fn serve(control: Owned, work: Box<dyn Work>) -> io::Result<()> {
+    serve_through(&Link::from_file(control)?, work)
+}
+
+pub(crate) fn serve_through(control: &Link, work: Box<dyn Work>) -> io::Result<()> {
     let folder = own_folder()?;
     sweep(&folder);
     let server = Arc::new(Server { work, chosen: Mutex::default(), slices: Arc::default(), links: Arc::default(), makers: Arc::default(), watches: Arc::default(), known: Shared::default(), folder });
@@ -205,7 +250,7 @@ pub fn serve(control: OwnedFd, work: Box<dyn Work>) -> io::Result<()> {
     files.iter().for_each(|file| server.remember(file));
     let errands = Arc::new(AtomicUsize::new(0));
     let ready = links.into_iter().next().ok_or(io::ErrorKind::InvalidData)?;
-    Link::from_file(ready)?.send(&true, &[])?;
+    control.another(ready)?.send(&true, &[])?;
     loop {
         let (errand, links) = match control.receive::<Errand>() {
             Ok(Some(received)) => received,
@@ -214,7 +259,7 @@ pub fn serve(control: OwnedFd, work: Box<dyn Work>) -> io::Result<()> {
             Err(_) => continue,
         };
         let mut links = links.into_iter();
-        let Some(link) = links.next().and_then(|link| Link::from_file(link).ok()) else { continue };
+        let Some(link) = links.next().and_then(|link| control.another(link).ok()) else { continue };
         let Some(turn) = Turn::take(&errands, MOST_ERRANDS) else { continue };
         let (server, file) = (Arc::clone(&server), links.next());
         let _ = std::thread::Builder::new().name("errand".into()).spawn(move || {
@@ -234,7 +279,7 @@ fn sweep(folder: &Path) {
     for entry in std::fs::read_dir(folder).into_iter().flatten().flatten() {
         let name = entry.file_name().to_string_lossy().into_owned();
         let Some(owner) = name.strip_prefix(WORK).and_then(|rest| rest.split('-').next()) else { continue };
-        if !Path::new("/proc").join(owner).exists() {
+        if owner.parse().is_ok_and(|owner| !is_running(owner)) {
             let _ = std::fs::remove_dir_all(entry.path());
         }
     }
@@ -246,7 +291,7 @@ impl Folder {
     fn new(base: &Path) -> io::Result<Self> {
         for number in 0..1000 {
             let path = base.join(format!("{WORK}{}-{number}", std::process::id()));
-            match std::fs::DirBuilder::new().mode(0o700).create(&path) {
+            match std::fs::DirBuilder::new().only_for_me().create(&path) {
                 Ok(()) => return Ok(Self(path)),
                 Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {}
                 Err(error) => return Err(error),
@@ -262,7 +307,7 @@ impl Drop for Folder {
     }
 }
 
-fn keep(file: Option<OwnedFd>, largest: u64, path: &Path) -> io::Result<()> {
+fn keep(file: Option<Owned>, largest: u64, path: &Path) -> io::Result<()> {
     let input = File::from(file.ok_or(io::ErrorKind::InvalidInput)?);
     let found = input.metadata()?;
     if !found.is_file() || found.len() > largest {
@@ -288,16 +333,24 @@ impl Server {
         answer
     }
 
-    fn run(&self, errand: Errand, link: &Link, file: Option<OwnedFd>) -> io::Result<()> {
+    fn run(&self, errand: Errand, link: &Link, file: Option<Owned>) -> io::Result<()> {
         match errand {
             Errand::Known { .. } => Err(io::ErrorKind::PermissionDenied.into()),
             Errand::Read { path } => match self.chosen().open(&path) {
                 Ok(file) => {
                     watching::note_opened(&self.known, &path);
-                    link.send(&Ok::<(), i32>(()), &[file.as_fd()])
+                    link.send(&Ok::<(), i32>(()), &[file.as_own()])
                 }
                 Err(error) => link.send(&Err::<(), i32>(code(&error)), &[]),
             },
+            Errand::Stamp { path } => {
+                let file = self.chosen().open(&path).map(File::from);
+                link.send(&file.ok().and_then(|file| Stamp::of_file(&file)), &[])
+            }
+            #[cfg(windows)]
+            Errand::Look { path } => link.send(&self.chosen().look(&path).map_err(|error| code(&error)), &[]),
+            #[cfg(windows)]
+            Errand::List { folder } => self.chosen().list(&folder)?.chunks(LISTED_AT_ONCE).try_for_each(|part| link.send(&part, &[])),
             Errand::Write { path } => match self.chosen().write(&path) {
                 Ok(writing) => self.replace_when_told(writing, &path, link),
                 Err(error) => link.send(&Err::<(), i32>(code(&error)), &[]),
@@ -361,7 +414,7 @@ impl Server {
         if !matches!(link.receive::<bool>()?, Some((true, _))) {
             return Ok(());
         }
-        watching::note_written(&self.known, path, Stamp::of_file(writing.file()));
+        watching::note_written(&self.known, path, Stamp::of_file(writing.details()));
         link.send(&writing.finish().map_err(|error| code(&error)), &[])
     }
 }

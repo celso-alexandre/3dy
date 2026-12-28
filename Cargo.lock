@@ -2748,6 +2748,7 @@ dependencies = [
  "serde",
  "serde_json",
  "slicer-editor",
+ "slicer-guard",
  "slicer-layout",
  "slicer-model",
  "slicer-package",

@@ -2,11 +2,12 @@
 import base64, io, os, queue, subprocess, sys, threading, time
 
 program, cube, folder = (os.path.abspath(path) for path in sys.argv[1:4])
+is_first = sys.argv[2] == "none"
 os.makedirs(folder, exist_ok=True)
 environment = dict(os.environ, THREEDY_WITHOUT_PROTECTION="for tests only", THREEDY_LANGUAGE="en", THREEDY_SMALL_COMPUTER="1", RUST_BACKTRACE="1")
 errors = open(os.path.join(folder, "errors.txt"), "w")
-start = os.environ.get("LOCKED", "").split("|") if os.environ.get("LOCKED") else []
-app = subprocess.Popen([*start, program, "--commands", cube], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors, env=environment)
+own = os.path.join(os.environ["LOCALAPPDATA"], "3dy") if os.name == "nt" else folder
+app = subprocess.Popen([program, "--commands", *([] if is_first else [cube])], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors, env=environment)
 lines = queue.Queue()
 threading.Thread(target=lambda: [lines.put(line.decode("utf-8", "replace").rstrip()) for line in app.stdout], daemon=True).start()
 
@@ -45,7 +46,7 @@ def until(what, is_true, seconds):
 
 
 def shot(name):
-    path = os.path.join(folder, name + ".ppm")
+    path = os.path.join(own, name + ".ppm")
     for _ in range(6):
         time.sleep(1)
         say("shot " + path)
@@ -67,12 +68,14 @@ def shot(name):
 
 
 try:
-    until("the cube is open", lambda state: "tabs=1 " in state and "opening=0" in state and "items=1" in state, 90)
-    shot("1-open")
-    if start:
+    if is_first:
+        until("a first start asks for the printers", lambda state: "popup=my_printers" in state, 60)
+        shot("0-first")
         say("quit")
         app.wait(20)
         raise SystemExit(0)
+    until("the cube is open", lambda state: "tabs=1 " in state and "opening=0" in state and "items=1" in state, 90)
+    shot("1-open")
     say("slice")
     state = until("the plate is sliced", lambda state: " sliced=" in state and " sliced=0 " not in state, 150)
     print("     ", state[state.index(" slicing="):][:120])
@@ -80,6 +83,10 @@ try:
     saved = os.path.join(folder, "saved.3mf")
     say("save-as " + saved)
     until("the file is saved", lambda _: os.path.exists(saved) and os.path.getsize(saved) > 10000, 30)
+    other = os.path.join(os.path.dirname(cube), "cube-kobra.3mf" if cube.endswith("cube.3mf") else "cube.3mf")
+    second = subprocess.run([program, other], env=environment, stdin=subprocess.DEVNULL, capture_output=True, timeout=40)
+    print("second start:", second.returncode, second.stderr.decode("utf-8", "replace")[-300:])
+    until("a second start opens its file in the same window", lambda state: "tabs=2 " in state and "opening=0" in state, 30)
     say("quit")
     app.wait(20)
 finally:

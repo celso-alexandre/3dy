@@ -40,7 +40,7 @@ pub fn slicing(painter: &Arc<Painter>, has_fake_engine: bool) -> Arc<OwnSlicing>
 pub fn workspace(painter: &Arc<Painter>, slicing: &Arc<OwnSlicing>) -> std::io::Result<Workspace> {
     let prices = Prices::standard_path().ok_or_else(|| std::io::Error::other("no home folder"))?;
     let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
-    let folders = Folders::new(FOLDERS.map(|folder| home.join(folder)).into_iter().filter(|folder| folder.is_dir())).with_nicknames(Nicknames::standard());
+    let folders = Folders::new(FOLDERS.map(|folder| home.join(folder)).into_iter().filter(|folder| slicer_guard::is_folder(folder))).with_nicknames(Nicknames::standard());
     let outside = Outside { pictures: Arc::clone(painter) as _, slicing: Arc::clone(slicing) as _, generator: Arc::new(PhotoModels::through_the_helper()), ..Outside::default() };
     let mut workspace = Workspace::new(Options { machines: my_machines(), prices, folders, outside })?;
     if let Some(log) = PrintLog::standard() {

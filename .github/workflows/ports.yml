@@ -1,6 +1,6 @@
 name: Windows and Mac
 
-# Builds for tests only: 3dy has no sandbox on these systems yet and refuses to open without THREEDY_WITHOUT_PROTECTION
+# Builds for tests only: on the Mac 3dy has no sandbox yet and refuses to open without THREEDY_WITHOUT_PROTECTION
 on:
   push:
     branches: [windows-mac]
@@ -31,30 +31,25 @@ jobs:
       - run: rustup update stable && rustup default stable && rustc --version
       - run: cargo build --locked -p slicer-app --features commands
       - run: cargo test --locked --no-fail-fast -p slicer-guard -p slicer-language -p slicer-engine -p slicer-mcp -p slicer-package -p slicer-profiles --lib
-      - name: It does not open without protection
+      - run: cargo test --locked -p slicer-guard --test sandbox
         if: always()
-        run: |
-          if target/debug/slicer-app.exe .github/ports/cube.3mf; then echo "it opened"; exit 1; fi
       - run: python -m pip install --quiet pillow
         if: always()
       - name: Break out of the lock
         if: always()
         run: |
           cargo build --locked -p slicer-guard --example locked
-          mkdir -p /c/3dy-test; cp target/debug/examples/locked.exe target/debug/slicer-app.exe /c/3dy-test/
+          mkdir -p /c/3dy-test; cp target/debug/examples/locked.exe /c/3dy-test/
           /c/3dy-test/locked.exe probes | tee probes.txt
           sed '1,/with the lock/d' probes.txt | tr -d '\r' > inside.txt
           test "$(grep -c possible inside.txt)" = 2; grep -q "own folder: possible" inside.txt; grep -q "real name: possible" inside.txt; test "$(grep -c refused inside.txt)" = 6
-      - name: The window inside the lock
-        if: always()
-        run: |
-          place="$(/c/3dy-test/locked.exe folder | tr -d '\r' | tr '\\' /)"; echo "$place"; mkdir -p "$place/shots"; cp .github/ports/cube.3mf "$place/cube.3mf"
-          LOCKED="C:/3dy-test/locked.exe|start" timeout 150 python .github/ports/drive.py C:/3dy-test/slicer-app.exe "$place/cube.3mf" "$place/shots/locked"
       - name: Official slicers
         if: always()
         run: |
           curl -fsSLo bambu.zip "$BAMBU.zip" && 7z x -y -o"C:/Program Files/Bambu Studio" bambu.zip >/dev/null
           choco install anycubic-slicer-next -y --no-progress >choco.txt || tail -20 choco.txt
+      - run: python .github/ports/drive.py target/debug/slicer-app.exe none shots/first
+        if: always()
       - run: python .github/ports/drive.py target/debug/slicer-app.exe .github/ports/cube.3mf shots/bambu
         if: always()
       - run: python .github/ports/drive.py target/debug/slicer-app.exe .github/ports/cube-kobra.3mf shots/anycubic

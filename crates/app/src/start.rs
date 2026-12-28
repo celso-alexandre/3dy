@@ -100,7 +100,7 @@ fn usual_folders(home: &Path, own: &str) -> Vec<PathBuf> {
         let value = own.lines().find_map(|line| line.trim().strip_prefix(key)?.strip_prefix('='))?.trim_matches('"');
         Some(value.strip_prefix("$HOME/").map_or_else(|| PathBuf::from(value), |rest| home.join(rest)))
     };
-    USUAL_FOLDERS.iter().map(|(key, usual)| named(key).unwrap_or_else(|| home.join(usual))).filter(|folder| folder != home && folder.is_dir()).collect()
+    USUAL_FOLDERS.iter().map(|(key, usual)| named(key).unwrap_or_else(|| home.join(usual))).filter(|folder| folder != home && slicer_guard::is_folder(folder)).collect()
 }
 
 pub fn own_folder() -> PathBuf {
@@ -155,8 +155,8 @@ pub fn decode(bytes: &[u8]) -> Option<ColorImage> {
 }
 
 fn draw(path: &Path) -> Option<Vec<u8>> {
-    let details = std::fs::metadata(path).ok()?;
-    if details.len() > LARGEST_DRAWN {
+    let details = slicer_guard::details(path).ok()?;
+    if details.size > LARGEST_DRAWN {
         return None;
     }
     let opened = open_project(path).ok()?;
@@ -181,9 +181,9 @@ fn cache_folder() -> Option<PathBuf> {
 }
 
 fn cached_name(path: &Path) -> Option<String> {
-    let details = std::fs::metadata(path).ok()?;
+    let details = slicer_guard::details(path).ok()?;
     let mut hasher = DefaultHasher::new();
-    (path, details.len(), details.modified().ok()?).hash(&mut hasher);
+    (path, details.size, details.changed?).hash(&mut hasher);
     Some(format!("{:016x}.png", hasher.finish()))
 }
 
@@ -326,7 +326,7 @@ impl Start {
     }
 
     fn shown(&self) -> [Vec<Entry>; 2] {
-        let recent: Vec<Entry> = self.recent.iter().filter(|entry| entry.path.is_file()).cloned().collect();
+        let recent: Vec<Entry> = self.recent.iter().filter(|entry| slicer_guard::is_file(&entry.path)).cloned().collect();
         let is_new = |entry: &&Entry| recent.iter().all(|known| known.path != entry.path);
         let found = self.found.iter().filter(is_new).take(MOST_FOUND).cloned().collect();
         [recent, found]

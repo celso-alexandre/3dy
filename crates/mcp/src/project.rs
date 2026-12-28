@@ -291,11 +291,11 @@ impl SaveJob {
 pub fn free_name(path: &Path) -> PathBuf {
     if !crate::folders::is_project(path) {
         let plain = path.with_extension("3mf");
-        return if plain.exists() { free_name(&plain) } else { plain };
+        return if slicer_guard::may_exist(&plain) { free_name(&plain) } else { plain };
     }
     let stem = path.file_stem().unwrap_or_default().to_string_lossy();
     let base = say!("file.copy_name", name = stem);
     let first = path.with_file_name(format!("{base}.3mf"));
     let others = (2..).map(|number: u64| path.with_file_name(format!("{base} {number}.3mf")));
-    std::iter::once(first).chain(others).find(|candidate| !candidate.exists()).unwrap_or_else(|| path.to_path_buf())
+    std::iter::once(first).chain(others).find(|candidate| !slicer_guard::may_exist(candidate)).unwrap_or_else(|| path.to_path_buf())
 }

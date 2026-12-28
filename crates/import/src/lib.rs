@@ -94,7 +94,7 @@ const LARGEST_COMPANION: u64 = 512 << 20;
 
 pub fn beside(path: &Path) -> impl Fn(&str) -> Option<Vec<u8>> {
     let folder = path.parent().filter(|folder| !folder.as_os_str().is_empty()).unwrap_or(Path::new(".")).to_path_buf();
-    let real = folder.canonicalize().ok();
+    let real = slicer_guard::real_path(&folder).ok();
     move |name| {
         let real = real.as_ref()?;
         let name = name.trim_matches('"').replace('\\', "/");
@@ -103,9 +103,9 @@ pub fn beside(path: &Path) -> impl Fn(&str) -> Option<Vec<u8>> {
         let inside = is_plain.then(|| folder.join(relative));
         let next_to = relative.file_name().map(|name| folder.join(name));
         [inside, next_to].into_iter().flatten().find_map(|path| {
-            let path = path.canonicalize().ok().filter(|path| path.starts_with(real))?;
-            let details = std::fs::metadata(&path).ok()?;
-            (details.is_file() && details.len() <= LARGEST_COMPANION).then(|| slicer_package::door::read(&path).ok())?
+            let path = slicer_guard::real_path(&path).ok().filter(|path| path.starts_with(real))?;
+            let details = slicer_guard::details(&path).ok()?;
+            (details.is_file && details.size <= LARGEST_COMPANION).then(|| slicer_package::door::read(&path).ok())?
         })
     }
 }

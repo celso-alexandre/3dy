@@ -57,6 +57,35 @@ fn areas(is_test: bool) -> Vec<Area> {
     areas
 }
 
+#[cfg(windows)]
+fn inside_areas() -> Vec<Area> {
+    let runtime = folder("XDG_RUNTIME_DIR").map(|runtime| Area { path: runtime, access: Access::Write });
+    let own = own_folders().into_iter().map(|path| Area { path, access: Access::Write }).chain(runtime);
+    own.chain(slicer_profiles::updated_folders().into_iter().map(|path| Area { path, access: Access::Read })).collect()
+}
+
+#[cfg(windows)]
+pub fn run_inside(arguments: &[std::ffi::OsString]) -> std::process::ExitCode {
+    let mut told = Vec::new();
+    crate::mine::tell_first_start(|name, list| told.push((name, list)));
+    let made = own_folders().iter().chain(&graphics_cache()).try_for_each(std::fs::create_dir_all);
+    match made.and_then(|()| slicer_guard::run_inside(arguments, &told, &inside_areas(), Box::new(crate::courier::OutsideWork))) {
+        Ok(code) => std::process::ExitCode::from(u8::try_from(code).unwrap_or(1)),
+        Err(error) => {
+            eprintln!("{error}");
+            tell_refusal();
+            std::process::ExitCode::FAILURE
+        }
+    }
+}
+
+fn tell_refusal() {
+    let words = |key| text(key).to_owned();
+    let icon = crate::APPLICATION_ID.to_owned();
+    let notified = Notified { program: words("app.title"), icon, action: String::new(), title: words("protection.title"), body: words("protection.body") };
+    slicer_guard::notify(&notified);
+}
+
 struct OutsideFiles {
     own: Vec<PathBuf>,
 }
@@ -94,10 +123,7 @@ impl Door for OutsideFiles {
 pub fn protect(files: &[PathBuf], is_test: bool) -> Result<(), Box<dyn std::error::Error>> {
     let result = enter(files, is_test);
     if result.is_err() {
-        let words = |key| text(key).to_owned();
-        let icon = crate::APPLICATION_ID.to_owned();
-        let notified = Notified { program: words("app.title"), icon, action: String::new(), title: words("protection.title"), body: words("protection.body") };
-        slicer_guard::notify(&notified);
+        tell_refusal();
     }
     result
 }
@@ -107,10 +133,12 @@ fn enter(files: &[PathBuf], is_test: bool) -> Result<(), Box<dyn std::error::Err
     for folder in own.iter().chain(&graphics_cache()) {
         std::fs::create_dir_all(folder)?;
     }
-    let mut known: Vec<PathBuf> = own.iter().filter_map(|folder| folder.canonicalize().ok()).chain(own.iter().cloned()).collect();
+    let mut known: Vec<PathBuf> = own.iter().filter_map(|folder| slicer_guard::real_path(folder).ok()).chain(own.iter().cloned()).collect();
     known.dedup();
-    slicer_guard::start(files)?;
-    if cfg!(target_os = "linux") && !slicer_package::door::use_door(Box::new(OutsideFiles { own: known })) {
+    if slicer_guard::helper().is_none() {
+        slicer_guard::start(files)?;
+    }
+    if cfg!(any(target_os = "linux", windows)) && !slicer_package::door::use_door(Box::new(OutsideFiles { own: known })) {
         return Err("the files were already open".into());
     }
     let is_old_desktop = std::env::var_os("WAYLAND_DISPLAY").is_none() && std::env::var_os("DISPLAY").is_some();

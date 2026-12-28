@@ -1769,7 +1769,7 @@ impl App {
                     self.desk.open_pasted(photo.within(PASTED_SIDE), &crate::start::own_folder());
                 }
                 egui::Event::Paste(words) => {
-                    let files = words.lines().map(dialogs::typed_path).filter(|path| path.is_absolute() && crate::dropping::is_ours(path) && path.is_file()).take(MOST_PASTED);
+                    let files = words.lines().map(dialogs::typed_path).filter(|path| path.is_absolute() && crate::dropping::is_ours(path) && slicer_guard::is_file(path)).take(MOST_PASTED);
                     let files: Vec<PathBuf> = files.collect();
                     files.into_iter().for_each(|path| self.open(path, ui.ctx()));
                 }

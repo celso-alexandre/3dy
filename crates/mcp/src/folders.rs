@@ -57,7 +57,7 @@ impl Folders {
 
     pub fn nicknamed(&self, text: &str) -> Vec<Nickname> {
         let real = |known: Nickname| Some(Nickname { path: slicer_guard::real_path(&known.path).ok()?, ..known });
-        let is_open_to_us = |known: &Nickname| self.is_allowed(&known.path) && is_project(&known.path) && known.path.is_file();
+        let is_open_to_us = |known: &Nickname| self.is_allowed(&known.path) && is_project(&known.path) && slicer_guard::is_file(&known.path);
         self.nicknames.like(text).into_iter().filter_map(real).filter(is_open_to_us).collect()
     }
 
@@ -93,7 +93,7 @@ impl Folders {
         let path = expand(text);
         let places = if path.is_absolute() { vec![path] } else { self.folders.iter().map(|folder| folder.join(&path)).collect() };
         let real = places.iter().find_map(|place| slicer_guard::real_path(&place).ok()).ok_or_else(|| self.missing(text))?;
-        if self.is_allowed(&real) && real.is_file() { Ok(real) } else { Err(self.refused()) }
+        if self.is_allowed(&real) && slicer_guard::is_file(&real) { Ok(real) } else { Err(self.refused()) }
     }
 
     pub fn reading(&self, text: &str) -> Result<PathBuf, Answer> {
@@ -102,7 +102,7 @@ impl Folders {
             let real = slicer_guard::real_path(&path).map_err(|_| self.missing(text))?;
             return if !self.is_allowed(&real) {
                 Err(self.refused())
-            } else if is_openable(&real) && real.is_file() {
+            } else if is_openable(&real) && slicer_guard::is_file(&real) {
                 Ok(real)
             } else {
                 Err(fail!("wrong_file_kind"))
@@ -112,7 +112,7 @@ impl Folders {
             && let Ok(real) = slicer_guard::real_path(&known.path)
             && self.is_allowed(&real)
             && is_project(&real)
-            && real.is_file()
+            && slicer_guard::is_file(&real)
         {
             return Ok(real);
         }
@@ -146,7 +146,7 @@ impl Folders {
         let is_gcode = real.extension().is_some_and(|extension| extension.eq_ignore_ascii_case("gcode"));
         if !self.is_allowed(&real) {
             Err(self.refused())
-        } else if real.is_file() && (is_gcode || is_project(&real)) {
+        } else if slicer_guard::is_file(&real) && (is_gcode || is_project(&real)) {
             Ok(real)
         } else {
             Err(fail!("wrong_file_kind"))
@@ -188,24 +188,22 @@ impl Folders {
         let mut waiting: Vec<(PathBuf, usize)> = self.folders.iter().map(|folder| (folder.clone(), 0)).collect();
         let mut visited = 0;
         while let Some((folder, depth)) = waiting.pop() {
-            for entry in std::fs::read_dir(folder).into_iter().flatten().flatten() {
+            for (name, details) in slicer_guard::list(&folder) {
                 visited += 1;
                 if visited > MOST_VISITED {
                     break;
                 }
-                let (name, Ok(kind)) = (entry.file_name(), entry.file_type()) else { continue };
-                if is_hidden(&name) {
+                if is_hidden(std::ffi::OsStr::new(&name)) {
                     continue;
                 }
-                let path = entry.path();
-                if kind.is_dir() && depth < DEEPEST {
+                let path = folder.join(&name);
+                if details.is_folder && depth < DEEPEST {
                     waiting.push((path, depth + 1));
-                } else if kind.is_file() && is_openable(&path) {
-                    let name = crate::knowledge::plain(&name.to_string_lossy());
-                    let Ok(details) = entry.metadata() else { continue };
+                } else if details.is_file && is_openable(&path) {
+                    let name = crate::knowledge::plain(&name);
                     if words.iter().all(|word| name.contains(word)) {
-                        let changed = details.modified().unwrap_or(SystemTime::UNIX_EPOCH);
-                        found.push(FoundFile { path, changed, bytes: details.len() });
+                        let changed = details.changed.unwrap_or(SystemTime::UNIX_EPOCH);
+                        found.push(FoundFile { path, changed, bytes: details.size });
                     }
                 }
             }

@@ -75,14 +75,12 @@ pub struct Imported {
 
 pub fn open(path: &Path, options: &Options) -> Result<Imported, ImportError> {
     let kind = Kind::of(path).ok_or(ImportError::NotThisKind)?;
-    let details = std::fs::metadata(path).map_err(|_| ImportError::Unreadable)?;
-    if !details.is_file() {
-        return Err(ImportError::Unreadable);
-    }
-    if details.len() > LARGEST_FILE {
+    let (mut file, size) = slicer_package::door::open_plain(path).map_err(|_| ImportError::Unreadable)?;
+    if size > LARGEST_FILE {
         return Err(ImportError::TooLarge);
     }
-    let bytes = slicer_package::door::read(path).map_err(|_| ImportError::Unreadable)?;
+    let mut bytes = Vec::new();
+    std::io::Read::read_to_end(&mut file, &mut bytes).map_err(|_| ImportError::Unreadable)?;
     let name = path.file_stem().unwrap_or_default().to_string_lossy();
     from_bytes(&name, kind, &bytes, &beside(path), options)
 }

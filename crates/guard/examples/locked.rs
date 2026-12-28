@@ -185,15 +185,7 @@ mod windows {
                 std::fs::remove_file(secret)?;
                 Ok(code)
             }
-            ("start" | "start-with-children", [_, program, rest @ ..]) => {
-                let program = std::path::absolute(program)?;
-                container.may_read(program.parent().unwrap_or(&program))?;
-                for name in ["APPDATA", "LOCALAPPDATA", "USERPROFILE", "TEMP", "TMP"] {
-                    unsafe { std::env::set_var(name, &container.folder) };
-                }
-                container.start(&program, rest, word == "start-with-children")
-            }
-            _ => Err(io::Error::other("usage: locked folder | probes | start PROGRAM ARGUMENTS")),
+            _ => Err(io::Error::other("usage: locked folder | probes")),
         }
     }
 }

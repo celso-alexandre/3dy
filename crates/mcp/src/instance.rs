@@ -64,7 +64,7 @@ pub fn hand_over(address: &Address, files: &[PathBuf], links: &[String], activat
             Err(_) => std::thread::sleep(Duration::from_millis(20)),
         }
     };
-    let is_usable = |file: &&PathBuf| crate::folders::is_openable(file) && file.is_file();
+    let is_usable = |file: &&PathBuf| crate::folders::is_openable(file) && slicer_guard::is_file(file);
     let (files, refused): (Vec<&PathBuf>, Vec<&PathBuf>) = files.iter().partition(is_usable);
     let refused = refused.into_iter().map(|file| say!("error.cannot_open", file = file.display())).collect();
     let files: Vec<Value> = files

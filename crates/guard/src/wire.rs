@@ -30,6 +30,10 @@ impl Link {
         Ok(Self(file))
     }
 
+    pub(crate) fn another(&self, file: OwnedFd) -> io::Result<Self> {
+        Self::from_file(file)
+    }
+
     pub fn into_file(self) -> OwnedFd {
         self.0
     }

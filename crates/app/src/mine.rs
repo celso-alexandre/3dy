@@ -113,7 +113,22 @@ fn likely(models: &[String]) -> Vec<Mine> {
     models.iter().filter_map(own).collect()
 }
 
+#[cfg(windows)]
+const TOLD: &str = "THREEDY_FIRST_PRINTERS";
+
+#[cfg(windows)]
+pub fn tell_first_start(tell: impl FnOnce(&'static str, String)) {
+    if let (Some(true), Ok(list)) = (FIRST_START.get(), serde_json::to_string(&if has_chosen() { mine() } else { Vec::new() })) {
+        tell(TOLD, list);
+    }
+}
+
 pub fn look_for_first_start() {
+    #[cfg(windows)]
+    if let Some(list) = std::env::var(TOLD).ok().and_then(|told| serde_json::from_str(&told).ok()) {
+        let _ = FIRST_START.set(true);
+        return set_mine(list);
+    }
     let folder = slicer_mcp::Prices::standard_path().and_then(|path| path.parent().map(std::path::Path::to_path_buf));
     let is_first = !slicer_mcp::load_mine() && folder.is_some_and(|folder| !folder.exists());
     let _ = FIRST_START.set(is_first);

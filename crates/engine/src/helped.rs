@@ -15,6 +15,8 @@ use crate::problem::{Problem, disk};
 use crate::quiet::Quiet;
 use crate::scope;
 
+const SMALL_COMPUTER: &str = "THREEDY_SMALL_COMPUTER";
+const SMALL_MEMORY: u64 = 1 << 30;
 const TICK: Duration = Duration::from_millis(50);
 const LAST_WAIT: Duration = Duration::from_secs(3);
 const MOST_NOTES: usize = 32 << 10;
@@ -87,8 +89,12 @@ pub fn slice(helper: &Helper, run: Run) -> Result<Output, Problem> {
 
 pub struct EngineWork;
 
-fn within(limits: Limits) -> Limits {
+fn most() -> Limits {
     let most = Limits::default();
+    if std::env::var_os(SMALL_COMPUTER).is_some() { Limits { least_memory: SMALL_MEMORY, keep_free: 0, ..most } } else { most }
+}
+
+fn within(limits: Limits, most: Limits) -> Limits {
     Limits {
         time: limits.time.min(most.time),
         stall: limits.stall.min(most.stall),
@@ -127,7 +133,7 @@ impl Work for EngineWork {
                 family,
                 input: &input,
                 folder,
-                limits: &within(limits),
+                limits: &within(limits, most()),
                 cancel: &cancel,
                 quiet: is_quiet.then_some(&quiet),
                 check: &|| Ok(()),
@@ -171,4 +177,20 @@ fn tell_done(output: &Output, link: &Link) -> io::Result<()> {
         has_package: output.package.is_some(),
     };
     link.send(&news, &files.iter().map(AsOwn::as_own).collect::<Vec<Borrowed>>())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_window_cannot_ask_for_more_than_the_helper_allows() {
+        let most = Limits::default();
+        let asked = Limits { memory: u64::MAX, least_memory: 0, keep_free: 0, free_disk: 0, time: Duration::MAX, ..Limits::default() };
+        let given = within(asked.clone(), most.clone());
+        assert_eq!((given.memory, given.keep_free, given.free_disk, given.time), (most.memory, most.keep_free, most.free_disk, most.time));
+        assert!(given.least_memory > SMALL_MEMORY);
+        let small = within(Limits { least_memory: SMALL_MEMORY, ..asked }, Limits { least_memory: SMALL_MEMORY, keep_free: 0, ..most });
+        assert_eq!((small.least_memory, small.keep_free), (SMALL_MEMORY, 0));
+    }
 }
