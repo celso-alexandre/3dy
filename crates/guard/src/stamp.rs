@@ -8,10 +8,27 @@ use serde::{Deserialize, Serialize};
 pub const MOST_WATCHED: usize = 64;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(from = "Known")]
 pub struct Stamp {
     place: [u64; 2],
     changed: [u64; 2],
     size: u64,
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum Known {
+    Now { place: [u64; 2], changed: [u64; 2], size: u64 },
+    Until0210 { device: u64, file: u64, size: u64, seconds: i64, nanoseconds: i64 },
+}
+
+impl From<Known> for Stamp {
+    fn from(known: Known) -> Self {
+        match known {
+            Known::Now { place, changed, size } => Self { place, changed, size },
+            Known::Until0210 { device, file, size, seconds, nanoseconds } => Self { place: [device, file], changed: [seconds, nanoseconds].map(|part| part.try_into().unwrap_or(0)), size },
+        }
+    }
 }
 
 fn since(time: io::Result<SystemTime>) -> Option<[u64; 2]> {
@@ -77,6 +94,15 @@ impl Watched {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_stamp_kept_by_an_older_version_is_still_the_same_file() {
+        let kept = r#"{"device":66306,"file":1234567,"size":31650,"seconds":1798000000,"nanoseconds":123456789}"#;
+        let old: Stamp = serde_json::from_str(kept).expect("read");
+        assert_eq!(old, Stamp { place: [66306, 1_234_567], changed: [1_798_000_000, 123_456_789], size: 31650 });
+        let again: Stamp = serde_json::from_str(&serde_json::to_string(&old).expect("kept")).expect("read");
+        assert_eq!(again, old);
+    }
 
     #[test]
     fn a_changed_file_has_another_stamp() {
