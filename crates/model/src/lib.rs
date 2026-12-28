@@ -307,4 +307,17 @@ pub struct Machine {
     pub printer_model: String,
     pub places: Vec<String>,
     pub bed: [u32; 3],
+    pub nozzle: String,
+}
+
+pub const USUAL_NOZZLE: &str = "0.4";
+
+impl Machine {
+    pub fn has_nozzle(&self, nozzle: &str) -> bool {
+        let read = |text: &str| text.trim().parse::<f64>().ok();
+        match (read(&self.nozzle), read(nozzle)) {
+            (Some(own), Some(other)) => (own - other).abs() < 0.001,
+            _ => true,
+        }
+    }
 }

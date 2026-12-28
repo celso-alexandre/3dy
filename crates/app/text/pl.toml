@@ -167,6 +167,8 @@ save_colors = "Limit kolorów w pliku to {limit}, a na płytach jest ich {needed
 price = "Nie udało się zapisać ceny"
 
 [machine]
+nozzle = "Dysza"
+untried = "Kobra X i A1 mini z dyszą 0,4 mm są najlepiej sprawdzone w 3dy. Na innych obserwuj pierwszy wydruk."
 which = "Jakie masz drukarki?"
 to_slice = "Do cięcia 3dy używa ich własnych programów:"
 install = "Zainstaluj {app}"

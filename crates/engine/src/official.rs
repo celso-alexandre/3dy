@@ -47,7 +47,7 @@ struct Application {
 
 const APPLICATIONS: [Application; 2] = [
     Application {
-        family: Family::KobraX,
+        family: Family::Anycubic,
         identifier: "com.anycubic.AnycubicSlicer",
         program: "AnycubicSlicerNext",
         libraries: Some("/app/lib"),

@@ -7,7 +7,7 @@ use slicer_model::{Full, Machine, MachineId};
 use slicer_layout::{Effort, Outlines, fill, spacing};
 
 fn machines() -> Vec<Machine> {
-    let machine = |id: &str, model: &str, bed| Machine { id: MachineId(id.into()), name: id.into(), printer_model: model.into(), places: Vec::new(), bed };
+    let machine = |id: &str, model: &str, bed| Machine { id: MachineId(id.into()), name: id.into(), printer_model: model.into(), places: Vec::new(), bed, nozzle: slicer_model::USUAL_NOZZLE.into() };
     vec![machine("kobra_x", "Anycubic Kobra X", [260; 3]), machine("a1_mini", "Bambu Lab A1 mini", [180; 3])]
 }
 

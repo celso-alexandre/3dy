@@ -161,6 +161,8 @@ save_colors = "Bir dosyaya en fazla {limit} renk sığar, tablalar ise {needed} 
 price = "Fiyatı kaydedemedim"
 
 [machine]
+nozzle = "Nozul"
+untried = "3dy’de en çok test edilenler, 0,4 mm nozulla Kobra X ve A1 mini. Diğerlerinde ilk baskıyı izle."
 which = "Hangi yazıcıların var?"
 to_slice = "Dilimlemek için 3dy onların programlarını kullanır:"
 install = "{app} kur"

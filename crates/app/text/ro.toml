@@ -167,6 +167,8 @@ save_colors = "Prea multe culori: plăcile folosesc {needed}, iar un fișier acc
 price = "Nu am putut salva prețul"
 
 [machine]
+nozzle = "Duză"
+untried = "Kobra X și A1 mini, cu duză de 0,4 mm, sunt cele mai testate în 3dy. Pe altele, urmărește prima imprimare."
 which = "Ce imprimante ai?"
 to_slice = "Pentru feliere, 3dy folosește programele lor:"
 install = "Instalează {app}"

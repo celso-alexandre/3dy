@@ -155,6 +155,8 @@ save_colors = "Một tệp chứa tối đa {limit} màu, mà các tấm in dùn
 price = "Không lưu được giá"
 
 [machine]
+nozzle = "Đầu phun"
+untried = "Kobra X và A1 mini, với đầu phun 0,4 mm, được thử nghiệm kỹ nhất trong 3dy. Với máy khác, hãy theo dõi bản in đầu tiên."
 which = "Bạn có những máy in nào?"
 to_slice = "Để cắt lớp, 3dy dùng chương trình của chính hãng:"
 install = "Cài {app}"

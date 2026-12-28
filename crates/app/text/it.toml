@@ -161,6 +161,8 @@ save_colors = "Un file può avere fino a {limit} colori, e i piatti ne usano {ne
 price = "Non riesco a salvare il prezzo"
 
 [machine]
+nozzle = "Ugello"
+untried = "Kobra X e A1 mini, con ugello da 0,4 mm, sono le più testate in 3dy. Con le altre, controlla la prima stampa."
 which = "Quali stampanti hai?"
 to_slice = "Per elaborare, 3dy usa i loro programmi:"
 install = "Installa {app}"

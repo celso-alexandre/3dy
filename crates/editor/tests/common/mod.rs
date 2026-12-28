@@ -171,6 +171,7 @@ pub fn machines() -> Vec<Machine> {
         printer_model: model.into(),
         places: places.iter().map(|place| (*place).to_owned()).collect(),
         bed: [260, 260, 260],
+        nozzle: slicer_model::USUAL_NOZZLE.into(),
     };
     vec![
         machine("a1_mini", "A1 mini", &["Externo"]),

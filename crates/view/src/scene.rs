@@ -182,6 +182,7 @@ pub struct PlateView {
     pub label: String,
     pub machine: Option<usize>,
     pub model: String,
+    pub nozzle: String,
     pub bed: [f64; 3],
     pub rolls: Vec<Roll>,
     pub places: Vec<Place>,
@@ -240,8 +241,8 @@ fn reserved(document: &Document, plate: &Plate, colors: usize) -> Vec<Footprint>
     reserved
 }
 
-pub fn suggest_machine(machines: &[Machine], model: &str, colors: usize) -> Option<usize> {
-    let same = |machine: &&(usize, &Machine)| machine.1.printer_model.eq_ignore_ascii_case(model);
+pub fn suggest_machine(machines: &[Machine], model: &str, nozzle: &str, colors: usize) -> Option<usize> {
+    let same = |machine: &&(usize, &Machine)| machine.1.printer_model.eq_ignore_ascii_case(model) && machine.1.has_nozzle(nozzle);
     let candidates: Vec<(usize, &Machine)> = machines.iter().enumerate().collect();
     let fitting = candidates.iter().filter(same).find(|(_, machine)| machine.places.len() >= colors);
     fitting.or_else(|| candidates.iter().filter(same).last()).map(|(position, _)| *position)
@@ -289,14 +290,15 @@ impl PlateView {
         }
         used.retain(|slot| *slot < rolls.len());
         let model = effective(&document.profiles, &plate.settings.printer, "printer_model").map_or("", first).to_owned();
+        let nozzle = effective(&document.profiles, &plate.settings.printer, "nozzle_diameter").map_or("", first).to_owned();
         let chosen = plate.machine.as_ref().and_then(|id| machines.iter().position(|machine| machine.id == *id));
-        let machine = chosen.or_else(|| suggest_machine(machines, &model, used.len()));
+        let machine = chosen.or_else(|| suggest_machine(machines, &model, &nozzle, used.len()));
         let bed = machine.map_or_else(|| file_bed(document, plate), |machine| machines[machine].bed.map(f64::from));
         let wanted: Vec<Option<u8>> = palette.iter().map(|slot| slot.feeder_place).collect();
         let loaded = slicer_project::used_slots(document, plate);
         let places = assign_places(machine.map(|machine| &machines[machine].places[..]), &wanted, &loaded, unnamed);
         let items = plate.placements.iter().map(|placement| placement.id.clone()).collect();
-        Self { id: plate.id.clone(), label: plate.label.clone(), machine, model, bed, rolls, places, items, pieces, reserved: reserved(document, plate, used.len()), used }
+        Self { id: plate.id.clone(), label: plate.label.clone(), machine, model, nozzle, bed, rolls, places, items, pieces, reserved: reserved(document, plate, used.len()), used }
     }
 
     pub fn item_bounds(&self, item: usize) -> Option<Bounds> {
@@ -367,10 +369,12 @@ mod tests {
     #[test]
     fn the_file_model_and_its_colors_pick_the_machine() {
         let machines = slicer_mcp::default_machines();
-        assert_eq!(suggest_machine(&machines, "Anycubic Kobra X", 4), Some(0));
-        assert_eq!(suggest_machine(&machines, "Anycubic Kobra X", 5), Some(1));
-        assert_eq!(suggest_machine(&machines, "Anycubic Kobra X", 9), Some(1));
-        assert_eq!(suggest_machine(&machines, "Bambu Lab A1 mini", 1), Some(2));
-        assert_eq!(suggest_machine(&machines, "Bambu Lab A1", 1), None);
+        assert_eq!(suggest_machine(&machines, "Anycubic Kobra X", "0.4", 4), Some(0));
+        assert_eq!(suggest_machine(&machines, "Anycubic Kobra X", "0.4", 5), Some(1));
+        assert_eq!(suggest_machine(&machines, "Anycubic Kobra X", "0.4", 9), Some(1));
+        assert_eq!(suggest_machine(&machines, "Bambu Lab A1 mini", "0.4", 1), Some(2));
+        assert_eq!(suggest_machine(&machines, "Bambu Lab A1", "0.4", 1), None);
+        assert_eq!(suggest_machine(&machines, "Anycubic Kobra X", "", 4), Some(0));
+        assert_eq!(suggest_machine(&machines, "Anycubic Kobra X", "0.6", 4), None);
     }
 }

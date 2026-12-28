@@ -161,6 +161,8 @@ save_colors = "Un fichier contient au maximum {limit} couleurs, et les plateaux 
 price = "Je n'ai pas pu enregistrer le prix"
 
 [machine]
+nozzle = "Buse"
+untried = "La Kobra X et l’A1 mini, avec une buse de 0,4 mm, sont les plus testées dans 3dy. Sur les autres, surveillez la première impression."
 which = "Quelles imprimantes avez-vous ?"
 to_slice = "Pour trancher, 3dy utilise leurs programmes :"
 install = "Installer {app}"

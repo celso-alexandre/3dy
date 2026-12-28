@@ -71,7 +71,7 @@ pub enum Edit {
 
 pub fn own(text: &'static str, family: Family) -> &'static str {
     match text.split_once('|') {
-        Some((kobra, mini)) => match (if family == Family::KobraX { kobra } else { mini }, if family == Family::KobraX { mini } else { kobra }) {
+        Some((kobra, mini)) => match (if family == Family::Anycubic { kobra } else { mini }, if family == Family::Anycubic { mini } else { kobra }) {
             ("-", other) => other,
             (own, _) => own,
         },
@@ -80,7 +80,7 @@ pub fn own(text: &'static str, family: Family) -> &'static str {
 }
 
 pub fn is_foreign(text: &str, family: Family) -> bool {
-    text.split_once('|').is_some_and(|(kobra, mini)| (if family == Family::KobraX { kobra } else { mini }) == "-")
+    text.split_once('|').is_some_and(|(kobra, mini)| (if family == Family::Anycubic { kobra } else { mini }) == "-")
 }
 
 impl Body {

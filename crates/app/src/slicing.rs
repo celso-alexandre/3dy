@@ -131,11 +131,12 @@ impl OwnSlicing {
     fn target(&self, request: &SliceRequest, plate: &Plate) -> Result<&'static Target> {
         let suggested = || {
             let model = slicer_editor::effective(&request.document.profiles, &plate.settings.printer, "printer_model").map(slicer_view::scene::first)?;
+            let nozzle = slicer_editor::effective(&request.document.profiles, &plate.settings.printer, "nozzle_diameter").map_or("", slicer_view::scene::first);
             let mut colors: Vec<_> = plate.placements.iter().flat_map(|placement| placement.color_map.values()).collect();
             colors.sort_unstable();
             colors.dedup();
             let machines = slicer_mcp::my_machines();
-            let machine = slicer_view::scene::suggest_machine(&machines, model, colors.len())?;
+            let machine = slicer_view::scene::suggest_machine(&machines, model, nozzle, colors.len())?;
             Some(machines[machine].id.clone())
         };
         let machine = request.machine.clone().or_else(suggested).ok_or_else(|| refusal(&Problem::NoMachine))?;

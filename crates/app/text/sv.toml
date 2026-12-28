@@ -161,6 +161,8 @@ save_colors = "En fil rymmer högst {limit} färger, och plattorna använder {ne
 price = "Jag kunde inte spara priset"
 
 [machine]
+nozzle = "Munstycke"
+untried = "Kobra X och A1 mini med 0,4 mm munstycke är bäst testade i 3dy. Håll koll på första utskriften på andra."
 which = "Vilka skrivare har du?"
 to_slice = "För att slica använder 3dy deras egna program:"
 install = "Installera {app}"

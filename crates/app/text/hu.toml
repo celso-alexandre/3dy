@@ -161,6 +161,8 @@ save_colors = "Egy fájlba legfeljebb {limit} szín fér, a tálcákon viszont {
 price = "Nem sikerült elmenteni az árat"
 
 [machine]
+nozzle = "Fúvóka"
+untried = "A 3dy-ben a Kobra X és az A1 mini a legjobban tesztelt, 0,4 mm-es fúvókával. Más gépen figyeld az első nyomtatást."
 which = "Milyen nyomtatóid vannak?"
 to_slice = "A szeleteléshez a 3dy a saját programjaikat használja:"
 install = "{app} telepítése"

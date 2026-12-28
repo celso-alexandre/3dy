@@ -4,10 +4,11 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use serde_json::Value;
-use slicer_model::{Machine, MachineId, Profile, ProfileId, ProfileKind, SettingValue, Settings};
+use slicer_model::{Machine, MachineId, Profile, ProfileId, ProfileKind, SettingValue, Settings, USUAL_NOZZLE};
 
 use crate::shape::shaped_like;
 use crate::number;
+use crate::retarget::first;
 use crate::steps;
 use crate::text::{fill, text};
 use crate::vendor::{self, Vendor, VendorError};
@@ -118,38 +119,80 @@ pub struct Target {
 pub struct Choice {
     pub model: String,
     pub places: usize,
+    pub nozzle: String,
 }
 
 pub struct Known {
     pub model: &'static str,
     pub bed: [u32; 3],
+    pub places: [usize; 2],
+    pub nozzles: &'static [&'static str],
 }
 
-pub const KNOWN: [Known; 7] = [
-    Known { model: "Bambu Lab A1", bed: [256, 256, 256] },
-    Known { model: "Bambu Lab A1 mini", bed: [180, 180, 180] },
-    Known { model: "Bambu Lab P1P", bed: [256, 256, 250] },
-    Known { model: "Bambu Lab P1S", bed: [256, 256, 250] },
-    Known { model: "Bambu Lab X1", bed: [256, 256, 250] },
-    Known { model: "Bambu Lab X1 Carbon", bed: [256, 256, 250] },
-    Known { model: "Bambu Lab X1E", bed: [256, 256, 250] },
+pub const KNOWN: [Known; 15] = [
+    Known { model: "Anycubic Kobra X", bed: [260, 260, 260], places: [4, 7], nozzles: &["0.25", "0.4", "0.6", "0.8"] },
+    Known { model: "Anycubic Kobra 4", bed: [260, 260, 260], places: [1, 4], nozzles: &["0.25", "0.4", "0.6", "0.8"] },
+    Known { model: "Anycubic Kobra 3", bed: [255, 255, 260], places: [1, 4], nozzles: &["0.4"] },
+    Known { model: "Anycubic Kobra 3 V2", bed: [255, 255, 260], places: [1, 4], nozzles: &["0.4", "0.6", "0.8"] },
+    Known { model: "Anycubic Kobra 3 Max", bed: [426, 420, 501], places: [1, 4], nozzles: &["0.4", "0.6", "0.8"] },
+    Known { model: "Anycubic Kobra 3 Max V2", bed: [426, 420, 501], places: [1, 4], nozzles: &["0.25", "0.4", "0.6", "0.8"] },
+    Known { model: "Anycubic Kobra S1", bed: [250, 250, 250], places: [1, 4], nozzles: &["0.25", "0.4", "0.6", "0.8"] },
+    Known { model: "Anycubic Kobra S1 Max", bed: [350, 350, 350], places: [1, 4], nozzles: &["0.25", "0.4", "0.6", "0.8"] },
+    Known { model: "Bambu Lab A1", bed: [256, 256, 256], places: [1, 4], nozzles: &["0.2", "0.4", "0.6", "0.8"] },
+    Known { model: "Bambu Lab A1 mini", bed: [180, 180, 180], places: [1, 4], nozzles: &["0.2", "0.4", "0.6", "0.8"] },
+    Known { model: "Bambu Lab P1P", bed: [256, 256, 250], places: [1, 4], nozzles: &["0.2", "0.4", "0.6", "0.8"] },
+    Known { model: "Bambu Lab P1S", bed: [256, 256, 250], places: [1, 4], nozzles: &["0.2", "0.4", "0.6", "0.8"] },
+    Known { model: "Bambu Lab X1", bed: [256, 256, 250], places: [1, 4], nozzles: &["0.2", "0.4", "0.6", "0.8"] },
+    Known { model: "Bambu Lab X1 Carbon", bed: [256, 256, 250], places: [1, 4], nozzles: &["0.2", "0.4", "0.6", "0.8"] },
+    Known { model: "Bambu Lab X1E", bed: [256, 256, 250], places: [1, 4], nozzles: &["0.2", "0.4", "0.6", "0.8"] },
 ];
 
+impl Known {
+    pub fn named(model: &str) -> Option<&'static Self> {
+        KNOWN.iter().find(|known| known.model.eq_ignore_ascii_case(model))
+    }
+
+    pub fn choice(&self, places: usize, nozzle: &str) -> Choice {
+        Choice { model: self.model.to_owned(), places, nozzle: nozzle.to_owned() }
+    }
+
+    pub fn choices(&self) -> impl Iterator<Item = Choice> {
+        self.nozzles.iter().flat_map(|nozzle| self.places.map(|places| self.choice(places, nozzle)))
+    }
+}
+
+const KOBRA_X_MODEL: &str = "Anycubic Kobra X";
+
+fn numbered(key: &str, numbers: std::ops::RangeInclusive<usize>) -> Vec<String> {
+    numbers.map(|number| fill(key, &[("number", &number.to_string())])).collect()
+}
+
 pub fn machine_of(choice: &Choice, bed: [u32; 3]) -> Machine {
-    let short = choice.model.strip_prefix("Bambu Lab ").unwrap_or(&choice.model);
-    let (name, places) = if choice.places > 1 {
-        let places = (1..=choice.places).map(|number| fill("machine.ams_place", &[("number", &number.to_string())])).collect();
-        (fill("machine.with_ams", &[("printer", short)]), places)
-    } else {
-        (short.to_owned(), vec![text("machine.single_place").to_owned()])
+    let is_anycubic = choice.model.starts_with(ANYCUBIC);
+    let short = choice.model.trim_start_matches("Bambu Lab ").trim_start_matches(ANYCUBIC).trim();
+    let with = |key: &str| fill(key, &[("printer", short)]);
+    let (name, places) = match (choice.model == KOBRA_X_MODEL, choice.places) {
+        (true, 7) => (with("machine.with_ace"), [numbered("machine.kobra_place", 1..=3), numbered("machine.ace_place", 1..=4)].concat()),
+        (true, places) => (short.to_owned(), numbered("machine.kobra_place", 1..=places)),
+        (false, 1) => (short.to_owned(), vec![text("machine.single_place").to_owned()]),
+        (false, places) if is_anycubic => (with("machine.with_ace"), numbered("machine.ace_place", 1..=places)),
+        (false, places) => (with("machine.with_ams"), numbered("machine.ams_place", 1..=places)),
     };
-    Machine { id: choice.id(), name, printer_model: choice.model.clone(), places, bed }
+    let is_usual = choice.nozzle == USUAL_NOZZLE;
+    let name = if is_usual { name } else { format!("{name}, {} mm", slicer_language::decimal(&choice.nozzle)) };
+    Machine { id: choice.id(), name, printer_model: choice.model.clone(), places, bed, nozzle: choice.nozzle.clone() }
 }
 
 impl Choice {
     pub fn id(&self) -> MachineId {
-        let name: String = self.model.to_lowercase().chars().map(|letter| if letter.is_ascii_alphanumeric() { letter } else { '_' }).collect();
-        MachineId(format!("{name}_{}", self.places))
+        let plain = |text: &str| -> String { text.to_lowercase().chars().map(|letter| if letter.is_ascii_alphanumeric() { letter } else { '_' }).collect() };
+        let name = match (self.model == KOBRA_X_MODEL, self.places) {
+            (true, 4) => KOBRA_X.to_owned(),
+            (true, 7) => KOBRA_X_ACE.to_owned(),
+            _ => format!("{}_{}", plain(&self.model), self.places),
+        };
+        let is_usual = self.nozzle == USUAL_NOZZLE;
+        MachineId(if is_usual { name } else { format!("{name}_n{}", self.nozzle.replace('.', "")) })
     }
 }
 
@@ -169,9 +212,6 @@ impl Catalog {
     }
 
     pub fn from_vendors(anycubic: Option<&Vendor>, bambu: Option<&Vendor>) -> Result<Self, CatalogError> {
-        let numbered = |key: &str, numbers: std::ops::RangeInclusive<u8>| -> Vec<String> {
-            numbers.map(|number| fill(key, &[("number", &number.to_string())])).collect()
-        };
         let target = |id: &str, name: &str, places: Vec<String>, surface, printer: &Arc<Printer>| {
             let machine = Machine {
                 id: MachineId(id.to_owned()),
@@ -180,6 +220,7 @@ impl Catalog {
                 places,
                 bed: bed(&printer.installed.profile.values)
                     .ok_or_else(|| CatalogError::MissingPreset(printer.installed.profile.name.clone()))?,
+                nozzle: USUAL_NOZZLE.to_owned(),
             };
             Ok::<_, CatalogError>(Target { machine, plate_type: TEXTURED_PLATE, surface, printer: printer.clone() })
         };
@@ -199,12 +240,12 @@ impl Catalog {
         Ok(Self { targets })
     }
 
-    pub fn add(&mut self, bambu: &Vendor, choice: &Choice) -> Result<(), CatalogError> {
+    pub fn add(&mut self, vendor: &Vendor, choice: &Choice) -> Result<(), CatalogError> {
         if self.target(&choice.id()).is_some() {
             return Ok(());
         }
-        let known = self.targets.iter().find(|target| target.machine.printer_model == choice.model).map(|target| Arc::clone(&target.printer));
-        let printer = known.map_or_else(|| build(bambu, &self::bambu(bambu, &choice.model)?).map(Arc::new), Ok)?;
+        let known = self.targets.iter().find(|target| target.machine.printer_model == choice.model && target.machine.nozzle == choice.nozzle).map(|target| Arc::clone(&target.printer));
+        let printer = known.map_or_else(|| build(vendor, &general(vendor, &choice.model, &choice.nozzle)?).map(Arc::new), Ok)?;
         let values = &printer.installed.profile.values;
         let missing = || CatalogError::MissingPreset(printer.installed.profile.name.clone());
         if matches!(values.get("nozzle_diameter"), Some(SettingValue::Many(nozzles)) if nozzles.len() > 1) {
@@ -216,11 +257,14 @@ impl Catalog {
     }
 
     pub fn add_installed(&mut self, choices: &[Choice]) -> Vec<(Choice, CatalogError)> {
-        let bambu = BAMBU_STUDIO.folder().map(|folder| BAMBU_STUDIO.open(&folder));
+        let open = |application: &Application| application.folder().map(|folder| application.open(&folder));
+        let is_anycubic = |choice: &Choice| choice.model.starts_with(ANYCUBIC);
+        let anycubic = choices.iter().any(is_anycubic).then(|| open(&ANYCUBIC_SLICER)).flatten();
+        let bambu = choices.iter().any(|choice| !is_anycubic(choice)).then(|| open(&BAMBU_STUDIO)).flatten();
         let mut refused = Vec::new();
         for choice in choices {
-            let added = match &bambu {
-                Some(Ok(bambu)) => self.add(bambu, choice),
+            let added = match if is_anycubic(choice) { &anycubic } else { &bambu } {
+                Some(Ok(vendor)) => self.add(vendor, choice),
                 Some(Err(error)) => Err(CatalogError::MissingPreset(format!("{}: {error}", choice.model))),
                 None => Err(CatalogError::NotInstalled),
             };
@@ -359,6 +403,7 @@ const KOBRA: Recipe = Recipe {
         ("abs", "Anycubic ABS"),
         ("asa", "Anycubic ASA"),
         ("tpu", "Anycubic TPU for ACE"),
+        ("tpu", "Anycubic TPU"),
         ("pva", "Anycubic PVA"),
         ("matte", "Anycubic PLA Matte"),
         ("silk", "Anycubic PLA Silk"),
@@ -424,25 +469,65 @@ const MINI: Recipe = Recipe {
     ],
 };
 
-const MINI_MARK: &str = "@BBL A1M";
+const ANYCUBIC: &str = "Anycubic ";
+const LEAST_QUALITIES: usize = 3;
 
-fn bambu(vendor: &Vendor, model: &str) -> Result<Recipe, CatalogError> {
-    let printer = format!("{model} 0.4 nozzle");
+fn general(vendor: &Vendor, model: &str, nozzle: &str) -> Result<Recipe, CatalogError> {
+    let written = if model.starts_with(ANYCUBIC) { &KOBRA } else { &MINI };
+    let printer = format!("{model} {nozzle} nozzle");
     let missing = || CatalogError::MissingPreset(printer.clone());
     let values = vendor.resolve(ProfileKind::Printer, &printer).ok_or_else(missing)?;
     let normal = value(&values, "default_print_profile").ok_or_else(missing)?.to_owned();
     let marker = normal.find('@').map(|start| normal[start..].to_owned()).ok_or_else(missing)?;
-    let here = |name: &str| Cow::Owned(name.replace(MINI_MARK, &marker));
+    let is_anycubic = model.starts_with(ANYCUBIC);
+    let own_marker = format!("@{printer}");
+    let of_this = |name: &str| name.split_once('@').map_or_else(|| name.to_owned(), |(name, _)| format!("{name}{own_marker}"));
+    let usual = value(&values, "default_filament_profile").filter(|_| is_anycubic).map(of_this);
+    let (normal, marker) = if is_anycubic { (normal.replace(&marker, &own_marker), own_marker) } else { (normal, marker) };
+    let recipe = Recipe {
+        printer: printer.clone().into(),
+        own_copy: None,
+        marker: if is_anycubic { marker.clone().into() } else { "".into() },
+        shares_filament_names: true,
+        house_rules: MINI.house_rules,
+        ..written.clone()
+    };
+    let filaments = presets_for(vendor, ProfileKind::Filament, &recipe);
     let plain = format!("Generic PLA {marker}");
-    let normal_filament = if vendor.preset(ProfileKind::Filament, &plain).is_some() { plain } else { "Generic PLA".to_owned() };
-    Ok(Recipe {
-        normal_process: normal.into(),
-        normal_filament: normal_filament.into(),
-        steps: MINI.steps.map(|name| here(&name)),
-        printer: printer.into(),
-        marker: "".into(),
-        ..MINI
-    })
+    let has = |name: &&str| filaments.iter().any(|known| known == name);
+    let normal_filament = usual.as_deref().filter(has).or_else(|| Some(&*plain).filter(has)).map(str::to_owned);
+    let normal_filament = normal_filament.or_else(|| filaments.iter().find(|name| base_name(name) == "Generic PLA").cloned()).ok_or_else(missing)?;
+    let processes = presets_for(vendor, ProfileKind::Process, &recipe);
+    let steps = qualities(vendor, &processes, &normal).ok_or_else(missing)?;
+    let written_mark = written.normal_process.find('@').map_or("", |start| &written.normal_process[start..]);
+    let mut steps = steps.into_iter().zip(&written.steps).map(|(own, step)| {
+        let same = step.replace(written_mark, &marker);
+        if nozzle == USUAL_NOZZLE && processes.contains(&same) { same } else { own }
+    });
+    let steps = std::array::from_fn(|_| steps.next().unwrap_or_else(|| normal.clone()).into());
+    Ok(Recipe { normal_process: normal.into(), normal_filament: normal_filament.into(), steps, ..recipe })
+}
+
+fn qualities(vendor: &Vendor, processes: &[String], normal: &str) -> Option<[String; steps::COUNT]> {
+    let height = |name: &str| number::parse(value(&vendor.resolve(ProfileKind::Process, name)?, "layer_height")?);
+    let is_special = |name: &str| ["High Quality", "Strength"].iter().any(|word| name.contains(word));
+    let own = height(normal)?;
+    let mut found: Vec<(f64, &str)> = vec![(own, normal)];
+    let mut others: Vec<&String> = processes.iter().filter(|name| !name.contains(SPECIAL_MATERIAL)).collect();
+    others.sort_by_key(|name| is_special(name));
+    for name in others {
+        let height = height(name)?;
+        if found.iter().all(|(known, _)| (known - height).abs() > 0.001) {
+            found.push((height, name));
+        }
+    }
+    if found.len() < LEAST_QUALITIES {
+        return None;
+    }
+    found.sort_by(|one, other| other.0.total_cmp(&one.0));
+    let at = found.iter().position(|(_, name)| *name == normal)?;
+    let place = |step: usize| (at + step).saturating_sub(steps::NORMAL).min(found.len() - 1);
+    Some(std::array::from_fn(|step| found[place(step)].1.to_owned()))
 }
 
 fn application_values(family: &str, kind: &str) -> Result<Settings, CatalogError> {
@@ -462,18 +547,22 @@ struct Builder<'a> {
     vendor: &'a Vendor,
     family: &'static str,
     saved_as: Settings,
+    keeps_monotonic: bool,
 }
 
 impl Builder<'_> {
     fn preset(&self, kind: ProfileKind, name: &str, own_copy: Option<&str>) -> Result<Installed, CatalogError> {
         let absent = || CatalogError::MissingPreset(name.to_owned());
-        let mut values = as_saved(self.vendor.resolve(kind, name).ok_or_else(absent)?);
+        let mut values = saved(self.vendor, kind, name).ok_or_else(absent)?;
         values.retain(|key, _| !vendor::is_bookkeeping(key));
+        if kind == ProfileKind::Filament {
+            for_the_usual_nozzle(&mut values);
+        }
         for (key, value) in application_values(self.family, kind_name(kind))? {
             values.entry(key).or_insert(value);
         }
         for (key, value) in &self.saved_as {
-            if let Some(known) = values.get_mut(key) {
+            if let Some(known) = values.get_mut(key).filter(|known| !self.keeps_monotonic || first(known) != "monotonic") {
                 *known = shaped_like(Some(known), value.clone());
             }
         }
@@ -494,13 +583,36 @@ impl Builder<'_> {
     }
 }
 
-pub(crate) fn as_saved(mut values: Settings) -> Settings {
-    const HARDENED: &str = "_HS";
-    let hardened: Vec<(String, SettingValue)> = values
+fn for_the_usual_nozzle(values: &mut Settings) {
+    let Some(SettingValue::Many(nozzles)) = values.get("filament_extruder_variant") else { return };
+    let count = nozzles.len();
+    for value in values.values_mut() {
+        if let SettingValue::Many(texts) = value
+            && count > 1
+            && texts.len() == count
+        {
+            texts.truncate(1);
+        }
+    }
+}
+
+pub(crate) fn saved(vendor: &Vendor, kind: ProfileKind, name: &str) -> Option<Settings> {
+    let values = vendor.resolve(kind, name)?;
+    let is_hardened = kind != ProfileKind::Filament || {
+        let printer = value(&values, "compatible_printers").and_then(|printer| vendor.resolve(ProfileKind::Printer, printer));
+        printer.is_none_or(|printer| value(&printer, "nozzle_type") != Some("brass"))
+    };
+    Some(for_the_nozzle(values, if is_hardened { "_HS" } else { "_BRASS" }))
+}
+
+fn for_the_nozzle(mut values: Settings, ending: &str) -> Settings {
+    let is_set = |value: &SettingValue| first(value) != "0";
+    let own: Vec<(String, SettingValue)> = values
         .iter()
-        .filter_map(|(key, value)| Some((key.strip_suffix(HARDENED)?.to_owned(), value.clone())))
+        .filter(|(_, value)| is_set(value))
+        .filter_map(|(key, value)| Some((key.strip_suffix(ending)?.to_owned(), value.clone())))
         .collect();
-    values.extend(hardened);
+    values.extend(own);
     values
 }
 
@@ -527,7 +639,7 @@ fn build(vendor: &Vendor, recipe: &Recipe) -> Result<Printer, CatalogError> {
             *known = SettingValue::One(place);
         }
     }
-    let builder = Builder { vendor, family: recipe.values, saved_as };
+    let builder = Builder { vendor, family: recipe.values, saved_as, keeps_monotonic: recipe.own_copy.is_none() };
     let all = |kind| -> Result<Vec<Installed>, CatalogError> {
         presets_for(vendor, kind, recipe).iter().map(|name| builder.preset(kind, name, None)).collect()
     };
@@ -596,7 +708,7 @@ mod tests {
     fn the_general_recipe_builds_the_a1_mini_exactly_as_the_written_one() {
         let Some(vendor) = installed() else { return };
         let written = build(&vendor, &MINI).expect("built");
-        let general = build(&vendor, &bambu(&vendor, "Bambu Lab A1 mini").expect("a recipe")).expect("built");
+        let general = build(&vendor, &general(&vendor, "Bambu Lab A1 mini", USUAL_NOZZLE).expect("a recipe")).expect("built");
         assert_eq!(written.installed, general.installed);
         assert_eq!((written.normal_process(), written.normal_filament()), (general.normal_process(), general.normal_filament()));
         assert_eq!((written.steps, written.house_rules, written.model_code), (general.steps, general.house_rules, general.model_code));
@@ -607,28 +719,69 @@ mod tests {
     }
 
     #[test]
-    fn every_bambu_with_one_nozzle_can_be_chosen() {
-        let Some(vendor) = installed() else { return };
-        let mut catalog = Catalog { targets: Vec::new() };
-        let (mut added, mut refused) = (Vec::new(), Vec::new());
-        for model in vendor.models() {
-            for places in [1, 4] {
-                match catalog.add(&vendor, &Choice { model: model.to_owned(), places }) {
-                    Ok(()) => added.push(catalog.targets.last().expect("added").machine.clone()),
-                    Err(error) => refused.push(format!("{model}: {error}")),
-                }
+    fn every_known_printer_can_be_chosen_with_every_nozzle() {
+        let check = |known: &Known| {
+            let application = if known.model.starts_with(ANYCUBIC) { &ANYCUBIC_SLICER } else { &BAMBU_STUDIO };
+            let Some(vendor) = application.folder().and_then(|folder| application.open(&folder).ok()) else { return };
+            let mut catalog = Catalog { targets: Vec::new() };
+            for choice in known.choices() {
+                let before = catalog.targets.len();
+                catalog.add(&vendor, &choice).unwrap_or_else(|error| panic!("{choice:?}: {error}"));
+                assert_eq!(catalog.targets.len(), before + 1, "{choice:?}");
+                let target = &catalog.targets[before];
+                assert_eq!((target.machine.bed, target.machine.places.len()), (known.bed, choice.places), "{choice:?}");
+                let nozzles = target.printer.normal_filament().profile.values.get("filament_extruder_variant");
+                assert!(!matches!(nozzles, Some(SettingValue::Many(nozzles)) if nozzles.len() > 1), "{choice:?}");
+                assert_eq!(target.machine, machine_of(&choice, known.bed));
+                assert_eq!(value(&target.printer.installed.profile.values, "nozzle_diameter"), Some(&*choice.nozzle));
+                assert!(target.printer.model_code.is_some() && !target.printer.steps[0].is_empty(), "{choice:?}");
+                let heights: Vec<f64> = target.printer.steps.iter().filter_map(|step| number::parse(value(step, "layer_height")?)).collect();
+                assert!(heights.len() == steps::COUNT && heights.is_sorted_by(|one, next| one >= next) && heights[0] > heights[4], "{choice:?}: {heights:?}");
             }
-        }
-        for target in &catalog.targets {
-            assert!(target.machine.bed.iter().all(|side| (100..=600).contains(side)), "{:?}", target.machine);
-            assert!(target.printer.model_code.is_some() && target.printer.steps.iter().all(|step| !step.is_empty()), "{}", target.machine.name);
-        }
-        for known in &KNOWN {
-            let found = added.iter().find(|machine| machine.printer_model == known.model).unwrap_or_else(|| panic!("{}: {refused:?}", known.model));
-            assert_eq!(found.bed, known.bed, "{}", known.model);
-        }
-        let ids: std::collections::BTreeSet<&MachineId> = added.iter().map(|machine| &machine.id).collect();
-        assert_eq!(ids.len(), added.len());
-        assert!(added.iter().any(|machine| machine.id.0 == "bambu_lab_a1_4" && machine.bed == [256; 3]), "{refused:?}");
+        };
+        let next = std::sync::atomic::AtomicUsize::new(0);
+        std::thread::scope(|scope| {
+            for _ in 0..6 {
+                scope.spawn(|| {
+                    while let Some(known) = KNOWN.get(next.fetch_add(1, std::sync::atomic::Ordering::Relaxed)) {
+                        check(known);
+                    }
+                });
+            }
+        });
+    }
+
+    #[test]
+    fn a_general_kobra_x_differs_from_the_written_one_only_in_the_rules_of_the_shop() {
+        let Some(vendor) = ANYCUBIC_SLICER.folder().and_then(|folder| ANYCUBIC_SLICER.open(&folder).ok()) else { return };
+        let written = build(&vendor, &KOBRA).expect("built");
+        let general = build(&vendor, &general(&vendor, KOBRA_X_MODEL, USUAL_NOZZLE).expect("a recipe")).expect("built");
+        assert_eq!((written.normal_process(), written.normal_filament()), (general.normal_process(), general.normal_filament()));
+        assert_eq!((written.steps, written.model_code), (general.steps, general.model_code));
+        assert_eq!(written.filaments, general.filaments);
+    }
+
+    #[test]
+    fn a_filament_uses_the_values_of_the_nozzle_of_the_printer() {
+        let values = Settings::from([("heat", "205"), ("heat_BRASS", "210"), ("heat_HS", "220"), ("wait", "8"), ("wait_HS", "12"), ("fan", "80"), ("fan_HS", "0")].map(|(key, value)| (key.to_owned(), SettingValue::Many(vec![value.to_owned()]))));
+        let read = |ending| {
+            let values = for_the_nozzle(values.clone(), ending);
+            ["heat", "wait", "fan"].map(|key| value(&values, key).expect("a value").to_owned())
+        };
+        assert_eq!(read("_BRASS"), ["210", "8", "80"]);
+        assert_eq!(read("_HS"), ["220", "12", "80"]);
+        let Some(vendor) = ANYCUBIC_SLICER.folder().and_then(|folder| ANYCUBIC_SLICER.open(&folder).ok()) else { return };
+        let brass = saved(&vendor, ProfileKind::Filament, "Anycubic PLA @Anycubic Kobra S1 0.4 nozzle").expect("a preset");
+        assert_eq!((value(&brass, "nozzle_temperature"), value(&brass, "slow_down_layer_time")), (Some("210"), Some("8")));
+    }
+
+    #[test]
+    fn old_names_of_printers_stay() {
+        let id = |model: &str, places, nozzle: &str| Known::named(model).expect("known").choice(places, nozzle).id().0;
+        assert_eq!(id("Bambu Lab A1", 4, "0.4"), "bambu_lab_a1_4");
+        assert_eq!((id("Anycubic Kobra X", 4, "0.4"), id("Anycubic Kobra X", 7, "0.4")), (KOBRA_X.to_owned(), KOBRA_X_ACE.to_owned()));
+        assert_eq!((id("Anycubic Kobra X", 7, "0.25"), id("Anycubic Kobra S1", 1, "0.6")), ("kobra_x7_n025".to_owned(), "anycubic_kobra_s1_1_n06".to_owned()));
+        let ids: std::collections::BTreeSet<MachineId> = KNOWN.iter().flat_map(Known::choices).map(|choice| choice.id()).collect();
+        assert_eq!(ids.len(), KNOWN.iter().map(|known| known.nozzles.len() * 2).sum::<usize>());
     }
 }

@@ -3,8 +3,8 @@ use std::path::{Path, PathBuf};
 use std::sync::{PoisonError, RwLock};
 
 use serde::{Deserialize, Serialize};
-use slicer_model::{Machine, MachineId};
-use slicer_profiles::{Choice, KNOWN, machine_of};
+use slicer_model::{Machine, MachineId, USUAL_NOZZLE};
+use slicer_profiles::{Choice, KNOWN, Known, machine_of};
 
 use crate::workspace::default_machines;
 
@@ -15,7 +15,20 @@ const MOST: usize = 24;
 #[serde(untagged)]
 pub enum Mine {
     BuiltIn { id: String },
-    Chosen { model: String, places: usize },
+    Chosen {
+        model: String,
+        places: usize,
+        #[serde(default = "usual_nozzle", skip_serializing_if = "is_usual")]
+        nozzle: String,
+    },
+}
+
+fn usual_nozzle() -> String {
+    USUAL_NOZZLE.to_owned()
+}
+
+fn is_usual(nozzle: &str) -> bool {
+    nozzle == USUAL_NOZZLE
 }
 
 static MINE: RwLock<Vec<Mine>> = RwLock::new(Vec::new());
@@ -31,7 +44,7 @@ impl Mine {
     pub fn choice(&self) -> Option<Choice> {
         match self {
             Self::BuiltIn { .. } => None,
-            Self::Chosen { model, places } => Some(Choice { model: model.clone(), places: *places }),
+            Self::Chosen { model, places, nozzle } => Some(Choice { model: model.clone(), places: *places, nozzle: nozzle.clone() }),
         }
     }
 
@@ -39,18 +52,29 @@ impl Mine {
         if default_machines().iter().any(|machine| machine.id == *id) {
             return Some(Self::BuiltIn { id: id.0.clone() });
         }
-        let choices = KNOWN.iter().flat_map(|known| [1, 4].map(|places| Choice { model: known.model.to_owned(), places }));
-        choices.into_iter().find(|choice| choice.id() == *id).map(|Choice { model, places }| Self::Chosen { model, places })
+        KNOWN.iter().flat_map(Known::choices).find(|choice| choice.id() == *id).map(Self::from)
     }
 
     fn machine(&self) -> Option<Machine> {
         match self {
             Self::BuiltIn { id } => default_machines().into_iter().find(|machine| machine.id.0 == *id),
-            Self::Chosen { model, places } => {
-                let bed = KNOWN.iter().find(|known| known.model == model)?.bed;
-                (1..=16).contains(places).then(|| machine_of(&Choice { model: model.clone(), places: *places }, bed))
+            Self::Chosen { places, .. } => {
+                let choice = self.choice()?;
+                let known = Known::named(&choice.model).filter(|known| known.nozzles.contains(&&*choice.nozzle))?;
+                (1..=16).contains(places).then(|| machine_of(&choice, known.bed))
             }
         }
+    }
+}
+
+impl From<Choice> for Mine {
+    fn from(choice: Choice) -> Self {
+        let id = choice.id();
+        if default_machines().iter().any(|machine| machine.id == id) {
+            return Self::BuiltIn { id: id.0 };
+        }
+        let Choice { model, places, nozzle } = choice;
+        Self::Chosen { model, places, nozzle }
     }
 }
 
@@ -112,18 +136,18 @@ mod tests {
 
     #[test]
     fn a_chosen_printer_is_a_machine_even_without_its_program() {
-        let chosen = Mine::Chosen { model: "Bambu Lab A1".into(), places: 4 };
+        let chosen = Mine::Chosen { model: "Bambu Lab A1".into(), places: 4, nozzle: "0.4".into() };
         let machine = chosen.machine().expect("known");
         assert_eq!((machine.id.0.as_str(), machine.bed, machine.places.len()), ("bambu_lab_a1_4", [256; 3], 4));
         assert_eq!(Mine::of(&machine.id), Some(chosen));
         assert_eq!(Mine::of(&MachineId("kobra_x".into())), Some(Mine::BuiltIn { id: "kobra_x".into() }));
         assert_eq!(Mine::of(&MachineId("other".into())), None);
-        assert!(Mine::Chosen { model: "No Such".into(), places: 1 }.machine().is_none());
+        assert!(Mine::Chosen { model: "No Such".into(), places: 1, nozzle: "0.4".into() }.machine().is_none());
     }
 
     #[test]
     fn the_saved_list_reads_back() {
-        let list = vec![Mine::BuiltIn { id: "a1_mini".into() }, Mine::Chosen { model: "Bambu Lab P1S".into(), places: 1 }];
+        let list = vec![Mine::BuiltIn { id: "a1_mini".into() }, Mine::Chosen { model: "Bambu Lab P1S".into(), places: 1, nozzle: "0.4".into() }];
         let text = serde_json::to_string(&list).expect("written");
         assert_eq!(text, r#"[{"id":"a1_mini"},{"model":"Bambu Lab P1S","places":1}]"#);
         assert_eq!(serde_json::from_str::<Vec<Mine>>(&text).expect("read"), list);

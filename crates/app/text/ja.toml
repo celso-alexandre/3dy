@@ -155,6 +155,8 @@ save_colors = "1つのファイルに入れられるのは{limit}色までです
 price = "価格を保存できませんでした"
 
 [machine]
+nozzle = "ノズル"
+untried = "3dyで最もよくテストされているのは、Kobra XとA1 mini（0.4 mmノズル）です。ほかの機種では最初の印刷を見守ってください。"
 which = "お持ちのプリンターは？"
 to_slice = "スライスにはメーカーのソフトを使います："
 install = "{app}をインストール"

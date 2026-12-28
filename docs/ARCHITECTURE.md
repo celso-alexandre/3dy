@@ -25,6 +25,9 @@
 - `PlateSettings` is complete by itself. The effective value of a setting is `changes`, else the profile's frozen `values`. There is no project-wide setting anywhere in `Document`.
 - `ProfileId` is `sha256:` plus the hash of the profile's canonical JSON. Profiles are never edited after creation, so plates can share them.
 - `Object.overrides` and `Part.overrides` hold only what the user set on that piece, never values we wrote for other apps.
+- `KNOWN` in `crates/profiles/src/catalog.rs` lists the printers a person can choose, with bed, places and nozzles. Their settings come from the installed program at run time (`general`), never from 3dy. A filament takes the values of the printer's own nozzle material (`_HS`, `_BRASS`; a zero means not set).
+- A plate for another nozzle is another printer: `Machine.nozzle` is compared wherever `printer_model` is. Changing it brings the layers and walls of the new nozzle, and keeps only what the person changed.
+- The Kobra X writes its purge line by line in the G-code. The other Anycubic printers purge by themselves, so `count_unseen` in `crates/engine/src/gcode.rs` adds it from the purge table of the file.
 - `PaletteSlot.feeder_place` is the 0-based position in `Machine.places`, in memory and in `project.json`. Screens and printer protocols translate it.
 - A purge cell that is an empty string means "not calculated yet", after a color was added or changed. The editor leaves it blank, `slicer-threemf` calculates it before writing, and slicing must refuse a plate that still has one.
 - Machine limits count the colors a plate's pieces use, not the slots in its palette.

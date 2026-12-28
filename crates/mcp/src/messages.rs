@@ -154,7 +154,7 @@ pub fn problem(problem: &Problem, known_fixes: &[Fix], aliases: &mut Aliases) ->
         Problem::UnknownMachine { plate, machine } => {
             vec![("plate", json!(aliases.plate(plate))), ("machine", json!(machine.0))]
         }
-        Problem::PrinterMismatch { plate, machine_model, profile_model } => vec![
+        Problem::PrinterMismatch { plate, machine_model, profile_model, .. } => vec![
             ("plate", json!(aliases.plate(plate))),
             ("machine_model", json!(machine_model)),
             ("settings_made_for", json!(profile_model)),

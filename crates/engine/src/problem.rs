@@ -142,7 +142,7 @@ mod tests {
     #[test]
     fn every_problem_says_what_happened_and_what_to_do() {
         let all = [
-            Problem::EngineMissing { family: Family::KobraX },
+            Problem::EngineMissing { family: Family::Anycubic },
             Problem::UnknownPlate(PlateId("a".into())),
             Problem::NoMachine,
             Problem::OtherPrinter { settings: "a".into(), machine: "b".into() },

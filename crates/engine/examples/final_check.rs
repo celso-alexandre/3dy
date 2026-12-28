@@ -21,7 +21,7 @@ fn check(path: &Path, catalog: &Catalog) -> Result<Option<String>, Failure> {
     }
     let settings: Value = serde_json::from_slice(&package.bytes("Metadata/project_settings.config")?)?;
     let Some(family) = Family::of(settings["printer_model"].as_str().unwrap_or_default()) else { return Ok(None) };
-    let name = if family == Family::KobraX { KOBRA_X_ACE } else { A1_MINI };
+    let name = if family == Family::Anycubic { KOBRA_X_ACE } else { A1_MINI };
     let safety = Safety::of(catalog.target(&MachineId(name.into())).ok_or("no profiles")?);
     let sliced = gcode::read(&package.bytes("Metadata/plate_1.gcode")?[..])?;
     let limits = numbers(&settings, "nozzle_temperature_range_low").into_iter().zip(numbers(&settings, "nozzle_temperature_range_high"));

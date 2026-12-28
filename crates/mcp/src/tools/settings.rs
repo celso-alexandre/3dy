@@ -202,8 +202,8 @@ impl Compiler<'_> {
             let is_on = Some(text == "1");
             let state = self.state()?;
             let machine = state.document.plates.iter().find(|own| own.id == *plate).and_then(|own| own.machine.clone());
-            if machine.is_some_and(|machine| machine.0.starts_with("kobra_x")) {
-                self.notes.insert("flush_into_* does nothing on the Kobra X: the printer purges by itself, outside the piece. The value is kept");
+            if machine.is_some_and(|machine| slicer_profiles::purges_by_itself(&machine)) {
+                self.notes.insert("flush_into_* does nothing on this printer: it purges by itself, outside the piece. The value is kept");
             }
             match position {
                 0 => change.into_infill = is_on,

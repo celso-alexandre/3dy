@@ -155,6 +155,8 @@ save_colors = "一个文件最多 {limit} 种颜色，而各盘共用了 {needed
 price = "无法保存价格"
 
 [machine]
+nozzle = "喷嘴"
+untried = "在 3dy 中测试最充分的是使用 0.4 mm 喷嘴的 Kobra X 和 A1 mini。使用其他打印机时，请留意第一次打印。"
 which = "您有哪些打印机？"
 to_slice = "切片时 3dy 使用厂商自己的软件："
 install = "安装 {app}"

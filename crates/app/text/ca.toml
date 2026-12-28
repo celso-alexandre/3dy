@@ -161,6 +161,8 @@ save_colors = "Un fitxer admet fins a {limit} colors, i les plaques en fan servi
 price = "No he pogut guardar el preu"
 
 [machine]
+nozzle = "Broquet"
+untried = "La Kobra X i l’A1 mini, amb broquet de 0,4 mm, són les més provades a 3dy. Amb les altres, vigila la primera impressió."
 which = "Quines impressores tens?"
 to_slice = "Per laminar, 3dy fa servir els seus programes:"
 install = "Instal·la {app}"

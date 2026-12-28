@@ -293,7 +293,7 @@ fn texts(value: Option<&Value>) -> Vec<String> {
 
 fn has_purge(settings: &Value, promise: &Promise) -> bool {
     let count = promise.purge.len();
-    if promise.family != Family::KobraX || count < 2 {
+    if promise.family != Family::Anycubic || count < 2 {
         return true;
     }
     let cells: Vec<f64> = texts(settings.get("flush_volumes_matrix")).iter().filter_map(|cell| cell.trim().parse().ok()).collect();
@@ -482,7 +482,7 @@ mod tests {
     fn promise() -> Promise {
         let material = Material { name: "PLA".into(), range: Some([190.0, 230.0]) };
         Promise {
-            family: Family::KobraX,
+            family: Family::Anycubic,
             layers: 2,
             pauses: 1,
             colors: vec![0, 1],
@@ -610,7 +610,7 @@ mod tests {
     #[test]
     fn the_real_start_commands_of_both_printers_pass_and_a_wrong_heat_in_them_does_not() {
         let Ok(catalog) = Catalog::installed() else { return };
-        for (name, family) in [(KOBRA_X, Family::KobraX), (A1_MINI, Family::Bambu)] {
+        for (name, family) in [(KOBRA_X, Family::Anycubic), (A1_MINI, Family::Bambu)] {
             let target = catalog.target(&MachineId(name.into())).expect("the printer");
             let code = |key: &str| {
                 let value = target.printer.profiles().find_map(|own| own.profile.values.get(key)).expect("the commands");

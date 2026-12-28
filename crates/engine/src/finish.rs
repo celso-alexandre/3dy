@@ -60,6 +60,10 @@ fn text(package: &Package, entry: &str) -> Result<String, Problem> {
 }
 
 impl Finish<'_> {
+    fn is_kobra_x(&self) -> bool {
+        self.job.machine.printer_model.contains("Kobra X")
+    }
+
     fn draw(&self) -> Result<Drawn, Problem> {
         let colors: Vec<_> = self.job.tools.iter().map(|tool| tool.color).collect();
         let or_draw = |given: &Option<Vec<u8>>, size: usize, has_light: bool| match given {
@@ -80,7 +84,10 @@ impl Finish<'_> {
         let drawn = self.draw()?;
         let gcode = folder.join(GCODE);
         match self.job.family {
-            Family::KobraX => with_thumbnails(raw, &gcode, &drawn).map_err(disk)?,
+            Family::Anycubic => {
+                let wide = if self.is_kobra_x() { None } else { Some(picture::wide(&drawn.screen)?) };
+                with_thumbnails(raw, &gcode, &drawn, wide.as_deref()).map_err(disk)?;
+            }
             Family::Bambu => drop(std::fs::copy(raw, &gcode).map_err(disk)?),
         }
         let package = package.ok_or_else(|| Problem::BadResult { reason: "the engine did not write a 3mf".into() })?;
@@ -145,7 +152,7 @@ impl Finish<'_> {
 
     fn information(&self, text: &str) -> String {
         let model = match self.job.family {
-            Family::KobraX => "Anycubic Kobra X",
+            Family::Anycubic => self.job.model_code.as_deref().unwrap_or("Anycubic Kobra X"),
             Family::Bambu => self.job.model_code.as_deref().unwrap_or("N1"),
         };
         let is_model = |line: &str| line.contains("key=\"printer_model_id\"");
@@ -154,7 +161,7 @@ impl Finish<'_> {
     }
 }
 
-fn with_thumbnails(raw: &Path, path: &Path, drawn: &Drawn) -> io::Result<()> {
+fn with_thumbnails(raw: &Path, path: &Path, drawn: &Drawn, wide: Option<&[u8]>) -> io::Result<()> {
     let mut input = BufReader::with_capacity(1 << 20, File::open(raw)?);
     let mut output = BufWriter::with_capacity(1 << 20, File::create(path)?);
     let mut line = Vec::new();
@@ -169,8 +176,12 @@ fn with_thumbnails(raw: &Path, path: &Path, drawn: &Drawn) -> io::Result<()> {
         }
         if line.trim_ascii() == b"; HEADER_BLOCK_END" {
             writeln!(output, "\n; THUMBNAIL_BLOCK_START")?;
-            thumbnail(&mut output, &drawn.screen, picture::SCREEN, "")?;
-            thumbnail(&mut output, &drawn.plate, picture::LARGE, " top")?;
+            if let Some(wide) = wide {
+                thumbnail(&mut output, wide, picture::WIDE, "")?;
+            } else {
+                thumbnail(&mut output, &drawn.screen, [picture::SCREEN; 2], "")?;
+                thumbnail(&mut output, &drawn.plate, [picture::LARGE; 2], " top")?;
+            }
             writeln!(output, "; THUMBNAIL_BLOCK_END")?;
             break;
         }
@@ -179,9 +190,9 @@ fn with_thumbnails(raw: &Path, path: &Path, drawn: &Drawn) -> io::Result<()> {
     output.flush()
 }
 
-fn thumbnail(output: &mut impl Write, picture: &[u8], size: usize, ending: &str) -> io::Result<()> {
+fn thumbnail(output: &mut impl Write, picture: &[u8], [width, height]: [usize; 2], ending: &str) -> io::Result<()> {
     let text = base64(picture);
-    writeln!(output, "; thumbnail begin {size}x{size} {}{ending}", text.len())?;
+    writeln!(output, "; thumbnail begin {width}x{height} {}{ending}", text.len())?;
     for line in text.as_bytes().chunks(THUMBNAIL_LINE) {
         output.write_all(b"; ")?;
         output.write_all(line)?;

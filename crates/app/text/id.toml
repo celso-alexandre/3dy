@@ -155,6 +155,8 @@ save_colors = "Satu file memuat paling banyak {limit} warna, sedangkan semua pel
 price = "Harganya tidak bisa disimpan"
 
 [machine]
+nozzle = "Nozzle"
+untried = "Kobra X dan A1 mini, dengan nozzle 0,4 mm, paling banyak diuji di 3dy. Di printer lain, awasi cetakan pertama."
 which = "Printer apa yang kamu punya?"
 to_slice = "Untuk slice, 3dy memakai program aslinya:"
 install = "Pasang {app}"

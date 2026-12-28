@@ -41,7 +41,7 @@ pub enum Problem {
     TooManyColors { plate: PlateId, machine: MachineId, colors: usize, places: usize },
     UnusedColors { plate: PlateId, machine: MachineId, slots: Vec<SlotIndex> },
     UnknownMachine { plate: PlateId, machine: MachineId },
-    PrinterMismatch { plate: PlateId, machine_model: String, profile_model: String },
+    PrinterMismatch { plate: PlateId, machine_model: String, profile_model: String, profile_nozzle: String },
     NoSuchPlace { plate: PlateId, slot: SlotIndex, place: u8 },
     PlaceShared { plate: PlateId, place: u8, slots: Vec<SlotIndex> },
     PurgeIncomplete { plate: PlateId },
@@ -97,10 +97,10 @@ impl Problem {
             Self::UnknownMachine { .. } => {
                 vec![Fix::UseMachine(machines.iter().map(|machine| machine.id.clone()).collect())]
             }
-            Self::PrinterMismatch { profile_model, .. } => vec![Fix::UseMachine(
+            Self::PrinterMismatch { profile_model, profile_nozzle, .. } => vec![Fix::UseMachine(
                 machines
                     .iter()
-                    .filter(|machine| machine.printer_model == *profile_model)
+                    .filter(|machine| machine.printer_model == *profile_model && machine.has_nozzle(profile_nozzle))
                     .map(|machine| machine.id.clone())
                     .collect(),
             )],
@@ -239,13 +239,17 @@ fn machine_problems(document: &Document, machine: &Machine, plate: &Plate, probl
             problems.push(Problem::NoSuchPlace { plate: plate.id.clone(), slot: slot_at(index), place });
         }
     }
-    if let Some(model) =
-        printer_model(document, &plate.settings.printer).filter(|model| *model != machine.printer_model)
-    {
+    let nozzle = effective(&document.profiles, &plate.settings.printer, "nozzle_diameter").map_or("", |nozzle| match nozzle {
+        SettingValue::One(size) => size,
+        SettingValue::Many(sizes) => sizes.first().map_or("", String::as_str),
+    });
+    let is_other = |model: &&str| *model != machine.printer_model || !machine.has_nozzle(nozzle);
+    if let Some(model) = printer_model(document, &plate.settings.printer).filter(is_other) {
         problems.push(Problem::PrinterMismatch {
             plate: plate.id.clone(),
             machine_model: machine.printer_model.clone(),
             profile_model: model.to_owned(),
+            profile_nozzle: nozzle.to_owned(),
         });
     }
 }

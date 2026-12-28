@@ -6,6 +6,7 @@ use crate::problem::Problem;
 pub const LARGE: usize = 512;
 pub const SMALL: usize = 128;
 pub const SCREEN: usize = 260;
+pub const WIDE: [usize; 2] = [230, 110];
 
 #[derive(Clone, Debug, Default)]
 pub struct Pictures {
@@ -23,9 +24,9 @@ impl Pictures {
     }
 }
 
-fn encode(pixels: &[u8], size: usize) -> Result<Vec<u8>, Problem> {
+fn encode(pixels: &[u8], [width, height]: [usize; 2]) -> Result<Vec<u8>, Problem> {
     let mut bytes = Vec::new();
-    let mut encoder = png::Encoder::new(&mut bytes, size as u32, size as u32);
+    let mut encoder = png::Encoder::new(&mut bytes, width as u32, height as u32);
     encoder.set_color(png::ColorType::Rgba);
     encoder.set_depth(png::BitDepth::Eight);
     let written = encoder.write_header().and_then(|mut writer| writer.write_image_data(pixels));
@@ -70,7 +71,7 @@ pub fn from_above(sliced: &Sliced, colors: &[Color], bed: [u32; 3], size: usize,
         let [red, green, blue] = [color.red, color.green, color.blue].map(|part| (f32::from(part) * light) as u8);
         Some([red, green, blue, 255])
     };
-    encode(&draw(sliced, bed, size, &paint), size)
+    encode(&draw(sliced, bed, size, &paint), [size; 2])
 }
 
 pub fn identifiers(sliced: &Sliced, identifier: &dyn Fn(u16) -> Option<u32>, bed: [u32; 3]) -> Result<Vec<u8>, Problem> {
@@ -80,9 +81,58 @@ pub fn identifiers(sliced: &Sliced, identifier: &dyn Fn(u16) -> Option<u32>, bed
         let [red, green, blue, _] = number.to_le_bytes();
         Some([red, green, blue, 255])
     };
-    encode(&draw(sliced, bed, LARGE, &paint), LARGE)
+    encode(&draw(sliced, bed, LARGE, &paint), [LARGE; 2])
+}
+
+pub fn wide(picture: &[u8]) -> Result<Vec<u8>, Problem> {
+    let wrong = |reason: String| Problem::BadResult { reason: format!("picture: {reason}") };
+    let mut decoder = png::Decoder::new(std::io::Cursor::new(picture));
+    decoder.set_transformations(png::Transformations::normalize_to_color8() | png::Transformations::ALPHA);
+    let mut reader = decoder.read_info().map_err(|error| wrong(error.to_string()))?;
+    let mut pixels = vec![0; reader.output_buffer_size().ok_or_else(|| wrong("too large".into()))?];
+    let frame = reader.next_frame(&mut pixels).map_err(|error| wrong(error.to_string()))?;
+    let (across, down, parts) = (frame.width as usize, frame.height as usize, frame.color_type.samples());
+    let [width, height] = WIDE;
+    let mut drawn = vec![0; width * height * 4];
+    let margin = (width - height) / 2;
+    let span = |at: usize, whole: usize| at * whole / height..((at + 1) * whole / height).max(at * whole / height + 1);
+    for (row, column) in (0..height).flat_map(|row| (0..height).map(move |column| (row, column))) {
+        let mut sum = [0_u32; 4];
+        let mut count = 0;
+        for from in span(row, down).flat_map(|y| span(column, across).map(move |x| (y * across + x) * parts)) {
+            let Some(pixel) = pixels.get(from..from + parts) else { continue };
+            let alpha = u32::from(pixel[parts - 1]);
+            for (part, sum) in sum.iter_mut().take(3).enumerate() {
+                *sum += u32::from(pixel[if parts < 4 { 0 } else { part }]) * alpha;
+            }
+            sum[3] += alpha;
+            count += 1;
+        }
+        let at = (row * width + margin + column) * 4;
+        for part in 0..3 {
+            drawn[at + part] = sum[part].checked_div(sum[3]).unwrap_or(0) as u8;
+        }
+        drawn[at + 3] = sum[3].checked_div(count).unwrap_or(0) as u8;
+    }
+    encode(&drawn, WIDE)
 }
 
 pub fn is_picture(bytes: &[u8]) -> bool {
     png::Decoder::new(std::io::Cursor::new(bytes)).read_info().is_ok()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_wide_picture_keeps_the_drawing_in_the_middle() {
+        let red = [200, 10, 10, 255].repeat(SCREEN * SCREEN);
+        let wide = wide(&encode(&red, [SCREEN; 2]).expect("drawn")).expect("a picture");
+        let mut reader = png::Decoder::new(std::io::Cursor::new(&wide)).read_info().expect("read");
+        let mut pixels = vec![0; reader.output_buffer_size().expect("small")];
+        let frame = reader.next_frame(&mut pixels).expect("pixels");
+        assert_eq!([frame.width as usize, frame.height as usize], WIDE);
+        assert_eq!((&pixels[..4], &pixels[115 * 4..116 * 4]), (&[0; 4][..], &[200, 10, 10, 255][..]));
+    }
 }

@@ -167,6 +167,8 @@ save_colors = "Do souboru se vejde nejvýš tolik barev: {limit}. Na podložkác
 price = "Cenu se nepodařilo uložit"
 
 [machine]
+nozzle = "Tryska"
+untried = "V 3dy jsou nejlépe vyzkoušené Kobra X a A1 mini s tryskou 0,4 mm. U ostatních sledujte první tisk."
 which = "Jaké máte tiskárny?"
 to_slice = "Ke slicování 3dy používá jejich vlastní programy:"
 install = "Nainstalovat {app}"

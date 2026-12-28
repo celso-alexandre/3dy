@@ -427,6 +427,26 @@ fn a_layer_too_thick_for_the_machine_is_limited_once() {
 }
 
 #[test]
+fn another_nozzle_brings_its_own_layers_and_walls_but_keeps_what_was_chosen() {
+    let Some(catalog) = catalog() else { return };
+    let mut catalog = catalog.clone();
+    let choice = slicer_profiles::Known::named("Anycubic Kobra X").unwrap().choice(4, "0.25");
+    assert!(catalog.add_installed(std::slice::from_ref(&choice)).is_empty());
+    let on_kobra = |document: &Document, id: &str| apply(document, &catalog, &document.plates[0].id.clone(), target(&catalog, id));
+    let found = |document: &Document, key: &str| effective(document, &document.plates[0].settings.process, key).to_owned();
+    let plain = on_kobra(&example(&[], &[("Anycubic PLA", "PLA", 0)]), KOBRA_X);
+    let normal = catalog.target(&choice.id()).unwrap().printer.normal_process().profile.values.clone();
+    let small = on_kobra(&plain, &choice.id().0);
+    for key in ["layer_height", "initial_layer_print_height", "wall_loops", "top_shell_layers"] {
+        assert_eq!(found(&small, key), first(&normal[key]), "{key}");
+    }
+    let mut strong = plain.clone();
+    strong.plates[0].settings.process.changes.insert("wall_loops".into(), one("7"));
+    assert_eq!(found(&on_kobra(&strong, &choice.id().0), "wall_loops"), "7");
+    assert_eq!(found(&on_kobra(&small, KOBRA_X), "layer_height"), "0.2");
+}
+
+#[test]
 fn what_the_person_changes_afterwards_is_never_undone() {
     let Some(catalog) = catalog() else { return };
     let document = example(&[], &[("A", "PLA", 0), ("B", "PLA", 90)]);

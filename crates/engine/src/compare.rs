@@ -480,7 +480,7 @@ pub fn compare(ours: &Path, theirs: &Path) -> Result<Comparison, Problem> {
         add(Topic::Purge, Detail::Purge { from, to, volume }, Topic::Purge.causes());
     }
     let (own_order, other_order) = (ours.order(&own_names), theirs.order(&other_names));
-    let count = Pair { ours: ours.sliced.changes.len(), theirs: theirs.sliced.changes.len() };
+    let count = Pair { ours: ours.sliced.switches, theirs: theirs.sliced.switches };
     let first_layer = own_order.iter().zip(&other_order).position(|(own, other)| own != other);
     if count.ours != count.theirs || first_layer.is_some() {
         add(Topic::ColorOrder, Detail::Changes { count, first_layer: first_layer.map(|layer| layer + 1) }, Topic::ColorOrder.causes());

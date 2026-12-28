@@ -161,6 +161,8 @@ save_colors = "In een bestand passen maximaal {limit} kleuren, en de platen gebr
 price = "Ik kon de prijs niet bewaren"
 
 [machine]
+nozzle = "Mondstuk"
+untried = "De Kobra X en de A1 mini met 0,4 mm zijn het best getest in 3dy. Houd bij andere printers de eerste print in de gaten."
 which = "Welke printers heb je?"
 to_slice = "Om te slicen gebruikt 3dy hun eigen programma’s:"
 install = "{app} installeren"

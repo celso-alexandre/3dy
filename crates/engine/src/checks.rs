@@ -487,7 +487,7 @@ pub fn check(sliced: &Sliced, job: &Job, matched: &[Option<usize>]) -> Vec<Findi
     if !places.is_empty() {
         findings.push(Finding::UnusedColor { places });
     }
-    if job.family == Family::KobraX
+    if job.family == Family::Anycubic
         && loses_first_roll(sliced)
     {
         findings.push(Finding::RollNotListed { place: 0 });

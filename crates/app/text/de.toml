@@ -161,6 +161,8 @@ save_colors = "Eine Datei fasst bis zu {limit} Farben, die Platten brauchen {nee
 price = "Ich konnte den Preis nicht speichern"
 
 [machine]
+nozzle = "Düse"
+untried = "Kobra X und A1 mini mit 0,4-mm-Düse sind in 3dy am besten getestet. Bei anderen Druckern den ersten Druck beobachten."
 which = "Welche Drucker hast du?"
 to_slice = "Zum Slicen nutzt 3dy ihre eigenen Programme:"
 install = "{app} installieren"

@@ -68,7 +68,7 @@ fn is_shown(key: &str) -> bool {
 const PURGE_SWITCHES: [&str; 3] = ["flush_into_infill", "flush_into_objects", "flush_into_support"];
 
 fn prints_own_purge(machine: Option<&slicer_model::MachineId>) -> bool {
-    machine.is_some_and(|machine| machine.0.starts_with("kobra_x"))
+    machine.is_some_and(slicer_profiles::purges_by_itself)
 }
 
 pub fn no_effect(document: &Document, plate: usize, key: &str) -> Option<slicer_profiles::WithoutEffect> {

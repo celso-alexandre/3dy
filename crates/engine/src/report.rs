@@ -93,6 +93,21 @@ pub fn scale(uses: &mut [ToolUse], official: f64) -> bool {
     true
 }
 
+pub fn scale_with_priming(uses: &mut [ToolUse], sliced: &Sliced, official: f64) -> bool {
+    if scale(uses, official) {
+        return true;
+    }
+    let mut primed = uses.to_vec();
+    for (used, tool) in primed.iter_mut().zip(0_u8..) {
+        used.grams.purge += sliced.grams(tool, sliced.primed.get(&tool).copied().unwrap_or(0.0));
+    }
+    let is_right = scale(&mut primed, official);
+    if is_right {
+        uses.clone_from_slice(&primed);
+    }
+    is_right
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Energy {
     pub watts: f64,

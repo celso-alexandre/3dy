@@ -161,6 +161,8 @@ save_colors = "Um arquivo aguenta até {limit} cores, e as mesas usam {needed}"
 price = "Não consegui guardar o preço"
 
 [machine]
+nozzle = "Bico"
+untried = "A Kobra X e a A1 mini, com bico de 0,4 mm, são as mais testadas no 3dy. Nas outras, acompanhe a primeira impressão."
 which = "Quais impressoras você tem?"
 to_slice = "Para fatiar, o 3dy usa os programas delas:"
 install = "Instalar {app}"

@@ -22,7 +22,7 @@ use crate::prepare::{Job, Request, pauses};
 use crate::problem::{Problem, disk};
 use crate::quiet::{NotNow, Quiet, Watch, is_good_moment};
 use crate::room::{self, Room};
-use crate::report::{Report, scale, tool_uses};
+use crate::report::{Report, scale_with_priming, tool_uses};
 use crate::safety::{PROMISE, after_slicing, before_printing};
 use crate::scope;
 
@@ -376,7 +376,7 @@ impl Slicer {
         let mut tools = tool_uses(sliced, &job.tools);
         let ours: f64 = tools.iter().map(|used| used.grams.total()).sum();
         let official = pass.output.grams.or_else(|| sliced.setting("total filament used [g]")?.parse().ok());
-        if let Some(official) = official.filter(|official| !scale(&mut tools, *official)) {
+        if let Some(official) = official.filter(|official| !scale_with_priming(&mut tools, sliced, *official)) {
             let text = |grams: f64| slicer_language::decimal(&format!("{grams:.1}"));
             findings.push(Finding::WeightDiffers { ours: text(ours), official: text(official) });
         }
@@ -400,7 +400,7 @@ impl Slicer {
             seconds: sliced.seconds.ok_or_else(|| Problem::BadResult { reason: "there is no print time".into() })?,
             layers: sliced.layers.len(),
             height: sliced.layers.last().map_or(0.0, |layer| layer.z),
-            color_changes: sliced.changes.iter().filter(|change| change.purged > 0.01).count(),
+            color_changes: sliced.switches,
             official_grams: official,
             findings,
             engine_seconds: pass.output.seconds,

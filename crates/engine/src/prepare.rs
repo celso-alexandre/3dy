@@ -66,7 +66,8 @@ const EDGE_TOLERANCE: f64 = 0.01;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum Family {
-    KobraX,
+    #[serde(alias = "KobraX")]
+    Anycubic,
     #[serde(alias = "A1Mini")]
     Bambu,
 }
@@ -74,14 +75,14 @@ pub enum Family {
 impl Family {
     pub fn program(self) -> &'static str {
         match self {
-            Self::KobraX => "Anycubic Slicer Next",
+            Self::Anycubic => "Anycubic Slicer Next",
             Self::Bambu => "Bambu Studio",
         }
     }
 
     pub fn of(printer_model: &str) -> Option<Self> {
-        if printer_model.contains("Kobra X") {
-            Some(Self::KobraX)
+        if printer_model.contains("Kobra") {
+            Some(Self::Anycubic)
         } else if printer_model.contains("Bambu Lab") {
             Some(Self::Bambu)
         } else {
@@ -391,9 +392,13 @@ impl Job {
         let plate = document.plates.iter().find(|plate| plate.id == *id).ok_or_else(|| Problem::UnknownPlate(id.clone()))?;
         let model = effective(document, &plate.settings.printer, "printer_model").unwrap_or_default();
         let family = Family::of(target.printer.model()).ok_or(Problem::NoMachine)?;
-        let is_other = family == Family::Bambu && !model.eq_ignore_ascii_case(target.printer.model());
+        let is_other = !model.eq_ignore_ascii_case(target.printer.model());
+        let nozzle = effective(document, &plate.settings.printer, "nozzle_diameter").unwrap_or_default();
         if Family::of(model) != Some(family) || is_other {
             return Err(Problem::OtherPrinter { settings: model.to_owned(), machine: target.machine.name.clone() });
+        }
+        if !target.machine.has_nozzle(nozzle) {
+            return Err(Problem::OtherPrinter { settings: format!("{model}, {nozzle} mm"), machine: target.machine.name.clone() });
         }
         let mut plate = plate.clone();
         plate.placements.retain(|placement| placement.printable);
@@ -410,7 +415,7 @@ impl Job {
         let pieces = check_pieces(document, &plate, &target.machine)?;
         let needs_file = needs_file(original, &plate);
         let has_own_order = matches!(original, Original::File(source) if source.has_own_order(&plate));
-        let first_layer = if family == Family::KobraX && !has_own_order { first_layer_order(&colors_at_the_bottom(document, &plate), &rolls) } else { None };
+        let first_layer = if family == Family::Anycubic && !has_own_order { first_layer_order(&colors_at_the_bottom(document, &plate), &rolls) } else { None };
         let has_tool_changes = matches!(original, Original::File(source) if source.package().bytes(LAYER_CHANGES).is_ok_and(|bytes| String::from_utf8_lossy(&bytes).contains("type=\"2\"")));
         let colors = ShownColors::of(document, &plate, places, &used, has_tool_changes);
         let label = std::mem::replace(&mut plate.label, String::new());
@@ -490,7 +495,7 @@ impl Job {
             Original::File(_) | Original::NeverSaved => None,
         };
         let joined = with_joined_corners(&self.document);
-        let ready = if self.family == Family::KobraX { cut_at_the_bed(joined) } else { joined };
+        let ready = if self.family == Family::Anycubic { cut_at_the_bed(joined) } else { joined };
         let saved = slicer_threemf::save_in_order(&ready, source, &path)
             .map_err(|error| Problem::Disk { reason: error.to_string() })?;
         let bad = |error: slicer_package::PackageError| Problem::Disk { reason: error.to_string() };
@@ -519,7 +524,7 @@ impl Job {
         let material = self.tools[tool].material.as_str();
         let name = self.names.filaments.get(tool).map_or("", String::as_str);
         let name = name.split_once('@').map_or(name, |(name, _)| name).trim();
-        if self.family == Family::KobraX {
+        if self.family == Family::Anycubic {
             return format!("GF{}", name.strip_prefix("Anycubic ").unwrap_or(material));
         }
         let codes: Map<String, Value> = serde_json::from_str(FILAMENT_CODES).unwrap_or_default();
@@ -712,12 +717,12 @@ impl Job {
             values.insert(key.into(), if is_on { "1" } else { "0" }.into());
         }
         let multiplier = purge.multiplier.clone();
-        if self.family == Family::KobraX {
+        if self.family == Family::Anycubic {
             values.insert("printer_flush_multiplier".into(), multiplier.clone().into());
         }
         values.insert("flush_multiplier".into(), vec![multiplier].into());
         let plate = &self.document.plates[0];
-        for key in NOZZLE_TEMPERATURES.iter().filter(|_| self.family == Family::KobraX) {
+        for key in NOZZLE_TEMPERATURES.iter().filter(|_| self.family == Family::Anycubic) {
             for own in NOZZLE_MATERIALS.map(|material| format!("{key}{material}")) {
                 let Some(Value::Array(cells)) = values.get_mut(&own) else { continue };
                 for (cell, slot) in cells.iter_mut().zip(&plate.settings.palette) {

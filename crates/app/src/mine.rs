@@ -3,19 +3,23 @@ use std::sync::OnceLock;
 
 use eframe::egui::{self, Align2, Rect, Stroke, StrokeKind, Ui, pos2, vec2};
 use slicer_mcp::{Mine, has_chosen, mine, my_machines, save_mine, set_mine};
-use slicer_model::{Machine, MachineId};
-use slicer_profiles::{A1_MINI, Choice, KNOWN, KOBRA_X, KOBRA_X_ACE};
+use slicer_model::{Machine, MachineId, USUAL_NOZZLE};
+use slicer_profiles::{A1_MINI, KNOWN, Known};
 
 use crate::app::{App, Message};
 use crate::text::{count, fill, text};
 use crate::theme::{medium, regular, semibold};
 use crate::workbench::Popup;
 
-const ROW: f32 = 46.0;
+const ROW: f32 = 40.0;
 const CHIP: f32 = 86.0;
 const WIDTH: f32 = 400.0;
 const HEAD: f32 = 66.0;
-const FEEDER: usize = 4;
+const SIZES: f32 = 46.0;
+const NOTE: f32 = 58.0;
+const LEAST_LIST: f32 = 3.5 * ROW;
+const NOZZLES: [&str; 5] = ["0.2", "0.25", "0.4", "0.6", "0.8"];
+const USUAL: usize = 2;
 
 struct Row {
     name: String,
@@ -26,37 +30,59 @@ fn built_in(id: &str) -> Mine {
     Mine::BuiltIn { id: id.to_owned() }
 }
 
-fn chosen(model: &str, places: usize) -> Mine {
-    Mine::Chosen { model: model.to_owned(), places }
+fn chosen(known: &Known, places: usize, nozzle: &str) -> Mine {
+    if known.model.ends_with("A1 mini") && places == 1 && nozzle == USUAL_NOZZLE {
+        return built_in(A1_MINI);
+    }
+    known.choice(places, nozzle).into()
 }
 
-fn rows() -> Vec<Row> {
-    let colors = |places| count("machine.places", places);
-    let kobra = Row { name: text("machine.kobra_x").to_owned(), options: vec![(built_in(KOBRA_X), colors(4)), (built_in(KOBRA_X_ACE), "ACE".to_owned())] };
-    let bambu = KNOWN.iter().map(|known| {
-        let single = if known.model.ends_with("A1 mini") { built_in(A1_MINI) } else { chosen(known.model, 1) };
-        Row { name: known.model.to_owned(), options: vec![(single, colors(1)), (chosen(known.model, FEEDER), "AMS".to_owned())] }
-    });
-    std::iter::once(kobra).chain(bambu).collect()
+fn rows(nozzle: &str) -> Vec<Row> {
+    let with = |known: &Known| if known.model.starts_with("Bambu") { "AMS" } else { "ACE" };
+    let row = |known: &Known| {
+        let [few, many] = known.places;
+        let options = vec![(chosen(known, few, nozzle), count("machine.places", few)), (chosen(known, many, nozzle), with(known).to_owned())];
+        Row { name: known.model.trim_start_matches("Anycubic ").to_owned(), options }
+    };
+    KNOWN.iter().filter(|known| known.nozzles.contains(&nozzle)).map(row).collect()
+}
+
+fn has_nozzle_of(own: &Mine, nozzle: &str) -> bool {
+    own.choice().map_or(nozzle == USUAL_NOZZLE, |choice| choice.nozzle == nozzle)
 }
 
 pub fn picture_of(machine: &Machine) -> usize {
-    match machine.id.0.as_str() {
-        KOBRA_X => 0,
-        KOBRA_X_ACE => 1,
-        _ if machine.printer_model.contains("A1") => 2,
-        _ => 3,
+    let model = machine.printer_model.as_str();
+    let is_enclosed = !model.contains("A1") && !model.contains("Kobra") || model.contains("Kobra S");
+    match (is_enclosed, model.contains("Kobra X"), machine.places.len()) {
+        (true, ..) => 3,
+        (_, true, 0..=4) => 0,
+        (_, true, _) => 1,
+        (_, _, 2..) if model.contains("Kobra") => 1,
+        _ => 2,
     }
 }
 
-pub fn offered_for(model: &str, colors: usize) -> Option<Mine> {
-    let known = KNOWN.iter().find(|known| known.model.eq_ignore_ascii_case(model))?;
-    let wanted = if colors > 1 { chosen(known.model, FEEDER) } else { rows().into_iter().find(|row| row.name == known.model)?.options.into_iter().next()?.0 };
+pub fn unusual_nozzle(machine: &Machine) -> Option<String> {
+    (!machine.has_nozzle(USUAL_NOZZLE)).then(|| format!("{} mm", slicer_language::decimal(&machine.nozzle)))
+}
+
+pub fn name_without_nozzle(machine: &Machine) -> &str {
+    let nozzle = unusual_nozzle(machine);
+    nozzle.and_then(|nozzle| machine.name.strip_suffix(&nozzle)?.strip_suffix(", ")).unwrap_or(&machine.name)
+}
+
+pub fn offered_for(model: &str, nozzle: &str, colors: usize) -> Option<Mine> {
+    let known = Known::named(model)?;
+    let size = |text: &str| text.trim().parse::<f64>().ok();
+    let nozzle = known.nozzles.iter().find(|own| size(own) == size(nozzle) || nozzle.is_empty() && **own == USUAL_NOZZLE)?;
+    let [few, many] = known.places;
+    let wanted = chosen(known, if colors > few { many } else { few }, nozzle);
     (!mine().contains(&wanted)).then_some(wanted)
 }
 
 fn name_of(own: &Mine) -> String {
-    let machine = own.choice().and_then(|choice: Choice| KNOWN.iter().find(|known| known.model == choice.model).map(|known| slicer_profiles::machine_of(&choice, known.bed)));
+    let machine = own.choice().and_then(|choice| Known::named(&choice.model).map(|known| slicer_profiles::machine_of(&choice, known.bed)));
     machine.or_else(|| slicer_mcp::default_machines().into_iter().find(|machine| machine.id == own.id())).map(|machine| machine.name).unwrap_or_default()
 }
 
@@ -68,7 +94,7 @@ const MOST_LIKELY_OWN: usize = 6;
 static FIRST_START: OnceLock<bool> = OnceLock::new();
 
 fn is_bambu(own: &Mine) -> bool {
-    own.id().0 == A1_MINI || own.choice().is_some()
+    own.choice().map_or(own.id().0 == A1_MINI, |choice| choice.model.starts_with("Bambu"))
 }
 
 fn models_in(settings: &str) -> Vec<String> {
@@ -83,10 +109,7 @@ fn models_in(settings: &str) -> Vec<String> {
 }
 
 fn likely(models: &[String]) -> Vec<Mine> {
-    let own = |model: &String| match model.as_str() {
-        "Anycubic Kobra X" => Some(built_in(KOBRA_X)),
-        model => rows().into_iter().find(|row| row.name == model).and_then(|row| row.options.into_iter().next()).map(|(own, _)| own),
-    };
+    let own = |model: &String| Known::named(model).map(|known| chosen(known, known.places[0], USUAL_NOZZLE));
     models.iter().filter_map(own).collect()
 }
 
@@ -172,7 +195,8 @@ impl App {
     }
 
     pub fn printers_popup(&mut self, ctx: &egui::Context, screen: Rect, at: egui::Pos2) -> bool {
-        let rows = rows();
+        let nozzle = NOZZLES[self.ui.nozzle.map_or(USUAL, |at| at.min(NOZZLES.len() - 1))];
+        let rows = rows(nozzle);
         let is_first = FIRST_START.get() == Some(&true) && self.tabs.is_empty();
         let list = if is_first && !has_chosen() { Vec::new() } else { mine() };
         let [has_anycubic, has_bambu] = self.programs;
@@ -181,7 +205,11 @@ impl App {
         let foot = if missing.is_empty() { 0.0 } else { 30.0 + 30.0 * missing.len() as f32 };
         let end = if is_first { 50.0 } else { 8.0 };
         let head = if is_first { HEAD - 20.0 } else { HEAD };
-        let size = vec2(WIDTH, head + ROW * rows.len() as f32 + foot + end);
+        let head = head + SIZES;
+        let all = ROW * rows.len() as f32;
+        let around = head + foot + NOTE + end;
+        let shown = all.min((screen.height() - 24.0 - around).max(LEAST_LIST));
+        let size = vec2(WIDTH, around + shown);
         let mut is_done = false;
         let at = if is_first { screen.center() - size / 2.0 } else { at };
         let mut wanted = None;
@@ -191,19 +219,41 @@ impl App {
             if !is_first {
                 theme.text(ui.painter(), rect.min + vec2(16.0, 36.0), Align2::LEFT_TOP, text("machine.mine_hint"), regular(13.0), theme.muted, WIDTH - 32.0);
             }
-            for (number, row) in rows.iter().enumerate() {
-                let y = rect.min.y + head + ROW * number as f32;
-                ui.painter().line_segment([pos2(rect.min.x + 12.0, y), pos2(rect.max.x - 12.0, y)], Stroke::new(1.0, theme.line));
-                theme.text(ui.painter(), pos2(rect.min.x + 16.0, y + ROW / 2.0), Align2::LEFT_CENTER, &row.name, medium(14.0), theme.text, WIDTH - 2.0 * CHIP - 44.0);
-                for (place, (own, label)) in row.options.iter().enumerate() {
-                    let left = rect.max.x - 12.0 - (row.options.len() - place) as f32 * (CHIP + 6.0) + 6.0;
-                    let chip = Rect::from_min_size(pos2(left, y + 8.0), vec2(CHIP, ROW - 16.0));
-                    if app.printer_chip(ui, chip, own, label, list.contains(own)) {
-                        wanted = Some(own.clone());
-                    }
+            let top = rect.min.y + head;
+            theme.text(ui.painter(), pos2(rect.min.x + 16.0, top - 27.0), Align2::LEFT_CENTER, text("machine.nozzle"), medium(14.0), theme.text, 86.0);
+            for (at, size) in NOZZLES.iter().enumerate() {
+                let left = rect.max.x - 12.0 - (NOZZLES.len() - at) as f32 * 57.0 + 5.0;
+                let chip = Rect::from_min_size(pos2(left, top - 42.0), vec2(52.0, 30.0));
+                if app.choice_chip(ui, chip, format!("nozzle {size}"), &slicer_language::decimal(size), *size == nozzle) {
+                    app.ui.nozzle = Some(at);
+                }
+                if *size != nozzle && list.iter().any(|own| has_nozzle_of(own, size)) {
+                    ui.painter().circle_filled(chip.right_top() + vec2(-6.0, 5.0), 4.0, theme.accent);
                 }
             }
-            let mut y = rect.min.y + head + ROW * rows.len() as f32;
+            let place = Rect::from_min_size(pos2(rect.min.x, top), vec2(WIDTH, shown));
+            let mut inner = ui.new_child(egui::UiBuilder::new().max_rect(place));
+            inner.set_clip_rect(place.intersect(ui.clip_rect()));
+            egui::ScrollArea::vertical().id_salt(("printers", nozzle)).auto_shrink(false).show(&mut inner, |ui| {
+                let (_, space) = ui.allocate_space(vec2(WIDTH - 2.0, all));
+                for (number, row) in rows.iter().enumerate() {
+                    let y = space.min.y + ROW * number as f32;
+                    ui.painter().line_segment([pos2(rect.min.x + 12.0, y), pos2(rect.max.x - 12.0, y)], Stroke::new(1.0, theme.line));
+                    theme.text(ui.painter(), pos2(rect.min.x + 16.0, y + ROW / 2.0), Align2::LEFT_CENTER, &row.name, medium(14.0), theme.text, WIDTH - 2.0 * CHIP - 44.0);
+                    for (place, (own, label)) in row.options.iter().enumerate() {
+                        let left = rect.max.x - 12.0 - (row.options.len() - place) as f32 * (CHIP + 6.0) + 6.0;
+                        let chip = Rect::from_min_size(pos2(left, y + 5.0), vec2(CHIP, ROW - 10.0));
+                        if app.choice_chip(ui, chip, format!("own {}", own.id().0), label, list.contains(own)) {
+                            wanted = Some(own.clone());
+                        }
+                    }
+                }
+            });
+            let mut y = top + shown;
+            ui.painter().line_segment([pos2(rect.min.x + 12.0, y), pos2(rect.max.x - 12.0, y)], Stroke::new(1.0, theme.line));
+            let note = ui.painter().layout(text("machine.untried").to_owned(), regular(12.5), theme.muted, WIDTH - 32.0);
+            ui.painter().galley(pos2(rect.min.x + 16.0, y + 9.0), note, theme.muted);
+            y += NOTE;
             if !missing.is_empty() {
                 ui.painter().line_segment([pos2(rect.min.x + 12.0, y), pos2(rect.max.x - 12.0, y)], Stroke::new(1.0, theme.line));
                 theme.text(ui.painter(), pos2(rect.min.x + 16.0, y + 17.0), Align2::LEFT_CENTER, text("machine.to_slice"), regular(13.0), theme.muted, WIDTH - 32.0);
@@ -237,18 +287,18 @@ impl App {
         true
     }
 
-    fn printer_chip(&mut self, ui: &mut Ui, chip: Rect, own: &Mine, label: &str, is_mine: bool) -> bool {
+    fn choice_chip(&mut self, ui: &mut Ui, chip: Rect, name: String, label: &str, is_mine: bool) -> bool {
         let theme = self.theme;
-        let response = self.click(ui, chip, format!("own {}", own.id().0));
+        let response = self.click(ui, chip, name);
         let fill = if is_mine { theme.accent } else if response.hovered() { theme.hover } else { theme.panel };
         ui.painter().rect(chip, 15.0, fill, Stroke::new(1.0, if is_mine { theme.accent } else { theme.strong_line }), StrokeKind::Inside);
-        theme.text(ui.painter(), chip.center(), Align2::CENTER_CENTER, label, medium(13.0), if is_mine { theme.on_accent } else { theme.text }, CHIP - 10.0);
+        theme.text(ui.painter(), chip.center(), Align2::CENTER_CENTER, label, medium(13.0), if is_mine { theme.on_accent } else { theme.text }, chip.width() - 8.0);
         response.clicked()
     }
 
     pub fn offer_printer(&mut self, ui: &mut Ui, left: f32, y: f32, width: f32) -> f32 {
         let view = self.tabs[self.active].view();
-        let Some(own) = offered_for(&view.model, view.used.len()) else { return y };
+        let Some(own) = offered_for(&view.model, &view.nozzle, view.used.len()) else { return y };
         let button = Rect::from_min_size(pos2(left, y), vec2(width, 36.0));
         if self.button(ui, button, "add its printer", &fill("machine.add", &[("machine", &name_of(&own))]), true) {
             self.printer_to_use = Some((self.place(), own.id()));
@@ -273,12 +323,32 @@ impl App {
 
 #[cfg(test)]
 mod tests {
+    use slicer_profiles::KOBRA_X;
+
     use super::*;
+
+    fn own(model: &str, places: usize) -> Mine {
+        chosen(Known::named(model).expect("known"), places, USUAL_NOZZLE)
+    }
+
+    #[test]
+    fn a_file_for_another_nozzle_is_offered_that_printer() {
+        let offered = |model, nozzle, colors| offered_for(model, nozzle, colors).map(|own| own.id().0);
+        assert_eq!(offered("Anycubic Kobra X", "0.6", 5).as_deref(), Some("kobra_x7_n06"));
+        assert_eq!(offered("Anycubic Kobra S1", "0.4", 1).as_deref(), Some("anycubic_kobra_s1_1"));
+        assert_eq!((offered("Anycubic Kobra X", "0.4", 1), offered("Anycubic Kobra 3", "0.6", 1)), (None, None));
+        let machine = |nozzle| slicer_profiles::machine_of(&Known::named("Anycubic Kobra S1").expect("known").choice(1, nozzle), [250; 3]);
+        assert_eq!((name_without_nozzle(&machine("0.6")), name_without_nozzle(&machine("0.4"))), ("Kobra S1", "Kobra S1"));
+        assert!(unusual_nozzle(&machine("0.6")).is_some() && unusual_nozzle(&machine("0.4")).is_none());
+        for nozzle in NOZZLES {
+            assert!(rows(nozzle).len() >= 5 && rows(nozzle).iter().all(|row| row.options.iter().all(|(own, _)| has_nozzle_of(own, nozzle) && !name_of(own).is_empty())));
+        }
+    }
 
     #[test]
     fn every_printer_is_offered_once_and_has_a_name() {
-        let all: Vec<Mine> = rows().into_iter().flat_map(|row| row.options).map(|(own, _)| own).collect();
-        assert_eq!(all.len(), 2 + 2 * KNOWN.len());
+        let all: Vec<Mine> = rows(USUAL_NOZZLE).into_iter().flat_map(|row| row.options).map(|(own, _)| own).collect();
+        assert_eq!(all.len(), 2 * KNOWN.len());
         assert!(all.iter().enumerate().all(|(at, own)| !all[..at].contains(own) && !name_of(own).is_empty() && Mine::of(&own.id()).as_ref() == Some(own)));
     }
 
@@ -287,16 +357,16 @@ mod tests {
         let few = r##"# note
 {"app":{"token":"x"},"models":[{"vendor":"BBL","model":"Bambu Lab A1","nozzle_diameter":"0.4"},{"vendor":"BBL","model":"Bambu Lab A1 mini"}],"presets":{"machine":"Bambu Lab A1 mini 0.4 nozzle"}}
 # MD5 checksum 1"##;
-        assert_eq!(likely(&models_in(few)), [chosen("Bambu Lab A1", 1), built_in(A1_MINI)]);
-        let all = format!(r#"{{"models":[{}],"presets":{{"machine":"Anycubic Kobra X 0.4 nozzle"}}}}"#, vec![r#"{"model":"Anycubic Kobra 2"}"#; 16].join(","));
+        assert_eq!(likely(&models_in(few)), [own("Bambu Lab A1", 1), built_in(A1_MINI)]);
+        let all = format!(r#"{{"models":[{}],"presets":{{"machine":"Anycubic Kobra X 0.4 nozzle"}}}}"#, vec![r#"{"model":"Anycubic Kobra 4"}"#; 16].join(","));
         assert_eq!(likely(&models_in(&all)), [built_in(KOBRA_X)]);
         assert!(models_in("").is_empty() && models_in("{").is_empty() && likely(&["Prusa MK4".to_owned()]).is_empty());
     }
 
     #[test]
     fn a_file_of_a_known_printer_offers_it_with_enough_colors() {
-        assert_eq!(offered_for("Bambu Lab A1", 4), Some(chosen("Bambu Lab A1", 4)));
-        assert_eq!(offered_for("Bambu Lab A1", 1), Some(chosen("Bambu Lab A1", 1)));
-        assert_eq!((offered_for("Bambu Lab A1 mini", 1), offered_for("Prusa MK4", 1)), (None, None));
+        assert_eq!(offered_for("Bambu Lab A1", "0.4", 4), Some(own("Bambu Lab A1", 4)));
+        assert_eq!(offered_for("Bambu Lab A1", "0.4", 1), Some(own("Bambu Lab A1", 1)));
+        assert_eq!((offered_for("Bambu Lab A1 mini", "0.4", 1), offered_for("Prusa MK4", "0.4", 1)), (None, None));
     }
 }

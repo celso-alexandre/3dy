@@ -161,6 +161,8 @@ save_colors = "A file holds up to {limit} colors, and the plates use {needed}"
 price = "I couldn't store the price"
 
 [machine]
+nozzle = "Nozzle"
+untried = "The Kobra X and the A1 mini, with 0.4 mm nozzles, are the best tested in 3dy. On any other, watch the first print."
 which = "Which printers do you have?"
 to_slice = "To slice for these, 3dy uses their own programs:"
 install = "Install {app}"

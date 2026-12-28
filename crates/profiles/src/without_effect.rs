@@ -8,7 +8,7 @@ use crate::text::{fill, text};
 
 const PURGE_TARGETS: [&str; 3] = ["flush_into_infill", "flush_into_objects", "flush_into_support"];
 const BAMBU: &str = "bambu_lab_";
-const KOBRA_X_FAMILY: &str = "kobra_x";
+const ANYCUBIC: [&str; 2] = ["kobra_x", "anycubic_"];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum WithoutEffect {
@@ -31,8 +31,12 @@ fn read(source: &'static str) -> HashMap<&'static str, WithoutEffect> {
     lines.map(|line| line.split_once(' ').map_or((line, WithoutEffect::UnknownToProgram), |(key, other)| (key, WithoutEffect::OtherSetting(other)))).collect()
 }
 
+pub fn purges_by_itself(machine: &MachineId) -> bool {
+    ANYCUBIC.iter().any(|start| machine.0.starts_with(start))
+}
+
 fn list(machine: &MachineId) -> Option<&'static HashMap<&'static str, WithoutEffect>> {
-    if machine.0.starts_with(KOBRA_X_FAMILY) {
+    if purges_by_itself(machine) {
         Some(&KOBRA_X)
     } else if machine.0 == A1_MINI || machine.0.starts_with(BAMBU) {
         Some(&MINI)
@@ -71,7 +75,7 @@ mod tests {
 
     #[test]
     fn every_listed_setting_has_a_reason_and_no_replacement_is_listed() {
-        for name in ["kobra_x", "kobra_x7", A1_MINI] {
+        for name in ["kobra_x", "kobra_x7", "kobra_x_n06", "anycubic_kobra_s1_4", A1_MINI] {
             let machine = MachineId(name.into());
             let keys = settings_without_effect(&machine);
             assert!(keys.len() > 200);

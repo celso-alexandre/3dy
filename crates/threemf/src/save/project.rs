@@ -21,6 +21,13 @@ pub const NEW_VERSION: &str = "02.08.00.00";
 const PRINTER_MULTIPLIER: &str = "printer_flush_multiplier";
 const KOBRA_X_MULTIPLIER: f64 = 0.7;
 
+fn is_anycubic(values: &Map<String, Value>) -> bool {
+    ["printer_model", "printer_settings_id"]
+        .iter()
+        .filter_map(|key| values.get(*key).and_then(from_json))
+        .any(|value| first(&value).to_ascii_lowercase().contains("anycubic"))
+}
+
 fn is_kobra_x(values: &Map<String, Value>) -> bool {
     ["printer_model", "printer_settings_id"]
         .iter()
@@ -331,8 +338,8 @@ impl ProjectEdit<'_> {
         }
         let own_multiplier = values.get(PRINTER_MULTIPLIER).and_then(from_json);
         if position == Position::Printer
-            && is_kobra_x(values)
-            && own_multiplier.is_some_and(|value| first(&value).trim().parse() != Ok(KOBRA_X_MULTIPLIER))
+            && (is_kobra_x(values) || is_anycubic(values))
+            && own_multiplier.is_some_and(|value| first(&value).trim().parse() != Ok(if is_kobra_x(values) { KOBRA_X_MULTIPLIER } else { 1.0 }))
         {
             wanted.insert(PRINTER_MULTIPLIER);
         }
@@ -360,7 +367,7 @@ impl ProjectEdit<'_> {
             .unwrap_or(&plate.settings.purge.multiplier);
         let mut differs = multipliers().any(|text| amount(text) != amount(multiplier));
         let has_own_key = values.contains_key(PRINTER_MULTIPLIER);
-        if is_kobra_x(values) && !has_own_key {
+        if (is_kobra_x(values) || is_anycubic(values)) && !has_own_key {
             put(values, PRINTER_MULTIPLIER, &one(multiplier.clone()));
         }
         if original.values.is_empty() || *multiplier != original.multiplier() {

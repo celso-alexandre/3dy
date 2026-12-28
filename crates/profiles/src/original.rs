@@ -5,7 +5,7 @@ use std::sync::Arc;
 use slicer_model::{Document, Profile, ProfileId, ProfileKind, ProfileUse, SettingValue, Settings};
 use slicer_project::same_value;
 
-use crate::catalog::{ANYCUBIC_SLICER, BAMBU_STUDIO, Catalog, as_saved, default_value, kind_name, value};
+use crate::catalog::{ANYCUBIC_SLICER, BAMBU_STUDIO, Catalog, default_value, kind_name, saved, value};
 use crate::intent::{Intent, TOWER_POSITION, intent};
 use crate::vendor::Vendor;
 
@@ -111,8 +111,8 @@ impl Library {
             return copies.clone();
         }
         let copies = self.vendors.iter().filter_map(|vendor| {
-            let values = names_of(name).find_map(|name| vendor.resolve(profile.kind, &name))?;
-            Some(Copy { source: vendor.source.clone(), version: vendor.version.clone(), values: as_saved(values) })
+            let values = names_of(name).find_map(|name| saved(vendor, profile.kind, &name))?;
+            Some(Copy { source: vendor.source.clone(), version: vendor.version.clone(), values })
         });
         let copies = Arc::new(copies.collect::<Vec<_>>());
         self.cache.borrow_mut().insert(key, copies.clone());

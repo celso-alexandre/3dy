@@ -161,6 +161,8 @@ save_colors = "Un archivo admite hasta {limit} colores, y las placas usan {neede
 price = "No pude guardar el precio"
 
 [machine]
+nozzle = "Boquilla"
+untried = "La Kobra X y la A1 mini, con boquilla de 0,4 mm, son las más probadas en 3dy. En las demás, vigila la primera impresión."
 which = "¿Qué impresoras tienes?"
 to_slice = "Para laminar, 3dy usa sus propios programas:"
 install = "Instalar {app}"

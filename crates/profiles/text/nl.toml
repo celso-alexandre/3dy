@@ -1,6 +1,7 @@
 [machine]
 kobra_x = "Kobra X"
 kobra_x_ace = "Kobra X met ACE"
+with_ace = "{printer} met ACE"
 a1_mini = "A1 mini"
 kobra_place = "Kobra {number}"
 ace_place = "ACE {number}"

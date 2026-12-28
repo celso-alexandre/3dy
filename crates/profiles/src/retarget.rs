@@ -21,6 +21,8 @@ const FALLBACK_HEIGHT: f64 = 0.2;
 const HEIGHT_TOLERANCE: f64 = 1e-9;
 const SPECIAL_PROCESS: &str = "High Quality";
 const SUPPORT_SWITCHES: [&str; 2] = ["enable_support", "raft_layers"];
+const FOLLOWS_NOZZLE: [&str; 4] = ["bottom_shell_layers", "initial_layer_print_height", "layer_height", "top_shell_layers"];
+const NORMAL_SHARE_OF_NOZZLE: f64 = 0.5;
 const THICKEST_SHARE_OF_NOZZLE: f64 = 0.8;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -169,6 +171,7 @@ struct Work<'a> {
     target: &'a Target,
     printer: &'a Printer,
     is_same_printer: bool,
+    wider: Option<f64>,
     changes: Vec<Change>,
     kept: Vec<Kept>,
 }
@@ -180,7 +183,8 @@ impl<'a> Work<'a> {
         let nozzle = effective(document, &plate.settings.printer, "nozzle_diameter").map(first).and_then(number::parse);
         let wanted = value(&printer.installed.profile.values, "nozzle_diameter").and_then(number::parse);
         let is_same_printer = model == Some(printer.model()) && nozzle == wanted;
-        Self { document, plate, target, printer, is_same_printer, changes: Vec::new(), kept: Vec::new() }
+        let wider = nozzle.zip(wanted).filter(|(old, new)| *old > 0.0 && (old - new).abs() > HEIGHT_TOLERANCE).map(|(old, new)| new / old);
+        Self { document, plate, target, printer, is_same_printer, wider, changes: Vec::new(), kept: Vec::new() }
     }
 
     fn run(mut self, used: &BTreeSet<SlotIndex>) -> Retargeted {
@@ -280,13 +284,18 @@ impl<'a> Work<'a> {
     fn process(&mut self) -> ProfileUse {
         let old = &self.plate.settings.process;
         let printer = self.printer;
-        let wanted_height = effective(self.document, old, "layer_height").map(first).and_then(number::parse);
+        let wanted_height = effective(self.document, old, "layer_height").map(first).and_then(number::parse).map(|height| height * self.wider.unwrap_or(1.0));
         let named = [self.name(old), parent(self.document, old)]
             .into_iter()
             .filter(|_| self.is_same_printer)
             .find_map(|name| printer.processes.iter().find(|installed| installed.profile.name == name.trim()));
         let owned = printer.processes.iter().find(|installed| installed.id == old.profile);
-        let chosen = owned.or(named).unwrap_or_else(|| closest(printer, wanted_height.unwrap_or(FALLBACK_HEIGHT)));
+        let new_nozzle = value(&printer.installed.profile.values, "nozzle_diameter").and_then(number::parse).unwrap_or(0.0);
+        let usual = effective(self.document, &self.plate.settings.printer, "default_print_profile").map(first).unwrap_or_default();
+        let is_usual = !usual.is_empty() && [self.name(old), parent(self.document, old)].iter().any(|name| name.trim() == usual) && !old.changes.contains_key("layer_height");
+        let is_normal = |height: f64| is_usual || (height - new_nozzle * NORMAL_SHARE_OF_NOZZLE).abs() < HEIGHT_TOLERANCE;
+        let normal = self.wider.and(wanted_height).filter(|height| is_normal(*height)).map(|_| printer.normal_process());
+        let chosen = owned.or(named).or(normal).unwrap_or_else(|| closest(printer, wanted_height.unwrap_or(FALLBACK_HEIGHT)));
         self.replace(Section::Process, old, chosen);
         let normal = &chosen.profile.values;
         let mut changes = Settings::new();
@@ -304,6 +313,8 @@ impl<'a> Work<'a> {
             let Some(value) = effective(self.document, old, key) else { continue };
             if first(value) == AUTOMATIC && owned.is_none() {
                 self.drop(Section::Process, normal, (&key.to_owned(), value), DropReason::Automatic);
+            } else if self.wider.is_some() && (FOLLOWS_NOZZLE.contains(&key) || !old.changes.contains_key(key)) {
+                self.drop(Section::Process, normal, (&key.to_owned(), value), DropReason::MachineDependent);
             } else if key == "layer_height" {
                 let value = self.within_limits(value);
                 self.keep(Section::Process, normal, key, &value, &mut changes);

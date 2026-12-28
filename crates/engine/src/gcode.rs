@@ -154,7 +154,9 @@ pub struct Sliced {
     pub layers: Vec<Layer>,
     pub objects: Vec<PrintedObject>,
     pub changes: Vec<ColorChange>,
+    pub switches: usize,
     pub laid: BTreeMap<(u8, Share), f64>,
+    pub primed: BTreeMap<u8, f64>,
     pub laid_by_kind: BTreeMap<(u8, Kind), f64>,
     pub laid_by_object: BTreeMap<(u16, u8), f64>,
     pub tower_by_layer: BTreeMap<(usize, u8), f64>,
@@ -200,14 +202,29 @@ pub fn duration(text: &str) -> Option<f64> {
 struct Hidden {
     purged: f64,
     is_purging: bool,
+    pushed: f64,
+}
+
+const SHORTEST_UNLOADING: f64 = 10.0;
+
+struct Unseen {
+    change: usize,
+    hidden: Hidden,
 }
 
 impl Hidden {
     fn run(&mut self, line: &[u8]) {
         let first = line.split(|byte| *byte == b';').find(|part| !part.trim_ascii().is_empty()).unwrap_or_default();
         let mut words = first.split(|byte| *byte == b' ').filter(|word| !word.is_empty());
-        if self.is_purging && words.next() == Some(b"G1") {
-            self.purged += words.find_map(|word| number(word.strip_prefix(b"E")?)).unwrap_or(0.0);
+        if words.next() != Some(b"G1") {
+            return;
+        }
+        let length = words.find_map(|word| number(word.strip_prefix(b"E")?)).unwrap_or(0.0);
+        if self.is_purging {
+            self.purged += length;
+        }
+        if length > 0.0 || length <= -SHORTEST_UNLOADING {
+            self.pushed += length;
         }
     }
 }
@@ -233,6 +250,7 @@ struct Reader {
     hidden: Option<Hidden>,
     flushed: f64,
     flush_from: Option<u8>,
+    unseen: Vec<Unseen>,
 }
 
 pub fn read(mut input: impl BufRead) -> io::Result<Sliced> {
@@ -251,6 +269,7 @@ pub fn read(mut input: impl BufRead) -> io::Result<Sliced> {
         hidden: None,
         flushed: 0.0,
         flush_from: None,
+        unseen: Vec::new(),
     };
     let mut line = Vec::new();
     loop {
@@ -265,6 +284,7 @@ pub fn read(mut input: impl BufRead) -> io::Result<Sliced> {
             None => reader.command(text),
         }
     }
+    reader.count_unseen();
     let mut sliced = reader.sliced;
     sliced.is_complete = sliced.settings.contains_key("total filament used [g]")
         || sliced.settings.contains_key("filament used [g]")
@@ -331,14 +351,9 @@ impl Reader {
         } else if comment == b"FLUSH_END" {
             let Some(hidden) = self.hidden.take() else { return };
             let Some(to) = self.tool else { return };
-            let unseen = if hidden.purged > 0.01 { hidden.purged } else { 0.0 };
-            let purged = self.flushed + unseen;
-            if unseen > 0.0 {
-                *self.sliced.laid.entry((to, Share::Purge)).or_default() += unseen;
-                *self.sliced.laid_by_kind.entry((to, Kind::Purge)).or_default() += unseen;
-            }
             let layer = self.sliced.layers.len().saturating_sub(1);
-            let change = ColorChange { layer, from: self.flush_from, to, purged };
+            let change = ColorChange { layer, from: self.flush_from, to, purged: self.flushed };
+            self.unseen.push(Unseen { change: self.sliced.changes.len(), hidden });
             self.sliced.changes.push(change);
         } else if let Some(name) = comment.strip_prefix(b"printing object ") {
             self.start_object(&String::from_utf8_lossy(name));
@@ -388,6 +403,30 @@ impl Reader {
         let settings = &mut self.sliced.settings;
         if settings.len() < MOST_SETTINGS && key.len() < 80 && !settings.contains_key(key) {
             settings.insert(key.to_owned(), value.trim().to_owned());
+        }
+    }
+
+    fn count_unseen(&mut self) {
+        let model = self.sliced.setting("printer_model").unwrap_or_default();
+        let has_own_purge = model.contains("Kobra") && !model.contains("Kobra X");
+        let table = if has_own_purge { self.sliced.numbers("flush_volumes_matrix") } else { Vec::new() };
+        let side = (table.len() as f64).sqrt() as usize;
+        let multiplier = self.sliced.numbers("printer_flush_multiplier").first().copied().unwrap_or(1.0);
+        for Unseen { change, hidden } in std::mem::take(&mut self.unseen) {
+            let ColorChange { from, to, .. } = self.sliced.changes[change];
+            let by_table = || {
+                let from = from.filter(|from| *from != to && !hidden.is_purging)?;
+                let volume = table.get(usize::from(from) * side + usize::from(to)).filter(|_| usize::from(to) < side)?;
+                let diameters = self.sliced.numbers("filament_diameter");
+                let diameter = diameters.get(usize::from(to)).or_else(|| diameters.first()).copied().filter(|diameter| *diameter > 0.0).unwrap_or(1.75);
+                Some(volume * multiplier / (std::f64::consts::PI / 4.0 * diameter * diameter))
+            };
+            let unseen = if has_own_purge { hidden.pushed + by_table().unwrap_or(0.0) } else { hidden.purged };
+            if unseen > 0.01 {
+                self.sliced.changes[change].purged += unseen;
+                *self.sliced.laid.entry((to, Share::Purge)).or_default() += unseen;
+                *self.sliced.laid_by_kind.entry((to, Kind::Purge)).or_default() += unseen;
+            }
         }
     }
 
@@ -444,6 +483,7 @@ impl Reader {
             _ if command[0] == b'T' => {
                 let tool = number(&command[1..]).filter(|tool| tool.fract() == 0.0 && (0.0..MOST_TOOLS as f64).contains(tool));
                 if let Some(tool) = tool {
+                    self.sliced.switches += usize::from(self.tool.is_some_and(|own| own != tool as u8));
                     self.tool = Some(tool as u8);
                 }
             }
@@ -511,6 +551,9 @@ impl Reader {
         let is_arc = matches!(command, b"G2" | b"G3");
         if start[0] == target[0] && start[1] == target[1] && !is_arc {
             return;
+        }
+        if kind.share() == Share::Start {
+            *self.sliced.primed.entry(tool).or_default() += laid;
         }
         if !matches!(kind.share(), Share::Purge | Share::Start)
             && let Some(colors) = self.sliced.colors_by_layer.last_mut()
@@ -590,5 +633,20 @@ mod tests {
             read(text.as_bytes()).expect("read").laid.values().sum::<f64>()
         };
         assert_eq!((laid(""), laid("M620.11 S1 I1 E-18 F1200\n")), (48.0, 30.0));
+    }
+
+    #[test]
+    fn a_printer_that_purges_by_itself_uses_the_table_of_the_file() {
+        let table = "; flush_volumes_matrix = 0,240.528,120.264,0\n; printer_flush_multiplier = 1\n; filament_diameter = 1.75,1.75\n";
+        let read_for = |model: &str, block: &str| {
+            let text = format!("; CHANGE_LAYER\nT0\nM83\n; FLUSH_START\n{block}; FLUSH_END\n{table}; printer_model = {model}\n");
+            read(text.as_bytes()).expect("read").changes[0].purged
+        };
+        let near = |found: f64, wanted: f64| assert!((found - wanted).abs() < 0.01, "{found} instead of {wanted}");
+        near(read_for("Anycubic Kobra S1", ";;; M400 P0\nT1 ; change extruder\n"), 100.0);
+        near(read_for("Anycubic Kobra 3", "T1 ; change extruder\n;;; G1 E-2 F2400\n;;; G1 E-5 F600\n;;; G1 E2 F300\n;;; G1 E2 F300\n;;; G1 E2 F300\n"), 106.0);
+        let spelled = ";;; G1 E-3 F3600\n;;; G1 E-30 F300\n;;; G1 E-30;;; G1 E-30 F300\nT1\n;;; G1 E30 F300\n;;; G1 E34.65 F300\n; 1 + 0 => 50\n;;; G1 E50 F300\n;;; G1 E-2 F3600\n;;; G1 E2 F1800\n";
+        near(read_for("Anycubic Kobra 4", spelled), 56.65);
+        near(read_for("Anycubic Kobra X", spelled), 50.0);
     }
 }

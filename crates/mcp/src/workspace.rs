@@ -218,6 +218,7 @@ pub fn default_machines() -> Vec<Machine> {
         printer_model: model.into(),
         places: places.iter().map(|place| (*place).to_owned()).collect(),
         bed,
+        nozzle: slicer_model::USUAL_NOZZLE.into(),
     };
     let kobra = "Anycubic Kobra X";
     vec![

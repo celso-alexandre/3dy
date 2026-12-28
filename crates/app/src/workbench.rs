@@ -76,6 +76,7 @@ pub enum Field {
 pub struct State {
     pub popup: Option<Popup>,
     pub popup_rect: Option<Rect>,
+    pub nozzle: Option<usize>,
     pub swallow: bool,
     pub first_tab: usize,
     pub tabs_shown_for: (usize, usize),
@@ -839,10 +840,15 @@ impl App {
             };
             ui.painter().rect(card, 7.0, surface, edge, StrokeKind::Inside);
             let ink = if fits || selected { theme.text } else { theme.muted };
-            theme.printer(ui.painter(), Rect::from_min_size(card.min + vec2(9.0, 12.0), vec2(60.0, 60.0)), crate::mine::picture_of(&self.machines[index]), if fits { theme.muted } else { theme.strong_line });
+            let nozzle = crate::mine::unusual_nozzle(&self.machines[index]);
+            let picture = if nozzle.is_some() { Rect::from_min_size(card.min + vec2(15.0, 9.0), vec2(48.0, 48.0)) } else { Rect::from_min_size(card.min + vec2(9.0, 12.0), vec2(60.0, 60.0)) };
+            if let Some(nozzle) = &nozzle {
+                theme.text(ui.painter(), pos2(picture.center().x, picture.max.y + 11.0), Align2::CENTER_CENTER, nozzle, semibold(12.5), ink, 68.0);
+            }
+            theme.printer(ui.painter(), picture, crate::mine::picture_of(&self.machines[index]), if fits { theme.muted } else { theme.strong_line });
             let left = card.min.x + 78.0;
             let width = card.max.x - left - 8.0;
-            theme.text(ui.painter(), pos2(left, card.min.y + 14.0), Align2::LEFT_TOP, &self.machines[index].name, semibold(14.5), ink, width);
+            theme.text(ui.painter(), pos2(left, card.min.y + 14.0), Align2::LEFT_TOP, crate::mine::name_without_nozzle(&self.machines[index]), semibold(14.5), ink, width);
             let problem = if selected { theme.warning } else { theme.muted };
             let (words, tone) = match fit {
                 Fit::Yes if selected => (format!("{}\n{}", text("machine.chosen"), count("machine.places", self.machines[index].places.len())), theme.accent),

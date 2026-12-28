@@ -95,10 +95,21 @@ jobs:
             if (typeof value.mac_arm_down_url === 'string' && value.mac_arm_down_url) return value.mac_arm_down_url;
             for (const inner of Object.values(value)) { const found = find(inner); if (found) return found; }
           };
-          const link = find(box.window.__NUXT__);
-          if (link) console.log(link);
-          else for (const found of [...all.matchAll(/linkUrls|mac_arm_down_url/g)].slice(0, 12))
-            console.error('AROUND', all.slice(Math.max(0, found.index - 300), found.index + 300).replace(/\n/g, ' '));
+          const ask = async () => {
+            const known = find(box.window.__NUXT__);
+            if (known) return known;
+            for (const found of [...all.matchAll(/getNavigateSoftware/g)].slice(0, 4))
+              console.error('AROUND', all.slice(Math.max(0, found.index - 100), found.index + 300).replace(/\n/g, ' '));
+            for (const found of [...all.matchAll(/baseURL/g)].slice(0, 6))
+              console.error('BASE', all.slice(Math.max(0, found.index - 100), found.index + 160).replace(/\n/g, ' '));
+            const paths = [...all.matchAll(/getNavigateSoftware[^"']{0,160}["'](\/[^"']+)["']/g)].map(found => found[1]);
+            for (const path of new Set(paths)) for (const base of ['https://anycubic.com', 'https://anycubic.com/api']) {
+              const answer = await fetch(base + path, { signal: AbortSignal.timeout(20000) }).then(got => got.text()).catch(error => error.message);
+              console.error('ASKED', base + path, answer.slice(0, 300));
+              try { const link = find(JSON.parse(answer)); if (link) return link; } catch {}
+            }
+          };
+          ask().then(link => { if (link) console.log(link); });
           J
           url=$(node link.js); echo "chosen: $url"
           case "$url" in https://*) ;; *) exit 1;; esac
