@@ -188,3 +188,27 @@ pub fn totals(plates: &[Option<&Report>], price: PricePerKilogram, energy: Optio
     }
     totals
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn plastic_laid_before_the_print_explains_a_heavier_official_weight() {
+        let sliced = Sliced { primed: BTreeMap::from([(0, 200.0)]), ..Sliced::default() };
+        let primed = sliced.grams(0, 200.0);
+        let tool = Tool { slot: slicer_model::SlotIndex(0), color: Color { red: 0, green: 0, blue: 0, alpha: 255 }, material: "PLA".into(), name: String::new(), feeder_place: None, is_used: true };
+        let uses = || vec![ToolUse { tool: tool.clone(), grams: Grams { piece: 4.0, ..Grams::default() } }];
+        let near = |found: f64, wanted: f64| assert!((found - wanted).abs() < 0.01, "{found} instead of {wanted}");
+        let mut same = uses();
+        assert!(scale_with_priming(&mut same, &sliced, 4.0));
+        near(same[0].grams.purge, 0.0);
+        let mut heavier = uses();
+        assert!(scale_with_priming(&mut heavier, &sliced, 4.0 + primed));
+        near(heavier[0].grams.piece, 4.0);
+        near(heavier[0].grams.purge, primed);
+        let mut wrong = uses();
+        assert!(!scale_with_priming(&mut wrong, &sliced, 9.0));
+        assert_eq!(wrong, uses());
+    }
+}

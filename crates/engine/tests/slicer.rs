@@ -222,6 +222,11 @@ fn refuses_what_cannot_be_printed_before_starting() {
     let mut other = document(vec![plate("a", four, 1, vec![placement("p", 20.0, 20.0, &[(1, 0)])])], &catalog);
     other.plates[0].machine = Some(MachineId(A1_MINI.into()));
     assert!(matches!(Job::new(request(&other, &catalog, 0)).map(|_| ()), Err(Problem::OtherPrinter { .. })));
+
+    let mut other_nozzle = fine.clone();
+    other_nozzle.plates[0].settings.printer.changes.insert("nozzle_diameter".into(), slicer_model::SettingValue::Many(vec!["0.6".into()]));
+    let refused = Job::new(request(&other_nozzle, &catalog, 0)).map(|_| ());
+    assert!(matches!(&refused, Err(Problem::OtherPrinter { settings, .. }) if settings.ends_with(", 0.6 mm")), "{refused:?}");
 }
 
 #[test]

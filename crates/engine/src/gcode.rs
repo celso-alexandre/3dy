@@ -649,4 +649,18 @@ mod tests {
         near(read_for("Anycubic Kobra 4", spelled), 56.65);
         near(read_for("Anycubic Kobra X", spelled), 50.0);
     }
+
+    #[test]
+    fn a_color_change_purged_in_several_steps_is_counted_once() {
+        let step = "; FLUSH_START\nG1 E10 F500\n; FLUSH_END\n";
+        let text = format!("; CHANGE_LAYER\nT0\nM83\nT1\n{step}{step}{step}T1\nT0\n{step}{step}");
+        let sliced = read(text.as_bytes()).expect("read");
+        assert_eq!((sliced.switches, sliced.changes.len()), (2, 5));
+    }
+
+    #[test]
+    fn plastic_laid_on_the_bed_before_the_print_is_known_apart_from_loading() {
+        let sliced = read(b"T0\nM83\nG1 E50 F200\nG0 X240 E15 F4800\nG0 Y15 E1.5 F1200\n; FEATURE: Outer wall\n; CHANGE_LAYER\nG1 X10 Y10 E3\n".as_slice()).expect("read");
+        assert_eq!(sliced.primed.get(&0), Some(&16.5));
+    }
 }

@@ -35,13 +35,30 @@ jobs:
         if: always()
         run: |
           if target/debug/slicer-app.exe .github/ports/cube.3mf; then echo "it opened"; exit 1; fi
+      - run: python -m pip install --quiet pillow
+        if: always()
+      - name: Break out of the lock
+        if: always()
+        run: |
+          cargo build --locked -p slicer-guard --example locked
+          mkdir -p /c/3dy-test; cp target/debug/examples/locked.exe target/debug/slicer-app.exe /c/3dy-test/
+          /c/3dy-test/locked.exe probes | tee probes.txt
+          sed '1,/with the lock/d' probes.txt | tr -d '\r' > inside.txt
+          test "$(grep -c possible inside.txt)" = 1; grep -q "own folder: possible" inside.txt; test "$(grep -c refused inside.txt)" = 6
+      - name: The window inside the lock
+        if: always()
+        run: |
+          place="$(/c/3dy-test/locked.exe folder | tr -d '\r' | tr '\\' /)"; echo "$place"; mkdir -p "$place/shots"; cp .github/ports/cube.3mf "$place/cube.3mf"
+          for way in "start" "start-with-children" "start no-dropping"; do
+            set -- $way; name="locked-${2:-$1}"
+            echo "=== $name"; if [ -n "${2:-}" ]; then export THREEDY_NO_DROPPING=1; fi
+            LOCKED="C:/3dy-test/locked.exe|$1" timeout 150 python .github/ports/drive.py C:/3dy-test/slicer-app.exe "$place/cube.3mf" "$place/shots/$name" || echo "FAILED $name"
+          done
       - name: Official slicers
         if: always()
         run: |
           curl -fsSLo bambu.zip "$BAMBU.zip" && 7z x -y -o"C:/Program Files/Bambu Studio" bambu.zip >/dev/null
           choco install anycubic-slicer-next -y --no-progress >choco.txt || tail -20 choco.txt
-      - run: python -m pip install --quiet pillow
-        if: always()
       - run: python .github/ports/drive.py target/debug/slicer-app.exe .github/ports/cube.3mf shots/bambu
         if: always()
       - run: python .github/ports/drive.py target/debug/slicer-app.exe .github/ports/cube-kobra.3mf shots/anycubic

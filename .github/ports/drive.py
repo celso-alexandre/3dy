@@ -5,7 +5,8 @@ program, cube, folder = (os.path.abspath(path) for path in sys.argv[1:4])
 os.makedirs(folder, exist_ok=True)
 environment = dict(os.environ, THREEDY_WITHOUT_PROTECTION="for tests only", THREEDY_LANGUAGE="en", THREEDY_SMALL_COMPUTER="1", RUST_BACKTRACE="1")
 errors = open(os.path.join(folder, "errors.txt"), "w")
-app = subprocess.Popen([program, "--commands", cube], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors, env=environment)
+start = os.environ.get("LOCKED", "").split("|") if os.environ.get("LOCKED") else []
+app = subprocess.Popen([*start, program, "--commands", cube], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors, env=environment)
 lines = queue.Queue()
 threading.Thread(target=lambda: [lines.put(line.decode("utf-8", "replace").rstrip()) for line in app.stdout], daemon=True).start()
 
@@ -68,6 +69,10 @@ def shot(name):
 try:
     until("the cube is open", lambda state: "tabs=1 " in state and "opening=0" in state and "items=1" in state, 90)
     shot("1-open")
+    if start:
+        say("quit")
+        app.wait(20)
+        raise SystemExit(0)
     say("slice")
     state = until("the plate is sliced", lambda state: " sliced=" in state and " sliced=0 " not in state, 150)
     print("     ", state[state.index(" slicing="):][:120])

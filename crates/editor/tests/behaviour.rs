@@ -102,6 +102,19 @@ fn reordering_and_merging_keep_colors_and_purge_together() {
 }
 
 #[test]
+fn settings_for_another_nozzle_are_settings_of_another_printer() {
+    let found = |nozzle: &str| {
+        let mut document = document();
+        let plate = document.plates.iter_mut().find(|plate| plate.machine == machine("kobra_x")).expect("a plate");
+        plate.settings.printer.changes.insert("nozzle_diameter".into(), SettingValue::Many(vec![nozzle.into()]));
+        let mut editor = Editor::new(document);
+        editor.set_machines(machines());
+        editor.problems().iter().filter(|problem| problem.code() == "printer_mismatch").count()
+    };
+    assert_eq!((found("0.4"), found("0.6")), (0, 1));
+}
+
+#[test]
 fn too_many_colors_is_a_problem_but_choosing_a_small_machine_is_refused() {
     let mut editor = editor();
     let add = Command::AddColor { plate: plate_id("p1").into(), slot: slot(COLORS[7]) };
