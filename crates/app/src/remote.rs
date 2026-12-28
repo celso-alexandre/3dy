@@ -18,6 +18,7 @@ fn next_line(input: &mut impl BufRead) -> Option<String> {
         return None;
     }
     line.pop();
+    line.pop_if(|last| *last == b'\r');
     String::from_utf8(line).ok()
 }
 
@@ -42,7 +43,7 @@ mod tests {
 
     #[test]
     fn endless_input_is_not_kept() {
-        let mut input = std::io::BufReader::new(b"state\nshot a b\n".chain(std::io::repeat(0)));
+        let mut input = std::io::BufReader::new(b"state\r\nshot a b\n".chain(std::io::repeat(0)));
         assert_eq!(next_line(&mut input).as_deref(), Some("state"));
         assert_eq!(next_line(&mut input).as_deref(), Some("shot a b"));
         assert_eq!(next_line(&mut input), None);

@@ -121,7 +121,10 @@ impl OwnSlicing {
         if let Some(slicer) = self.slicer.get() {
             return Ok(slicer);
         }
-        let slicer = Slicer::standard().map_err(|problem| refusal(&problem))?;
+        let mut slicer = Slicer::standard().map_err(|problem| refusal(&problem))?;
+        if crate::remote::IS_AVAILABLE && std::env::var_os("THREEDY_SMALL_COMPUTER").is_some() {
+            (slicer.limits.least_memory, slicer.limits.keep_free) = (1 << 30, 0);
+        }
         Ok(self.slicer.get_or_init(|| slicer))
     }
 

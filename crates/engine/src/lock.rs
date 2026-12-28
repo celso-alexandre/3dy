@@ -201,6 +201,7 @@ mod tests {
         std::fs::remove_dir_all(&homes).expect("cleaned");
     }
 
+    #[cfg(unix)]
     #[test]
     fn a_second_slice_waits_and_says_for_whom() {
         let folder = std::env::temp_dir().join(format!("slicer-lock-{}", std::process::id()));

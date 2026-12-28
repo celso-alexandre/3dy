@@ -1,17 +1,17 @@
 """Opens the real window with a cube, slices it with the official program, saves it and keeps pictures."""
-import os, queue, subprocess, sys, threading, time
+import base64, io, os, queue, subprocess, sys, threading, time
 
 program, cube, folder = (os.path.abspath(path) for path in sys.argv[1:4])
 os.makedirs(folder, exist_ok=True)
-environment = dict(os.environ, THREEDY_WITHOUT_PROTECTION="for tests only", THREEDY_LANGUAGE="en", RUST_BACKTRACE="1")
+environment = dict(os.environ, THREEDY_WITHOUT_PROTECTION="for tests only", THREEDY_LANGUAGE="en", THREEDY_SMALL_COMPUTER="1", RUST_BACKTRACE="1")
 errors = open(os.path.join(folder, "errors.txt"), "w")
-app = subprocess.Popen([program, "--commands", cube], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors, env=environment, text=True, encoding="utf-8", bufsize=1)
+app = subprocess.Popen([program, "--commands", cube], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=errors, env=environment)
 lines = queue.Queue()
-threading.Thread(target=lambda: [lines.put(line.rstrip()) for line in app.stdout], daemon=True).start()
+threading.Thread(target=lambda: [lines.put(line.decode("utf-8", "replace").rstrip()) for line in app.stdout], daemon=True).start()
 
 
 def say(line):
-    app.stdin.write(line + "\n")
+    app.stdin.write((line + "\n").encode())
     app.stdin.flush()
 
 
@@ -44,9 +44,25 @@ def until(what, is_true, seconds):
 
 
 def shot(name):
+    path = os.path.join(folder, name + ".ppm")
+    for _ in range(6):
+        time.sleep(1)
+        say("shot " + path)
+        end = time.time() + 8
+        while time.time() < end and not os.path.exists(path):
+            time.sleep(0.3)
+        if os.path.exists(path):
+            break
+    else:
+        print("NO PICTURE", name, flush=True)
+        return
     time.sleep(1)
-    say("shot " + os.path.join(folder, name + ".ppm"))
-    print("shot", name, answer("shot"), flush=True)
+    from PIL import Image
+    picture = Image.open(path).convert("RGB")
+    picture.thumbnail((900, 900))
+    small = io.BytesIO()
+    picture.save(small, "JPEG", quality=60)
+    print("PICTURE", os.path.basename(folder), name, base64.b64encode(small.getvalue()).decode(), flush=True)
 
 
 try:

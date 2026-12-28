@@ -40,6 +40,8 @@ jobs:
         run: |
           curl -fsSLo bambu.zip "$BAMBU.zip" && 7z x -y -o"C:/Program Files/Bambu Studio" bambu.zip >/dev/null
           choco install anycubic-slicer-next -y --no-progress >choco.txt || tail -20 choco.txt
+      - run: python -m pip install --quiet pillow
+        if: always()
       - run: python .github/ports/drive.py target/debug/slicer-app.exe .github/ports/cube.3mf shots/bambu
         if: always()
       - run: python .github/ports/drive.py target/debug/slicer-app.exe .github/ports/cube-kobra.3mf shots/anycubic
@@ -75,11 +77,19 @@ jobs:
         continue-on-error: true
         run: |
           curl -fsSL https://anycubic.com/slicerNextDownload -o page.html; wc -c page.html
-          grep -oE "https?:[^\"' <>]+\.(dmg|exe|pkg|zip)" page.html | sort -u | head -20
-          url=$(grep -oE "https?:[^\"' <>]+\.dmg" page.html | grep -iE 'arm|apple|universal|silicon' | head -1); echo "chosen: $url"
+          cat page.html > all.txt
+          for script in $(grep -oE '(src|href)="[^"]+\.js[^"]*"' page.html | sed -E 's/^(src|href)="//; s/"$//' | head -40); do
+            case "$script" in //*) script="https:$script";; /*) script="https://anycubic.com$script";; esac
+            case "$script" in https://*anycubic*) echo "== $script" >> all.txt; curl -fsSL "$script" >> all.txt || true; echo >> all.txt;; esac
+          done
+          grep -oE "https?:[^\"' <>\\]+\.dmg" all.txt | sort -u | head -10
+          grep -oiE '.{80}(dmg|slicerNext|getVersion|/api/[a-z/]+).{80}' all.txt | sort -u | head -25 | cut -c1-240
+          url=$(grep -oE "https?:[^\"' <>\\]+\.dmg" all.txt | grep -iE 'arm|apple|universal|silicon' | head -1); echo "chosen: $url"; test -n "$url"
           curl -fsSLo anycubic.dmg "$url"
           yes | PAGER=cat hdiutil attach -nobrowse -mountpoint /tmp/anycubic anycubic.dmg | tail -3
           ls /tmp/anycubic; cp -R /tmp/anycubic/*.app /Applications/; ls -d /Applications/*nycubic*/Contents/MacOS/*
+      - run: python3 -m pip install --quiet --break-system-packages pillow
+        if: always()
       - run: python3 .github/ports/drive.py target/debug/slicer-app .github/ports/cube.3mf shots/bambu
         if: always()
       - run: python3 .github/ports/drive.py target/debug/slicer-app .github/ports/cube-kobra.3mf shots/anycubic
