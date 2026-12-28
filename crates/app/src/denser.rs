@@ -99,7 +99,7 @@ impl App {
             eprintln!("refused {error}");
         }
         if !matches!(result, Some(Ok(_))) {
-            self.ui.notice = Some(text("app.not_done").to_owned());
+            self.ui.notice = Some(text("alert.changed").to_owned());
         }
     }
 

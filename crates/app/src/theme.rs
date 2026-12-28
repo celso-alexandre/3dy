@@ -344,6 +344,7 @@ impl Theme {
                 let corners = [vec2(-3.6, -5.2), vec2(5.4, 0.0), vec2(-3.6, 5.2)].map(|corner| center + corner);
                 painter.add(Shape::convex_polygon(corners.to_vec(), color, Stroke::NONE));
             }
+            Icon::Check => path(&[(-4.0, 0.2), (-1.2, 3.0), (4.2, -3.2)]),
             Icon::Close => {
                 path(&[(-3.6, -3.6), (3.6, 3.6)]);
                 path(&[(3.6, -3.6), (-3.6, 3.6)]);
@@ -391,6 +392,7 @@ impl Theme {
 
 #[derive(Clone, Copy)]
 pub enum Icon {
+    Check,
     Play,
     Close,
     Plus,

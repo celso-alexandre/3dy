@@ -114,7 +114,7 @@ impl App {
         self.later(move || dialogs::choose_open(&folder), move |app, answer| match answer {
             Some(Answer::File(path)) => app.replace_from(tab, object, path),
             Some(Answer::Cancelled) => {}
-            _ => app.ui.notice = Some(text("join.no_dialog").to_owned()),
+            _ => app.alert(text("join.no_dialog").to_owned(), None),
         });
     }
 
@@ -132,13 +132,13 @@ impl App {
         self.later(read, move |app, opened| match opened {
             Some((Ok(other), path, stamp)) => app.ask_which_part(Swap { tab, object, part: None, is_whole: false, name, path, stamp, other, model: None, size: SizeFrom::default() }),
             Some((Err(error), path, _)) => app.swap_failed(open_message(&error, &path)),
-            None => app.swap_failed(text("app.not_done").to_owned()),
+            None => app.swap_failed(text("alert.swap_lost").to_owned()),
         });
     }
 
     fn swap_failed(&mut self, words: String) {
         self.replacing.working = None;
-        self.ui.notice = Some(words);
+        self.alert(words, None);
     }
 
     fn work_out_swap(&mut self, swap: Swap) {
@@ -163,9 +163,9 @@ impl App {
                 Some(Err(ReplaceProblem::NothingNew)) => app.swap_failed(text("replace.nothing_new").to_owned()),
                 Some(Err(problem)) => {
                     eprintln!("not replaced: {problem:?}");
-                    app.swap_failed(text("app.not_done").to_owned());
+                    app.swap_failed(text("alert.swap_lost").to_owned());
                 }
-                None => app.swap_failed(text("app.not_done").to_owned()),
+                None => app.swap_failed(text("alert.swap_lost").to_owned()),
             }
         });
     }
@@ -186,7 +186,7 @@ impl App {
         let batch = slicer_mcp::kept_clear(&file.editor, &slicer_mcp::my_machines(), batch);
         if let Err(error) = file.editor.run(batch) {
             eprintln!("refused {error}");
-            self.ui.notice = Some(text("app.not_done").to_owned());
+            self.alert(crate::telling::refusal(&error.kind), None);
             return;
         }
         self.refresh_or_prepare();
@@ -247,7 +247,7 @@ impl App {
         self.later(move || dialogs::choose_open(&folder), move |app, answer| match answer {
             Some(Answer::File(path)) => app.replace_project_from(tab, plate, path),
             Some(Answer::Cancelled) => {}
-            _ => app.ui.notice = Some(text("join.no_dialog").to_owned()),
+            _ => app.alert(text("join.no_dialog").to_owned(), None),
         });
     }
 
@@ -260,8 +260,8 @@ impl App {
             app.replacing.working = None;
             let other = match opened {
                 Some(Ok(other)) => other,
-                Some(Err(words)) => return app.ui.notice = Some(words),
-                None => return app.ui.notice = Some(text("app.not_done").to_owned()),
+                Some(Err(words)) => return app.alert(words, None),
+                None => return app.alert(text("alert.swap_lost").to_owned(), None),
             };
             let filled = || other.plates.iter().filter(|own| !own.placements.is_empty());
             match plate {
@@ -294,7 +294,7 @@ impl App {
             let machine = document.plates.iter().find_map(|plate| plate.machine.clone());
             let target = slicer_mcp::printer_catalog().ok().zip(machine.as_ref()).and_then(|(catalog, machine)| catalog.target(machine));
             replace_project(&document, plate.as_ref(), &other, &Wish::default(), target, &machines).map_err(|problem| {
-                let key = if problem == ProjectProblem::NothingAlike { "replace.nothing_alike" } else { "app.not_done" };
+                let key = if problem == ProjectProblem::NothingAlike { "replace.nothing_alike" } else { "alert.swap_lost" };
                 text(key).to_owned()
             })
         };
@@ -303,8 +303,8 @@ impl App {
             let is_same = app.tabs.iter().position(|own| own.id == tab).is_some_and(|at| app.file_at(at).editor.revision() == revision);
             match found {
                 Some(Ok(replaced)) if is_same => app.project_replaced(&tab, is_one_plate, replaced),
-                Some(Err(words)) => app.ui.notice = Some(words),
-                _ => app.ui.notice = Some(text("app.not_done").to_owned()),
+                Some(Err(words)) => app.alert(words, None),
+                _ => app.alert(text("alert.changed").to_owned(), None),
             }
         });
     }
@@ -328,7 +328,7 @@ impl App {
             let batch = slicer_mcp::kept_clear(&file.editor, &slicer_mcp::my_machines(), batch);
             if let Err(error) = file.editor.run(batch) {
                 eprintln!("refused {error}");
-                self.ui.notice = Some(text("app.not_done").to_owned());
+                self.alert(crate::telling::refusal(&error.kind), None);
                 break;
             }
         }

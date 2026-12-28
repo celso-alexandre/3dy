@@ -90,7 +90,7 @@ impl App {
             Some(Answer::File(path)) if is_picture(&path) => app.make_from_picture(id, plate, path),
             Some(Answer::File(path)) => app.join_file(id, path, into),
             Some(Answer::Cancelled) => {}
-            _ => app.ui.notice = Some(text("join.no_dialog").to_owned()),
+            _ => app.alert(text("join.no_dialog").to_owned(), None),
         });
     }
 
@@ -145,11 +145,12 @@ impl App {
     fn joined(&mut self, done: Option<(Added, Joined)>, failure: Option<(Failure, PathBuf)>) {
         self.adding.working = None;
         let Some((added, joined)) = done else {
-            self.ui.notice = Some(match failure {
+            let words = match failure {
                 Some((Failure::Open(error), path)) => open_message(&error, &path),
                 Some((Failure::Join(JoinProblem::NothingToAdd), path)) => open_message(&OpenError::Empty, &path),
-                _ => text("app.not_done").to_owned(),
-            });
+                _ => text("alert.refused").to_owned(),
+            };
+            self.alert(words, None);
             return;
         };
         let Some(at) = self.tabs.iter().position(|tab| tab.id == added.tab) else { return };

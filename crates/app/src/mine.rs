@@ -162,9 +162,10 @@ impl App {
     }
 
     pub fn install_program(&mut self, program: &'static str) {
-        self.later(move || slicer_guard::open_page_of(program), |app, opened| {
+        self.later(move || slicer_guard::open_page_of(program), move |app, opened| {
             if opened != Some(true) {
-                app.ui.notice = Some(text("app.not_done").to_owned());
+                let app_name = text(if program == BAMBU_PROGRAM { "machine.bambu_app" } else { "machine.anycubic_app" });
+                app.alert(fill("alert.page", &[("app", app_name)]), None);
             }
         });
     }

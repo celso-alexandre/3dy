@@ -63,7 +63,7 @@ impl App {
 
     pub fn commands_bar(&mut self, ui: &mut Ui, rect: Rect) {
         let plate = self.tabs[self.active].plate;
-        if self.ui.notice.is_some() || self.oversize().is_some() || self.result_of(plate).is_none() || !self.has_quiet_commands() {
+        if self.ui.telling.alert.is_some() || self.oversize().is_some() || self.result_of(plate).is_none() || !self.has_quiet_commands() {
             return;
         }
         let theme = self.theme;

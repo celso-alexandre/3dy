@@ -83,7 +83,7 @@ impl App {
     pub fn accept_link(&mut self, address: &str) {
         let name = match slicer_links::Link::read(address) {
             Ok(link) => link.name().to_owned(),
-            Err(refusal) => return self.ui.notice = Some(refusal.message()),
+            Err(refusal) => return self.alert(refusal.message(), None),
         };
         let rows = &mut self.arriving.rows;
         rows.retain(|row| row.failure.is_none() || row.name != name);
@@ -92,11 +92,11 @@ impl App {
             return;
         }
         if active.count() >= MOST_AT_ONCE {
-            return self.ui.notice = Some(slicer_links::Refusal::TooMany.message());
+            return self.alert(slicer_links::Refusal::TooMany.message(), None);
         }
         match self.arriving.ask(&json!({"accept": address})) {
             Some((id, link)) => self.arriving.rows.push(Row { id, name, address: address.to_owned(), received: 0, total: None, failure: None, link: Some(link) }),
-            None => self.ui.notice = Some(crate::text::text("links.unavailable").to_owned()),
+            None => self.alert(crate::text::text("links.unavailable").to_owned(), None),
         }
     }
 
@@ -107,7 +107,7 @@ impl App {
                 self.desk.open(PathBuf::from(path));
             }
             if let Some(words) = message["refused"].as_str() {
-                self.ui.notice = Some(words.to_owned());
+                self.alert(words.to_owned(), None);
             }
             if let Some(is_on) = message["handler"]["on"].as_bool() {
                 self.arriving.switch = Some((is_on, message["handler"]["note"].as_str().map(str::to_owned)));

@@ -535,7 +535,7 @@ impl App {
                             self.measure_after(tab, open.clone());
                         }
                     }
-                    None => self.ui.notice = Some(text("app.not_done").to_owned()),
+                    None => self.ui.notice = Some(text("alert.changed").to_owned()),
                 }
                 return;
             }
@@ -763,7 +763,8 @@ impl App {
             self.handed.retain(|given| given.id != id);
         }
         let next = text(if name == text("machine.bambu_app") { "check.next_bambu" } else { "check.next_anycubic" });
-        self.ui.notice = Some(fill(key, &[("app", name), ("next", next), ("rolls", rolls)]));
+        let words = fill(key, &[("app", name), ("next", next), ("rolls", rolls)]);
+        if ["check.handed", "check.handed_unsure"].contains(&key) { self.tell(words, None) } else { self.alert(words, None) }
     }
 
     pub fn show_layer(&mut self, layer: usize) {
@@ -812,7 +813,7 @@ impl App {
             }
             None => {
                 self.work.layers = None;
-                self.ui.notice = Some(text("layers.unreadable").to_owned());
+                self.alert(text("layers.unreadable").to_owned(), None);
             }
         }
     }

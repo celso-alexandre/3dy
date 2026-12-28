@@ -790,7 +790,7 @@ impl App {
                 eprintln!("painting work failed");
                 (painting.running, painting.is_reading, painting.is_reviewing) = (None, false, false);
                 painting.forget();
-                self.ui.notice = Some(text("app.not_done").to_owned());
+                self.alert(text("alert.painting_lost").to_owned(), None);
             }
         }
     }
@@ -1001,7 +1001,7 @@ impl App {
         for (color, slot) in colors.iter_mut().zip(task.slots) {
             let Some(slot) = slot else { continue };
             let Some((id, commands)) = edits::color_for(document, plate, placement, slot, highest, ColorId(look.same.0[0])) else {
-                self.ui.notice = Some(text("app.not_done").to_owned());
+                self.ui.notice = Some(text("alert.no_color").to_owned());
                 return;
             };
             *color = id.0;
@@ -1461,7 +1461,6 @@ impl App {
         self.painting_overlay(ui, canvas);
         self.painting_shelf(ui, shelf);
         ui.painter().line_segment([shelf.left_top(), shelf.right_top()], Stroke::new(1.0, self.theme.line));
-        self.notice_bubble(ui, canvas);
         self.view_buttons(ui, canvas);
         let theme = self.theme;
         let Some(painting) = &self.painting else { return };

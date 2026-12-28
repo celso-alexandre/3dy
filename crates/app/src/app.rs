@@ -787,7 +787,7 @@ impl App {
     fn tell_unprotected(&mut self) {
         let Some(tab) = self.tabs.get(self.active) else { return };
         if !std::mem::replace(&mut self.prices_told, true) && self.desk.workspace().damaged_prices().is_some() {
-            self.ui.notice = Some(text("error.prices_damaged").to_owned());
+            self.alert(text("error.prices_damaged").to_owned(), None);
             return;
         }
         let problem = self.desk.workspace().unprotected(&tab.id);
@@ -795,7 +795,7 @@ impl App {
             return;
         }
         let key = if matches!(problem, Some(slicer_mcp::Unprotected::DiskFull)) { text("recover.disk_full") } else { text("recover.not_written") };
-        self.ui.notice = Some(key.to_owned());
+        self.alert(key.to_owned(), Some(crate::telling::Remedy::SaveElsewhere));
     }
 
     fn tell_purge(&mut self) {
@@ -808,9 +808,9 @@ impl App {
         }
         let towers = &self.file().towers;
         if !towers.without_place.is_empty() {
-            self.ui.notice = Some(text("app.tower_without_place").to_owned());
-        } else if !towers.moved.is_empty() && self.ui.notice.is_none() {
-            self.ui.notice = Some(text("app.tower_moved").to_owned());
+            self.alert(text("app.tower_without_place").to_owned(), None);
+        } else if !towers.moved.is_empty() {
+            self.tell(text("app.tower_moved").to_owned(), None);
         }
     }
 
@@ -851,7 +851,7 @@ impl App {
         }
         self.first_shown.take_if(|first| *first == id);
         if let Some(is_recovered) = repeated {
-            self.ui.notice = Some(text(if is_recovered { "app.repeated_recovered" } else { "app.repeated_unclear" }).to_owned());
+            self.alert(text(if is_recovered { "app.repeated_recovered" } else { "app.repeated_unclear" }).to_owned(), None);
         }
     }
 
@@ -975,6 +975,7 @@ impl App {
         let position = |app: &Self, id: &str| app.tabs.iter().position(|tab| tab.id == id);
         match event {
             WindowEvent::Opened { tab, was_open, .. } => {
+                self.ui.telling.solved(|remedy| *remedy == crate::telling::Remedy::ChooseFile);
                 if was_open && position(self, &tab).is_some() {
                     self.waiting_to_show = Some(tab);
                 }
@@ -1009,7 +1010,7 @@ impl App {
             }
             WindowEvent::OpenFailed { path, error } => {
                 eprintln!("open failed: {error:?}");
-                self.ui.notice = Some(open_message(&error, &path));
+                self.alert(open_message(&error, &path), Some(crate::telling::Remedy::ChooseFile));
             }
             WindowEvent::Filled { tab, count } => {
                 self.filling = false;
@@ -1050,7 +1051,7 @@ impl App {
             WindowEvent::SliceFailed { tab, plate, refusal } => self.sliced(&tab, &plate, Some(refusal)),
             WindowEvent::PricesNotSaved { error } => {
                 eprintln!("prices not saved: {error}");
-                self.ui.notice = Some(text("error.price").to_owned());
+                self.alert(text("error.price").to_owned(), None);
             }
             WindowEvent::Saved { tab, path } => {
                 self.start.redraw(&self.painter, self.desk.workspace().tabs().iter().find(|file| file.id == tab).map(|file| file.editor.document()), &path);
@@ -1059,7 +1060,8 @@ impl App {
                 if std::mem::take(&mut self.tabs[at].close_after_save) && !self.file_at(at).is_unsaved() {
                     self.close_tab(at);
                 }
-                self.ui.notice = Some(text("file.saved").to_owned());
+                self.ui.telling.saved = Some(Instant::now());
+                self.ui.telling.solved(|remedy| *remedy == crate::telling::Remedy::SaveElsewhere);
             }
             WindowEvent::SaveNeedsAnswer { tab, question, .. } => {
                 let Some(at) = position(self, &tab) else { return };
@@ -1079,7 +1081,7 @@ impl App {
                     self.show_tab(at);
                     return self.choose_new_name(ctx.clone());
                 }
-                self.ui.notice = Some(save_message(&error));
+                self.alert(save_message(&error), Some(crate::telling::Remedy::SaveElsewhere));
             }
         }
     }
@@ -1116,7 +1118,7 @@ impl App {
         self.preview = None;
         if let Err(error) = &result {
             eprintln!("refused {error}");
-            self.ui.notice = Some(text("app.not_done").to_owned());
+            self.ui.notice = Some(crate::telling::refusal(&error.kind));
         }
         result.is_ok()
     }

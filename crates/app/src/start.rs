@@ -427,7 +427,6 @@ impl App {
             }
             ui.add_space(MARGIN - GAP);
         });
-        self.notice_bubble(ui, rect);
     }
 
     fn open_card(&mut self, ui: &mut Ui, card: Rect) {

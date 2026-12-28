@@ -92,7 +92,7 @@ impl App {
             Ok(commands) => {
                 self.run(text("step.loose"), commands, None);
             }
-            Err(_) => self.ui.notice = Some(text("app.not_done").to_owned()),
+            Err(_) => self.ui.notice = Some(text("alert.changed").to_owned()),
         }
         false
     }

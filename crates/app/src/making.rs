@@ -97,14 +97,15 @@ impl App {
 
     pub fn follow_makings(&mut self, ctx: &egui::Context) {
         if let Some(problem) = self.desk.workspace_mut().take_never_begun().pop() {
-            self.ui.notice = Some(problem);
+            self.alert(problem, None);
         }
         if let Some(made) = self.desk.workspace_mut().take_made().pop() {
             let is_here = self.tabs.get(self.active).is_some_and(|tab| tab.id == made.tab);
-            self.ui.notice = Some(match made.doubts {
+            let words = match made.doubts {
                 0 => fill("making.ready", &[("name", &made.name)]),
                 _ => fill("making.ready_check", &[("name", &made.name)]),
-            });
+            };
+            self.tell(words, (!is_here).then(|| crate::telling::Remedy::ShowTab(made.tab.clone())));
             if made.doubts > 0 && is_here {
                 self.open_check();
             }

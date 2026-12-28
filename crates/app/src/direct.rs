@@ -341,7 +341,7 @@ impl App {
             self.desk.workspace().note_print_state(&job, state, is_seen_ending, percent);
         }
         if let Some(words) = said.pop() {
-            self.ui.notice = Some(words);
+            self.tell(words, None);
         }
         let waiting: Vec<String> =
             self.direct.own.iter().filter(|own| own.contact.is_none() && !own.is_asking && own.asked.is_none_or(|at| at.elapsed() > AGAIN)).map(|own| own.printer.id.clone()).collect();
@@ -456,7 +456,7 @@ impl App {
         }
         self.later(move || from_helper(|door| slicer_printers::remove(door, &id)), |app, removed| {
             if !matches!(removed, Some(Ok(true))) {
-                app.ui.notice = Some(text("app.not_done").to_owned());
+                app.alert(text("alert.printer_stays").to_owned(), None);
             }
             app.read_printers();
         });
@@ -488,7 +488,7 @@ impl App {
                     return app.read_printers();
                 }
                 Some(Ok(Err(problem))) => problem.words(),
-                _ => text("app.not_done").to_owned(),
+                _ => text("alert.refused").to_owned(),
             };
             if let Some(Panel::Add(adding)) = &mut app.direct.panel {
                 (adding.is_working, adding.problem) = (false, Some(problem));

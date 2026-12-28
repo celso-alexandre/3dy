@@ -152,7 +152,6 @@ impl App {
                 }
             }
         }
-        self.notice_bubble(ui, area);
         if !is_over {
             self.direct.shelf = Some(shelf);
         }

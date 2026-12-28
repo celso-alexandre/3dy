@@ -336,7 +336,6 @@ impl App {
             Task::Lay => self.lay_overlay(ui, rect, pixel.filter(|_| is_free)),
             Task::Cut => self.cut_overlay(ui, rect),
         }
-        self.notice_bubble(ui, rect);
         let back = Rect::from_min_size(pos2(rect.max.x - 116.0, rect.min.y + 12.0), vec2(102.0, 34.0));
         let is_escape = !had_popup && self.ui.popup.is_none() && ui.input(|input| input.key_pressed(egui::Key::Escape));
         if self.shaping.is_some() && (self.button(ui, back, "shape back", text("app.back"), false) || is_escape) {

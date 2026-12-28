@@ -81,7 +81,7 @@ pub struct State {
     pub first_tab: usize,
     pub tabs_shown_for: (usize, usize),
     pub notice: Option<String>,
-    notice_shown: Option<(String, Instant)>,
+    pub telling: crate::telling::Telling,
     offer: Option<Offer>,
     editing: Option<(Field, String, bool)>,
     whole_file: bool,
@@ -361,10 +361,7 @@ impl App {
                 self.ui.swallow = outside;
             }
         }
-        if ui.input(|i| i.pointer.any_pressed()) {
-            self.ui.notice = None;
-        }
-        self.fade_notice(&ctx);
+        self.note_press(&ctx);
         if !matches!(self.ui.popup, Some(Popup::Roll { .. })) {
             self.ui.roll_focused = None;
         }
@@ -429,6 +426,7 @@ impl App {
         if self.tabs.is_empty() && matches!(self.ui.popup, Some(Popup::Path { .. } | Popup::Recover { .. } | Popup::Theme { .. } | Popup::Language { .. } | Popup::MyPrinters { .. })) {
             self.popups(&ctx, full, body);
         }
+        self.show_messages(&ctx, free);
         self.ui.last_cursor = ctx.output(|o| o.cursor_icon);
         let left: Vec<(Rect, Instant)> = self.ui.last_controls.iter().filter(|(name, _, _)| !self.ui.controls.iter().any(|(other, _, _)| other == name)).map(|(_, rect, _)| (*rect, Instant::now())).collect();
         self.ui.gone.retain(|(_, since)| since.elapsed() < Duration::from_secs(1));
@@ -436,21 +434,6 @@ impl App {
         self.ui.last_controls = std::mem::take(&mut self.ui.controls);
         self.ui.last_covers = std::mem::take(&mut self.ui.covers);
         self.ui.was_print_shown = std::mem::take(&mut self.ui.is_print_shown);
-    }
-
-    fn fade_notice(&mut self, ctx: &egui::Context) {
-        const SHORTEST: u64 = 6;
-        const LETTERS_A_SECOND: usize = 9;
-        let known = self.ui.notice_shown.take().filter(|(words, _)| Some(words) == self.ui.notice.as_ref());
-        let Some(words) = self.ui.notice.clone() else { return };
-        let (_, since) = known.unwrap_or_else(|| (words.clone(), Instant::now()));
-        let shown = Duration::from_secs(SHORTEST.max((words.chars().count() / LETTERS_A_SECOND) as u64));
-        if since.elapsed() >= shown {
-            self.ui.notice = None;
-        } else {
-            self.ui.notice_shown = Some((words, since));
-            ctx.request_repaint_after(shown - since.elapsed());
-        }
     }
 
     fn welcome(&mut self, ui: &mut Ui, rect: Rect) {
@@ -594,8 +577,12 @@ impl App {
             let fill = if response.is_pointer_button_down_on() { theme.pressed } else if response.hovered() { theme.raised } else { theme.panel };
             ui.painter().rect(rect, 4.0, fill, Stroke::new(1.0, theme.strong_line), StrokeKind::Inside);
         }
-        let label = if saving { text("file.saving") } else { text("file.save") };
-        let ink = if enabled { theme.text } else { theme.muted.gamma_multiply(0.7) };
+        let is_saved = !enabled && !saving && self.was_just_saved();
+        let label = if saving { text("file.saving") } else if is_saved { text("file.saved") } else { text("file.save") };
+        let ink = if is_saved { theme.accent } else if enabled { theme.text } else { theme.muted.gamma_multiply(0.7) };
+        if is_saved {
+            theme.icon(ui.painter(), rect.left_center() + vec2(8.0, 0.0), Icon::Check, theme.accent);
+        }
         theme.text(ui.painter(), rect.center(), Align2::CENTER_CENTER, label, medium(13.0), ink, 80.0);
         if response.clicked() {
             self.save(ui.ctx());
@@ -969,7 +956,7 @@ impl App {
         match self.desk.workspace_mut().printer_change(&id, &plate, &machine) {
             Ok(change) => self.use_printer(index, change.commands.clone(), &change),
             Err(PrinterRefusal::TooManyColors { .. }) => self.offer_merge(index),
-            Err(PrinterRefusal::NoSuchPlate | PrinterRefusal::NoSuchMachine) => self.ui.notice = Some(text("app.not_done").to_owned()),
+            Err(PrinterRefusal::NoSuchPlate | PrinterRefusal::NoSuchMachine) => self.ui.notice = Some(text("alert.changed").to_owned()),
         }
     }
 
@@ -1153,17 +1140,6 @@ impl App {
         }
     }
 
-    pub fn notice_bubble(&self, ui: &Ui, rect: Rect) {
-        let theme = self.theme;
-        if let Some(notice) = self.ui.notice.clone() {
-            const SIDE: f32 = 200.0;
-            let galley = ui.painter().layout(notice, medium(13.0), theme.on_bar, (rect.width() - 2.0 * SIDE).max(240.0));
-            let bar = Rect::from_center_size(pos2(rect.center().x, rect.min.y + self.space_for_claude() + 20.0 + galley.size().y / 2.0), galley.size() + vec2(28.0, 16.0));
-            ui.painter().rect_filled(bar, 5.0, theme.bar);
-            ui.painter().galley(bar.min + vec2(14.0, 8.0), galley, theme.on_bar);
-        }
-    }
-
     pub fn view_buttons(&mut self, ui: &mut Ui, rect: Rect) {
         let theme = self.theme;
         let mut x = rect.max.x - 10.0;
@@ -1234,7 +1210,6 @@ impl App {
             self.measure(ui, rect);
         }
         self.view_buttons(ui, rect);
-        self.notice_bubble(ui, rect);
         self.offer_bar(ui, rect);
         self.notices_bar(ui, rect);
         self.commands_bar(ui, rect);
@@ -1856,7 +1831,7 @@ impl App {
 
     fn notices_bar(&mut self, ui: &mut Ui, rect: Rect) {
         let tab = &self.tabs[self.active];
-        if tab.notices_hidden || self.ui.notice.is_some() || matches!(self.ui.popup, Some(Popup::Notices)) {
+        if tab.notices_hidden || self.ui.telling.alert.is_some() || matches!(self.ui.popup, Some(Popup::Notices)) {
             return;
         }
         let rows = notices::rows(self.document(), &self.file().notices, &self.file().file_filaments).len();
