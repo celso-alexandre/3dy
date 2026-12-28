@@ -161,6 +161,10 @@ save_colors = "Eine Datei fasst bis zu {limit} Farben, die Platten brauchen {nee
 price = "Ich konnte den Preis nicht speichern"
 
 [machine]
+which = "Welche Drucker hast du?"
+to_slice = "Zum Slicen nutzt 3dy ihre eigenen Programme:"
+install = "{app} installieren"
+needs_app = "Braucht {app}"
 mine = "Deine Drucker"
 mine_hint = "Wähle die, die du hast"
 add = "{machine} hinzufügen"

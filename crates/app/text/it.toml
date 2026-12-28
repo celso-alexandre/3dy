@@ -161,6 +161,10 @@ save_colors = "Un file può avere fino a {limit} colori, e i piatti ne usano {ne
 price = "Non riesco a salvare il prezzo"
 
 [machine]
+which = "Quali stampanti hai?"
+to_slice = "Per elaborare, 3dy usa i loro programmi:"
+install = "Installa {app}"
+needs_app = "Serve {app}"
 mine = "Le tue stampanti"
 mine_hint = "Scegli quelle che hai"
 add = "Aggiungi {machine}"

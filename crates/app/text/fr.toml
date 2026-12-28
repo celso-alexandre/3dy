@@ -161,6 +161,10 @@ save_colors = "Un fichier contient au maximum {limit} couleurs, et les plateaux 
 price = "Je n'ai pas pu enregistrer le prix"
 
 [machine]
+which = "Quelles imprimantes avez-vous ?"
+to_slice = "Pour trancher, 3dy utilise leurs programmes :"
+install = "Installer {app}"
+needs_app = "Nécessite {app}"
 mine = "Vos imprimantes"
 mine_hint = "Choisissez celles que vous avez"
 add = "Ajouter {machine}"

@@ -1,5 +1,8 @@
+use std::io::Read;
+use std::sync::OnceLock;
+
 use eframe::egui::{self, Align2, Rect, Stroke, StrokeKind, Ui, pos2, vec2};
-use slicer_mcp::{Mine, mine, my_machines, save_mine, set_mine};
+use slicer_mcp::{Mine, has_chosen, mine, my_machines, save_mine, set_mine};
 use slicer_model::{Machine, MachineId};
 use slicer_profiles::{A1_MINI, Choice, KNOWN, KOBRA_X, KOBRA_X_ACE};
 
@@ -57,7 +60,85 @@ fn name_of(own: &Mine) -> String {
     machine.or_else(|| slicer_mcp::default_machines().into_iter().find(|machine| machine.id == own.id())).map(|machine| machine.name).unwrap_or_default()
 }
 
+const BAMBU_PROGRAM: &str = "com.bambulab.BambuStudio";
+const ANYCUBIC_PROGRAM: &str = "com.anycubic.AnycubicSlicer";
+const LARGEST_SETTINGS: u64 = 8 << 20;
+const MOST_LIKELY_OWN: usize = 6;
+
+static FIRST_START: OnceLock<bool> = OnceLock::new();
+
+fn is_bambu(own: &Mine) -> bool {
+    own.id().0 == A1_MINI || own.choice().is_some()
+}
+
+fn models_in(settings: &str) -> Vec<String> {
+    let start = settings.find('{').unwrap_or(0);
+    let Some(Ok(value)) = serde_json::Deserializer::from_str(&settings[start..]).into_iter::<serde_json::Value>().next() else { return Vec::new() };
+    let listed: Vec<String> = value["models"].as_array().into_iter().flatten().filter_map(|model| model["model"].as_str()).map(str::to_owned).collect();
+    if (1..=MOST_LIKELY_OWN).contains(&listed.len()) {
+        return listed;
+    }
+    let chosen = value["presets"]["machine"].as_str().and_then(|name| name.rsplit_once(' ').and_then(|(name, _)| name.rsplit_once(' ')));
+    chosen.map(|(model, _)| model.to_owned()).into_iter().collect()
+}
+
+fn likely(models: &[String]) -> Vec<Mine> {
+    let own = |model: &String| match model.as_str() {
+        "Anycubic Kobra X" => Some(built_in(KOBRA_X)),
+        model => rows().into_iter().find(|row| row.name == model).and_then(|row| row.options.into_iter().next()).map(|(own, _)| own),
+    };
+    models.iter().filter_map(own).collect()
+}
+
+pub fn look_for_first_start() {
+    let folder = slicer_mcp::Prices::standard_path().and_then(|path| path.parent().map(std::path::Path::to_path_buf));
+    let is_first = !slicer_mcp::load_mine() && folder.is_some_and(|folder| !folder.exists());
+    let _ = FIRST_START.set(is_first);
+    if !is_first {
+        return;
+    }
+    let read = |folder: std::path::PathBuf| {
+        let file = std::fs::File::open(folder.join(format!("{}.conf", folder.file_name()?.to_str()?))).ok()?;
+        let mut text = String::new();
+        std::io::Read::take(file, LARGEST_SETTINGS).read_to_string(&mut text).ok()?;
+        Some(models_in(&text))
+    };
+    let models: Vec<String> = slicer_profiles::settings_folders().into_iter().filter_map(read).flatten().collect();
+    set_mine(likely(&models));
+}
+
 impl App {
+    pub fn ask_for_printers(&mut self, ctx: &egui::Context) {
+        if FIRST_START.get() == Some(&true) && self.tabs.is_empty() && self.opening == 0 {
+            self.show_my_printers(ctx.content_rect().center());
+        }
+    }
+
+    pub fn needed_program(&self, machine: &Machine) -> Option<(&'static str, &'static str)> {
+        let [has_anycubic, has_bambu] = self.programs;
+        match machine.printer_model.starts_with("Bambu") {
+            true if !has_bambu => Some((BAMBU_PROGRAM, text("machine.bambu_app"))),
+            false if !has_anycubic => Some((ANYCUBIC_PROGRAM, text("machine.anycubic_app"))),
+            _ => None,
+        }
+    }
+
+    pub fn install_program(&mut self, program: &'static str) {
+        self.later(move || slicer_guard::open_page_of(program), |app, opened| {
+            if opened != Some(true) {
+                app.ui.notice = Some(text("app.not_done").to_owned());
+            }
+        });
+    }
+
+    pub fn look_for_programs(&mut self) {
+        let programs = slicer_profiles::installed_programs();
+        if programs != std::mem::replace(&mut self.programs, programs) {
+            slicer_mcp::forget_catalog();
+            self.reload_profiles();
+        }
+    }
+
     pub fn use_printers(&mut self, list: Vec<Mine>) {
         set_mine(list);
         if let Err(error) = save_mine() {
@@ -92,15 +173,26 @@ impl App {
 
     pub fn printers_popup(&mut self, ctx: &egui::Context, screen: Rect, at: egui::Pos2) -> bool {
         let rows = rows();
-        let size = vec2(WIDTH, HEAD + ROW * rows.len() as f32 + 8.0);
-        let list = mine();
+        let is_first = FIRST_START.get() == Some(&true) && self.tabs.is_empty();
+        let list = if is_first && !has_chosen() { Vec::new() } else { mine() };
+        let [has_anycubic, has_bambu] = self.programs;
+        let missing = [(!has_bambu && list.iter().any(is_bambu), BAMBU_PROGRAM, "machine.bambu_app"), (!has_anycubic && list.iter().any(|own| !is_bambu(own)), ANYCUBIC_PROGRAM, "machine.anycubic_app")];
+        let missing: Vec<(&'static str, &'static str)> = missing.into_iter().filter(|(is_missing, ..)| *is_missing).map(|(_, program, name)| (program, text(name))).collect();
+        let foot = if missing.is_empty() { 0.0 } else { 30.0 + 30.0 * missing.len() as f32 };
+        let end = if is_first { 50.0 } else { 8.0 };
+        let head = if is_first { HEAD - 20.0 } else { HEAD };
+        let size = vec2(WIDTH, head + ROW * rows.len() as f32 + foot + end);
+        let mut is_done = false;
+        let at = if is_first { screen.center() - size / 2.0 } else { at };
         let mut wanted = None;
         self.popup_frame(ctx, screen, at, size, |app, ui, rect| {
             let theme = app.theme;
-            theme.text(ui.painter(), rect.min + vec2(16.0, 13.0), Align2::LEFT_TOP, text("machine.mine"), semibold(16.0), theme.text, WIDTH - 32.0);
-            theme.text(ui.painter(), rect.min + vec2(16.0, 36.0), Align2::LEFT_TOP, text("machine.mine_hint"), regular(13.0), theme.muted, WIDTH - 32.0);
+            theme.text(ui.painter(), rect.min + vec2(16.0, 13.0), Align2::LEFT_TOP, text(if is_first { "machine.which" } else { "machine.mine" }), semibold(16.0), theme.text, WIDTH - 32.0);
+            if !is_first {
+                theme.text(ui.painter(), rect.min + vec2(16.0, 36.0), Align2::LEFT_TOP, text("machine.mine_hint"), regular(13.0), theme.muted, WIDTH - 32.0);
+            }
             for (number, row) in rows.iter().enumerate() {
-                let y = rect.min.y + HEAD + ROW * number as f32;
+                let y = rect.min.y + head + ROW * number as f32;
                 ui.painter().line_segment([pos2(rect.min.x + 12.0, y), pos2(rect.max.x - 12.0, y)], Stroke::new(1.0, theme.line));
                 theme.text(ui.painter(), pos2(rect.min.x + 16.0, y + ROW / 2.0), Align2::LEFT_CENTER, &row.name, medium(14.0), theme.text, WIDTH - 2.0 * CHIP - 44.0);
                 for (place, (own, label)) in row.options.iter().enumerate() {
@@ -111,7 +203,26 @@ impl App {
                     }
                 }
             }
+            let mut y = rect.min.y + head + ROW * rows.len() as f32;
+            if !missing.is_empty() {
+                ui.painter().line_segment([pos2(rect.min.x + 12.0, y), pos2(rect.max.x - 12.0, y)], Stroke::new(1.0, theme.line));
+                theme.text(ui.painter(), pos2(rect.min.x + 16.0, y + 17.0), Align2::LEFT_CENTER, text("machine.to_slice"), regular(13.0), theme.muted, WIDTH - 32.0);
+                y += 32.0;
+                for (program, name) in &missing {
+                    if app.link(ui, pos2(rect.min.x + 16.0, y + 2.0), &format!("install {program}"), &fill("machine.install", &[("app", name)])) {
+                        app.install_program(program);
+                    }
+                    y += 30.0;
+                }
+            }
+            if is_first {
+                is_done = app.button(ui, Rect::from_min_size(pos2(rect.max.x - 132.0, rect.max.y - 44.0), vec2(120.0, 34.0)), "printers done", text("file.confirm"), true);
+            }
         });
+        if is_done {
+            let _ = save_mine();
+            return false;
+        }
         if let Some(own) = wanted {
             let mut list = list;
             if !list.contains(&own) {
@@ -169,6 +280,17 @@ mod tests {
         let all: Vec<Mine> = rows().into_iter().flat_map(|row| row.options).map(|(own, _)| own).collect();
         assert_eq!(all.len(), 2 + 2 * KNOWN.len());
         assert!(all.iter().enumerate().all(|(at, own)| !all[..at].contains(own) && !name_of(own).is_empty() && Mine::of(&own.id()).as_ref() == Some(own)));
+    }
+
+    #[test]
+    fn the_printers_of_the_slicers_are_suggested() {
+        let few = r##"# note
+{"app":{"token":"x"},"models":[{"vendor":"BBL","model":"Bambu Lab A1","nozzle_diameter":"0.4"},{"vendor":"BBL","model":"Bambu Lab A1 mini"}],"presets":{"machine":"Bambu Lab A1 mini 0.4 nozzle"}}
+# MD5 checksum 1"##;
+        assert_eq!(likely(&models_in(few)), [chosen("Bambu Lab A1", 1), built_in(A1_MINI)]);
+        let all = format!(r#"{{"models":[{}],"presets":{{"machine":"Anycubic Kobra X 0.4 nozzle"}}}}"#, vec![r#"{"model":"Anycubic Kobra 2"}"#; 16].join(","));
+        assert_eq!(likely(&models_in(&all)), [built_in(KOBRA_X)]);
+        assert!(models_in("").is_empty() && models_in("{").is_empty() && likely(&["Prusa MK4".to_owned()]).is_empty());
     }
 
     #[test]

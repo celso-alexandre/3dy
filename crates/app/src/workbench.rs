@@ -425,7 +425,7 @@ impl App {
         }
         self.arriving_cards(&ctx, free);
         self.claude_presence(&ctx, body);
-        if self.tabs.is_empty() && matches!(self.ui.popup, Some(Popup::Path { .. } | Popup::Recover { .. } | Popup::Theme { .. } | Popup::Language { .. })) {
+        if self.tabs.is_empty() && matches!(self.ui.popup, Some(Popup::Path { .. } | Popup::Recover { .. } | Popup::Theme { .. } | Popup::Language { .. } | Popup::MyPrinters { .. })) {
             self.popups(&ctx, full, body);
         }
         self.ui.last_cursor = ctx.output(|o| o.cursor_icon);
@@ -824,9 +824,10 @@ impl App {
             let view = self.tabs[self.active].view();
             let (selected, foreign, fit) = (view.machine == Some(index), view.machine.is_none(), view.fit(&self.machines[index]));
             let fits = fit == Fit::Yes;
-            let can_merge = matches!(fit, Fit::MissingPlaces(_));
+            let needed = self.needed_program(&self.machines[index]);
+            let can_merge = matches!(fit, Fit::MissingPlaces(_)) && needed.is_none();
             let is_next_step = foreign && fits;
-            let height = if is_next_step { 124.0 } else if can_merge { 104.0 } else { 84.0 };
+            let height = if is_next_step { 124.0 } else if can_merge || needed.is_some() { 104.0 } else { 84.0 };
             let card = Rect::from_min_size(pos2(rect.min.x + 10.0, y), vec2(rect.width() - 20.0, height));
             y = card.max.y + 8.0;
             let response = self.control(ui, card, format!("printer {}", index + 1), fits && !selected, CursorIcon::PointingHand);
@@ -851,6 +852,10 @@ impl App {
                 Fit::MissingPlaces(missing) => (count("machine.missing", missing), problem),
                 Fit::TooBig(over) => (fill("machine.too_big", &[("size", &millimeters(over.ceil()))]), problem),
             };
+            let (words, tone) = match needed {
+                Some((_, app)) => (fill("machine.needs_app", &[("app", app)]), theme.muted),
+                None => (words, tone),
+            };
             let direct = self.printer_line(index);
             let words = match self.known_on(index).filter(|_| !selected && fits) {
                 Some(known) => format!("{}\n{known}", words.lines().next().unwrap_or_default()),
@@ -868,6 +873,11 @@ impl App {
                 ui.painter().rect(button, 4.0, theme.raised, Stroke::NONE, StrokeKind::Inside);
                 ui.painter().rect_filled(button, 4.0, fill);
                 theme.text(ui.painter(), button.center(), Align2::CENTER_CENTER, text("machine.use"), semibold(13.0), theme.on_accent, button.width());
+            }
+            if let Some((program, _)) = needed.filter(|_| !is_next_step)
+                && self.link(ui, pos2(left, card.max.y - 27.0), &format!("install for printer {}", index + 1), &fill("machine.install", &[("app", text(if program.contains("bambu") { "machine.bambu_short" } else { "machine.anycubic_short" }))]))
+            {
+                self.install_program(program);
             }
             if can_merge && self.link(ui, pos2(left, card.max.y - 27.0), &format!("merge for printer {}", index + 1), text("machine.merge_link")) {
                 self.offer_merge(index);

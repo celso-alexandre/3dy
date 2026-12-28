@@ -161,6 +161,10 @@ save_colors = "Un archivo admite hasta {limit} colores, y las placas usan {neede
 price = "No pude guardar el precio"
 
 [machine]
+which = "¿Qué impresoras tienes?"
+to_slice = "Para laminar, 3dy usa sus propios programas:"
+install = "Instalar {app}"
+needs_app = "Necesita {app}"
 mine = "Tus impresoras"
 mine_hint = "Elige las que tienes"
 add = "Añadir {machine}"

@@ -155,6 +155,10 @@ save_colors = "一个文件最多 {limit} 种颜色，而各盘共用了 {needed
 price = "无法保存价格"
 
 [machine]
+which = "您有哪些打印机？"
+to_slice = "切片时 3dy 使用厂商自己的软件："
+install = "安装 {app}"
+needs_app = "需要 {app}"
 mine = "我的打印机"
 mine_hint = "选择您拥有的打印机"
 add = "添加 {machine}"

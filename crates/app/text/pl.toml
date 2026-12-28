@@ -167,6 +167,10 @@ save_colors = "Limit kolorów w pliku to {limit}, a na płytach jest ich {needed
 price = "Nie udało się zapisać ceny"
 
 [machine]
+which = "Jakie masz drukarki?"
+to_slice = "Do cięcia 3dy używa ich własnych programów:"
+install = "Zainstaluj {app}"
+needs_app = "Wymaga {app}"
 mine = "Twoje drukarki"
 mine_hint = "Wybierz te, które masz"
 add = "Dodaj: {machine}"

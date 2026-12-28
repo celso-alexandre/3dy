@@ -161,6 +161,10 @@ save_colors = "Bir dosyaya en fazla {limit} renk sığar, tablalar ise {needed} 
 price = "Fiyatı kaydedemedim"
 
 [machine]
+which = "Hangi yazıcıların var?"
+to_slice = "Dilimlemek için 3dy onların programlarını kullanır:"
+install = "{app} kur"
+needs_app = "{app} gerekiyor"
 mine = "Yazıcıların"
 mine_hint = "Sende olanları seç"
 add = "{machine} ekle"

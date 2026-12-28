@@ -98,3 +98,13 @@ impl From<io::Error> for SandboxError {
         Self::Kernel(error)
     }
 }
+
+pub(crate) fn page_of(identifier: &str) -> Option<&'static str> {
+    match (identifier, cfg!(target_os = "linux")) {
+        ("com.bambulab.BambuStudio", true) => Some("https://flathub.org/apps/com.bambulab.BambuStudio"),
+        ("com.bambulab.BambuStudio", false) => Some("https://bambulab.com/en/download/studio"),
+        ("com.anycubic.AnycubicSlicer", true) => Some("https://github.com/celso-alexandre/anycubic-slicer-next#readme"),
+        ("com.anycubic.AnycubicSlicer", false) => Some("https://anycubic.com/slicerNextDownload"),
+        _ => None,
+    }
+}

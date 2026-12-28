@@ -365,6 +365,7 @@ pub struct App {
     pub dropping: crate::dropping::Dropping,
     pub apart: crate::apart::Apart,
     pub painter: Arc<Painter>,
+    pub programs: [bool; 2],
     pub printer_to_use: Option<((String, PlateId), slicer_model::MachineId)>,
     launches: crate::Launches,
     pub arriving: crate::arriving::Arriving,
@@ -462,6 +463,7 @@ impl App {
             counting: false,
             fits: None,
             painter,
+            programs: slicer_profiles::installed_programs(),
             printer_to_use: None,
             launches,
             reveal: None,
@@ -613,6 +615,11 @@ impl App {
     pub fn open(&mut self, path: PathBuf, ctx: &egui::Context) {
         self.desk.open(path);
         ctx.request_repaint();
+    }
+
+    pub fn reload_profiles(&mut self) {
+        self.profiles = Profiles::Loading;
+        load_profiles(&self.sender, &self.ctx);
     }
 
     pub fn look_for_profiles(&mut self) {
@@ -1843,6 +1850,9 @@ impl eframe::App for App {
             egui::Event::Text(text) if text == " " => !taken,
             egui::Event::WindowFocused(is_focused) => {
                 self.is_focused = *is_focused;
+                if *is_focused {
+                    self.look_for_programs();
+                }
                 if !is_focused {
                     self.navigation.focus_lost();
                 }

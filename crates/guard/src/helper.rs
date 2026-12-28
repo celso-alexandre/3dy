@@ -43,6 +43,7 @@ pub(crate) enum Errand {
     OpenProgram { program: String, name: String },
     HandToProgram { program: String, name: String },
     Reopen { files: Vec<PathBuf>, links: Vec<String> },
+    PageOf { program: String },
     Support,
     Slice(Value),
     Links(Value),
@@ -318,6 +319,7 @@ impl Server {
                 outside::hand_to_program(&program, file.into(), &name, &mut |step| sent = link.send(&step, &[]));
                 sent
             }
+            Errand::PageOf { program } => link.send(&outside::open_page_of(&program), &[]),
             Errand::Reopen { files, links } => link.send(&outside::reopen(&files, &links).is_ok(), &[]),
             Errand::Links(details) => {
                 let Some(_turn) = Turn::take(&self.links, MOST_LINKS) else { return Err(io::ErrorKind::ResourceBusy.into()) };

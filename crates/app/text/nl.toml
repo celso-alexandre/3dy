@@ -161,6 +161,10 @@ save_colors = "In een bestand passen maximaal {limit} kleuren, en de platen gebr
 price = "Ik kon de prijs niet bewaren"
 
 [machine]
+which = "Welke printers heb je?"
+to_slice = "Om te slicen gebruikt 3dy hun eigen programma’s:"
+install = "{app} installeren"
+needs_app = "Heeft {app} nodig"
 mine = "Jouw printers"
 mine_hint = "Kies de printers die je hebt"
 add = "{machine} toevoegen"

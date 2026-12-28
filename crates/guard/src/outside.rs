@@ -7,6 +7,7 @@ use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 
 use rustix::fs::inotify::{self, ReadFlags, WatchFlags};
+use crate::common::page_of;
 pub use crate::common::{Appearance, Chosen, Handed, Notified};
 use crate::helper::{self, Errand};
 
@@ -340,6 +341,14 @@ pub fn open_page(address: &str) -> bool {
     let Some(Ok(mut child)) = opened else { return false };
     std::thread::spawn(move || child.wait());
     true
+}
+
+pub fn open_page_of(identifier: &str) -> bool {
+    match (helper::helper(), page_of(identifier)) {
+        (_, None) => false,
+        (Some(helper), _) => helper.answer(&Errand::PageOf { program: identifier.into() }).unwrap_or(false),
+        (None, Some(page)) => open_page(page),
+    }
 }
 
 pub fn reopen(files: &[PathBuf], links: &[String]) -> io::Result<()> {

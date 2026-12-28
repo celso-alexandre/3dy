@@ -167,6 +167,10 @@ save_colors = "Prea multe culori: plăcile folosesc {needed}, iar un fișier acc
 price = "Nu am putut salva prețul"
 
 [machine]
+which = "Ce imprimante ai?"
+to_slice = "Pentru feliere, 3dy folosește programele lor:"
+install = "Instalează {app}"
+needs_app = "Are nevoie de {app}"
 mine = "Imprimantele tale"
 mine_hint = "Alege-le pe cele pe care le ai"
 add = "Adaugă {machine}"

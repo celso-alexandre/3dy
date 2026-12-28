@@ -155,6 +155,10 @@ save_colors = "파일 하나에는 색을 {limit}개까지 담을 수 있는데,
 price = "가격을 저장하지 못했어요"
 
 [machine]
+which = "어떤 프린터가 있나요?"
+to_slice = "슬라이스할 때 제조사 프로그램을 사용해요:"
+install = "{app} 설치"
+needs_app = "{app} 필요"
 mine = "내 프린터"
 mine_hint = "가지고 있는 프린터를 고르세요"
 add = "{machine} 추가"

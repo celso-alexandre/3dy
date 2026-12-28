@@ -311,6 +311,10 @@ pub fn open_page(address: &str) -> bool {
     is_plain && system::open_page(address)
 }
 
+pub fn open_page_of(identifier: &str) -> bool {
+    crate::common::page_of(identifier).is_some_and(open_page)
+}
+
 pub fn reopen(files: &[PathBuf], links: &[String]) -> io::Result<()> {
     let is_link = |link: &String| LINK_STARTS.iter().any(|start| link.starts_with(start));
     if !files.iter().all(|file| file.is_absolute()) || !links.iter().all(is_link) {

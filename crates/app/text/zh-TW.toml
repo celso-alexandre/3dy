@@ -155,6 +155,10 @@ save_colors = "一個檔案最多 {limit} 種顏色，但各盤總共用了 {nee
 price = "無法儲存價格"
 
 [machine]
+which = "您有哪些印表機？"
+to_slice = "切片時 3dy 使用原廠軟體："
+install = "安裝 {app}"
+needs_app = "需要 {app}"
 mine = "我的印表機"
 mine_hint = "選擇您擁有的印表機"
 add = "新增 {machine}"

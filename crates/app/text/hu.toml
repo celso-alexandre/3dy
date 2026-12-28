@@ -161,6 +161,10 @@ save_colors = "Egy fájlba legfeljebb {limit} szín fér, a tálcákon viszont {
 price = "Nem sikerült elmenteni az árat"
 
 [machine]
+which = "Milyen nyomtatóid vannak?"
+to_slice = "A szeleteléshez a 3dy a saját programjaikat használja:"
+install = "{app} telepítése"
+needs_app = "Kell hozzá: {app}"
 mine = "Nyomtatóid"
 mine_hint = "Válaszd ki, melyek vannak meg"
 add = "Hozzáadás: {machine}"

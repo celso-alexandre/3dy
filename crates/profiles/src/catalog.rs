@@ -284,9 +284,25 @@ impl Application {
         slicer_guard::official(self.installed.split('/').nth(1)?)?.updated_profiles
     }
 
+    fn settings_folder(&self) -> Option<PathBuf> {
+        #[cfg(target_os = "linux")]
+        let updated = Some(PathBuf::from(std::env::var_os("HOME")?).join(self.updated));
+        #[cfg(not(target_os = "linux"))]
+        let updated = self.updated_folder();
+        updated?.parent().map(Path::to_path_buf).filter(|folder| folder.is_dir())
+    }
+
     pub(crate) fn open(&self, folder: &Path) -> Result<Vendor, VendorError> {
         Vendor::from_folder(folder, self.vendor, self.name)
     }
+}
+
+pub fn settings_folders() -> Vec<PathBuf> {
+    [&ANYCUBIC_SLICER, &BAMBU_STUDIO].into_iter().filter_map(Application::settings_folder).collect()
+}
+
+pub fn installed_programs() -> [bool; 2] {
+    [&ANYCUBIC_SLICER, &BAMBU_STUDIO].map(|program| program.folder().is_some())
 }
 
 pub fn updated_folders() -> Vec<PathBuf> {

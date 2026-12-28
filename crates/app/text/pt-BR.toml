@@ -161,6 +161,10 @@ save_colors = "Um arquivo aguenta até {limit} cores, e as mesas usam {needed}"
 price = "Não consegui guardar o preço"
 
 [machine]
+which = "Quais impressoras você tem?"
+to_slice = "Para fatiar, o 3dy usa os programas delas:"
+install = "Instalar {app}"
+needs_app = "Precisa do {app}"
 mine = "Suas impressoras"
 mine_hint = "Escolha as que você tem"
 add = "Adicionar {machine}"

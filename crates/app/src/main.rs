@@ -114,7 +114,7 @@ fn main() -> ExitCode {
     slicer_guard::use_folders_of_this_system();
     let arguments: Vec<OsString> = std::env::args_os().skip(1).collect();
     slicer_language::start(preferences::Preferences::standard().language());
-    slicer_mcp::load_mine();
+    mine::look_for_first_start();
     let is_asked = |names: [&str; 2]| arguments.first().is_some_and(|word| names.iter().any(|name| word == name));
     if is_asked(["--help", "-h"]) {
         println!("{}", text::text("command_line.help").replace("\\n", "\n"));
@@ -249,6 +249,7 @@ fn window(arguments: &[OsString]) -> Result<(), Box<dyn Error>> {
         files.into_iter().for_each(|file| desk.open(file));
         let mut app = app::App::new(creation, desk, my_machines(), painter, slicing, known, listen).ok_or(NO_GRAPHICS)?;
         links.iter().for_each(|link| app.accept_link(link));
+        app.ask_for_printers(&creation.egui_ctx);
         server.listen(owner)?;
         Ok(app)
     })

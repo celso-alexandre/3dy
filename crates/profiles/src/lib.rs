@@ -12,7 +12,7 @@ mod without_effect;
 
 pub use catalog::{
     A1_MINI, Catalog, CatalogError, Choice, Installed, KNOWN, KOBRA_X, KOBRA_X_ACE, Printer, SMOOTH_PLATE, Surface, TEXTURED_PLATE,
-    Target, machine_of, updated_folders,
+    Target, installed_programs, machine_of, settings_folders, updated_folders,
 };
 pub use commands::{
     CommandPlace, Danger, LAYER_CODE, OwnCommand, Safety, heat, hottest, own_commands, settle_commands, use_file_commands, use_normal_commands,

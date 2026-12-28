@@ -63,6 +63,10 @@ pub fn mine() -> Vec<Mine> {
     if known.is_empty() { usual() } else { known.clone() }
 }
 
+pub fn has_chosen() -> bool {
+    !MINE.read().unwrap_or_else(PoisonError::into_inner).is_empty()
+}
+
 pub fn my_machines() -> Vec<Machine> {
     mine().iter().filter_map(Mine::machine).collect()
 }

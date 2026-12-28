@@ -161,6 +161,10 @@ save_colors = "Un fitxer admet fins a {limit} colors, i les plaques en fan servi
 price = "No he pogut guardar el preu"
 
 [machine]
+which = "Quines impressores tens?"
+to_slice = "Per laminar, 3dy fa servir els seus programes:"
+install = "Instal·la {app}"
+needs_app = "Necessita {app}"
 mine = "Les teves impressores"
 mine_hint = "Tria les que tens"
 add = "Afegeix {machine}"

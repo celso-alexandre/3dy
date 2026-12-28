@@ -31,6 +31,10 @@ fn with_mine(mut catalog: Catalog) -> Catalog {
     catalog
 }
 
+pub fn forget_catalog() {
+    *CATALOG.write().unwrap_or_else(PoisonError::into_inner) = None;
+}
+
 pub fn follow_mine() -> Result<&'static Catalog, &'static CatalogError> {
     let catalog = printer_catalog()?;
     let is_known = |own: &crate::mine::Mine| catalog.target(&own.id()).is_some();

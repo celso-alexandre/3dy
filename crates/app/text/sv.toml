@@ -161,6 +161,10 @@ save_colors = "En fil rymmer högst {limit} färger, och plattorna använder {ne
 price = "Jag kunde inte spara priset"
 
 [machine]
+which = "Vilka skrivare har du?"
+to_slice = "För att slica använder 3dy deras egna program:"
+install = "Installera {app}"
+needs_app = "Behöver {app}"
 mine = "Dina skrivare"
 mine_hint = "Välj dem du har"
 add = "Lägg till {machine}"

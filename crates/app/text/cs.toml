@@ -167,6 +167,10 @@ save_colors = "Do souboru se vejde nejvýš tolik barev: {limit}. Na podložkác
 price = "Cenu se nepodařilo uložit"
 
 [machine]
+which = "Jaké máte tiskárny?"
+to_slice = "Ke slicování 3dy používá jejich vlastní programy:"
+install = "Nainstalovat {app}"
+needs_app = "Potřebuje {app}"
 mine = "Vaše tiskárny"
 mine_hint = "Vyberte ty, které máte"
 add = "Přidat {machine}"
