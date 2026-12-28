@@ -82,19 +82,26 @@ jobs:
             case "$script" in //*) script="https:$script";; /*) script="https://anycubic.com$script";; esac
             case "$script" in https://*anycubic*) echo "== $script" >> all.txt; curl -fsSL "$script" >> all.txt || true; echo >> all.txt;; esac
           done
-          grep -oE "https?:[^\"' <>\\]+\.dmg" all.txt | sort -u | head -10
-          python3 - <<'P'
-          import re
-          text = open('all.txt', errors='replace').read()
-          for word in ('slicerNextDownload.macOSdownload")', 'slicerNextDownload.windowsdownload")'):
-              for found in list(re.finditer(re.escape(word), text))[:1]:
-                  print('AROUND', word, text[max(0, found.start() - 1100):found.start()].replace('\n', ' '))
-          for found in list(re.finditer(r'window\.open\(|location\.href\s*=|\$axios\.(get|post)\(', text))[:40]:
-              piece = text[max(0, found.start() - 60):found.end() + 170].replace('\n', ' ')
-              if re.search('soft|slicer|version|download|fdm|mac', piece, re.I):
-                  print('CALL', piece)
-          P
-          url=$(grep -oE "https?:[^\"' <>\\]+\.dmg" all.txt | grep -iE 'arm|apple|universal|silicon' | head -1); echo "chosen: $url"; test -n "$url"
+          cat > link.js <<'J'
+          const fs = require('fs'), vm = require('vm');
+          const page = fs.readFileSync('page.html', 'utf8'), all = fs.readFileSync('all.txt', 'utf8');
+          const box = { window: {} };
+          for (const [, code] of page.matchAll(/<script[^>]*>([^]*?)<\/script>/g))
+            if (code.includes('window.__NUXT__=')) try { vm.runInNewContext(code, box, { timeout: 5000 }); } catch (error) { console.error('page data:', error.message); }
+          const seen = new Set();
+          const find = value => {
+            if (!value || typeof value !== 'object' || seen.has(value)) return;
+            seen.add(value);
+            if (typeof value.mac_arm_down_url === 'string' && value.mac_arm_down_url) return value.mac_arm_down_url;
+            for (const inner of Object.values(value)) { const found = find(inner); if (found) return found; }
+          };
+          const link = find(box.window.__NUXT__);
+          if (link) console.log(link);
+          else for (const found of [...all.matchAll(/linkUrls|mac_arm_down_url/g)].slice(0, 12))
+            console.error('AROUND', all.slice(Math.max(0, found.index - 300), found.index + 300).replace(/\n/g, ' '));
+          J
+          url=$(node link.js); echo "chosen: $url"
+          case "$url" in https://*) ;; *) exit 1;; esac
           curl -fsSLo anycubic.dmg "$url"
           yes | PAGER=cat hdiutil attach -nobrowse -mountpoint /tmp/anycubic anycubic.dmg | tail -3
           ls /tmp/anycubic; cp -R /tmp/anycubic/*.app /Applications/; ls -d /Applications/*nycubic*/Contents/MacOS/*
