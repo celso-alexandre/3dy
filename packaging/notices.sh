@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SOURCE=$1 VENDOR=$2 OUT=$(realpath -m "$3")
+SOURCE=$1 VENDOR=$2 OUT=$(realpath -m "$3") TARGET=${4:-x86_64-unknown-linux-gnu}
 STANDARD=$(cd "$(dirname "$0")/licenses" && pwd)
-ALLOWED=' MIT MIT-0 Apache-2.0 LLVM-exception BSD-2-Clause BSD-3-Clause ISC Zlib Unicode-3.0 Unlicense 0BSD CC0-1.0 OFL-1.1 Ubuntu-font-1.0 '
+ALLOWED=' MIT MIT-0 Apache-2.0 LLVM-exception BSD-2-Clause BSD-3-Clause ISC Zlib BSL-1.0 Unicode-3.0 Unlicense 0BSD CC0-1.0 OFL-1.1 Ubuntu-font-1.0 '
 OPTIONAL=' GPL-2.0-only '
 
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
-(cd "$SOURCE" && cargo tree --locked --offline -p slicer-app -p slicer-printers -e normal --target x86_64-unknown-linux-gnu --prefix none --format '{p}|{l}') |
-    sed 's/ (\*)$//; s/ (proc-macro)|/|/' | grep -v ' (/\|^$' | LC_ALL=C sort -u >"$WORK/crates"
+(cd "$SOURCE" && cargo tree --locked --offline -p slicer-app -p slicer-printers -e normal --target "$TARGET" --prefix none --format '{p}|{l}') |
+    sed 's/ (\*)$//; s/ (proc-macro)|/|/' | grep -v ' (/\| ([A-Za-z]:\|^$' | LC_ALL=C sort -u >"$WORK/crates"
 [ -s "$WORK/crates" ] || { echo "no dependencies found" >&2; exit 1; }
 
 {
