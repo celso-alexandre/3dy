@@ -36,6 +36,7 @@ const BACKGROUND: Rgb = [0xDE, 0xE1, 0xDF];
 const BED: Rgb = [0xC3, 0xC8, 0xC5];
 const BED_LINE: Rgb = [0xB2, 0xB9, 0xB5];
 const BED_SHADOW: Rgb = [0xA7, 0xAD, 0xAA];
+const TOWER: Rgb = [0x5F, 0x69, 0x65];
 const INK: Rgb = [0x1B, 0x21, 0x1F];
 const PAPER: Rgb = [0xFF, 0xFF, 0xFF];
 const SPOT: Rgb = [0xE0, 0x00, 0xC8];
@@ -821,6 +822,25 @@ impl Painter {
     }
 }
 
+fn through(bounds: Bounds, eye: DVec3, ray: DVec3) -> Option<(f64, DVec3)> {
+    let (mut enter, mut leave, mut normal) = (0.0, f64::INFINITY, DVec3::Z);
+    for axis in 0..3 {
+        if ray[axis].abs() < 1e-12 {
+            if eye[axis] < bounds.min[axis] || eye[axis] > bounds.max[axis] {
+                return None;
+            }
+            continue;
+        }
+        let sides = [bounds.min[axis], bounds.max[axis]].map(|side| (side - eye[axis]) / ray[axis]);
+        if sides[0].min(sides[1]) > enter {
+            enter = sides[0].min(sides[1]);
+            normal = DVec3::AXES[axis] * -ray[axis].signum();
+        }
+        leave = leave.min(sides[0].max(sides[1]));
+    }
+    (enter < leave).then_some((enter, normal))
+}
+
 struct Brush<'a> {
     pieces: &'a [&'a Piece],
     targets: &'a [Target<'a>],
@@ -835,14 +855,20 @@ struct Brush<'a> {
 impl Brush<'_> {
     fn color(&self, layer: &Layer, column: usize, row: usize) -> Rgb {
         let cell = row * layer.width + column;
-        let target = layer.target[cell];
-        let ray = || {
-            let scale = self.camera.viewport.x / self.sampled[0] as f64;
-            self.camera.ray(DVec2::new((column as f64 + 0.5) * scale, (row as f64 + 0.5) * scale))
-        };
-        if target == NOTHING {
-            return self.ground(ray(), cell);
+        let scale = self.camera.viewport.x / self.sampled[0] as f64;
+        let ray = self.camera.ray(DVec2::new((column as f64 + 0.5) * scale, (row as f64 + 0.5) * scale));
+        let is_empty = layer.target[cell] == NOTHING;
+        let color = if is_empty { self.ground(ray, cell) } else { self.surface(layer, cell) };
+        let reach = if is_empty { f64::INFINITY } else { 1.0 / f64::from(layer.nearness[cell]) };
+        let tower = self.view.tower.filter(|_| !self.plain).and_then(|tower| through(tower, self.camera.eye, ray));
+        match tower.filter(|(depth, _)| *depth < reach) {
+            Some((_, normal)) => mixed(color, shaded(TOWER, normal, -ray.normalize_or(DVec3::NEG_Z)), 0.5),
+            None => color,
         }
+    }
+
+    fn surface(&self, layer: &Layer, cell: usize) -> Rgb {
+        let target = layer.target[cell];
         let (piece, target) = (self.pieces[target as usize], &self.targets[target as usize]);
         let triangle = layer.triangle[cell] as usize;
         let corners = target.geometry.corners(target.level, triangle).map(|corner| target.transform.transform_point3(corner.as_dvec3()));

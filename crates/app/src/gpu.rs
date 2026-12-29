@@ -192,6 +192,7 @@ struct Flat { @builtin(position) clip: vec4<f32>, @location(0) color: vec3<f32> 
     return Flat(item.view_projection * vec4(position, 1.0), color);
 }
 @fragment fn flat_fragment(v: Flat) -> @location(0) vec4<f32> { return vec4(v.color, 1.0); }
+@fragment fn ghost_fragment(v: Flat) -> @location(0) vec4<f32> { return vec4(v.color, 0.5); }
 
 struct Mark { background: vec4<f32>, line: vec4<f32>, halo: vec4<f32> }
 @group(0) @binding(0) var<uniform> mark: Mark;
@@ -272,6 +273,7 @@ pub struct View {
     pub items: Vec<Item>,
     pub plate: Vec<[f32; 6]>,
     pub lines: Vec<[f32; 6]>,
+    pub ghost: Vec<[f32; 6]>,
     pub paths: Option<Paths>,
 }
 
@@ -358,6 +360,7 @@ pub struct Renderer {
     shadow: wgpu::RenderPipeline,
     plate: wgpu::RenderPipeline,
     line: wgpu::RenderPipeline,
+    ghost: wgpu::RenderPipeline,
     ids: wgpu::RenderPipeline,
     beads: wgpu::RenderPipeline,
     canvas_layout: wgpu::BindGroupLayout,
@@ -458,6 +461,33 @@ impl Renderer {
         let shadow = pipeline(&pieces, &piece_layout, ["shadow_vertex", "shadow_fragment"], triangles, stride, COLOR, samples, Some(false));
         let plate = pipeline(&scene, &layout, ["flat_vertex", "flat_fragment"], triangles, 24, COLOR, samples, Some(false));
         let line = pipeline(&scene, &layout, ["flat_vertex", "flat_fragment"], lines, 24, COLOR, samples, Some(false));
+        let ghost = {
+            let attributes = wgpu::vertex_attr_array![0 => Float32x3, 1 => Float32x3];
+            let buffer = wgpu::VertexBufferLayout { array_stride: 24, step_mode: wgpu::VertexStepMode::Vertex, attributes: &attributes };
+            let layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor { label: None, bind_group_layouts: &[Some(&layout)], immediate_size: 0 });
+            device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+                label: None,
+                layout: Some(&layout),
+                vertex: wgpu::VertexState { module: &scene, entry_point: Some("flat_vertex"), compilation_options: Default::default(), buffers: &[Some(buffer)] },
+                primitive: wgpu::PrimitiveState::default(),
+                depth_stencil: Some(wgpu::DepthStencilState {
+                    format: DEPTH,
+                    depth_write_enabled: Some(false),
+                    depth_compare: Some(wgpu::CompareFunction::LessEqual),
+                    stencil: Default::default(),
+                    bias: Default::default(),
+                }),
+                multisample: wgpu::MultisampleState { count: samples, ..Default::default() },
+                fragment: Some(wgpu::FragmentState {
+                    module: &scene,
+                    entry_point: Some("ghost_fragment"),
+                    compilation_options: Default::default(),
+                    targets: &[Some(wgpu::ColorTargetState { format: COLOR, blend: Some(wgpu::BlendState::ALPHA_BLENDING), write_mask: wgpu::ColorWrites::COLOR })],
+                }),
+                multiview_mask: None,
+                cache: None,
+            })
+        };
         let ids = pipeline(&pieces, &piece_layout, ["mesh_vertex", "id_fragment"], triangles, stride, IDS, 1, Some(true));
         let screen = pipeline(&screen, &screen_layout, ["screen_vertex", "screen_fragment"], triangles, 0, COLOR, 1, None);
         let canvas = pipeline(&sketch, &canvas_layout, ["canvas_vertex", "canvas_fragment"], triangles, 0, COLOR, samples, Some(true));
@@ -500,6 +530,7 @@ impl Renderer {
             shadow,
             plate,
             line,
+            ghost,
             ids,
             beads,
             canvas_layout,
@@ -796,6 +827,7 @@ impl Renderer {
         let flat = self.bind(view, None, 0);
         let plate = self.buffer(bytes(&view.plate), wgpu::BufferUsages::VERTEX);
         let lines = self.buffer(bytes(&view.lines), wgpu::BufferUsages::VERTEX);
+        let ghost = (!view.ghost.is_empty()).then(|| self.buffer(bytes(&view.ghost), wgpu::BufferUsages::VERTEX));
         let coarse = |item: &Item| {
             let level = self.meshes[item.mesh].source.level_for(if self.software() { 12_000 } else { 100_000 } / view.items.len().max(1)).max(item.level);
             if self.pulls { item.level } else { level }
@@ -829,6 +861,12 @@ impl Renderer {
                     pass.set_vertex_buffer(0, buffer.slice(..));
                     pass.draw(0..24, shown.clone());
                 }
+            }
+            if let Some(ghost) = &ghost {
+                pass.set_bind_group(0, &flat, &[]);
+                pass.set_pipeline(&self.ghost);
+                pass.set_vertex_buffer(0, ghost.slice(..));
+                pass.draw(0..view.ghost.len() as u32, 0..1);
             }
         });
         target.id

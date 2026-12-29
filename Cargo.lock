@@ -2913,6 +2913,7 @@ dependencies = [
  "serde_json",
  "slicer-editor",
  "slicer-language",
+ "slicer-layout",
  "slicer-mcp",
  "slicer-model",
  "slicer-package",

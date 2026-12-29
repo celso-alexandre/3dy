@@ -188,7 +188,7 @@ pub struct PlateView {
     pub places: Vec<Place>,
     pub used: BTreeSet<usize>,
     pub items: Vec<PlacementId>,
-    pub reserved: Vec<Footprint>,
+    pub tower: Option<Bounds>,
     pub pieces: Vec<Piece>,
 }
 
@@ -224,21 +224,10 @@ fn corners(value: &SettingValue) -> Vec<[f64; 2]> {
     texts.into_iter().filter_map(point).filter(|point: &[f64; 2]| point.iter().all(|value| value.is_finite())).collect()
 }
 
-fn reserved(document: &Document, plate: &Plate, colors: usize) -> Vec<Footprint> {
-    let printer = effective(&document.profiles, &plate.settings.printer, "bed_exclude_area").map(corners).unwrap_or_default();
-    let low = |axis: usize| printer.iter().map(|corner| corner[axis]).fold(f64::MAX, f64::min);
-    let high = |axis: usize| printer.iter().map(|corner| corner[axis]).fold(f64::MIN, f64::max);
-    let mut reserved = Vec::new();
-    if printer.len() >= 3 && low(0) < high(0) && low(1) < high(1) {
-        reserved.push(Footprint { low: [low(0), low(1)], high: [high(0), high(1)] });
-    }
-    let process = |key: &str| effective(&document.profiles, &plate.settings.process, key).map(first);
-    let number = |key: &str| process(key)?.parse::<f64>().ok().filter(|value| value.is_finite());
-    let has_tower = colors > 1 && process("enable_prime_tower").is_some_and(|value| value == "1" || value == "true");
-    if let (true, Some(x), Some(y), Some(width)) = (has_tower, number("wipe_tower_x"), number("wipe_tower_y"), number("prime_tower_width")) {
-        reserved.push(Footprint { low: [x, y], high: [x + width, y + width] });
-    }
-    reserved
+fn tower(document: &Document, plate: &Plate, pieces: &[Piece]) -> Option<Bounds> {
+    let ([x, y], [width, depth]) = slicer_layout::towers(document, plate)?;
+    let height = pieces.iter().map(|piece| piece.bounds().max.z).reduce(f64::max).filter(|height| *height > 0.0)?;
+    Some(Bounds { min: DVec3::new(x, y, 0.0), max: DVec3::new(x + width, y + depth, height) })
 }
 
 pub fn suggest_machine(machines: &[Machine], model: &str, nozzle: &str, colors: usize) -> Option<usize> {
@@ -298,7 +287,7 @@ impl PlateView {
         let loaded = slicer_project::used_slots(document, plate);
         let places = assign_places(machine.map(|machine| &machines[machine].places[..]), &wanted, &loaded, unnamed);
         let items = plate.placements.iter().map(|placement| placement.id.clone()).collect();
-        Self { id: plate.id.clone(), label: plate.label.clone(), machine, model, nozzle, bed, rolls, places, items, pieces, reserved: reserved(document, plate, used.len()), used }
+        Self { id: plate.id.clone(), label: plate.label.clone(), machine, model, nozzle, bed, rolls, places, items, tower: tower(document, plate, &pieces), pieces, used }
     }
 
     pub fn item_bounds(&self, item: usize) -> Option<Bounds> {

@@ -27,6 +27,7 @@ pub struct Theme {
     pub bed_shadow: [f32; 3],
     pub bed_line: [f32; 3],
     pub bed_edge: [f32; 3],
+    pub tower: [f32; 3],
 }
 
 const fn hex(value: u32) -> Color32 {
@@ -60,6 +61,7 @@ pub const LIGHT: Theme = Theme {
     bed_shadow: part(0xA7ADAA),
     bed_line: part(0xB5BBB8),
     bed_edge: part(0x8B9490),
+    tower: part(0x5F6965),
 };
 
 pub const DARK: Theme = Theme {
@@ -85,6 +87,7 @@ pub const DARK: Theme = Theme {
     bed_shadow: part(0x323836),
     bed_line: part(0x505855),
     bed_edge: part(0x7B8581),
+    tower: part(0xA9B3AF),
 };
 
 fn system_font(script: Script) -> Option<(PathBuf, u32)> {

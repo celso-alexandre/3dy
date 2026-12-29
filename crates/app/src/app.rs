@@ -68,6 +68,29 @@ pub struct Hit {
     pub point: DVec3,
 }
 
+fn box_faces(bounds: Bounds, eye: DVec3, color: [f32; 3]) -> Vec<[f32; 6]> {
+    let mut points = Vec::new();
+    for axis in 0..3 {
+        let light = [0.86, 0.94, 1.08][axis];
+        let shade = color.map(|channel| (channel * light).min(1.0));
+        for (side, is_seen) in [(bounds.min[axis], eye[axis] < bounds.min[axis]), (bounds.max[axis], eye[axis] > bounds.max[axis])] {
+            if !is_seen {
+                continue;
+            }
+            let (first, second) = ((axis + 1) % 3, (axis + 2) % 3);
+            for [along, across] in [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]] {
+                let mut place = DVec3::ZERO;
+                place[axis] = side;
+                place[first] = [bounds.min, bounds.max][along][first];
+                place[second] = [bounds.min, bounds.max][across][second];
+                let [x, y, z] = place.as_vec3().to_array();
+                points.push([x, y, z, shade[0], shade[1], shade[2]]);
+            }
+        }
+    }
+    points
+}
+
 impl Tab {
     fn new(id: String, shapes: Shapes, editor: &Editor, machines: &[Machine]) -> Self {
         let mut tab = Self {
@@ -1272,6 +1295,7 @@ impl App {
             items,
             plate: if bed_shown { vec![corner(0., 0.), corner(1., 0.), corner(1., 1.), corner(0., 0.), corner(1., 1.), corner(0., 1.)] } else { Vec::new() },
             lines,
+            ghost: view.tower.filter(|_| bed_shown).map(|tower| box_faces(tower, camera.eye, theme.tower)).unwrap_or_default(),
         }
     }
 
@@ -1371,6 +1395,7 @@ impl App {
             palette[PALETTE - 2] = shade([accent.r(), accent.g(), accent.b()].map(|channel| f32::from(channel) / 255.0));
             palette[PALETTE - 1][0] = if layers.only_support { 1.0 } else { 0.0 };
             view.items.clear();
+            view.ghost.clear();
             view.paths = Some(Paths { source: Arc::clone(paths), shown: paths.shown(layers.at), palette: Arc::new(palette) });
         }
     }

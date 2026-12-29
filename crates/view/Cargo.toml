@@ -6,6 +6,7 @@ publish.workspace = true
 
 [dependencies]
 slicer-language.workspace = true
+slicer-layout.workspace = true
 slicer-model.workspace = true
 slicer-package.workspace = true
 slicer-editor.workspace = true

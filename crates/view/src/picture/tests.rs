@@ -241,3 +241,25 @@ fn the_same_request_gives_the_same_bytes_and_a_cancelled_one_stops() {
     let layer = PictureRequest { layer: Some(3), ..wanted };
     assert_eq!(painter.draw_with_map(&layer, &Control::default()).err(), Some(Refusal::NotAvailable(Feature::Slicing)));
 }
+
+#[test]
+fn the_purge_tower_is_drawn_where_it_will_stand() {
+    let with_tower = |is_on: &str| {
+        let mut request = request(Subject::Plate(PlateId("a".to_owned())), &["top"]);
+        let process = request.document.profiles.get_mut(&ProfileId("process".to_owned())).expect("a process");
+        let values = [("enable_prime_tower", is_on), ("prime_tower_width", "35"), ("wipe_tower_x", "100"), ("wipe_tower_y", "115")];
+        process.values.extend(values.map(|(key, value)| (key.to_owned(), SettingValue::One(value.to_owned()))));
+        let Drawn { picture, map, .. } = drawn(&painter(), &request);
+        let at = |x: f64, y: f64| map.panels[0].camera.project(DVec3::new(x, y, 0.0)).expect("in front");
+        let places = [at(117.0, 124.0), at(117.0, 93.0)];
+        let (width, _, pixels) = read(&picture);
+        let channels = pixels.len() / (request.size[0] * request.size[1]) as usize;
+        places.map(|place| {
+            let start = (place.y as usize * width as usize + place.x as usize) * channels;
+            pixels[start..start + 3].to_vec()
+        })
+    };
+    let ([tower, bed], [no_tower, same_bed]) = (with_tower("1"), with_tower("0"));
+    assert_eq!(bed, same_bed);
+    assert!(tower[0] + 20 < no_tower[0], "{tower:?} {no_tower:?}");
+}
