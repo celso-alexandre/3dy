@@ -154,13 +154,23 @@ pub fn summary(workspace: &mut Workspace, position: usize) -> Value {
     let others: Vec<Value> = others.collect();
     let sees = workspace.person_sees(&workspace.tabs[position].id);
     let stopped = if workspace.is_taken_over { json!(true) } else { Value::Null };
+    let tab = &workspace.tabs[position];
+    let minutes = |plate: &Plate| workspace.fresh_slice(tab, &plate.id).map(|slice| slice.seconds.div_ceil(60));
+    let minutes: Vec<Option<u64>> = tab.editor.document().plates.iter().take(MOST_PLATES).map(minutes).collect();
     let Workspace { tabs, measures, .. } = workspace;
     let tab = &mut tabs[position];
     let mut aliases = std::mem::take(&mut tab.aliases);
     let document = tab.editor.document();
     let units = units(document, &mut aliases);
     let shown = document.plates.iter().take(MOST_PLATES);
-    let plates: Vec<Value> = shown.map(|own| plate(document, own, measures, &mut aliases)).collect();
+    let mut told = |(own, minutes): (&Plate, Option<u64>)| {
+        let mut plate = plate(document, own, measures, &mut aliases);
+        if let Some(minutes) = minutes {
+            plate["plate_minutes"] = json!(minutes);
+        }
+        plate
+    };
+    let plates: Vec<Value> = shown.zip(minutes).map(&mut told).collect();
     let selected: Vec<String> = tab.selected.iter().map(|item| item_name(item, &mut aliases)).collect();
     let notices = super::files::notices(&tab.notices, &tab.warnings, &mut aliases);
     let summary = fields([

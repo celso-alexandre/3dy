@@ -361,6 +361,10 @@ impl App {
             theme.text(ui.painter(), pos2(rect.max.x, second), Align2::RIGHT_CENTER, &words.join(" · "), semibold(12.5), theme.accent.gamma_multiply(difference.strength), rect.width());
             return;
         }
+        if !costs.is_empty() && !state.is_updating && !state.is_first && matches!(figures.seconds, Amount::NotSliced { .. }) {
+            theme.text(ui.painter(), pos2(rect.min.x, second), Align2::LEFT_CENTER, text("totals.slice_first"), medium(12.5), theme.muted, rect.width());
+            return;
+        }
         let purge = self.purge_on(shown);
         if !state.is_ready || purge.0 <= 0.0 {
             return;

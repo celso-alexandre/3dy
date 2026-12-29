@@ -380,7 +380,9 @@ fn slow_work_becomes_a_job_and_can_be_cancelled() {
     assert_eq!(waited["slices"][0]["plate_minutes"], 1);
     assert_eq!(claude.ok("slice", json!({}))["slices"][0]["plate_minutes"], 1);
     let label = |label: &str| json!([{"op": "plate", "plate": "p1", "label": label}]);
+    assert_eq!(claude.ok("inspect", json!({}))["plates"][0]["plate_minutes"], 1);
     let edited = claude.edit(&opened["rev"], label("forever"));
+    assert_eq!(claude.ok("inspect", json!({}))["plates"][0].get("plate_minutes"), None);
     let running = claude.ok("slice", json!({}));
     let queued = claude.start("slice", json!({}));
     let listed = claude.ok("job", json!({}));
