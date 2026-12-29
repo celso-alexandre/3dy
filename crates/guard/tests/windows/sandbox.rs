@@ -130,6 +130,7 @@ fn small_programs_get_only_what_they_need(folder: &Path) {
         assert_eq!(child.wait().expect("ended"), 0);
         std::fs::remove_file(made).expect("removed");
     }
+    assert!(slicer_guard::forget_containers(&["closed", "internet"]), "the containers of the test stay");
 }
 
 pub fn main() {

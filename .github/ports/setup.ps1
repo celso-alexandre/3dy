@@ -18,5 +18,6 @@ Start-Sleep 3 # closed within 1.5 s of a second start, 3dy opens again so that i
 Get-Process 3dy | ? { $_.MainWindowHandle -ne 0 } | % { $_.CloseMainWindow() | Out-Null }; Until 'nothing is left running' { (Count) -eq 0 }
 Check 'an update installs' ((Setup $setup) -eq 0)
 Start-Process "$at\uninstall.exe" '/S' -Wait; Until 'the program is gone' { -not (Test-Path $at) }
+Get-ChildItem "$env:LOCALAPPDATA\Packages" -Filter 'io.github.celso*' | % { "left: $($_.Name)" }
 Check 'nothing is left in the system' (-not (Test-Path $gone) -and -not (Test-Path 'HKCU:\Software\Classes\3dy.3mf') -and -not (Get-ChildItem "$env:LOCALAPPDATA\Packages" -Filter 'io.github.celso*'))
 Check 'the settings of the person stay' (Test-Path "$env:LOCALAPPDATA\3dy")
