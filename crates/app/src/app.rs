@@ -1710,7 +1710,7 @@ impl App {
     }
 
     fn point(&mut self, ctx: &egui::Context, pixel: DVec2, pixels: DVec2) {
-        let rest = self.navigation.shown(ctx.input(|input| input.modifiers.alt)).drags().filter(|_| self.in_view && self.ui.popup.is_none());
+        let rest = self.navigation.shown().drags().filter(|_| self.in_view && self.ui.popup.is_none());
         let idle = self.navigation.active().is_none() && !self.navigation.space && rest.is_none() && self.in_view;
         if self.painting.is_some() {
             if idle && self.ui.popup.is_none() {
@@ -1734,7 +1734,6 @@ impl App {
             (Some(Action::Edit), _) if self.travel > 4.0 => Some(CursorIcon::Grabbing),
             (Some(Action::Edit), _) => Some(CursorIcon::PointingHand),
             (None, Some(Action::Pan)) => Some(CursorIcon::Grab),
-            (None, Some(_)) => Some(CursorIcon::AllScroll),
             _ if self.painting.as_ref().is_some_and(crate::painting::Painting::is_over) => Some(CursorIcon::Crosshair),
             _ => (idle && self.ui.popup.is_none() && self.hover.is_some()).then_some(CursorIcon::PointingHand),
         };

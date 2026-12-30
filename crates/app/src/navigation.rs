@@ -18,17 +18,15 @@ pub enum Mode {
     #[default]
     Select,
     Move,
-    Turn,
 }
 
 impl Mode {
-    pub const ALL: [Self; 3] = [Self::Select, Self::Move, Self::Turn];
+    pub const ALL: [Self; 2] = [Self::Select, Self::Move];
 
     pub fn drags(self) -> Option<Action> {
         match self {
             Self::Select => None,
             Self::Move => Some(Action::Pan),
-            Self::Turn => Some(Action::Orbit),
         }
     }
 }
@@ -126,14 +124,8 @@ impl Navigation {
         })
     }
 
-    pub fn shown(&self, alt: bool) -> Mode {
-        let of_space = self.bindings.iter().find(|binding| binding.button == Button::Left && binding.held == SPACE).map(|binding| binding.action);
-        match (self.space, of_space) {
-            (true, Some(Action::Orbit)) => Mode::Turn,
-            (true, _) => Mode::Move,
-            (false, _) if alt => Mode::Turn,
-            _ => self.mode,
-        }
+    pub fn shown(&self) -> Mode {
+        if self.space { Mode::Move } else { self.mode }
     }
 
     pub fn active(&self) -> Option<Action> {
@@ -155,7 +147,7 @@ mod tests {
     #[test]
     fn a_chosen_mode_moves_the_view_even_over_a_piece() {
         let mut navigation = Navigation::new(Action::Pan);
-        for (mode, action) in [(Mode::Move, Action::Pan), (Mode::Turn, Action::Orbit), (Mode::Select, Action::Edit)] {
+        for (mode, action) in [(Mode::Move, Action::Pan), (Mode::Select, Action::Edit)] {
             navigation.mode = mode;
             assert_eq!(navigation.press(Button::Left, Held::default(), true), Some(action));
             navigation.release(Button::Left);
@@ -168,9 +160,9 @@ mod tests {
         for mode in Mode::ALL {
             navigation.mode = mode;
             navigation.space_key(true, false, true);
-            assert_eq!(navigation.shown(false), Mode::Move);
+            assert_eq!(navigation.shown(), Mode::Move);
             navigation.space_key(false, false, true);
-            assert_eq!((navigation.shown(false), navigation.shown(true)), (mode, Mode::Turn));
+            assert_eq!(navigation.shown(), mode);
         }
     }
 

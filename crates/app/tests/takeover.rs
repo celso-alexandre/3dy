@@ -378,7 +378,7 @@ fn the_camera_modes_stay_free_after_slicing() {
     claude.ok("edit", json!({"label": "Printer", "base_rev": revision, "ops": [{"op": "plate", "plate": "p1", "machine": "kobra_x"}]}));
     claude.ok("slice", json!({"targets": ["p1"]}));
     window.wait("the slice", |state| state.contains("slicing=None") && !state.contains("sliced=0"));
-    for (control, mode) in [("camera move", "mode=Move/"), ("camera turn", "mode=Turn/"), ("camera select", "mode=Select/")] {
+    for (control, mode) in [("camera move", "mode=Move/"), ("camera select", "mode=Select/")] {
         window.click(&desktop, control);
         window.wait(control, |state| state.contains(mode));
     }

@@ -1200,9 +1200,8 @@ impl App {
     fn camera_modes(&mut self, ui: &mut Ui, rect: Rect) {
         const SIDE: f32 = 34.0;
         let theme = self.theme;
-        let alt = ui.input(|input| input.modifiers.alt) && self.in_view;
-        let shown = self.navigation.shown(alt);
-        let bar = Rect::from_min_size(rect.min + vec2(12.0, 52.0), vec2(SIDE + 8.0, SIDE * 3.0 + 12.0));
+        let shown = self.navigation.shown();
+        let bar = Rect::from_min_size(rect.min + vec2(12.0, 52.0), vec2(SIDE + 8.0, SIDE * 2.0 + 10.0));
         self.ui.covers.push(bar);
         ui.interact(bar, Id::unique("camera modes"), Sense::click());
         ui.painter().rect(bar, 8.0, theme.panel, Stroke::new(1.0, theme.line), StrokeKind::Inside);
@@ -1212,7 +1211,6 @@ impl App {
                 Mode::Select if self.painting.is_some() => ("camera select", Icon::Arrow, "camera.paint"),
                 Mode::Select => ("camera select", Icon::Arrow, "camera.select"),
                 Mode::Move => ("camera move", Icon::Hand, "camera.move"),
-                Mode::Turn => ("camera turn", Icon::Turn, "camera.turn"),
             };
             let response = self.click(ui, place, name.to_owned());
             let is_shown = mode == shown;

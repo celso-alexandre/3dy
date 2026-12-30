@@ -127,7 +127,7 @@ impl App {
         let general = format!(
             "mode={:?}/{:?} {} makings={} direct={} links={}/{:?} showing={:?} replacing={} news={} tabs={} active={} opening={} popup={} cursor={:?} notice={:?} shaping={:?} {}",
             self.navigation.mode,
-            self.navigation.shown(false),
+            self.navigation.shown(),
             self.describe_web(),
             self.describe_makings(),
             self.describe_direct(),
