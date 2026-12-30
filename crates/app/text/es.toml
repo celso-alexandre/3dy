@@ -867,3 +867,9 @@ failed = "The download didn't work"
 ended = "The page closed by itself. Your files are still here."
 reopen = "Open again"
 not_here = "This computer can't show web pages here"
+
+[camera]
+select = "Select|Move the pieces. Drag the empty part to turn the view"
+paint = "Paint|Drag on the piece to paint"
+move = "Move the view|Drag to move around the plate. Or hold Space"
+turn = "Turn the view|Drag to turn around the piece. Or hold Alt"

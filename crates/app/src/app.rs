@@ -412,7 +412,7 @@ pub struct App {
     last_shown: Instant,
     turns_unseen: u32,
     pub renderer: Renderer,
-    navigation: Navigation,
+    pub navigation: Navigation,
     pub(crate) drag: Option<Drag>,
     travel: f32,
     pressed_on: Option<Hit>,
@@ -1710,7 +1710,8 @@ impl App {
     }
 
     fn point(&mut self, ctx: &egui::Context, pixel: DVec2, pixels: DVec2) {
-        let idle = self.navigation.active().is_none() && !self.navigation.space && self.in_view;
+        let rest = self.navigation.shown(ctx.input(|input| input.modifiers.alt)).drags().filter(|_| self.in_view && self.ui.popup.is_none());
+        let idle = self.navigation.active().is_none() && !self.navigation.space && rest.is_none() && self.in_view;
         if self.painting.is_some() {
             if idle && self.ui.popup.is_none() {
                 self.painting_hover(Some(pixel));
@@ -1725,14 +1726,15 @@ impl App {
                 self.hover_at(pixel);
             }
         }
-        let icon = match (self.navigation.active(), self.navigation.space && self.in_view) {
+        let icon = match (self.navigation.active(), rest) {
             (Some(Action::Pan), _) => Some(CursorIcon::Grabbing),
             (Some(Action::Orbit), _) => Some(CursorIcon::AllScroll),
             (Some(Action::Zoom), _) => Some(CursorIcon::ZoomIn),
             (Some(Action::Edit), _) if self.painting.is_some() => Some(CursorIcon::Crosshair),
             (Some(Action::Edit), _) if self.travel > 4.0 => Some(CursorIcon::Grabbing),
             (Some(Action::Edit), _) => Some(CursorIcon::PointingHand),
-            (None, true) => Some(CursorIcon::Grab),
+            (None, Some(Action::Pan)) => Some(CursorIcon::Grab),
+            (None, Some(_)) => Some(CursorIcon::AllScroll),
             _ if self.painting.as_ref().is_some_and(crate::painting::Painting::is_over) => Some(CursorIcon::Crosshair),
             _ => (idle && self.ui.popup.is_none() && self.hover.is_some()).then_some(CursorIcon::PointingHand),
         };

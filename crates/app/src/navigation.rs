@@ -14,6 +14,26 @@ pub enum Action {
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
+pub enum Mode {
+    #[default]
+    Select,
+    Move,
+    Turn,
+}
+
+impl Mode {
+    pub const ALL: [Self; 3] = [Self::Select, Self::Move, Self::Turn];
+
+    pub fn drags(self) -> Option<Action> {
+        match self {
+            Self::Select => None,
+            Self::Move => Some(Action::Pan),
+            Self::Turn => Some(Action::Orbit),
+        }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub struct Held {
     pub space: bool,
     pub shift: bool,
@@ -61,6 +81,7 @@ pub fn default_bindings(space_drag: Action) -> Vec<Binding> {
 pub struct Navigation {
     pub bindings: Vec<Binding>,
     pub space: bool,
+    pub mode: Mode,
     drag: Option<(Button, Action)>,
 }
 
@@ -90,11 +111,9 @@ impl Navigation {
             return None;
         }
         held.space = self.space;
-        let action = self
-            .bindings
-            .iter()
-            .find(|b| b.button == button && b.held == held && (b.over == Over::Anything || !over_piece))?
-            .action;
+        let bound = || self.bindings.iter().find(|b| b.button == button && b.held == held && (b.over == Over::Anything || !over_piece)).map(|b| b.action);
+        let chosen = self.mode.drags().filter(|_| button == Button::Left && held == NONE);
+        let action = chosen.or_else(bound)?;
         self.drag = Some((button, action));
         Some(action)
     }
@@ -105,6 +124,16 @@ impl Navigation {
             self.drag = None;
             action
         })
+    }
+
+    pub fn shown(&self, alt: bool) -> Mode {
+        let of_space = self.bindings.iter().find(|binding| binding.button == Button::Left && binding.held == SPACE).map(|binding| binding.action);
+        match (self.space, of_space) {
+            (true, Some(Action::Orbit)) => Mode::Turn,
+            (true, _) => Mode::Move,
+            (false, _) if alt => Mode::Turn,
+            _ => self.mode,
+        }
     }
 
     pub fn active(&self) -> Option<Action> {
@@ -121,6 +150,38 @@ mod tests {
         let mut navigation = Navigation::new(Action::Pan);
         assert!(navigation.space_key(true, false, true));
         assert_eq!(navigation.press(Button::Left, Held::default(), true), Some(Action::Pan));
+    }
+
+    #[test]
+    fn a_chosen_mode_moves_the_view_even_over_a_piece() {
+        let mut navigation = Navigation::new(Action::Pan);
+        for (mode, action) in [(Mode::Move, Action::Pan), (Mode::Turn, Action::Orbit), (Mode::Select, Action::Edit)] {
+            navigation.mode = mode;
+            assert_eq!(navigation.press(Button::Left, Held::default(), true), Some(action));
+            navigation.release(Button::Left);
+        }
+    }
+
+    #[test]
+    fn a_held_key_shows_its_mode_and_gives_the_chosen_one_back() {
+        let mut navigation = Navigation::new(Action::Pan);
+        for mode in Mode::ALL {
+            navigation.mode = mode;
+            navigation.space_key(true, false, true);
+            assert_eq!(navigation.shown(false), Mode::Move);
+            navigation.space_key(false, false, true);
+            assert_eq!((navigation.shown(false), navigation.shown(true)), (mode, Mode::Turn));
+        }
+    }
+
+    #[test]
+    fn a_mode_leaves_the_other_buttons_and_keys_as_they_are() {
+        let mut navigation = Navigation::new(Action::Pan);
+        navigation.mode = Mode::Move;
+        for (button, held, action) in [(Button::Right, Held::default(), Action::Pan), (Button::Middle, SHIFT, Action::Orbit), (Button::Left, ALT, Action::Orbit)] {
+            assert_eq!(navigation.press(button, held, true), Some(action));
+            navigation.release(button);
+        }
     }
 
     #[test]

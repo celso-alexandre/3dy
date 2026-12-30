@@ -7,6 +7,7 @@ use slicer_mcp::{PriceFor, PrinterChange, PrinterRefusal, material};
 use slicer_model::{Color, ObjectId, PlateId, SlotIndex, UnitId};
 use slicer_profiles::{NORMAL_STEP, STEP_COUNT};
 
+use crate::navigation::Mode;
 use crate::web::Front;
 use crate::app::{App, Hit, Hover, Profiles};
 use crate::drawer::Drawer;
@@ -1196,7 +1197,56 @@ impl App {
         }
     }
 
+    fn camera_modes(&mut self, ui: &mut Ui, rect: Rect) {
+        const SIDE: f32 = 34.0;
+        let theme = self.theme;
+        let alt = ui.input(|input| input.modifiers.alt) && self.in_view;
+        let shown = self.navigation.shown(alt);
+        let bar = Rect::from_min_size(rect.min + vec2(12.0, 12.0), vec2(SIDE + 8.0, SIDE * 3.0 + 12.0));
+        self.ui.covers.push(bar);
+        ui.interact(bar, Id::unique("camera modes"), Sense::click());
+        ui.painter().rect(bar, 8.0, theme.panel, Stroke::new(1.0, theme.line), StrokeKind::Inside);
+        for (index, mode) in Mode::ALL.into_iter().enumerate() {
+            let place = Rect::from_min_size(bar.min + vec2(4.0, 4.0 + index as f32 * (SIDE + 2.0)), vec2(SIDE, SIDE));
+            let (name, icon, tip) = match mode {
+                Mode::Select if self.painting.is_some() => ("camera select", Icon::Arrow, "camera.paint"),
+                Mode::Select => ("camera select", Icon::Arrow, "camera.select"),
+                Mode::Move => ("camera move", Icon::Hand, "camera.move"),
+                Mode::Turn => ("camera turn", Icon::Turn, "camera.turn"),
+            };
+            let response = self.click(ui, place, name.to_owned());
+            let is_shown = mode == shown;
+            let is_held = is_shown && mode != self.navigation.mode;
+            if is_shown {
+                ui.painter().rect_filled(place, 6.0, theme.accent);
+            } else if response.hovered() {
+                ui.painter().rect_filled(place, 6.0, theme.hover);
+            }
+            if mode == self.navigation.mode && !is_shown {
+                ui.painter().rect_stroke(place, 6.0, Stroke::new(1.5, theme.accent), StrokeKind::Inside);
+            }
+            theme.icon(ui.painter(), place.center(), icon, if is_shown { theme.on_accent } else if response.hovered() { theme.text } else { theme.muted });
+            if is_held {
+                ui.painter().circle_filled(place.right_top() + vec2(-5.0, 5.0), 2.2, theme.on_accent);
+            }
+            if response.clicked() {
+                self.navigation.mode = mode;
+            }
+            if response.hovered() {
+                let (title, how) = text(tip).split_once('|').unwrap_or((text(tip), ""));
+                let long = |words: &str, font| ui.painter().layout_no_wrap(words.to_owned(), font, theme.text).size().x;
+                let width = long(title, semibold(13.5)).max(long(how, regular(12.5))) + 24.0;
+                let card = Rect::from_min_size(pos2(bar.max.x + 8.0, place.center().y - 25.0), vec2(width, 50.0));
+                let above = ui.ctx().layer_painter(egui::LayerId::new(egui::Order::Tooltip, Id::unique("camera tip")));
+                theme.popup(&above, card);
+                theme.text(&above, card.min + vec2(12.0, 9.0), Align2::LEFT_TOP, title, semibold(13.5), theme.text, width);
+                theme.text(&above, card.min + vec2(12.0, 27.0), Align2::LEFT_TOP, how, regular(12.5), theme.muted, width);
+            }
+        }
+    }
+
     pub fn view_buttons(&mut self, ui: &mut Ui, rect: Rect) {
+        self.camera_modes(ui, rect);
         let theme = self.theme;
         let mut x = rect.max.x - 10.0;
         let own = Rect::from_min_max(pos2(rect.max.x - VIEWS, rect.max.y - 34.0), rect.max);

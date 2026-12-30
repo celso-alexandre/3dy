@@ -347,6 +347,21 @@ impl Theme {
                 let corners = [vec2(-3.6, -5.2), vec2(5.4, 0.0), vec2(-3.6, 5.2)].map(|corner| center + corner);
                 painter.add(Shape::convex_polygon(corners.to_vec(), color, Stroke::NONE));
             }
+            Icon::Arrow => {
+                painter.add(Shape::closed_line([(-4.5, -7.0), (-4.5, 6.0), (-1.2, 3.0), (1.0, 7.5), (3.2, 6.5), (1.1, 2.1), (5.5, 1.8)].map(|(x, y)| at(x, y)).to_vec(), stroke));
+            }
+            Icon::Hand => {
+                path(&[(-3.6, 1.8), (-3.6, -4.2), (-2.6, -5.2), (-1.6, -4.2), (-1.6, -0.6)]);
+                path(&[(-1.6, -4.6), (-1.6, -6.0), (-0.5, -7.0), (0.6, -6.0), (0.6, -0.8)]);
+                path(&[(0.6, -4.8), (1.6, -5.8), (2.7, -4.8), (2.7, -0.4)]);
+                path(&[(2.7, -2.8), (3.7, -3.7), (4.8, -2.8), (4.8, 2.6), (3.4, 6.0), (0.8, 7.2), (-1.8, 6.6), (-4.0, 4.4), (-6.6, 0.6), (-6.4, -0.8), (-5.0, -0.8), (-3.6, 0.8)]);
+            }
+            Icon::Turn => {
+                let round = |wide: f32, tall: f32, from: i32, to: i32| (from..=to).map(|step| { let angle = (step as f32 * 10.0).to_radians(); at(angle.cos() * wide, angle.sin() * tall) }).collect::<Vec<_>>();
+                painter.add(Shape::line(round(7.5, 3.0, -4, 25), stroke));
+                painter.add(Shape::line(round(3.0, 7.5, 0, 36), Stroke::new(1.1, color)));
+                path(&[(1.8, -5.6), (5.2, -2.4), (1.2, -0.6)]);
+            }
             Icon::Check => path(&[(-4.0, 0.2), (-1.2, 3.0), (4.2, -3.2)]),
             Icon::Close => {
                 path(&[(-3.6, -3.6), (3.6, 3.6)]);
@@ -407,6 +422,9 @@ pub enum Icon {
     Language,
     Back,
     Forward,
+    Arrow,
+    Hand,
+    Turn,
 }
 
 pub fn inset(rect: Rect, x: f32, y: f32) -> Rect {

@@ -125,7 +125,9 @@ impl App {
 
     fn describe(&self) -> String {
         let general = format!(
-            "{} makings={} direct={} links={}/{:?} showing={:?} replacing={} news={} tabs={} active={} opening={} popup={} cursor={:?} notice={:?} shaping={:?} {}",
+            "mode={:?}/{:?} {} makings={} direct={} links={}/{:?} showing={:?} replacing={} news={} tabs={} active={} opening={} popup={} cursor={:?} notice={:?} shaping={:?} {}",
+            self.navigation.mode,
+            self.navigation.shown(false),
             self.describe_web(),
             self.describe_makings(),
             self.describe_direct(),
