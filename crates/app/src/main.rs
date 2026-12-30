@@ -38,6 +38,7 @@ mod painting;
 mod preferences;
 mod presence;
 mod unit_price;
+#[cfg_attr(not(target_os = "linux"), path = "web_elsewhere.rs")]
 mod web;
 mod price;
 mod print;

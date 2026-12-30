@@ -1,5 +1,6 @@
 mod card;
 mod display;
+mod stores;
 
 use std::collections::VecDeque;
 use std::os::fd::OwnedFd;
@@ -13,6 +14,8 @@ use eframe::egui_wgpu::RenderState;
 use slicer_guard::Link;
 use smithay::reexports::wayland_server::protocol::wl_buffer::WlBuffer;
 
+pub use stores::{Front, STORES};
+
 use crate::app::App;
 use crate::text::{fill, text};
 use crate::theme::{Icon, medium, regular, semibold};
@@ -23,21 +26,6 @@ const LINE: f64 = 45.0;
 const BAR: f32 = 40.0;
 const SLEEPS_AFTER: Duration = Duration::from_secs(5 * 60);
 const TOLD_FOR: Duration = Duration::from_secs(8);
-
-pub const STORES: [(&str, &str, [u8; 3]); 4] = [
-    ("MakerWorld", "https://makerworld.com/pt", [63, 157, 87]),
-    ("Printables", "https://www.printables.com/", [226, 112, 58]),
-    ("Thangs", "https://thangs.com/", [79, 143, 214]),
-    ("Creality Cloud", "https://www.crealitycloud.com/", [138, 123, 224]),
-];
-
-#[derive(Clone, Copy, Default, PartialEq, Eq, Debug)]
-pub enum Front {
-    #[default]
-    File,
-    New,
-    Web,
-}
 
 #[derive(Default)]
 struct Page {
