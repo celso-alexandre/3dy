@@ -35,6 +35,10 @@ BuildRequires:  libappstream-glib
 Requires:       flatpak
 Requires:       util-linux-core
 Requires:       bubblewrap
+Requires:       gtk3%{?_isa}
+Requires:       python3-gobject-base
+Requires:       webkit2gtk4.1%{?_isa}
+Requires:       xdg-user-dirs
 Requires:       systemd
 Requires:       vulkan-loader%{?_isa}
 Requires:       libwayland-client%{?_isa}
