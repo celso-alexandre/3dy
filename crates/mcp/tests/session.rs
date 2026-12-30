@@ -208,7 +208,7 @@ fn a_session_does_not_come_back_unseen_after_the_window_was_closed() {
 }
 
 #[test]
-fn a_file_opens_at_the_first_try_after_the_window_was_closed() {
+fn a_file_opens_at_the_first_try_when_the_window_was_closed_a_while_ago() {
     let folder = prepared();
     let mut claude = claude(&folder);
     let window = Session(command(&folder, "serve").arg("--as-window").stdin(Stdio::null()).spawn().expect("it starts"));
@@ -216,6 +216,7 @@ fn a_file_opens_at_the_first_try_after_the_window_was_closed() {
     claude.ok("open_document", json!({"path": "box"}));
     drop(window);
     until("the end of the window", || processes(&folder) == 0);
+    std::thread::sleep(Duration::from_secs(16));
     let asked = claude.start("open_document", json!({"path": "box"}));
     std::thread::sleep(Duration::from_millis(300));
     let _window = Session(command(&folder, "serve").arg("--as-window").stdin(Stdio::null()).spawn().expect("it starts"));

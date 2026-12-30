@@ -20,6 +20,7 @@ use crate::text::fail;
 const AFTER_CLOSING: &str = "the person closed the window. Do not open it again only to finish or check earlier work. When the person asks for anything more, about this file or another, open_document opens it again: go on here, not in an older slicer tool";
 const RETURN_TIME: Duration = Duration::from_millis(700);
 const LAST_WAIT: Duration = Duration::from_secs(5);
+const JUST_CLOSED: Duration = Duration::from_secs(15);
 const TICK: Duration = Duration::from_millis(250);
 
 #[derive(Clone, Debug)]
@@ -105,6 +106,7 @@ struct Running<Output> {
     knows_tools: bool,
     has_seen_window: bool,
     knows_it_closed: bool,
+    lost_at: Option<Instant>,
     is_legacy: bool,
     ended: Option<Instant>,
 }
@@ -160,6 +162,7 @@ impl Bridge {
             knows_tools: false,
             has_seen_window: false,
             knows_it_closed: false,
+            lost_at: None,
             is_legacy: false,
             ended: None,
         };
@@ -281,7 +284,8 @@ impl<Output: Write> Running<Output> {
             let call = &pending.call;
             call.tool == "open_document" || call.tool == "tabs" && call.arguments["do"] == "show"
         };
-        let may_start = !self.has_seen_window || self.pending.values().any(may_open);
+        let is_long_closed = self.lost_at.is_some_and(|lost| lost.elapsed() > JUST_CLOSED);
+        let may_start = !self.has_seen_window || (self.knows_it_closed || is_long_closed) && self.pending.values().any(may_open);
         self.dial(if may_start { Dial::Start } else { Dial::Once });
     }
 
@@ -310,6 +314,7 @@ impl<Output: Write> Running<Output> {
 
     fn lost(&mut self) {
         self.link = Link::Down;
+        self.lost_at = Some(Instant::now());
         if self.pending.is_empty() && !self.lists.is_empty() {
             self.dial(Dial::Once);
         }
