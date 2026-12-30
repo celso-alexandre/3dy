@@ -29,6 +29,7 @@ BuildRequires:  cargo
 BuildRequires:  rust
 %endif
 BuildRequires:  gcc
+BuildRequires:  libxkbcommon-devel
 BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
 
@@ -112,6 +113,10 @@ cargo test --release --locked --offline -p slicer-package -p slicer-model -p sli
 %{_metainfodir}/io.github.celso_alexandre.threedy.metainfo.xml
 
 %changelog
+* Wed Dec 30 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.4.0-1
+- Model stores in tabs, a start page in one row, arrow and hand on the plate
+- Ask before closing when hidden, one Anycubic Slicer at a time
+
 * Mon Dec 28 2026 Celso Alexandre <celso-alexandre@users.noreply.github.com> - 0.3.0-1
 - 24 languages: 3dy follows the system, and the globe at the top changes it
 - 15 printers of Anycubic and Bambu Lab, with nozzles from 0.2 to 0.8 mm; the first start asks which ones the person has

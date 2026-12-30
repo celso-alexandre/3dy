@@ -10,6 +10,7 @@ A 3D printing slicer for Linux, in Rust, for one-nozzle printers of Anycubic and
 - Linked copies and units, with the real cost per unit.
 - Each printer's official engine does the slicing: 3dy starts the installed Bambu Studio or Anycubic Slicer Next. It can open the finished file there, where you press print, or send it to a Kobra X or an A1 mini in LAN mode.
 - Claude can work in the same open window, over a private local socket.
+- MakerWorld, Printables, Thangs and Creality Cloud open in tabs of the same window, and a model from there opens as a tab beside them. New in 0.4.0 and on trial: lists that pop up inside a page are not drawn yet, and Printables may stop at its robot check.
 - A history of what was printed, with grams and cost, that Claude can read. It stays on the computer, in `~/.local/share/3dy/prints.jsonl`.
 
 The screen speaks 24 languages: it follows the system, and the globe at the top changes it. Most were not checked by a native speaker yet; corrections are welcome. Not affiliated with Anycubic or Bambu Lab.
@@ -17,6 +18,8 @@ The screen speaks 24 languages: it follows the system, and the globe at the top 
 ## Install
 
 You need `com.anycubic.AnycubicSlicer` or `com.bambulab.BambuStudio` as Flatpaks, a systemd user session and a recent kernel (Landlock 9, as in Fedora 45).
+
+The store tabs also need WebKitGTK 4.1 and Python 3 with PyGObject. The Fedora package brings them; the Flatpak and the AppImage use the ones of your system. The page runs in a process of its own, with the network and one folder for its logins (`~/.local/share/3dy/web`), and without your files.
 
 Fedora 45 (recommended):
 

@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     container: registry.fedoraproject.org/fedora:45
     steps:
-      - run: for try in 1 2 3 4; do dnf install -y git-core cargo rust clippy gcc desktop-file-utils libappstream-glib && exit 0; dnf clean metadata; sleep 30; done; exit 1
+      - run: for try in 1 2 3 4; do dnf install -y git-core cargo rust clippy gcc libxkbcommon-devel desktop-file-utils libappstream-glib && exit 0; dnf clean metadata; sleep 30; done; exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -48,7 +48,7 @@ jobs:
     runs-on: ubuntu-24.04
     container: registry.fedoraproject.org/fedora:45
     steps:
-      - run: for try in 1 2 3 4; do dnf install -y git-core rpm-build cargo rust gcc desktop-file-utils libappstream-glib && exit 0; dnf clean metadata; sleep 30; done; exit 1
+      - run: for try in 1 2 3 4; do dnf install -y git-core rpm-build cargo rust gcc libxkbcommon-devel desktop-file-utils libappstream-glib && exit 0; dnf clean metadata; sleep 30; done; exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false

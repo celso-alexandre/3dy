@@ -845,6 +845,7 @@ no_color = "Não cabe mais uma cor nesta peça."
 swap_lost = "Não consegui terminar a troca. Seu arquivo está como antes."
 
 [web]
+no_engine = "Para ver lojas aqui, este computador precisa do WebKitGTK 4.1 e do Python 3"
 missing = "Partes desta página não carregaram: {site}"
 missing_why = "Um firewall, um proxy ou um bloqueador pode estar barrando estes endereços:"
 stuck = "Não consegui abrir {site}"

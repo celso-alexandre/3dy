@@ -55,6 +55,7 @@ pub struct Web {
     in_use: VecDeque<WlBuffer>,
     is_awake: bool,
     has_ended: bool,
+    has_spoken: bool,
     hidden_since: Option<Instant>,
     zoom: f32,
     pending: f64,
@@ -183,6 +184,7 @@ impl Web {
             in_use: VecDeque::new(),
             is_awake: true,
             has_ended: false,
+            has_spoken: false,
             hidden_since: None,
             zoom: 0.0,
             pending: 0.0,
@@ -200,7 +202,7 @@ impl Web {
         self.keys.clear();
         let socket: Option<OwnedFd> = self.private.connect().ok().map(Into::into);
         let link = socket.and_then(|socket| slicer_guard::helper()?.browse(socket).ok()).map(Arc::new);
-        self.has_ended = link.is_none();
+        (self.has_ended, self.has_spoken) = (link.is_none(), false);
         self.news = link.clone().map(|link| {
             let (sender, news) = channel();
             let ctx = self.ctx.clone();
@@ -304,6 +306,7 @@ impl Web {
             match parts[..] {
                 ["at", id, back, forward, windows, address, title] => {
                     let id = id.parse().unwrap_or(0);
+                    self.has_spoken = true;
                     if let Some(page) = self.pages.iter_mut().find(|page| page.id == id) {
                         (page.can_back, page.can_forward, page.windows) = (back == "1", forward == "1", windows.parse().unwrap_or(1));
                         (page.address, page.title) = (address.into(), title.into());
@@ -583,7 +586,8 @@ impl App {
             web.tell(words);
         }
         if web.has_ended {
-            theme.text(ui.painter(), page.center() - vec2(0.0, 40.0), Align2::CENTER_CENTER, text("web.ended"), medium(16.0), theme.text, 600.0);
+            let words = text(if web.has_spoken { "web.ended" } else { "web.no_engine" });
+            theme.text(ui.painter(), page.center() - vec2(0.0, 40.0), Align2::CENTER_CENTER, words, medium(16.0), theme.text, 600.0);
             let button = Rect::from_center_size(page.center() + vec2(0.0, 10.0), vec2(200.0, 40.0));
             if self.button(ui, button, "web reopen", text("web.reopen"), true)
                 && let Some(web) = &mut self.web
