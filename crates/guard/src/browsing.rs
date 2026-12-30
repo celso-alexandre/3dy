@@ -17,7 +17,7 @@ fn is_page(address: &str) -> bool {
 fn is_command(words: &str) -> bool {
     let mut parts = words.splitn(3, ' ');
     let is_numbered = parts.next().is_some_and(|number| number.parse::<u32>().is_ok());
-    let is_new = parts.next() == Some("new");
+    let is_new = matches!(parts.next(), Some("new" | "go"));
     is_numbered && !words.contains(['\n', '\r']) && (!is_new || parts.next().is_some_and(is_page))
 }
 
@@ -147,7 +147,7 @@ mod tests {
         assert!(is_page("https://makerworld.com/pt"));
         for address in ["http://makerworld.com", "file:///etc/passwd", "--help", "https://a b", "https://a\nb", ""] {
             assert!(!is_page(address), "{address}");
-            assert!(!is_command(&format!("1 new {address}")), "{address}");
+            assert!(!is_command(&format!("1 new {address}")) && !is_command(&format!("1 go {address}")), "{address}");
         }
         assert!(is_command("1 new https://makerworld.com/pt") && is_command("2 text new file:///a") && is_command("0 sleep"));
         assert!(!is_command("1 text a\n2 new file:///etc/passwd") && !is_command("new https://a"));

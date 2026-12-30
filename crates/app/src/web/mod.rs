@@ -48,6 +48,8 @@ struct Page {
     windows: usize,
     address: String,
     title: String,
+    problem: Option<(String, String)>,
+    missing: Vec<String>,
 }
 
 pub struct Web {
@@ -237,6 +239,11 @@ impl Web {
         self.private.show(Some(self.active));
     }
 
+    fn page_of(&mut self, id: &str) -> Option<&mut Page> {
+        let id: u32 = id.parse().ok()?;
+        self.pages.iter_mut().find(|page| page.id == id)
+    }
+
     fn page(&self) -> Option<&Page> {
         self.pages.iter().find(|page| page.id == self.active)
     }
@@ -275,6 +282,14 @@ impl Web {
         }
     }
 
+    fn retry(&mut self) {
+        let id = self.active;
+        let Some(page) = self.pages.iter_mut().find(|page| page.id == id) else { return };
+        page.problem = None;
+        let address = if page.address.starts_with("https://") { page.address.clone() } else { page.start.clone() };
+        self.send(id, &format!("go {address}"));
+    }
+
     fn send(&self, id: u32, words: &str) {
         if let Some(link) = &self.link {
             let _ = link.send(&format!("{id} {words}"), &[]);
@@ -311,6 +326,21 @@ impl Web {
                 }
                 ["link", link] => found.push(News::Link(link.to_owned())),
                 ["file", path] => found.push(News::File(PathBuf::from(path))),
+                ["stuck", id, reason, host] => {
+                    if let Some(page) = self.page_of(id) {
+                        page.problem = Some((reason.into(), host.into()));
+                    }
+                }
+                ["fine", id] => {
+                    if let Some(page) = self.page_of(id) {
+                        (page.problem, page.missing) = (None, Vec::new());
+                    }
+                }
+                ["missing", id, hosts] => {
+                    if let Some(page) = self.page_of(id) {
+                        page.missing = hosts.split_whitespace().map(str::to_owned).collect();
+                    }
+                }
                 ["typed"] => {
                     self.unsaid = self.unsaid.saturating_sub(1);
                     let ready = if self.unsaid == 0 { std::mem::take(&mut self.keys) } else { VecDeque::new() };
@@ -525,6 +555,7 @@ impl App {
         let Some(web) = &self.web else { return };
         let Some(page) = web.page() else { return };
         let (can_back, can_forward) = (page.can_back || page.windows > 1, page.can_forward);
+        let (problem, missing) = (page.problem.clone(), page.missing.clone());
         let (host, title, is_safe) = (page.host(), page.title.clone(), page.address.starts_with("https://"));
         let note = web.note.as_ref().filter(|(_, at)| at.elapsed() < TOLD_FOR).map(|(note, _)| note.clone());
         let at = |index: f32| pos2(bar.min.x + 24.0 + index * 34.0, bar.center().y);
@@ -550,6 +581,13 @@ impl App {
             theme.text(ui.painter(), pos2(bar.max.x - 16.0, bar.center().y), Align2::RIGHT_CENTER, &note, medium(13.5), theme.accent, 380.0);
             ui.ctx().request_repaint_after(Duration::from_secs(1));
         }
+        else if !missing.is_empty() && problem.is_none() {
+            let words = fill("web.missing", &[("site", &missing[0])]);
+            let words = if missing.len() > 1 { format!("{words} (+{})", missing.len() - 1) } else { words };
+            let place = Rect::from_min_max(pos2(bar.max.x - 420.0, bar.min.y), bar.max);
+            theme.text(ui.painter(), pos2(bar.max.x - 16.0, bar.center().y), Align2::RIGHT_CENTER, &words, medium(13.0), theme.warning, 400.0);
+            ui.interact(place, egui::Id::unique("web missing"), Sense::hover()).on_hover_text(format!("{}\n{}", text("web.missing_why"), missing.join("\n")));
+        }
         let page = Rect::from_min_max(pos2(rect.min.x, bar.max.y + 1.0), rect.max);
         let is_covered = self.ui.popup.is_some();
         let Some(web) = &mut self.web else { return };
@@ -566,6 +604,26 @@ impl App {
             }
             return;
         }
+        if let Some((reason, host)) = problem {
+            let (title, why) = match reason.as_str() {
+                "offline" => (text("web.offline").to_owned(), text("web.offline_why")),
+                "unknown" => (fill("web.stuck", &[("site", &host)]), text("web.unknown_why")),
+                "insecure" => (fill("web.insecure", &[("site", &host)]), text("web.insecure_why")),
+                _ => (fill("web.stuck", &[("site", &host)]), text("web.silent_why")),
+            };
+            let center = page.center() - vec2(0.0, 60.0);
+            theme.text(ui.painter(), center, Align2::CENTER_CENTER, &title, semibold(18.0), theme.text, page.width() - 80.0);
+            for (index, line) in why.split('|').enumerate() {
+                theme.text(ui.painter(), center + vec2(0.0, 34.0 + index as f32 * 23.0), Align2::CENTER_CENTER, line, regular(14.0), theme.muted, page.width() - 80.0);
+            }
+            let button = Rect::from_center_size(center + vec2(0.0, 134.0), vec2(200.0, 42.0));
+            if self.button(ui, button, "web retry", text("web.retry"), true)
+                && let Some(web) = &mut self.web
+            {
+                web.retry();
+            }
+            return;
+        }
         if web.shown.is_none() {
             theme.text(ui.painter(), page.center(), Align2::CENTER_CENTER, text("app.loading"), medium(16.0), theme.muted, 400.0);
         }
@@ -578,7 +636,7 @@ impl App {
 
     pub fn describe_web(&self) -> String {
         let page = self.web.as_ref().map(|web| {
-            let pages: Vec<String> = web.pages.iter().map(|page| format!("{}{}:{}", if page.id == web.active { "*" } else { "" }, page.host(), page.title)).collect();
+            let pages: Vec<String> = web.pages.iter().map(|page| format!("{}{}:{} problem={:?} missing={:?}", if page.id == web.active { "*" } else { "" }, page.host(), page.title, page.problem, page.missing)).collect();
             format!("{pages:?} shown={} {}", web.shown.is_some(), if web.link.is_none() { "asleep" } else if web.has_ended { "ended" } else { "alive" })
         });
         format!("front={:?} web={page:?}", self.front)

@@ -8,7 +8,7 @@ import gi
 gi.require_version('Gdk', '3.0')
 gi.require_version('Gtk', '3.0')
 gi.require_version('WebKit2', '4.1')
-from gi.repository import Gdk, GLib, Gtk, WebKit2 as W
+from gi.repository import Gdk, Gio, GLib, Gtk, WebKit2 as W
 
 HOME = os.environ['PROFILE']
 FOLDER = os.environ['DOWNLOADS']
@@ -28,6 +28,8 @@ context = W.WebContext.new_with_website_data_manager(W.WebsiteDataManager(base_d
 context.get_cookie_manager().set_persistent_storage(os.path.join(HOME, 'cookies.sqlite'), W.CookiePersistentStorage.SQLITE)
 tabs = {}
 front = None
+SLOW = 10
+QUIET = ('googletagmanager.com', 'google-analytics.com', 'cloudflareinsights.com', 'csp-reporting.cloudflare.com', 'doubleclick.net', 'facebook.net', 'facebook.com', 'sentry.io', 'hotjar.com', 'clarity.ms', 'tiktok.com', 'play.google.com', 'trustarc.com')
 
 
 def say(*words):
@@ -45,6 +47,7 @@ def add(tab, view):
     window.add(view)
     tabs.setdefault(tab, []).append((window, view))
     color(view)
+    watch(tab, view)
     view.connect('decide-policy', policy)
     view.connect('context-menu', lambda *_: True)
     view.connect('create', lambda view, _: create(tab, view))
@@ -52,6 +55,109 @@ def add(tab, view):
         view.connect(signal, lambda *_: tell(tab))
     view.get_back_forward_list().connect('changed', lambda *_: tell(tab))
     return window
+
+
+def host_of(address):
+    return urlsplit(address or '').hostname or ''
+
+
+def has_way_out():
+    try:
+        with open('/proc/net/route') as routes:
+            if any(line.split()[1:2] == ['00000000'] for line in routes):
+                return True
+        with open('/proc/net/ipv6_route') as routes:
+            return any(line.startswith('0' * 32 + ' 00 ') and not line.rstrip().endswith(' lo') for line in routes)
+    except OSError:
+        return True
+
+
+def reason_of(error):
+    if not has_way_out():
+        return 'offline'
+    if error is None:
+        return 'silent'
+    if error.matches(Gio.resolver_error_quark(), Gio.ResolverError.NOT_FOUND) or error.matches(Gio.resolver_error_quark(), Gio.ResolverError.TEMPORARY_FAILURE):
+        return 'unknown'
+    return 'silent'
+
+
+def watch(tab, view):
+    waiting = {}
+    missing = set()
+    state = {'turn': 0, 'told': None}
+
+    def began():
+        state['turn'] += 1
+        turn = state['turn']
+        waiting.clear()
+        missing.clear()
+        state['told'] = None
+
+        def late():
+            if state['turn'] == turn and tab in tabs:
+                say('stuck', tab, reason_of(None), host_of(view.get_uri()))
+            return False
+
+        state['timer'] = GLib.timeout_add_seconds(SLOW, late)
+
+    def stop():
+        if state.get('timer'):
+            GLib.source_remove(state['timer']) if GLib.MainContext.default().find_source_by_id(state['timer']) else None
+            state['timer'] = None
+
+    def changed(_, event):
+        if event == W.LoadEvent.STARTED:
+            stop()
+            began()
+        elif event == W.LoadEvent.COMMITTED:
+            stop()
+            say('fine', tab)
+
+    def failed(_, event, address, error):
+        if error.matches(W.network_error_quark(), W.NetworkError.CANCELLED) or error.matches(W.policy_error_quark(), W.PolicyError.FRAME_LOAD_INTERRUPTED_BY_POLICY_CHANGE):
+            return False
+        if event == W.LoadEvent.STARTED:
+            stop()
+            say('stuck', tab, reason_of(error), host_of(address))
+            return True
+        return False
+
+    def insecure(_, address, *rest):
+        stop()
+        say('stuck', tab, 'insecure', host_of(address))
+        return True
+
+    def asked(_, resource, request):
+        host = host_of(request.get_uri())
+        if not host or host.endswith(QUIET):
+            return
+        waiting[resource] = (host, GLib.get_monotonic_time())
+
+        def lost(resource, error):
+            if waiting.pop(resource, None) and not error.matches(W.network_error_quark(), W.NetworkError.CANCELLED):
+                missing.add(host)
+
+        resource.connect('failed', lost)
+        resource.connect('finished', lambda resource: waiting.pop(resource, None))
+        resource.connect('notify::response', lambda resource, _: waiting.pop(resource, None))
+
+    def look():
+        if tab not in tabs:
+            return False
+        now = GLib.get_monotonic_time()
+        late = {host for host, since in waiting.values() if now - since > SLOW * 1000000}
+        found = ' '.join(sorted(missing | late))
+        if found != (state['told'] or ''):
+            state['told'] = found
+            say('missing', tab, found)
+        return True
+
+    view.connect('load-changed', changed)
+    view.connect('load-failed', failed)
+    view.connect('load-failed-with-tls-errors', insecure)
+    view.connect('resource-load-started', asked)
+    GLib.timeout_add_seconds(2, look)
 
 
 def color(view):
@@ -193,6 +299,8 @@ def command(line):
         view.go_back() if view.can_go_back() else close(tab, view)
     elif word == 'forward':
         view.go_forward()
+    elif word == 'go':
+        view.load_uri(words)
     elif word == 'reload':
         view.reload()
     elif word == 'text':
