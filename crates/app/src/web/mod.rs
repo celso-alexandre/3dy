@@ -24,11 +24,11 @@ const BAR: f32 = 40.0;
 const SLEEPS_AFTER: Duration = Duration::from_secs(5 * 60);
 const TOLD_FOR: Duration = Duration::from_secs(8);
 
-pub const STORES: [(&str, &str); 4] = [
-    ("MakerWorld", "https://makerworld.com/pt"),
-    ("Printables", "https://www.printables.com/"),
-    ("Thangs", "https://thangs.com/"),
-    ("Creality Cloud", "https://www.crealitycloud.com/"),
+pub const STORES: [(&str, &str, [u8; 3]); 4] = [
+    ("MakerWorld", "https://makerworld.com/pt", [63, 157, 87]),
+    ("Printables", "https://www.printables.com/", [226, 112, 58]),
+    ("Thangs", "https://thangs.com/", [79, 143, 214]),
+    ("Creality Cloud", "https://www.crealitycloud.com/", [138, 123, 224]),
 ];
 
 #[derive(Clone, Copy, Default, PartialEq, Eq, Debug)]
@@ -156,7 +156,7 @@ impl Page {
 
     fn name(&self) -> String {
         let host = self.host();
-        let store = STORES.iter().find(|(_, address)| host == host_of(address)).map(|(name, _)| *name);
+        let store = STORES.iter().find(|(_, address, _)| host == host_of(address)).map(|(name, _, _)| *name);
         match (store, self.title.is_empty()) {
             (Some(store), _) if self.address.is_empty() || self.title.is_empty() || self.address.trim_end_matches('/') == self.start.trim_end_matches('/') => store.to_owned(),
             (_, true) => host,
@@ -573,21 +573,6 @@ impl App {
             web.draw(ui, page);
         } else if let Some(id) = web.shown {
             ui.painter().image(id, page, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
-        }
-    }
-
-    pub fn store_cards(&mut self, ui: &mut Ui, row: Rect) {
-        let theme = self.theme;
-        let width = ((row.width() - 36.0) / STORES.len() as f32).min(260.0);
-        for (index, (name, address)) in STORES.into_iter().enumerate() {
-            let card = Rect::from_min_size(row.min + vec2(index as f32 * (width + 12.0), 0.0), vec2(width, row.height()));
-            let response = self.click(ui, card, format!("store {}", index + 1));
-            let fill = if response.hovered() { theme.hover } else { theme.raised };
-            ui.painter().rect(card, 8.0, fill, Stroke::new(1.0, if response.hovered() { theme.accent } else { theme.line }), egui::StrokeKind::Inside);
-            theme.text(ui.painter(), card.center(), Align2::CENTER_CENTER, name, semibold(15.0), theme.text, width - 16.0);
-            if response.clicked() {
-                self.open_store(address);
-            }
         }
     }
 

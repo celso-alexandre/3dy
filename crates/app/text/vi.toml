@@ -807,7 +807,8 @@ no_color = "Chi tiết này không còn chỗ cho màu khác."
 swap_lost = "Tôi không hoàn tất được việc thay thế. Tệp của bạn vẫn như cũ."
 
 [web]
-stores = "Model stores"
+stores = "Stores"
+recent = "Recent"
 new_tab = "New tab"
 back = "Back"
 forward = "Forward"

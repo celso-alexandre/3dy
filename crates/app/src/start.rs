@@ -16,7 +16,7 @@ use slicer_view::thumbnail::Thumbnail;
 
 use crate::app::App;
 use crate::text::{count, text};
-use crate::theme::{Icon, Theme, medium, regular, semibold};
+use crate::theme::{Theme, medium, regular, semibold};
 
 const MOST_RECENT: usize = 30;
 const MOST_FOUND: usize = 24;
@@ -374,6 +374,18 @@ fn pin_mark(ui: &Ui, center: Pos2, color: Color32, is_filled: bool) {
     ui.painter().line_segment([at(0.0, 2.0), at(0.0, 7.0)], stroke);
 }
 
+fn drawing(ui: &Ui, center: Pos2, is_folder: bool, ink: Color32) {
+    let at = |x: f32, y: f32| center + vec2(x, y);
+    let stroke = Stroke::new(1.6, ink);
+    if is_folder {
+        ui.painter().add(Shape::closed_line(vec![at(-8.0, -5.5), at(-2.5, -5.5), at(-0.5, -3.0), at(8.0, -3.0), at(8.0, 6.5), at(-8.0, 6.5)], stroke));
+    } else {
+        ui.painter().rect_stroke(Rect::from_center_size(center, vec2(17.0, 13.5)), 2.0, stroke, StrokeKind::Middle);
+        ui.painter().circle_filled(at(-3.6, -2.2), 1.7, ink);
+        ui.painter().add(Shape::line(vec![at(-7.0, 5.0), at(-2.0, 0.8), at(0.8, 3.2), at(3.6, 0.6), at(7.6, 4.4)], stroke));
+    }
+}
+
 impl App {
     pub fn follow_start(&mut self, ctx: &egui::Context) {
         let files = self.desk.workspace().tabs();
@@ -410,14 +422,14 @@ impl App {
                     self.show_popup(crate::workbench::Popup::Recover { is_all: true });
                 }
             }
-            let stores = ui.allocate_space(vec2(rect.width(), 34.0 + 64.0 + 22.0)).1;
-            theme.text(ui.painter(), stores.min + vec2(MARGIN, 0.0), Align2::LEFT_TOP, text("web.stores"), semibold(16.0), theme.text, inner);
-            self.store_cards(ui, Rect::from_min_size(stores.min + vec2(MARGIN, 32.0), vec2(inner, 64.0)));
-            let from = place(ui, recent.len() + 2);
-            self.open_card(ui, card(from, 0));
-            self.photo_card(ui, card(from, 1));
-            for (at, entry) in recent.iter().enumerate() {
-                self.file_card(ui, card(from, at + 2), entry, "recent", at);
+            self.first_row(ui, rect.width());
+            if !recent.is_empty() {
+                let title = ui.allocate_space(vec2(rect.width(), 36.0)).1;
+                theme.text(ui.painter(), title.min + vec2(MARGIN, 0.0), Align2::LEFT_TOP, text("web.recent"), semibold(16.0), theme.text, inner);
+                let from = place(ui, recent.len());
+                for (at, entry) in recent.iter().enumerate() {
+                    self.file_card(ui, card(from, at), entry, "recent", at);
+                }
             }
             if !found.is_empty() {
                 ui.add_space(12.0);
@@ -432,15 +444,53 @@ impl App {
         });
     }
 
-    fn open_card(&mut self, ui: &mut Ui, card: Rect) {
+    fn first_row(&mut self, ui: &mut Ui, width: f32) {
+        const TALL: f32 = 46.0;
+        const LETTER: f32 = 28.0;
+        let theme = self.theme;
+        let wide = |ui: &Ui, words: &str, font: egui::FontId| ui.painter().layout_no_wrap(words.to_owned(), font, theme.text).size().x;
         let is_target = self.is_dragging_file();
-        let label = if is_target { text("start.drop") } else { text("app.open_file") };
-        if self.start_card(ui, card, "open file", label, None, is_target) {
-            self.choose_file(ui.ctx().clone());
+        let words = [if is_target { text("start.drop") } else { text("app.open_file") }, text("start.photo")];
+        let buttons = words.map(|words| wide(ui, words, semibold(14.5)) + 68.0);
+        let pills = crate::web::STORES.map(|(name, _, _)| wide(ui, name, medium(14.0)) + LETTER + 35.0);
+        let title = wide(ui, text("web.stores"), regular(13.5)) + 16.0;
+        let needed = buttons.iter().sum::<f32>() + pills.iter().sum::<f32>() + title + 12.0 * 6.0;
+        let is_one_line = needed + MARGIN * 2.0 <= width;
+        let row = ui.allocate_space(vec2(width, TALL + if is_one_line { 0.0 } else { TALL + 14.0 } + 28.0)).1;
+        let mut x = row.min.x + MARGIN;
+        for (index, (words, long)) in words.into_iter().zip(buttons).enumerate() {
+            let place = Rect::from_min_size(pos2(x, row.min.y), vec2(long, TALL));
+            x += long + 12.0;
+            let is_first = index == 0;
+            let is_clicked = self.button(ui, place, if is_first { "open file" } else { "make from photo" }, "", is_first);
+            let ink = if is_first { theme.on_accent } else { theme.text };
+            drawing(ui, pos2(place.min.x + 29.0, place.center().y), is_first, ink);
+            theme.text(ui.painter(), pos2(place.min.x + 48.0, place.center().y), Align2::LEFT_CENTER, words, semibold(14.5), ink, long);
+            if is_clicked && is_first {
+                self.choose_file(ui.ctx().clone());
+            } else if !is_first {
+                self.photo(ui, place, is_clicked);
+            }
+        }
+        let (mut x, y) = if is_one_line { (row.max.x - MARGIN - pills.iter().sum::<f32>() - 12.0 * 3.0, row.min.y) } else { (row.min.x + MARGIN + title, row.min.y + TALL + 14.0) };
+        theme.text(ui.painter(), pos2(x - title, y + TALL / 2.0), Align2::LEFT_CENTER, text("web.stores"), regular(13.5), theme.muted, title);
+        for (index, ((name, address, color), long)) in crate::web::STORES.into_iter().zip(pills).enumerate() {
+            let place = Rect::from_min_size(pos2(x, y), vec2(long, TALL));
+            x += long + 12.0;
+            let response = self.click(ui, place, format!("store {}", index + 1));
+            let edge = if response.hovered() { theme.accent } else { theme.line };
+            ui.painter().rect(place, TALL / 2.0, if response.hovered() { theme.hover } else { theme.raised }, Stroke::new(1.0, edge), StrokeKind::Inside);
+            let letter = Rect::from_center_size(pos2(place.min.x + 10.0 + LETTER / 2.0, place.center().y), vec2(LETTER, LETTER));
+            ui.painter().rect_filled(letter, 7.0, Color32::from_rgb(color[0], color[1], color[2]));
+            theme.text(ui.painter(), letter.center(), Align2::CENTER_CENTER, &name[..1], semibold(13.5), Color32::from_rgb(11, 20, 20), LETTER);
+            theme.text(ui.painter(), pos2(letter.max.x + 9.0, place.center().y), Align2::LEFT_CENTER, name, medium(14.0), theme.text, long);
+            if response.clicked() {
+                self.open_store(address);
+            }
         }
     }
 
-    fn photo_card(&mut self, ui: &mut Ui, card: Rect) {
+    fn photo(&mut self, ui: &Ui, place: Rect, is_clicked: bool) {
         self.ask_for_advice();
         let tip = match &self.start.advice {
             Some(Ok(advice)) if advice.is_installed => {
@@ -451,7 +501,10 @@ impl App {
             Some(Err(_)) => text("start.photo_weak").to_owned(),
             None => text("start.photo_tip").to_owned(),
         };
-        if self.start_card(ui, card, "make from photo", text("start.photo"), Some(&tip), false) {
+        if ui.rect_contains_pointer(place) {
+            self.theme.text(ui.painter(), pos2(place.min.x + 4.0, place.max.y + 5.0), Align2::LEFT_TOP, &tip, regular(12.0), self.theme.muted, 400.0);
+        }
+        if is_clicked {
             if let Some(Err(reason)) = &self.start.advice {
                 self.ui.notice = Some(reason.clone());
                 return;
@@ -472,25 +525,6 @@ impl App {
                 _ => None,
             };
         });
-    }
-
-    fn start_card(&mut self, ui: &mut Ui, card: Rect, name: &str, label: &str, tip: Option<&str>, is_target: bool) -> bool {
-        let theme = self.theme;
-        let response = self.click(ui, card, name);
-        let fill = if is_target { theme.accent.gamma_multiply(0.16) } else if response.is_pointer_button_down_on() { theme.pressed } else if response.hovered() { theme.hover } else { theme.panel };
-        let ink = if is_target || response.hovered() { theme.accent } else { theme.muted };
-        ui.painter().rect_filled(card, 8.0, fill);
-        let edge = card.shrink(1.0);
-        let corners = [edge.left_top(), edge.right_top(), edge.right_bottom(), edge.left_bottom(), edge.left_top()];
-        ui.painter().extend(Shape::dashed_line(&corners, Stroke::new(if is_target { 2.5 } else { 1.5 }, ink), 7.0, 5.0));
-        let center = card.center() - vec2(0.0, 18.0);
-        ui.painter().circle_filled(center, 24.0, theme.accent);
-        theme.icon(ui.painter(), center, Icon::Plus, theme.on_accent);
-        theme.text(ui.painter(), center + vec2(0.0, 48.0), Align2::CENTER_CENTER, label, semibold(15.0), theme.text, card.width() - 20.0);
-        if let Some(tip) = tip {
-            theme.text(ui.painter(), center + vec2(0.0, 70.0), Align2::CENTER_CENTER, tip, regular(12.5), theme.muted, card.width() - 20.0);
-        }
-        response.clicked()
     }
 
     fn file_card(&mut self, ui: &mut Ui, card: Rect, entry: &Entry, group: &str, at: usize) {

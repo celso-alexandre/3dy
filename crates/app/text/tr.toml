@@ -845,7 +845,8 @@ no_color = "Bu parçada bir renge daha yer yok."
 swap_lost = "Değişimi bitiremedim. Dosyan eskisi gibi."
 
 [web]
-stores = "Model stores"
+stores = "Stores"
+recent = "Recent"
 new_tab = "New tab"
 back = "Back"
 forward = "Forward"

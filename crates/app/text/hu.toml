@@ -845,7 +845,8 @@ no_color = "Erre a darabra nem fér több szín."
 swap_lost = "Nem sikerült befejezni a cserét. A fájlod olyan, mint előtte."
 
 [web]
-stores = "Model stores"
+stores = "Stores"
+recent = "Recent"
 new_tab = "New tab"
 back = "Back"
 forward = "Forward"

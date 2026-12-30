@@ -807,7 +807,8 @@ no_color = "ชิ้นนี้ไม่มีที่สำหรับส�
 swap_lost = "สลับไม่สำเร็จ ไฟล์ของคุณยังเหมือนเดิม"
 
 [web]
-stores = "Model stores"
+stores = "Stores"
+recent = "Recent"
 new_tab = "New tab"
 back = "Back"
 forward = "Forward"

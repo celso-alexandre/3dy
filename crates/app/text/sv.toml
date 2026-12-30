@@ -845,7 +845,8 @@ no_color = "Det finns inte plats för en färg till på den här delen."
 swap_lost = "Jag kunde inte slutföra bytet. Din fil är som förut."
 
 [web]
-stores = "Model stores"
+stores = "Stores"
+recent = "Recent"
 new_tab = "New tab"
 back = "Back"
 forward = "Forward"

@@ -807,7 +807,8 @@ no_color = "Tidak ada tempat untuk warna lain di bagian ini."
 swap_lost = "Saya tidak bisa menyelesaikan penggantian. File Anda tetap seperti semula."
 
 [web]
-stores = "Model stores"
+stores = "Stores"
+recent = "Recent"
 new_tab = "New tab"
 back = "Back"
 forward = "Forward"

@@ -883,7 +883,8 @@ no_color = "Na tym elemencie nie zmieści się kolejny kolor."
 swap_lost = "Nie udało się dokończyć zamiany. Plik jest taki jak wcześniej."
 
 [web]
-stores = "Model stores"
+stores = "Stores"
+recent = "Recent"
 new_tab = "New tab"
 back = "Back"
 forward = "Forward"

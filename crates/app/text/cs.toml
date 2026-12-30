@@ -883,7 +883,8 @@ no_color = "Na tento díl se další barva nevejde."
 swap_lost = "Výměnu se nepodařilo dokončit. Soubor je jako předtím."
 
 [web]
-stores = "Model stores"
+stores = "Stores"
+recent = "Recent"
 new_tab = "New tab"
 back = "Back"
 forward = "Forward"

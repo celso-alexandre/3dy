@@ -845,7 +845,8 @@ no_color = "Il n’y a plus de place pour une couleur sur cette pièce."
 swap_lost = "Je n’ai pas pu terminer l’échange. Votre fichier est inchangé."
 
 [web]
-stores = "Model stores"
+stores = "Stores"
+recent = "Recent"
 new_tab = "New tab"
 back = "Back"
 forward = "Forward"

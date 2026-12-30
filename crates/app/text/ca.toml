@@ -845,7 +845,8 @@ no_color = "No hi cap cap altre color en aquesta peça."
 swap_lost = "No he pogut acabar el canvi. El teu fitxer està com abans."
 
 [web]
-stores = "Model stores"
+stores = "Stores"
+recent = "Recent"
 new_tab = "New tab"
 back = "Back"
 forward = "Forward"

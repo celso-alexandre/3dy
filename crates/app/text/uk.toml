@@ -883,7 +883,8 @@ no_color = "На цій деталі немає місця для ще одно�
 swap_lost = "Не вдалося завершити заміну. Ваш файл такий, як був."
 
 [web]
-stores = "Model stores"
+stores = "Stores"
+recent = "Recent"
 new_tab = "New tab"
 back = "Back"
 forward = "Forward"

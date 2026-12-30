@@ -883,7 +883,8 @@ no_color = "Nu mai încape o culoare pe această piesă."
 swap_lost = "Nu am putut termina schimbul. Fișierul tău este ca înainte."
 
 [web]
-stores = "Model stores"
+stores = "Stores"
+recent = "Recent"
 new_tab = "New tab"
 back = "Back"
 forward = "Forward"

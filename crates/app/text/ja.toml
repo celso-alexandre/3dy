@@ -807,7 +807,8 @@ no_color = "このパーツにはこれ以上色を追加できません。"
 swap_lost = "入れ替えを完了できませんでした。ファイルは元のままです。"
 
 [web]
-stores = "Model stores"
+stores = "Stores"
+recent = "Recent"
 new_tab = "New tab"
 back = "Back"
 forward = "Forward"

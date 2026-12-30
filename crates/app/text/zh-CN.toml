@@ -807,7 +807,8 @@ no_color = "这个零件放不下更多颜色了。"
 swap_lost = "无法完成替换。您的文件保持原样。"
 
 [web]
-stores = "Model stores"
+stores = "Stores"
+recent = "Recent"
 new_tab = "New tab"
 back = "Back"
 forward = "Forward"
