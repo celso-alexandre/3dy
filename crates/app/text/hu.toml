@@ -419,6 +419,10 @@ finishing = "Befejezés"
 cancel = "Mégse"
 no_profiles = "Nem találom a nyomtató programját ezen a gépen. Telepítsd az Anycubic Slicer vagy a Bambu Studio programot, és próbáld újra."
 
+[closing]
+stay = "Bezáráskor a tálcán marad"
+quit = "Kilépés a 3dy-ból"
+
 [organize]
 switch = "Ha leveszek egy elemet, a többi rendeződjön el"
 

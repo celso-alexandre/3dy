@@ -110,6 +110,14 @@ pub fn notify(notified: &Notified) -> bool {
     system::notify(notified)
 }
 
+pub fn stays_when_closed() -> bool {
+    true
+}
+
+pub fn raise_window(_: &str) -> bool {
+    false
+}
+
 pub fn follow_appearance(tell: &mut dyn FnMut(Appearance) -> bool) {
     #[cfg(windows)]
     if let Some(helper) = helper() {

@@ -401,6 +401,10 @@ finishing = "快完成了"
 cancel = "取消"
 no_profiles = "這台電腦上找不到印表機的官方軟體。請安裝 Anycubic Slicer 或 Bambu Studio 後再試一次。"
 
+[closing]
+stay = "關閉後保留在工作列"
+quit = "結束 3dy"
+
 [organize]
 switch = "移走模型後，讓其他模型重新散開"
 

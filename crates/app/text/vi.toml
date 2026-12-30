@@ -401,6 +401,10 @@ finishing = "Sắp xong"
 cancel = "Hủy"
 no_profiles = "Không tìm thấy phần mềm của máy in trên máy tính này. Hãy cài Anycubic Slicer hoặc Bambu Studio rồi thử lại."
 
+[closing]
+stay = "Khi đóng, vẫn ở trên thanh tác vụ"
+quit = "Thoát 3dy"
+
 [organize]
 switch = "Dàn lại các mẫu khi tôi bỏ bớt một mẫu"
 

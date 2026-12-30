@@ -93,8 +93,45 @@ impl Desktop {
         Self { variables, _screen: screen, folder }
     }
 
+    fn private_plasma() -> (Self, Running) {
+        let folder = Folder::new();
+        let mut variables = Self::base(&folder);
+        let mut bus = Self::clean("dbus-daemon", &variables);
+        let mut bus = bus.args(["--session", "--nofork", "--print-address"]).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().expect("D-Bus is installed");
+        let mut address = String::new();
+        BufReader::new(bus.stdout.take().expect("output")).read_line(&mut address).expect("an address");
+        variables.push(("DBUS_SESSION_BUS_ADDRESS", address.trim().into()));
+        let mut command = Self::clean("kwin_wayland", &variables);
+        command.args(["--virtual", "--width", "1600", "--height", "1000", "--no-lockscreen", "--no-global-shortcuts", "--no-kactivities", "--socket", "wayland-7"]);
+        let screen = Running(command.stdout(Stdio::null()).stderr(Stdio::null()).spawn().expect("KWin is installed"));
+        until("the Wayland screen", || folder.runtime().join("wayland-7").exists());
+        variables.push(("WAYLAND_DISPLAY", "wayland-7".into()));
+        (Self { variables, _screen: screen, folder }, Running(bus))
+    }
+
+    fn ask_kwin(&self, place: &str, method: &str, words: &[&str]) -> String {
+        let mut command = Self::clean("gdbus", &self.variables);
+        command.args(["call", "--session", "--dest", "org.kde.KWin", "--object-path", place, "--method", method]).args(words);
+        String::from_utf8_lossy(&command.output().expect("gdbus is installed").stdout).into_owned()
+    }
+
+    fn is_minimized(&self) -> bool {
+        let found = self.ask_kwin("/WindowsRunner", "org.kde.krunner1.Match", &["3dy"]);
+        let window = found.split("'0_").nth(1).and_then(|rest| rest.split('\'').next()).unwrap_or_else(|| panic!("no window: {found}"));
+        let about = self.ask_kwin("/KWin", "org.kde.KWin.getWindowInfo", &[window]);
+        assert!(about.contains("'minimized'"), "{about}");
+        about.contains("'minimized': <true>")
+    }
+
     fn file(&self, name: &str) -> PathBuf {
         self.folder.files().join("Downloads").join(name)
+    }
+
+    fn quits_when_closed(&self) {
+        let folder = self.folder.files().join("config/3dy");
+        std::fs::create_dir_all(&folder).expect("a folder");
+        let known = std::fs::read_to_string(folder.join("preferences.tsv")).unwrap_or_default();
+        std::fs::write(folder.join("preferences.tsv"), format!("{known}stay_when_closed\toff\n")).expect("written");
     }
 
     fn claude(&self) -> Client {
@@ -363,6 +400,63 @@ fn a_minimized_window_asks_before_it_closes_with_unsaved_work() {
     claude.ok("save_document", json!({"doc": "d1"}));
     window.say("close");
     until("the end", || window.child.0.try_wait().expect("asked").is_some());
+}
+
+#[test]
+#[ignore = "opens the real window on a private virtual screen; needs KWin"]
+fn closing_leaves_the_window_in_the_taskbar_and_the_shortcut_brings_it_back() {
+    let (desktop, _bus) = Desktop::private_plasma();
+    let (first, second) = (desktop.file("first.3mf"), desktop.file("second.3mf"));
+    write(&document(2, block([60.0, 40.0, 3.0])), &first);
+    write(&document(2, block([50.0, 30.0, 4.0])), &second);
+    let mut window = desktop.window(&[&first]);
+    let mut claude = desktop.claude();
+    let revision = claude.ok("inspect", json!({}))["rev"].clone();
+    claude.ok("edit", rename("d1", &revision, "Unsaved"));
+
+    window.say("close");
+    until("the window in the taskbar", || desktop.is_minimized());
+    let state = window.state();
+    assert!(state.contains("popup=none") && state.contains("changed=true") && state.contains("tabs=1 "), "{state}");
+
+    let again = Desktop::clean(PROGRAM, &desktop.variables).stdout(Stdio::null()).stderr(Stdio::null()).status();
+    assert!(again.expect("the shortcut runs").success(), "the second start hands over and ends");
+    until("the window back", || !desktop.is_minimized());
+    let state = window.state();
+    assert!(state.contains("changed=true") && state.contains("tabs=1 "), "{state}");
+
+    std::thread::sleep(Duration::from_millis(500));
+    window.say("close");
+    until("the window in the taskbar again", || desktop.is_minimized());
+    claude.ok("open_document", json!({"path": "second"}));
+    until("the window Claude works in", || !desktop.is_minimized());
+
+    claude.ok("save_document", json!({"doc": "d1"}));
+    std::thread::sleep(Duration::from_millis(500));
+    window.say("close");
+    until("the window in the taskbar once more", || desktop.is_minimized());
+    window.say("close");
+    until("the end", || window.child.0.try_wait().expect("asked").is_some());
+}
+
+#[test]
+#[ignore = "opens the real window on a private virtual screen; needs KWin and dbus-test-tool"]
+fn closing_ends_the_app_when_the_session_ends_or_the_person_chose_so() {
+    let (desktop, _bus) = Desktop::private_plasma();
+    let first = desktop.file("first.3mf");
+    write(&document(2, block([60.0, 40.0, 3.0])), &first);
+    let mut window = desktop.window(&[&first]);
+    let ending = Desktop::clean("dbus-test-tool", &desktop.variables).args(["black-hole", "--name=org.kde.Shutdown"]).spawn().expect("dbus-test-tool is installed");
+    let ending = Running(ending);
+    std::thread::sleep(Duration::from_millis(500));
+    window.say("close");
+    until("the end with the session", || window.child.0.try_wait().expect("asked").is_some());
+    drop(ending);
+
+    desktop.quits_when_closed();
+    let mut window = desktop.window(&[&first]);
+    window.say("close");
+    until("the end as chosen", || window.child.0.try_wait().expect("asked").is_some());
 }
 
 #[test]
@@ -826,6 +920,7 @@ fn a_session_killed_while_it_becomes_the_window_loses_no_change() {
 #[ignore = "opens the real window on a private virtual screen; needs Xvfb, xdotool and metacity"]
 fn after_the_person_closes_the_window_claude_opens_it_again_and_is_never_unseen() {
     let desktop = Desktop::private_x11();
+    desktop.quits_when_closed();
     write(&document(2, block([60.0, 40.0, 3.0])), &desktop.file("first.3mf"));
     let manager = Desktop::clean("metacity", &desktop.variables).arg("--sm-disable").stdout(Stdio::null()).stderr(Stdio::null()).spawn();
     let _manager = Running(manager.expect("a window manager is installed"));

@@ -419,6 +419,10 @@ finishing = "Bitiriliyor"
 cancel = "İptal"
 no_profiles = "Yazıcının programını bu bilgisayarda bulamadım. Anycubic Slicer veya Bambu Studio kurun ve tekrar deneyin."
 
+[closing]
+stay = "Kapatınca görev çubuğunda kalsın"
+quit = "3dy'den çık"
+
 [organize]
 switch = "Bir parça çıkarınca diğerlerini aralıklı yerleştir"
 

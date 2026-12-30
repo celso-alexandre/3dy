@@ -419,6 +419,10 @@ finishing = "Gleich fertig"
 cancel = "Abbrechen"
 no_profiles = "Ich habe das Programm des Druckers auf diesem Computer nicht gefunden. Installiere Anycubic Slicer oder Bambu Studio und versuche es noch mal."
 
+[closing]
+stay = "Beim Schließen in der Taskleiste lassen"
+quit = "3dy beenden"
+
 [organize]
 switch = "Teile neu verteilen, wenn ich eines entferne"
 

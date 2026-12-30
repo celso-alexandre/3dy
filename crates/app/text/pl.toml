@@ -437,6 +437,10 @@ finishing = "Kończenie"
 cancel = "Anuluj"
 no_profiles = "Na tym komputerze nie ma programu drukarki. Zainstaluj Anycubic Slicer albo Bambu Studio i spróbuj ponownie."
 
+[closing]
+stay = "Po zamknięciu zostaje na pasku zadań"
+quit = "Wyjdź z 3dy"
+
 [organize]
 switch = "Po usunięciu elementu rozsuwaj pozostałe"
 

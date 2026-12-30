@@ -2576,7 +2576,8 @@ impl App {
     fn file_menu(&mut self, ctx: &egui::Context, screen: Rect, at: Pos2) -> bool {
         let reason = self.ahead.refusal();
         const WIDTH: f32 = 340.0;
-        let added = if crate::remote::IS_AVAILABLE { 1.0 } else { 0.0 };
+        let own = if crate::remote::IS_AVAILABLE { 3.0 } else { 2.0 };
+        let added = own;
         let (opens_links, links_note) = self.links_switch();
         let lay = |words: String, font: egui::FontId| ctx.fonts_mut(|fonts| fonts.layout(words, font, Color32::PLACEHOLDER, WIDTH - 30.0));
         let below = if reason.is_some() { 20.0 } else { 0.0 };
@@ -2620,6 +2621,26 @@ impl App {
                     keep = false;
                     app.show_adding(None);
                 }
+            }
+            let quit = app.click(ui, line(own), "menu quit");
+            if quit.hovered() {
+                ui.painter().rect_filled(line(own), 4.0, theme.hover);
+            }
+            theme.text(ui.painter(), line(own).left_center() + vec2(10.0, 0.0), Align2::LEFT_CENTER, text("closing.quit"), regular(13.0), theme.text, 300.0);
+            if quit.clicked() {
+                keep = false;
+                app.quit(ctx);
+            }
+            let row = line(own + 1.0);
+            let stays = app.preferences.stays_when_closed();
+            let response = app.click(ui, row, "stay when closed");
+            if response.hovered() {
+                ui.painter().rect_filled(row, 4.0, theme.hover);
+            }
+            theme.text(ui.painter(), row.left_center() + vec2(10.0, 0.0), Align2::LEFT_CENTER, text("closing.stay"), regular(13.0), theme.text, 262.0);
+            theme.switch(ui.painter(), pos2(row.max.x - 26.0, row.center().y), stays, true);
+            if response.clicked() {
+                app.preferences.set_stays_when_closed(!stays);
             }
             let row = line(2.0 + added);
             let response = app.control(ui, row, "slice ahead", reason.is_none(), CursorIcon::PointingHand);

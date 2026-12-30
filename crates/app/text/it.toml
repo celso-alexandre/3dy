@@ -419,6 +419,10 @@ finishing = "Ultimi ritocchi"
 cancel = "Annulla"
 no_profiles = "Non trovo il programma della stampante su questo computer. Installa Anycubic Slicer o Bambu Studio e riprova."
 
+[closing]
+stay = "Chiudendo, resta nella barra"
+quit = "Esci da 3dy"
+
 [organize]
 switch = "Ridistribuisci i pezzi quando ne tolgo uno"
 

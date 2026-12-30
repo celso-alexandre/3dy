@@ -45,7 +45,7 @@ pub use {
 pub use {
     helper::{serve, start, start_alone},
     kernel::local_time,
-    outside::{choose_open, choose_save, follow_appearance, hand_to_program, installed_program, notify, open_page, open_page_of, open_program, reopen},
+    outside::{choose_open, choose_save, follow_appearance, hand_to_program, installed_program, notify, open_page, open_page_of, open_program, raise_window, reopen, stays_when_closed},
     sandbox::{enter, enter_closed, enter_for_downloads, enter_for_ports},
     wire::Link,
 };
@@ -53,7 +53,7 @@ pub use {
 #[cfg(not(target_os = "linux"))]
 pub use elsewhere::{
     Group, Link, Official, choose_open, choose_save, enter, enter_closed, enter_for_downloads, enter_for_ports, follow_appearance, free_memory, hand_to_program, installed_program,
-    language, local_time, notify, official, room_on_screen, open_page, open_page_of, open_program, reopen, serve, start, start_alone, use_folders_of_this_system,
+    language, local_time, notify, official, room_on_screen, open_page, open_page_of, open_program, raise_window, reopen, serve, start, start_alone, stays_when_closed, use_folders_of_this_system,
 };
 
 #[cfg(windows)]

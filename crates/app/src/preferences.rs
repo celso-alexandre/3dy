@@ -98,6 +98,14 @@ impl Preferences {
         self.set("slice_ahead", if is_on { "on" } else { "off" });
     }
 
+    pub fn stays_when_closed(&self) -> bool {
+        self.values.get("stay_when_closed").is_none_or(|value| value != "off")
+    }
+
+    pub fn set_stays_when_closed(&mut self, is_on: bool) {
+        self.set("stay_when_closed", if is_on { "on" } else { "off" });
+    }
+
     pub fn organizes(&self) -> bool {
         self.values.get("organize").is_none_or(|value| value != "off")
     }

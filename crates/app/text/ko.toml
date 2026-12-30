@@ -401,6 +401,10 @@ finishing = "마무리하는 중"
 cancel = "취소"
 no_profiles = "이 컴퓨터에서 프린터 프로그램을 찾지 못했어요. Anycubic Slicer나 Bambu Studio를 설치한 뒤 다시 시도해 주세요."
 
+[closing]
+stay = "닫아도 작업 표시줄에 남겨 두기"
+quit = "3dy 끝내기"
+
 [organize]
 switch = "객체를 빼면 남은 객체의 간격 넓히기"
 

@@ -419,6 +419,10 @@ finishing = "Afronden"
 cancel = "Annuleren"
 no_profiles = "Ik kan het programma van de printer niet vinden op deze computer. Installeer Anycubic Slicer of Bambu Studio en probeer het opnieuw."
 
+[closing]
+stay = "Bij sluiten in de taakbalk laten"
+quit = "3dy afsluiten"
+
 [organize]
 switch = "Onderdelen opnieuw verdelen als ik er een weghaal"
 

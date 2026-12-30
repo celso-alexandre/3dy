@@ -419,6 +419,10 @@ finishing = "Finishing"
 cancel = "Cancel"
 no_profiles = "I couldn't find the printer's program on this computer. Install Anycubic Slicer or Bambu Studio and try again."
 
+[closing]
+stay = "Closing leaves it in the taskbar"
+quit = "Quit 3dy"
+
 [organize]
 switch = "Spread the pieces out when I remove one"
 

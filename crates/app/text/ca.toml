@@ -419,6 +419,10 @@ finishing = "S'està acabant"
 cancel = "Cancel·la"
 no_profiles = "No he trobat el programa de la impressora en aquest ordinador. Instal·la Anycubic Slicer o Bambu Studio i torna-ho a provar."
 
+[closing]
+stay = "Tancar el deixa a la barra de tasques"
+quit = "Surt del 3dy"
+
 [organize]
 switch = "Reparteix les peces quan en trec una"
 

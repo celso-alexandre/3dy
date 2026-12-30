@@ -437,6 +437,10 @@ finishing = "Dokončování"
 cancel = "Zrušit"
 no_profiles = "V tomto počítači chybí program tiskárny. Nainstalujte Anycubic Slicer nebo Bambu Studio a zkuste to znovu."
 
+[closing]
+stay = "Zavřením zůstane na hlavním panelu"
+quit = "Ukončit 3dy"
+
 [organize]
 switch = "Po odebrání dílu ostatní rozestoupit"
 

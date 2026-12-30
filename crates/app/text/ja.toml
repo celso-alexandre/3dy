@@ -401,6 +401,10 @@ finishing = "仕上げ中"
 cancel = "キャンセル"
 no_profiles = "このパソコンにプリンターのソフトが見つかりません。Anycubic SlicerかBambu Studioをインストールして、もう一度お試しください。"
 
+[closing]
+stay = "閉じてもタスクバーに残す"
+quit = "3dyを終了"
+
 [organize]
 switch = "パーツを減らしたら間隔を広げる"
 

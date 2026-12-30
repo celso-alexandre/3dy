@@ -51,6 +51,8 @@ pub(crate) enum Errand {
     ChooseOpen { folder: PathBuf, kinds: String },
     ChooseSave { suggested: PathBuf, kinds: String },
     Notify(Notified),
+    StaysWhenClosed,
+    Raise { title: String },
     Appearance,
     OpenProgram { program: String, name: String },
     HandToProgram { program: String, name: String },
@@ -365,6 +367,8 @@ impl Server {
             Errand::ChooseOpen { folder, kinds } => link.send(&self.picked(outside::choose_open(&folder, &kinds)), &[]),
             Errand::ChooseSave { suggested, kinds } => link.send(&self.picked(outside::choose_save(&suggested, &kinds)), &[]),
             Errand::Notify(notified) => link.send(&outside::notify(&notified), &[]),
+            Errand::StaysWhenClosed => link.send(&outside::stays_when_closed(), &[]),
+            Errand::Raise { title } => link.send(&outside::raise_window(&title), &[]),
             Errand::Appearance => {
                 outside::follow_appearance(&mut |change| link.send(&change, &[]).is_ok());
                 Ok(())

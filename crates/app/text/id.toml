@@ -401,6 +401,10 @@ finishing = "Menyelesaikan"
 cancel = "Batal"
 no_profiles = "Program printer tidak ditemukan di komputer ini. Pasang Anycubic Slicer atau Bambu Studio, lalu coba lagi."
 
+[closing]
+stay = "Saat ditutup, tetap di bilah tugas"
+quit = "Keluar dari 3dy"
+
 [organize]
 switch = "Atur ulang jarak objek saat ada yang dikeluarkan"
 

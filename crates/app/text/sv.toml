@@ -419,6 +419,10 @@ finishing = "Avslutar"
 cancel = "Avbryt"
 no_profiles = "Jag hittade inte skrivarens program på den här datorn. Installera Anycubic Slicer eller Bambu Studio och försök igen."
 
+[closing]
+stay = "Stanna i aktivitetsfältet vid stängning"
+quit = "Avsluta 3dy"
+
 [organize]
 switch = "Sprid ut delarna när jag tar bort någon"
 

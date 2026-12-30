@@ -14,6 +14,9 @@ use crate::helper::{self, Errand};
 const OWN_SETTINGS: [&str; 5] =
     ["MALLOC_ARENA_MAX", "MALLOC_TRIM_THRESHOLD_", "MALLOC_MMAP_THRESHOLD_", "MESA_SHADER_CACHE_DIR", "__GL_SHADER_DISK_CACHE_PATH"];
 const PORTAL: [&str; 4] = ["--dest", "org.freedesktop.portal.Desktop", "--object-path", "/org/freedesktop/portal/desktop"];
+const BUS: [&str; 2] = ["org.freedesktop.DBus", "/org/freedesktop/DBus"];
+const WINDOWS: [&str; 2] = ["org.kde.KWin", "/WindowsRunner"];
+const ENDING_SESSION: &str = "org.kde.Shutdown";
 const SPACE: &str = "org.freedesktop.appearance";
 const DARK: &str = "color-scheme";
 const STILL: &str = "reduced-motion";
@@ -132,6 +135,39 @@ pub fn notify(notified: &Notified) -> bool {
     command.arg(format!("--app-name={own}")).arg(format!("--icon={icon}")).arg(format!("--action=default={action}"));
     let answer = command.args(["--", &plain_words(title), &plain_words(body)]).stderr(Stdio::null()).output();
     answer.is_ok_and(|answer| answer.stdout.starts_with(b"default"))
+}
+
+fn call(place: [&str; 2], method: &str, words: &[&str]) -> Option<String> {
+    let mut question = program("gdbus");
+    question.args(["call", "--session", "--timeout", "2", "--dest", place[0], "--object-path", place[1], "--method", method]).args(words);
+    let answer = question.stderr(Stdio::null()).output().ok().filter(|answer| answer.status.success())?;
+    Some(String::from_utf8_lossy(&answer.stdout).into_owned())
+}
+
+pub fn stays_when_closed() -> bool {
+    if let Some(helper) = helper::helper() {
+        return helper.answer(&Errand::StaysWhenClosed).unwrap_or(false);
+    }
+    let is_there = |name: &str| call(BUS, "org.freedesktop.DBus.NameHasOwner", &[name]).is_some_and(|answer| answer.starts_with("(true"));
+    let is_wayland = std::env::var_os("WAYLAND_DISPLAY").is_some_and(|name| !name.is_empty());
+    !is_there(ENDING_SESSION) && (!is_wayland || is_there(WINDOWS[0]))
+}
+
+pub fn raise_window(title: &str) -> bool {
+    if let Some(helper) = helper::helper() {
+        return helper.answer(&Errand::Raise { title: title.into() }).unwrap_or(false);
+    }
+    if title.is_empty() || title.starts_with('-') || !title.chars().all(char::is_alphanumeric) {
+        return false;
+    }
+    let found = call(WINDOWS, "org.kde.krunner1.Match", &[title]);
+    found.and_then(|found| window_titled(&found, title)).is_some_and(|window| call(WINDOWS, "org.kde.krunner1.Run", &[&window, ""]).is_some())
+}
+
+fn window_titled(found: &str, title: &str) -> Option<String> {
+    let end = format!("', '{title}', ");
+    let is_window = |name: &&str| name.strip_prefix("0_{").and_then(|rest| rest.strip_suffix('}')).is_some_and(|rest| rest.len() == 36 && rest.bytes().all(|byte| byte.is_ascii_hexdigit() || byte == b'-'));
+    found.match_indices(&end).filter_map(|(at, _)| found[..at].rsplit('\'').next()).find(is_window).map(str::to_owned)
 }
 
 fn is_on(answer: &str) -> bool {
@@ -382,6 +418,18 @@ pub fn reopen(files: &[PathBuf], links: &[String]) -> io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_the_window_with_exactly_this_title_is_raised() {
+        let own = "0_{0bbd542d-9c0d-4845-897c-f8f376a1aa74}";
+        let other = "0_{11111111-9c0d-4845-897c-f8f376a1aa74}";
+        let row = |window: &str, title: &str| format!("('{window}', '{title}', 'icon', 100, 0.8, {{'subtext': <'Activate'>}})");
+        let found = |rows: &[String]| window_titled(&format!("([{}],)", rows.join(", ")), "3dy");
+        assert_eq!(found(&[row(other, "3dy : terminal"), row(own, "3dy")]).as_deref(), Some(own));
+        assert_eq!(found(&[row(other, "3dy : terminal")]), None);
+        assert_eq!(found(&[row("--help", "3dy"), row("0_{x}", "3dy")]), None);
+        assert_eq!(window_titled("(@a(sssida{sv}) [],)", "3dy"), None);
+    }
 
     #[test]
     fn an_app_image_starts_from_its_own_file() {

@@ -348,6 +348,27 @@ pub enum Profiles {
     Missing,
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+enum Closing {
+    #[default]
+    Open,
+    Asking,
+    PutAway,
+    ForGood,
+}
+
+fn come_forward(ctx: &egui::Context, attention: egui::UserAttentionType) {
+    ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
+    ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+    let ctx = ctx.clone();
+    std::thread::spawn(move || {
+        if !slicer_guard::raise_window(text("app.title")) {
+            ctx.send_viewport_cmd(egui::ViewportCommand::RequestUserAttention(attention));
+            ctx.request_repaint();
+        }
+    });
+}
+
 pub struct App {
     pub tabs: Vec<Tab>,
     pub active: usize,
@@ -362,6 +383,7 @@ pub struct App {
     pub gesture: u64,
     pub quitting: bool,
     pub leaving: bool,
+    closing: Closing,
     undos_waiting: Vec<bool>,
     pub in_view: bool,
     pub opening: usize,
@@ -463,6 +485,7 @@ impl App {
             gesture: 0,
             quitting: false,
             leaving: false,
+            closing: Closing::default(),
             undos_waiting: Vec::new(),
             in_view: false,
             opening: 0,
@@ -775,6 +798,9 @@ impl App {
             ctx.request_repaint_after(next.saturating_duration_since(Instant::now()));
         }
         for event in self.desk.workspace_mut().take_events() {
+            if self.closing == Closing::PutAway && matches!(event, WindowEvent::Opened { .. } | WindowEvent::Shown { .. }) {
+                come_forward(ctx, egui::UserAttentionType::Informational);
+            }
             self.follow_event(event, ctx);
         }
         for launch in std::mem::take(&mut self.desk.workspace_mut().launches) {
@@ -783,9 +809,7 @@ impl App {
             if let Ok(mut launches) = self.launches.lock() {
                 launches.push((Instant::now(), launch));
             }
-            ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
-            ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
-            ctx.send_viewport_cmd(egui::ViewportCommand::RequestUserAttention(egui::UserAttentionType::Informational));
+            come_forward(ctx, egui::UserAttentionType::Informational);
         }
         self.follow_arriving();
         self.build_new_tabs();
@@ -1789,6 +1813,7 @@ impl App {
                 egui::Key::S => self.save(ui.ctx()),
                 egui::Key::O => self.choose_file(ui.ctx().clone()),
                 egui::Key::W => self.ask_to_close(self.active),
+                egui::Key::Q => self.quit(ui.ctx()),
                 _ => {}
             }
         }
@@ -1827,6 +1852,11 @@ impl App {
     fn follow_quit(&mut self, ctx: &egui::Context) {
         if ctx.input(|input| input.viewport().close_requested()) {
             self.finish_painting();
+            if !self.leaving && self.preferences.stays_when_closed() && matches!(self.closing, Closing::Open | Closing::Asking) {
+                ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+                self.put_away(ctx);
+                return;
+            }
         }
         let busy = (0..self.tabs.len()).any(|index| self.is_saving(index));
         let changed = (0..self.tabs.len()).any(|index| self.file_at(index).is_unsaved());
@@ -1834,10 +1864,9 @@ impl App {
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
             if !self.quitting {
                 self.ask_to_quit();
-                ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
-                ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
-                ctx.send_viewport_cmd(egui::ViewportCommand::RequestUserAttention(egui::UserAttentionType::Critical));
+                come_forward(ctx, egui::UserAttentionType::Critical);
             }
+            self.closing = Closing::Open;
             return;
         }
         if self.quitting && !busy {
@@ -1846,6 +1875,32 @@ impl App {
                 self.leave(ctx);
             }
         }
+    }
+
+    fn put_away(&mut self, ctx: &egui::Context) {
+        if self.closing == Closing::Asking {
+            return;
+        }
+        self.closing = Closing::Asking;
+        let (sender, ctx) = (self.sender.clone(), ctx.clone());
+        std::thread::spawn(move || {
+            let stays = slicer_guard::stays_when_closed();
+            let screen = ctx.clone();
+            let _ = sender.send(Message::Then(Box::new(move |app| {
+                if stays {
+                    app.closing = Closing::PutAway;
+                    screen.send_viewport_cmd(egui::ViewportCommand::Minimized(true));
+                } else {
+                    app.quit(&screen);
+                }
+            })));
+            ctx.request_repaint();
+        });
+    }
+
+    pub fn quit(&mut self, ctx: &egui::Context) {
+        self.closing = Closing::ForGood;
+        ctx.send_viewport_cmd(egui::ViewportCommand::Close);
     }
 
     pub fn leave(&mut self, ctx: &egui::Context) {
@@ -1889,6 +1944,9 @@ impl eframe::App for App {
             egui::Event::WindowFocused(is_focused) => {
                 self.is_focused = *is_focused;
                 if *is_focused {
+                    if self.closing == Closing::PutAway {
+                        self.closing = Closing::Open;
+                    }
                     self.look_for_programs();
                 }
                 if !is_focused {
