@@ -378,7 +378,7 @@ impl App {
     pub fn follow_start(&mut self, ctx: &egui::Context) {
         let files = self.desk.workspace().tabs();
         let open = files.iter().filter_map(|file| Some((file.id.clone(), file.path.clone()?)));
-        self.start.follow(open, files.is_empty() && self.opening == 0, ctx);
+        self.start.follow(open, (files.is_empty() || self.front == crate::web::Front::New) && self.opening == 0, ctx);
     }
 
     pub fn start_screen(&mut self, ui: &mut Ui, rect: Rect) {
@@ -410,6 +410,9 @@ impl App {
                     self.show_popup(crate::workbench::Popup::Recover { is_all: true });
                 }
             }
+            let stores = ui.allocate_space(vec2(rect.width(), 34.0 + 64.0 + 22.0)).1;
+            theme.text(ui.painter(), stores.min + vec2(MARGIN, 0.0), Align2::LEFT_TOP, text("web.stores"), semibold(16.0), theme.text, inner);
+            self.store_cards(ui, Rect::from_min_size(stores.min + vec2(MARGIN, 32.0), vec2(inner, 64.0)));
             let from = place(ui, recent.len() + 2);
             self.open_card(ui, card(from, 0));
             self.photo_card(ui, card(from, 1));

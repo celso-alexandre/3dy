@@ -38,6 +38,7 @@ mod painting;
 mod preferences;
 mod presence;
 mod unit_price;
+mod web;
 mod price;
 mod print;
 mod progress;
@@ -80,7 +81,7 @@ fn graphics() -> egui_wgpu::WgpuSetup {
     setup.device_descriptor = Arc::new(|adapter| {
         let wanted = wgpu::Limits { max_texture_dimension_2d: 8192, ..wgpu::Limits::default() };
         wgpu::DeviceDescriptor {
-            required_features: triangle_numbers(adapter),
+            required_features: triangle_numbers(adapter) | adapter.features() & wgpu::Features::VULKAN_EXTERNAL_MEMORY_DMA_BUF,
             required_limits: wanted.or_worse_values_from(&adapter.limits()),
             memory_hints: wgpu::MemoryHints::MemoryUsage,
             ..Default::default()

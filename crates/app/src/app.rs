@@ -377,6 +377,9 @@ pub struct App {
     pub live: crate::live::Live,
     pub asked_to_fill: Option<slicer_model::UnitId>,
     pub denser: Option<crate::denser::Denser>,
+    pub web: Option<crate::web::Web>,
+    pub front: crate::web::Front,
+    pub render: Option<eframe::egui_wgpu::RenderState>,
     pub counting: bool,
     pub fits: Option<(String, Option<u32>)>,
     pub work: crate::check::Work,
@@ -483,6 +486,9 @@ impl App {
             live: crate::live::Live::default(),
             asked_to_fill: None,
             denser: None,
+            web: None,
+            front: crate::web::Front::default(),
+            render: creation.wgpu_render_state.clone(),
             counting: false,
             fits: None,
             painter,
@@ -653,6 +659,7 @@ impl App {
     }
 
     pub fn show_tab(&mut self, tab: usize) {
+        self.front = crate::web::Front::File;
         self.ui.start_with_one_plate(tab == self.active);
         self.end_drag();
         self.leave_painting();
@@ -1898,6 +1905,7 @@ impl eframe::App for App {
             self.follow_remote(ctx);
         }
         self.receive(ctx);
+        self.follow_web();
         self.follow_quit(ctx);
     }
 
@@ -1921,7 +1929,11 @@ impl eframe::App for App {
         self.follow_drops(&ctx);
         self.workbench(ui);
         self.follow_start(&ctx);
-        self.keys(ui);
+        if self.front == crate::web::Front::Web {
+            self.in_view = false;
+        } else {
+            self.keys(ui);
+        }
         self.share_selection();
     }
 }

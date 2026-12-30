@@ -881,3 +881,16 @@ refused = "Nie da się tu wprowadzić tej zmiany, więc wszystko zostało bez zm
 painting_lost = "Malowanie się zatrzymało i to ostatnie pociągnięcie przepadło. Pomaluj je ponownie."
 no_color = "Na tym elemencie nie zmieści się kolejny kolor."
 swap_lost = "Nie udało się dokończyć zamiany. Plik jest taki jak wcześniej."
+
+[web]
+stores = "Model stores"
+new_tab = "New tab"
+back = "Back"
+forward = "Forward"
+again = "Load again"
+coming = "Downloading {name}..."
+saved = "Saved in Downloads: {name}"
+failed = "The download didn't work"
+ended = "The page closed by itself. Your files are still here."
+reopen = "Open again"
+not_here = "This computer can't show web pages here"

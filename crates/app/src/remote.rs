@@ -90,6 +90,8 @@ impl App {
                 self.desk.workspace_mut().check_pieces(&tab);
                 self.open_check();
             }
+            "store" => self.open_store(rest),
+            "web-brings" => self.web_brings(if rest.starts_with('/') { format!("file\t{rest}") } else { format!("link\t{rest}") }),
             "slice" => self.slice_plates(),
             "measure" if self.painting.is_some() => println!("measure {}", self.measure_painting()),
             "measure" => println!("measure {}", self.measure_frames()),
@@ -121,7 +123,8 @@ impl App {
 
     fn describe(&self) -> String {
         let general = format!(
-            "makings={} direct={} links={}/{:?} showing={:?} replacing={} news={} tabs={} active={} opening={} popup={} cursor={:?} notice={:?} shaping={:?} {}",
+            "{} makings={} direct={} links={}/{:?} showing={:?} replacing={} news={} tabs={} active={} opening={} popup={} cursor={:?} notice={:?} shaping={:?} {}",
+            self.describe_web(),
             self.describe_makings(),
             self.describe_direct(),
             self.arriving.describe(),

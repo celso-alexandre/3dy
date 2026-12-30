@@ -7,6 +7,7 @@ use slicer_mcp::{PriceFor, PrinterChange, PrinterRefusal, material};
 use slicer_model::{Color, ObjectId, PlateId, SlotIndex, UnitId};
 use slicer_profiles::{NORMAL_STEP, STEP_COUNT};
 
+use crate::web::Front;
 use crate::app::{App, Hit, Hover, Profiles};
 use crate::drawer::Drawer;
 use crate::color::{self, FILAMENTS, Rgb};
@@ -190,6 +191,7 @@ impl State {
 
 pub const TABS: f32 = 42.0;
 pub const LEFT: f32 = 180.0;
+const WEB_TAB: f32 = 190.0;
 const RIGHT: f32 = 236.0;
 const BOTTOM: f32 = 190.0;
 const VIEWS: f32 = 190.0;
@@ -377,7 +379,13 @@ impl App {
         self.tab_strip(ui, Rect::from_min_size(full.min, vec2(full.width(), TABS)));
         let body = Rect::from_min_max(pos2(full.min.x, full.min.y + TABS), full.max);
         let mut free = body;
-        if self.tabs.is_empty() {
+        if self.front == Front::Web {
+            self.web_screen(ui, body);
+            self.popups_over_pages(&ctx, full, body);
+        } else if self.front == Front::New && !self.tabs.is_empty() {
+            self.start_screen(ui, body);
+            self.popups_over_pages(&ctx, full, body);
+        } else if self.tabs.is_empty() {
             self.welcome(ui, body);
         } else if self.direct.shelf.is_some() {
             self.stored_screen(ui, body);
@@ -423,7 +431,7 @@ impl App {
         }
         self.arriving_cards(&ctx, free);
         self.claude_presence(&ctx, body);
-        if self.tabs.is_empty() && matches!(self.ui.popup, Some(Popup::Path { .. } | Popup::Recover { .. } | Popup::Theme { .. } | Popup::Language { .. } | Popup::MyPrinters { .. })) {
+        if self.tabs.is_empty() && self.front != Front::Web && matches!(self.ui.popup, Some(Popup::Path { .. } | Popup::Recover { .. } | Popup::Theme { .. } | Popup::Language { .. } | Popup::MyPrinters { .. })) {
             self.popups(&ctx, full, body);
         }
         self.show_messages(&ctx, free);
@@ -436,6 +444,12 @@ impl App {
         self.ui.was_print_shown = std::mem::take(&mut self.ui.is_print_shown);
     }
 
+    fn popups_over_pages(&mut self, ctx: &egui::Context, full: Rect, body: Rect) {
+        if matches!(self.ui.popup, Some(Popup::Path { .. } | Popup::Recover { .. } | Popup::Theme { .. } | Popup::Language { .. } | Popup::MyPrinters { .. } | Popup::Quit | Popup::CloseTab { .. })) {
+            self.popups(ctx, full, body);
+        }
+    }
+
     fn welcome(&mut self, ui: &mut Ui, rect: Rect) {
         let theme = self.theme;
         if self.opening > 0 {
@@ -445,13 +459,48 @@ impl App {
         self.start_screen(ui, rect);
     }
 
+    fn page_tabs(&mut self, ui: &mut Ui, rect: Rect, mut x: f32) -> f32 {
+        let theme = self.theme;
+        let web = self.web.as_ref().map(|web| (Front::Web, "web tab", web.title()));
+        let new = (self.front == Front::New && (self.web.is_some() || !self.tabs.is_empty())).then(|| (Front::New, "new tab", text("web.new_tab").to_owned()));
+        for (front, name, title) in web.into_iter().chain(new) {
+            let tab = Rect::from_min_size(pos2(x, rect.min.y + 5.0), vec2(WEB_TAB - 2.0, TABS - 5.0));
+            x = tab.max.x + 2.0;
+            let response = self.click(ui, tab, name.to_owned());
+            let is_front = self.front == front;
+            if is_front || response.hovered() {
+                ui.painter().rect_filled(tab, egui::CornerRadius { nw: 5, ne: 5, sw: 0, se: 0 }, if is_front { theme.panel } else { theme.hover });
+            }
+            let start = pos2(tab.min.x + 16.0, tab.center().y);
+            if front == Front::Web {
+                let stroke = Stroke::new(1.3, if is_front { theme.accent } else { theme.muted });
+                ui.painter().circle_stroke(start + vec2(3.0, 0.0), 6.5, stroke);
+                ui.painter().line_segment([start + vec2(-3.5, 0.0), start + vec2(9.5, 0.0)], stroke);
+                ui.painter().add(egui::Shape::ellipse_stroke(start + vec2(3.0, 0.0), vec2(3.0, 6.5), stroke));
+            }
+            let words = start + vec2(if front == Front::Web { 16.0 } else { 0.0 }, 0.0);
+            theme.text(ui.painter(), words, Align2::LEFT_CENTER, &title, if is_front { semibold(14.0) } else { medium(14.0) }, if is_front { theme.text } else { theme.muted }, tab.max.x - 32.0 - words.x);
+            let close = self.icon_button(ui, pos2(tab.max.x - 17.0, tab.center().y), 10.0, &format!("close {name}"), Icon::Close, true);
+            if close.clicked() || response.middle_clicked() {
+                match front {
+                    Front::Web => self.close_web(),
+                    _ => self.front = if self.tabs.is_empty() { Front::Web } else { Front::File },
+                }
+            } else if response.clicked() {
+                self.front = front;
+                self.ui.close();
+            }
+        }
+        x
+    }
+
     fn tab_strip(&mut self, ui: &mut Ui, rect: Rect) {
         let theme = self.theme;
         ui.painter().rect_filled(rect, 0.0, theme.chrome);
         let tools = 288.0;
         const LEAST: f32 = 168.0;
         const SIDES: f32 = 30.0;
-        let total = rect.width() - tools - 56.0;
+        let total = rect.width() - tools - 56.0 - if self.web.is_some() { WEB_TAB } else { 0.0 } - if self.front == Front::New { WEB_TAB } else { 0.0 };
         let fitting = ((total - 2.0 * SIDES) / LEAST).floor().max(1.0) as usize;
         let is_crowded = self.tabs.len() as f32 * LEAST > total;
         let visible = if is_crowded { fitting.min(self.tabs.len()) } else { self.tabs.len() };
@@ -474,7 +523,7 @@ impl App {
         for index in first..first + visible {
             let name = files::file_name(self.file_at(index));
             let changed = self.file_at(index).is_unsaved();
-            let selected = index == self.active;
+            let selected = index == self.active && self.front == Front::File;
             let font = if selected { semibold(14.0) } else { medium(14.0) };
             let natural = ui.painter().layout_no_wrap(name.clone(), font.clone(), theme.text).size().x + 52.0 + if changed { 18.0 } else { 6.0 };
             let tab = Rect::from_min_size(pos2(x, rect.min.y + 5.0), vec2(natural.min(room).clamp(60.0, 290.0), TABS - 5.0));
@@ -512,9 +561,11 @@ impl App {
             }
             x += SIDES - 6.0;
         }
+        x = self.page_tabs(ui, rect, x);
         let plus = self.icon_button(ui, pos2(x + 18.0, rect.center().y + 1.0), 13.0, "open", Icon::Plus, true);
-        if plus.on_hover_text(text("app.open_file")).clicked() {
-            self.choose_file(ui.ctx().clone());
+        if plus.on_hover_text(text("web.new_tab")).clicked() {
+            self.front = Front::New;
+            self.ui.close();
         }
         if self.opening > 0 && !self.tabs.is_empty() {
             theme.text(ui.painter(), pos2(x + 40.0, rect.center().y), Align2::LEFT_CENTER, text("app.loading"), regular(12.5), theme.muted, 100.0);

@@ -23,6 +23,7 @@ sha2 = "0.11"
 slicer-language = { path = "crates/language" }
 slicer-mcp = { path = "crates/mcp" }
 eframe = { version = "0.37", default-features = false, features = ["wayland", "x11", "default_fonts", "wgpu"] }
+smithay = { version = "0.7.1", default-features = false, features = ["wayland_frontend"] }
 glam = { version = "0.30", default-features = false, features = ["std"] }
 wayland-client = { version = "0.31", features = ["system"] }
 bytemuck = { version = "1", features = ["derive"] }

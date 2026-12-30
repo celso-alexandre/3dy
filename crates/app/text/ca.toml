@@ -843,3 +843,16 @@ refused = "No puc fer aquest canvi aquí, així que ho he deixat tot com estava.
 painting_lost = "La pintura s’ha aturat i he perdut aquest últim traç. Torna’l a pintar."
 no_color = "No hi cap cap altre color en aquesta peça."
 swap_lost = "No he pogut acabar el canvi. El teu fitxer està com abans."
+
+[web]
+stores = "Model stores"
+new_tab = "New tab"
+back = "Back"
+forward = "Forward"
+again = "Load again"
+coming = "Downloading {name}..."
+saved = "Saved in Downloads: {name}"
+failed = "The download didn't work"
+ended = "The page closed by itself. Your files are still here."
+reopen = "Open again"
+not_here = "This computer can't show web pages here"

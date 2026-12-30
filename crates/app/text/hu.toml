@@ -843,3 +843,16 @@ refused = "Ez a módosítás itt nem lehetséges, ezért mindent úgy hagytam, a
 painting_lost = "A festés leállt, és az utolsó vonás elveszett. Fesd meg újra."
 no_color = "Erre a darabra nem fér több szín."
 swap_lost = "Nem sikerült befejezni a cserét. A fájlod olyan, mint előtte."
+
+[web]
+stores = "Model stores"
+new_tab = "New tab"
+back = "Back"
+forward = "Forward"
+again = "Load again"
+coming = "Downloading {name}..."
+saved = "Saved in Downloads: {name}"
+failed = "The download didn't work"
+ended = "The page closed by itself. Your files are still here."
+reopen = "Open again"
+not_here = "This computer can't show web pages here"

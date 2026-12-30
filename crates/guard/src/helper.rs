@@ -63,6 +63,8 @@ pub(crate) enum Errand {
     CanMake(Value),
     Make(Value),
     Watch,
+    #[cfg(target_os = "linux")]
+    Browse { address: String },
 }
 
 pub struct Helper {
@@ -95,6 +97,11 @@ impl Helper {
     pub(crate) fn answer<T: DeserializeOwned>(&self, errand: &Errand) -> io::Result<T> {
         let answer = self.ask(errand, None)?.receive()?;
         answer.map(|(answer, _)| answer).ok_or_else(|| io::ErrorKind::UnexpectedEof.into())
+    }
+
+    #[cfg(target_os = "linux")]
+    pub fn browse(&self, address: &str, socket: std::os::fd::OwnedFd) -> io::Result<Link> {
+        self.ask(&Errand::Browse { address: address.into() }, Some(socket))
     }
 
     pub fn support(&self) -> Result<(), String> {
@@ -372,6 +379,8 @@ impl Server {
                 outside::hand_to_program(&program, file.into(), &name, &mut |step| sent = link.send(&step, &[]));
                 sent
             }
+            #[cfg(target_os = "linux")]
+            Errand::Browse { address } => crate::browsing::serve(&address, file.ok_or(io::ErrorKind::InvalidInput)?, link, &|path| self.remember(path)),
             Errand::PageOf { program } => link.send(&outside::open_page_of(&program), &[]),
             Errand::Reopen { files, links } => link.send(&outside::reopen(&files, &links).is_ok(), &[]),
             Errand::Links(details) => {

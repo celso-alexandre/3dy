@@ -881,3 +881,16 @@ refused = "Здесь это изменение невозможно, я ост�
 painting_lost = "Раскраска прервалась, и последний мазок пропал. Нарисуйте его снова."
 no_color = "На этой детали нет места для ещё одного цвета."
 swap_lost = "Не удалось закончить замену. Ваш файл остался прежним."
+
+[web]
+stores = "Model stores"
+new_tab = "New tab"
+back = "Back"
+forward = "Forward"
+again = "Load again"
+coming = "Downloading {name}..."
+saved = "Saved in Downloads: {name}"
+failed = "The download didn't work"
+ended = "The page closed by itself. Your files are still here."
+reopen = "Open again"
+not_here = "This computer can't show web pages here"

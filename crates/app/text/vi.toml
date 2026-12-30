@@ -805,3 +805,16 @@ refused = "Không thể thay đổi như vậy ở đây, nên tôi giữ nguyê
 painting_lost = "Việc tô màu bị dừng và nét cuối đã mất. Hãy tô lại."
 no_color = "Chi tiết này không còn chỗ cho màu khác."
 swap_lost = "Tôi không hoàn tất được việc thay thế. Tệp của bạn vẫn như cũ."
+
+[web]
+stores = "Model stores"
+new_tab = "New tab"
+back = "Back"
+forward = "Forward"
+again = "Load again"
+coming = "Downloading {name}..."
+saved = "Saved in Downloads: {name}"
+failed = "The download didn't work"
+ended = "The page closed by itself. Your files are still here."
+reopen = "Open again"
+not_here = "This computer can't show web pages here"

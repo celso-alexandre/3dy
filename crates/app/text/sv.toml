@@ -843,3 +843,16 @@ refused = "Den här ändringen går inte att göra här, så jag lät allt vara 
 painting_lost = "Målningen stannade och det sista draget försvann. Måla det igen."
 no_color = "Det finns inte plats för en färg till på den här delen."
 swap_lost = "Jag kunde inte slutföra bytet. Din fil är som förut."
+
+[web]
+stores = "Model stores"
+new_tab = "New tab"
+back = "Back"
+forward = "Forward"
+again = "Load again"
+coming = "Downloading {name}..."
+saved = "Saved in Downloads: {name}"
+failed = "The download didn't work"
+ended = "The page closed by itself. Your files are still here."
+reopen = "Open again"
+not_here = "This computer can't show web pages here"

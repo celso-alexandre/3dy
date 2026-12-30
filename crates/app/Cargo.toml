@@ -39,6 +39,9 @@ png.workspace = true
 
 [target.'cfg(target_os = "linux")'.dependencies]
 wayland-client.workspace = true
+smithay.workspace = true
+ash = "0.38"
+rustix = { version = "1", features = ["event", "fs"] }
 x11rb = { version = "0.13", default-features = false }
 
 [dev-dependencies]

@@ -843,3 +843,16 @@ refused = "Αυτή η αλλαγή δεν γίνεται εδώ, οπότε τ�
 painting_lost = "Η βαφή σταμάτησε και χάθηκε η τελευταία πινελιά. Βάψε την ξανά."
 no_color = "Δεν χωράει άλλο χρώμα σε αυτό το κομμάτι."
 swap_lost = "Δεν μπόρεσα να ολοκληρώσω την αλλαγή. Το αρχείο σου είναι όπως πριν."
+
+[web]
+stores = "Model stores"
+new_tab = "New tab"
+back = "Back"
+forward = "Forward"
+again = "Load again"
+coming = "Downloading {name}..."
+saved = "Saved in Downloads: {name}"
+failed = "The download didn't work"
+ended = "The page closed by itself. Your files are still here."
+reopen = "Open again"
+not_here = "This computer can't show web pages here"

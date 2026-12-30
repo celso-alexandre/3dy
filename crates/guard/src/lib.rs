@@ -11,6 +11,8 @@ mod files;
 #[cfg(any(target_os = "linux", windows))]
 mod helper;
 #[cfg(target_os = "linux")]
+mod browsing;
+#[cfg(target_os = "linux")]
 mod kernel;
 #[cfg(target_os = "linux")]
 mod outside;

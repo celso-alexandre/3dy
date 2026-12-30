@@ -1,0 +1,519 @@
+mod card;
+mod display;
+
+use std::collections::VecDeque;
+use std::os::fd::OwnedFd;
+use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::mpsc::{Receiver, SyncSender, channel, sync_channel};
+use std::time::{Duration, Instant};
+
+use eframe::egui::{self, Align2, Color32, Rect, Sense, Stroke, TextureId, Ui, pos2, vec2};
+use eframe::egui_wgpu::RenderState;
+use slicer_guard::Link;
+use smithay::reexports::wayland_server::protocol::wl_buffer::WlBuffer;
+
+use crate::app::App;
+use crate::text::{fill, text};
+use crate::theme::{Icon, medium, regular, semibold};
+
+const KEPT: usize = 2;
+const WHEEL: f64 = 0.28;
+const LINE: f64 = 45.0;
+const BAR: f32 = 40.0;
+const SLEEPS_AFTER: Duration = Duration::from_secs(5 * 60);
+const TOLD_FOR: Duration = Duration::from_secs(8);
+
+pub const STORES: [(&str, &str); 4] = [
+    ("MakerWorld", "https://makerworld.com/pt"),
+    ("Printables", "https://www.printables.com/"),
+    ("Thangs", "https://thangs.com/"),
+    ("Creality Cloud", "https://www.crealitycloud.com/"),
+];
+
+#[derive(Clone, Copy, Default, PartialEq, Eq, Debug)]
+pub enum Front {
+    #[default]
+    File,
+    New,
+    Web,
+}
+
+#[derive(Default)]
+struct Page {
+    can_back: bool,
+    can_forward: bool,
+    windows: usize,
+    address: String,
+    title: String,
+}
+
+pub struct Web {
+    private: display::Private,
+    pictures: card::Pictures,
+    render: RenderState,
+    link: Option<Arc<Link>>,
+    news: Option<Receiver<String>>,
+    brought: Vec<String>,
+    page: Page,
+    address: String,
+    acknowledge: SyncSender<()>,
+    shown: Option<TextureId>,
+    in_use: VecDeque<WlBuffer>,
+    is_awake: bool,
+    has_ended: bool,
+    hidden_since: Option<Instant>,
+    zoom: f32,
+    pending: f64,
+    unsaid: usize,
+    keys: VecDeque<(u32, bool, egui::Modifiers)>,
+    note: Option<(String, Instant)>,
+    started: Instant,
+    ctx: egui::Context,
+}
+
+enum News {
+    Link(String),
+    File(PathBuf),
+}
+
+fn watch(file: OwnedFd, ctx: egui::Context) -> SyncSender<()> {
+    use rustix::event::{PollFd, PollFlags, poll};
+    let (sender, seen) = sync_channel(1);
+    std::thread::spawn(move || {
+        loop {
+            let mut asked = [PollFd::new(&file, PollFlags::IN)];
+            if poll(&mut asked, None).is_ok() {
+                ctx.request_repaint();
+            }
+            if seen.recv().is_err() {
+                return;
+            }
+        }
+    });
+    sender
+}
+
+fn shape(icon: Option<smithay::input::pointer::CursorIcon>) -> egui::CursorIcon {
+    use egui::CursorIcon as Own;
+    use smithay::input::pointer::CursorIcon as Web;
+    match icon {
+        None => Own::None,
+        Some(Web::Pointer) => Own::PointingHand,
+        Some(Web::Text) => Own::Text,
+        Some(Web::VerticalText) => Own::VerticalText,
+        Some(Web::Wait) => Own::Wait,
+        Some(Web::Progress) => Own::Progress,
+        Some(Web::Help) => Own::Help,
+        Some(Web::ContextMenu) => Own::ContextMenu,
+        Some(Web::Cell) => Own::Cell,
+        Some(Web::Crosshair) => Own::Crosshair,
+        Some(Web::Alias) => Own::Alias,
+        Some(Web::Copy) => Own::Copy,
+        Some(Web::Move | Web::AllScroll) => Own::Move,
+        Some(Web::NoDrop) => Own::NoDrop,
+        Some(Web::NotAllowed) => Own::NotAllowed,
+        Some(Web::Grab) => Own::Grab,
+        Some(Web::Grabbing) => Own::Grabbing,
+        Some(Web::EwResize | Web::ColResize | Web::EResize | Web::WResize) => Own::ResizeHorizontal,
+        Some(Web::NsResize | Web::RowResize | Web::NResize | Web::SResize) => Own::ResizeVertical,
+        Some(Web::NeswResize | Web::NeResize | Web::SwResize) => Own::ResizeNeSw,
+        Some(Web::NwseResize | Web::NwResize | Web::SeResize) => Own::ResizeNwSe,
+        Some(Web::ZoomIn) => Own::ZoomIn,
+        Some(Web::ZoomOut) => Own::ZoomOut,
+        Some(_) => Own::Default,
+    }
+}
+
+fn code_of(key: egui::Key) -> Option<u32> {
+    use egui::Key::*;
+    let special = match key {
+        ArrowUp => 103,
+        ArrowDown => 108,
+        ArrowLeft => 105,
+        ArrowRight => 106,
+        PageUp => 104,
+        PageDown => 109,
+        Home => 102,
+        End => 107,
+        Enter => 28,
+        Backspace => 14,
+        Tab => 15,
+        Delete => 111,
+        Escape => 1,
+        _ => return None,
+    };
+    Some(special)
+}
+
+impl Web {
+    fn new(render: RenderState, ctx: &egui::Context, address: &str) -> Result<Self, String> {
+        let (node, formats) = card::able(&render).filter(|(_, formats)| !formats.is_empty()).ok_or("the card cannot share pictures")?;
+        let mut private = display::Private::new(node, formats).map_err(|error| error.to_string())?;
+        let acknowledge = watch(private.wakes().map_err(|error| error.to_string())?, ctx.clone());
+        let mut web = Self {
+            private,
+            pictures: Default::default(),
+            render,
+            link: None,
+            news: None,
+            brought: Vec::new(),
+            page: Page::default(),
+            address: address.into(),
+            acknowledge,
+            shown: None,
+            in_use: VecDeque::new(),
+            is_awake: true,
+            has_ended: false,
+            hidden_since: None,
+            zoom: 0.0,
+            pending: 0.0,
+            unsaid: 0,
+            keys: VecDeque::new(),
+            note: None,
+            started: Instant::now(),
+            ctx: ctx.clone(),
+        };
+        web.start();
+        Ok(web)
+    }
+
+    fn start(&mut self) {
+        (self.shown, self.page, self.zoom, self.is_awake, self.unsaid) = (None, Page::default(), 0.0, true, 0);
+        self.in_use.clear();
+        self.keys.clear();
+        let socket: Option<OwnedFd> = self.private.connect().ok().map(Into::into);
+        let link = socket.and_then(|socket| slicer_guard::helper()?.browse(&self.address, socket).ok()).map(Arc::new);
+        self.has_ended = link.is_none();
+        self.news = link.clone().map(|link| {
+            let (sender, news) = channel();
+            let ctx = self.ctx.clone();
+            std::thread::spawn(move || {
+                while let Ok(Some((words, _))) = link.receive::<String>() {
+                    if sender.send(words).is_err() {
+                        return;
+                    }
+                    ctx.request_repaint();
+                }
+                let _ = sender.send("ended".into());
+                ctx.request_repaint();
+            });
+            news
+        });
+        self.link = link;
+    }
+
+    fn stop(&mut self) {
+        self.tell("quit");
+        (self.link, self.news, self.shown) = (None, None, None);
+    }
+
+    fn tell(&self, words: &str) {
+        if let Some(link) = &self.link {
+            let _ = link.send(&words, &[]);
+        }
+    }
+
+    fn time(&self) -> u32 {
+        self.started.elapsed().as_millis() as u32
+    }
+
+    pub fn title(&self) -> String {
+        let known = STORES.iter().find(|(_, address)| self.host() == host_of(address)).map(|(name, _)| (*name).to_owned());
+        known.unwrap_or_else(|| if self.page.title.is_empty() { self.host() } else { self.page.title.clone() })
+    }
+
+    fn host(&self) -> String {
+        host_of(if self.page.address.is_empty() { &self.address } else { &self.page.address })
+    }
+
+    fn read_news(&mut self) -> Vec<News> {
+        let lines: Vec<String> = self.news.iter().flat_map(Receiver::try_iter).chain(std::mem::take(&mut self.brought)).collect();
+        let mut found = Vec::new();
+        for line in lines {
+            let parts: Vec<&str> = line.split('\t').collect();
+            match parts[..] {
+                ["at", back, forward, windows, address, title, _] => {
+                    self.page = Page { can_back: back == "1", can_forward: forward == "1", windows: windows.parse().unwrap_or(1), address: address.into(), title: title.into() };
+                    self.zoom = 0.0;
+                }
+                ["link", link] => found.push(News::Link(link.to_owned())),
+                ["file", path] => found.push(News::File(PathBuf::from(path))),
+                ["typed"] => {
+                    self.unsaid = self.unsaid.saturating_sub(1);
+                    let ready = if self.unsaid == 0 { std::mem::take(&mut self.keys) } else { VecDeque::new() };
+                    ready.into_iter().for_each(|(code, is_down, modifiers)| self.special(code, is_down, modifiers));
+                }
+                ["copied", words] => self.ctx.copy_text(words.replace('\u{2028}', "\n")),
+                ["coming", name] => self.note = Some((fill("web.coming", &[("name", name)]), Instant::now())),
+                ["other", path] => self.note = Some((fill("web.saved", &[("name", &PathBuf::from(path).file_name().unwrap_or_default().to_string_lossy())]), Instant::now())),
+                ["failed", _] => self.note = Some((text("web.failed").to_owned(), Instant::now())),
+                ["ended"] => self.has_ended = true,
+                _ => {}
+            }
+        }
+        found
+    }
+
+    fn take_picture(&mut self) {
+        while self.private.state.pictures.len() > 1 {
+            if let Some(old) = self.private.state.pictures.pop_front() {
+                old.release();
+            }
+        }
+        let Some(buffer) = self.private.state.pictures.pop_front() else { return };
+        if let Ok(id) = self.pictures.show(&self.render, &buffer) {
+            self.shown = Some(id);
+        }
+        self.in_use.push_back(buffer);
+        while self.in_use.len() > KEPT {
+            if let Some(old) = self.in_use.pop_front() {
+                old.release();
+            }
+        }
+    }
+
+    fn write(&mut self, words: &str) {
+        let plain: String = words.chars().map(|letter| if letter == '\n' { '\u{2028}' } else { letter }).filter(|letter| !letter.is_control()).collect();
+        if !plain.is_empty() {
+            self.unsaid += 1;
+            self.tell(&format!("text {plain}"));
+        }
+    }
+
+    fn special(&mut self, code: u32, is_down: bool, modifiers: egui::Modifiers) {
+        if self.unsaid > 0 {
+            return self.keys.push_back((code, is_down, modifiers));
+        }
+        let time = self.time();
+        let held: Vec<u32> = [(modifiers.shift, 42), (modifiers.ctrl, 29)].into_iter().filter(|(is_held, _)| *is_held).map(|(_, code)| code).collect();
+        held.iter().for_each(|code| self.private.key(*code, true, time));
+        self.private.key(code, is_down, time);
+        held.iter().for_each(|code| self.private.key(*code, false, time));
+    }
+
+    fn draw(&mut self, ui: &mut Ui, place: Rect) {
+        let density = ui.ctx().pixels_per_point();
+        let scale = density.ceil() as i32;
+        let pixels = [place.width(), place.height()].map(|side| (side * density) as i32 / scale * scale);
+        self.private.resize((pixels[0], pixels[1]), scale);
+        let zoom = density / scale as f32;
+        if self.zoom != zoom && self.private.state.window.is_some() {
+            self.zoom = zoom;
+            self.tell(&format!("zoom {zoom}"));
+        }
+        self.take_picture();
+        let shown = Rect::from_min_size(place.min, vec2(pixels[0] as f32, pixels[1] as f32) / density);
+        let response = ui.interact(shown, egui::Id::unique("web page"), Sense::click_and_drag());
+        if let Some(id) = self.shown {
+            ui.painter().image(id, shown, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
+        }
+        self.give_input(ui, shown, &response, zoom);
+        let time = self.time();
+        self.private.shown(time);
+    }
+
+    fn give_input(&mut self, ui: &Ui, shown: Rect, response: &egui::Response, zoom: f32) {
+        let time = self.time();
+        let is_over = response.contains_pointer();
+        if is_over {
+            ui.ctx().set_cursor_icon(shape(self.private.state.cursor));
+        }
+        for event in ui.input(|input| input.events.clone()) {
+            match event {
+                egui::Event::PointerMoved(at) if is_over || response.dragged() => {
+                    let at = (at - shown.min) * zoom;
+                    self.private.point((at.x.into(), at.y.into()), time);
+                }
+                egui::Event::PointerButton { button: button @ (egui::PointerButton::Primary | egui::PointerButton::Secondary | egui::PointerButton::Middle), pressed, .. } if is_over || !pressed => {
+                    let code = match button {
+                        egui::PointerButton::Primary => 0x110,
+                        egui::PointerButton::Secondary => 0x111,
+                        _ => 0x112,
+                    };
+                    self.private.press(code, pressed, time);
+                }
+                egui::Event::PointerButton { button: egui::PointerButton::Extra1, pressed: true, .. } => self.tell("back"),
+                egui::Event::PointerButton { button: egui::PointerButton::Extra2, pressed: true, .. } => self.tell("forward"),
+                egui::Event::MouseWheel { unit, delta, .. } if is_over => {
+                    self.pending -= f64::from(delta.y) * if unit == egui::MouseWheelUnit::Line { LINE } else { 1.0 };
+                }
+                egui::Event::Text(words) | egui::Event::Paste(words) => self.write(&words),
+                egui::Event::Copy => self.tell("Copy"),
+                egui::Event::Cut => self.tell("Cut"),
+                egui::Event::Key { key, pressed: true, modifiers, .. } if modifiers.command && key == egui::Key::A => self.tell("SelectAll"),
+                egui::Event::Key { key, pressed: true, modifiers, .. } if modifiers.command && key == egui::Key::Z => self.tell(if modifiers.shift { "Redo" } else { "Undo" }),
+                egui::Event::Key { key: egui::Key::ArrowLeft, pressed: true, modifiers, .. } if modifiers.alt => self.tell("back"),
+                egui::Event::Key { key: egui::Key::ArrowRight, pressed: true, modifiers, .. } if modifiers.alt => self.tell("forward"),
+                egui::Event::Key { key, pressed, modifiers, .. } if !modifiers.alt => {
+                    if let Some(code) = code_of(key) {
+                        self.special(code, pressed, modifiers);
+                    }
+                }
+                _ => {}
+            }
+        }
+        if self.pending.abs() > 0.3 {
+            let step = if self.pending.abs() < 2.0 { self.pending } else { self.pending * WHEEL };
+            self.pending -= step;
+            self.private.wheel(step, time);
+            ui.ctx().request_repaint();
+        }
+    }
+}
+
+fn host_of(address: &str) -> String {
+    let rest = address.split_once("://").map_or("", |(_, rest)| rest);
+    rest.split(['/', '?', '#']).next().unwrap_or_default().rsplit('@').next().unwrap_or_default().to_owned()
+}
+
+impl App {
+    pub fn open_store(&mut self, address: &str) {
+        self.front = Front::Web;
+        self.ui.close();
+        if let Some(web) = &mut self.web {
+            web.address = address.into();
+            if web.link.is_none() || web.has_ended { web.start() } else { web.tell(&format!("open {address}")) }
+            return;
+        }
+        let Some(render) = self.render.clone() else { return };
+        match Web::new(render, &self.ctx, address) {
+            Ok(web) => self.web = Some(web),
+            Err(problem) => {
+                eprintln!("no web tab: {problem}");
+                self.front = Front::New;
+                self.ui.notice = Some(text("web.not_here").to_owned());
+            }
+        }
+    }
+
+    pub fn web_brings(&mut self, words: String) {
+        if let Some(web) = &mut self.web {
+            web.brought.push(words);
+        }
+    }
+
+    pub fn close_web(&mut self) {
+        if let Some(mut web) = self.web.take() {
+            web.stop();
+        }
+        if self.front == Front::Web {
+            self.front = if self.tabs.is_empty() { Front::New } else { Front::File };
+        }
+    }
+
+    pub fn follow_web(&mut self) {
+        let is_front = self.front == Front::Web;
+        let Some(web) = &mut self.web else { return };
+        web.private.turn();
+        let _ = web.acknowledge.try_send(());
+        let news = web.read_news();
+        if is_front != web.is_awake && web.link.is_some() {
+            web.is_awake = is_front;
+            web.tell(if is_front { "show" } else { "hide" });
+        }
+        if is_front {
+            web.hidden_since = None;
+            if web.link.is_none() {
+                web.start();
+            }
+        } else if web.link.is_some() {
+            let since = *web.hidden_since.get_or_insert_with(Instant::now);
+            if since.elapsed() > SLEEPS_AFTER {
+                if web.page.address.starts_with("https://") {
+                    web.address = web.page.address.clone();
+                }
+                web.stop();
+            } else {
+                self.ctx.request_repaint_after(SLEEPS_AFTER - since.elapsed() + Duration::from_millis(50));
+            }
+        }
+        for one in news {
+            match one {
+                News::Link(link) => self.accept_link(&link),
+                News::File(path) => self.desk.open(path),
+            }
+        }
+    }
+
+    pub fn web_screen(&mut self, ui: &mut Ui, rect: Rect) {
+        let theme = self.theme;
+        let bar = Rect::from_min_size(rect.min, vec2(rect.width(), BAR));
+        ui.painter().rect_filled(bar, 0.0, theme.panel);
+        ui.painter().line_segment([bar.left_bottom(), bar.right_bottom()], Stroke::new(1.0, theme.line));
+        let Some(web) = &self.web else { return };
+        let (can_back, can_forward) = (web.page.can_back || web.page.windows > 1, web.page.can_forward);
+        let (host, title, is_safe) = (web.host(), web.page.title.clone(), web.page.address.starts_with("https://"));
+        let note = web.note.as_ref().filter(|(_, at)| at.elapsed() < TOLD_FOR).map(|(note, _)| note.clone());
+        let at = |index: f32| pos2(bar.min.x + 24.0 + index * 34.0, bar.center().y);
+        let mut told = None;
+        for (index, (name, icon, can, tip, words)) in [
+            ("web back", Icon::Back, can_back, "web.back", "back"),
+            ("web forward", Icon::Forward, can_forward, "web.forward", "forward"),
+            ("web again", Icon::Redo, true, "web.again", "reload"),
+        ].into_iter().enumerate() {
+            if self.icon_button(ui, at(index as f32), 13.0, name, icon, can).on_hover_text(text(tip)).clicked() {
+                told = Some(words);
+            }
+        }
+        let start = at(3.0).x - 4.0;
+        if is_safe {
+            let place = pos2(start + 6.0, bar.center().y);
+            ui.painter().rect_filled(Rect::from_center_size(place + vec2(0.0, 2.5), vec2(10.0, 7.5)), 1.5, theme.accent);
+            ui.painter().circle_stroke(place + vec2(0.0, -2.0), 3.3, Stroke::new(1.5, theme.accent));
+        }
+        theme.text(ui.painter(), pos2(start + 20.0, bar.center().y), Align2::LEFT_CENTER, &host, semibold(14.0), theme.text, 260.0);
+        theme.text(ui.painter(), pos2(start + 290.0, bar.center().y), Align2::LEFT_CENTER, &title, regular(13.0), theme.muted, (bar.width() - start - 720.0).max(60.0));
+        if let Some(note) = note {
+            theme.text(ui.painter(), pos2(bar.max.x - 16.0, bar.center().y), Align2::RIGHT_CENTER, &note, medium(13.5), theme.accent, 380.0);
+            ui.ctx().request_repaint_after(Duration::from_secs(1));
+        }
+        let page = Rect::from_min_max(pos2(rect.min.x, bar.max.y + 1.0), rect.max);
+        let is_covered = self.ui.popup.is_some();
+        let Some(web) = &mut self.web else { return };
+        if let Some(words) = told {
+            web.tell(words);
+        }
+        if web.has_ended {
+            theme.text(ui.painter(), page.center() - vec2(0.0, 40.0), Align2::CENTER_CENTER, text("web.ended"), medium(16.0), theme.text, 600.0);
+            let button = Rect::from_center_size(page.center() + vec2(0.0, 10.0), vec2(200.0, 40.0));
+            if self.button(ui, button, "web reopen", text("web.reopen"), true)
+                && let Some(web) = &mut self.web
+            {
+                if web.page.address.starts_with("https://") {
+                    web.address = web.page.address.clone();
+                }
+                web.start();
+            }
+            return;
+        }
+        if web.shown.is_none() {
+            theme.text(ui.painter(), page.center(), Align2::CENTER_CENTER, text("app.loading"), medium(16.0), theme.muted, 400.0);
+        }
+        if !is_covered {
+            web.draw(ui, page);
+        } else if let Some(id) = web.shown {
+            ui.painter().image(id, page, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
+        }
+    }
+
+    pub fn store_cards(&mut self, ui: &mut Ui, row: Rect) {
+        let theme = self.theme;
+        let width = ((row.width() - 36.0) / STORES.len() as f32).min(260.0);
+        for (index, (name, address)) in STORES.into_iter().enumerate() {
+            let card = Rect::from_min_size(row.min + vec2(index as f32 * (width + 12.0), 0.0), vec2(width, row.height()));
+            let response = self.click(ui, card, format!("store {}", index + 1));
+            let fill = if response.hovered() { theme.hover } else { theme.raised };
+            ui.painter().rect(card, 8.0, fill, Stroke::new(1.0, if response.hovered() { theme.accent } else { theme.line }), egui::StrokeKind::Inside);
+            theme.text(ui.painter(), card.center(), Align2::CENTER_CENTER, name, semibold(15.0), theme.text, width - 16.0);
+            if response.clicked() {
+                self.open_store(address);
+            }
+        }
+    }
+
+    pub fn describe_web(&self) -> String {
+        let page = self.web.as_ref().map(|web| format!("{}|{}|{}|{}", web.host(), web.page.title, web.shown.is_some(), if web.link.is_none() { "asleep" } else if web.has_ended { "ended" } else { "alive" }));
+        format!("front={:?} web={page:?}", self.front)
+    }
+}

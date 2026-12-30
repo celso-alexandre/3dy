@@ -843,3 +843,16 @@ refused = "Diese Änderung geht hier nicht, ich habe alles gelassen, wie es war.
 painting_lost = "Das Bemalen brach ab und der letzte Strich ging verloren. Male ihn noch einmal."
 no_color = "Auf dieses Teil passt keine weitere Farbe."
 swap_lost = "Ich konnte den Tausch nicht beenden. Deine Datei ist wie vorher."
+
+[web]
+stores = "Model stores"
+new_tab = "New tab"
+back = "Back"
+forward = "Forward"
+again = "Load again"
+coming = "Downloading {name}..."
+saved = "Saved in Downloads: {name}"
+failed = "The download didn't work"
+ended = "The page closed by itself. Your files are still here."
+reopen = "Open again"
+not_here = "This computer can't show web pages here"

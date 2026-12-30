@@ -881,3 +881,16 @@ refused = "Nu pot face această schimbare aici, așa că am lăsat totul cum era
 painting_lost = "Pictarea s-a oprit și am pierdut ultima tușă. Picteaz-o din nou."
 no_color = "Nu mai încape o culoare pe această piesă."
 swap_lost = "Nu am putut termina schimbul. Fișierul tău este ca înainte."
+
+[web]
+stores = "Model stores"
+new_tab = "New tab"
+back = "Back"
+forward = "Forward"
+again = "Load again"
+coming = "Downloading {name}..."
+saved = "Saved in Downloads: {name}"
+failed = "The download didn't work"
+ended = "The page closed by itself. Your files are still here."
+reopen = "Open again"
+not_here = "This computer can't show web pages here"

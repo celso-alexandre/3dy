@@ -805,3 +805,16 @@ refused = "เปลี่ยนแบบนี้ที่นี่ไม่ไ
 painting_lost = "การลงสีหยุดลงและเส้นสุดท้ายหายไป ลงสีใหม่อีกครั้ง"
 no_color = "ชิ้นนี้ไม่มีที่สำหรับสีเพิ่มแล้ว"
 swap_lost = "สลับไม่สำเร็จ ไฟล์ของคุณยังเหมือนเดิม"
+
+[web]
+stores = "Model stores"
+new_tab = "New tab"
+back = "Back"
+forward = "Forward"
+again = "Load again"
+coming = "Downloading {name}..."
+saved = "Saved in Downloads: {name}"
+failed = "The download didn't work"
+ended = "The page closed by itself. Your files are still here."
+reopen = "Open again"
+not_here = "This computer can't show web pages here"
