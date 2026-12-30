@@ -214,6 +214,7 @@ pub fn open_program(identifier: &str, file: File, name: &str) -> Result<(), Stri
     match launch(identifier, file, name) {
         Handed::Failed { reason } => Err(reason),
         Handed::Missing => Err("the program is not installed".into()),
+        Handed::AlreadyOpen => Err("the program is already open".into()),
         _ => Ok(()),
     }
 }

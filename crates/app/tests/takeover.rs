@@ -344,6 +344,28 @@ fn claude_works_while_the_window_is_minimized() {
 }
 
 #[test]
+#[ignore = "opens the real window on a private virtual screen; needs KWin"]
+fn a_minimized_window_asks_before_it_closes_with_unsaved_work() {
+    let desktop = Desktop::private_wayland();
+    let first = desktop.file("first.3mf");
+    write(&document(2, block([60.0, 40.0, 3.0])), &first);
+    let mut window = desktop.window(&[&first]);
+    let mut claude = desktop.claude();
+    let revision = claude.ok("inspect", json!({}))["rev"].clone();
+    window.say("minimize");
+    std::thread::sleep(Duration::from_secs(2));
+    claude.ok("edit", rename("d1", &revision, "Unsaved"));
+    window.say("close");
+    let state = window.wait("the question", |state| state.contains("popup=quit"));
+    assert!(state.contains("changed=true"), "{state}");
+    std::thread::sleep(Duration::from_secs(1));
+    assert!(window.child.0.try_wait().expect("asked").is_none());
+    claude.ok("save_document", json!({"doc": "d1"}));
+    window.say("close");
+    until("the end", || window.child.0.try_wait().expect("asked").is_some());
+}
+
+#[test]
 #[ignore = "opens the real window on a private virtual screen; needs Xvfb and the printer programs"]
 fn claude_works_while_the_window_slices() {
     let mut desktop = Desktop::private_x11();

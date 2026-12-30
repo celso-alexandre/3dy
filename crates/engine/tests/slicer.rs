@@ -363,7 +363,7 @@ fn mini_files_name_the_printer_and_have_every_file_they_point_to() {
         assert!(package.contains(target), "{target}");
     }
     let config = text(&path, "Metadata/model_settings.config");
-    assert!(config.contains("value=\"Plate a\""));
+    assert!(config.contains("key=\"plater_name\" value=\"\""));
     for key in ["gcode_file", "thumbnail_file", "thumbnail_no_light_file", "top_file", "pick_file"] {
         let entry = config.split(&format!("key=\"{key}\" value=\"")).nth(1).and_then(|rest| rest.split('"').next());
         assert!(package.contains(entry.expect(key)), "{key}");

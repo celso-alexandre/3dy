@@ -463,6 +463,7 @@ not_handed = "Không mở được {app}"
 handing = "Đang mở trong {app}..."
 handed_unsure = "{app} vẫn chưa mở tấm in. Hãy xem cửa sổ của nó: có thể đang có câu hỏi chờ bạn trả lời."
 no_program = "Máy tính này chưa cài {app}"
+program_open = "{app} đang mở sẵn, và mở hai cái cùng lúc sẽ mất kết nối. Hãy lưu rồi đóng lại, sau đó in lại."
 
 [change]
 see = "Xem"

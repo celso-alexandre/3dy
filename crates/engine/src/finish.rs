@@ -244,14 +244,14 @@ fn with_files(config: &str) -> String {
     [&config[..start], &plate, &config[end..]].concat()
 }
 
-pub fn write_labelled(package: &Path, label: &str, path: &Path) -> Result<(), Problem> {
+pub fn write_for_printing(package: &Path, path: &Path) -> Result<(), Problem> {
     let mut package = Package::read(package).map_err(bad)?;
     let config = text(&package, CONFIG)?;
     let is_name = |line: &str| line.contains("key=\"plater_name\"");
     let named: String = config
         .split_inclusive('\n')
         .filter(|line| !line.trim_start().starts_with("<assemble_item "))
-        .map(|line| if is_name(line) { with_attribute(line, "value", label) } else { line.to_owned() })
+        .map(|line| if is_name(line) { with_attribute(line, "value", "") } else { line.to_owned() })
         .collect();
     package.set(CONFIG, named.into_bytes());
     package.write(path).map_err(|error| Problem::Disk { reason: error.to_string() })
@@ -269,18 +269,18 @@ mod tests {
     }
 
     #[test]
-    fn a_package_without_its_meshes_names_no_assembled_piece() {
+    fn a_print_names_no_plate_and_no_assembled_piece() {
         let folder = std::env::temp_dir().join(format!("slicer-labelled-{}", std::process::id()));
         std::fs::create_dir_all(&folder).expect("folder");
         let (from, to) = (folder.join("from.3mf"), folder.join("to.3mf"));
         let mut package = Package::new();
-        let config = "<config>\n  <plate>\n    <metadata key=\"plater_name\" value=\"\"/>\n  </plate>\n  <assemble>\n   <assemble_item object_id=\"6\" instance_id=\"0\" />\n  </assemble>\n</config>\n";
+        let config = "<config>\n  <plate>\n    <metadata key=\"plater_name\" value=\"Red & blue\"/>\n  </plate>\n  <assemble>\n   <assemble_item object_id=\"6\" instance_id=\"0\" />\n  </assemble>\n</config>\n";
         package.set(CONFIG, config.as_bytes().to_vec());
         package.write(&from).expect("written");
-        write_labelled(&from, "A & B", &to).expect("labelled");
+        write_for_printing(&from, &to).expect("written");
         let config = text(&Package::read(&to).expect("read"), CONFIG).expect("text");
         std::fs::remove_dir_all(folder).expect("removed");
-        assert!(!config.contains("assemble_item") && config.contains("</assemble>") && config.contains("value=\"A &amp; B\""), "{config}");
+        assert!(!config.contains("assemble_item") && config.contains("</assemble>") && config.contains("key=\"plater_name\" value=\"\"/>"), "{config}");
     }
 
     #[test]

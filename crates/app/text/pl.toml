@@ -503,6 +503,7 @@ not_handed = "Nie udało się otworzyć {app}"
 handing = "Otwieranie w {app}..."
 handed_unsure = "{app} jeszcze nie otwiera tej płyty. Zajrzyj do jego okna: może czeka tam pytanie."
 no_program = "{app} nie jest zainstalowany na tym komputerze"
+program_open = "{app} jest już otwarty, a dwa naraz tracą połączenie. Zapisz i zamknij go, a potem drukuj ponownie."
 
 [change]
 see = "Zobacz"

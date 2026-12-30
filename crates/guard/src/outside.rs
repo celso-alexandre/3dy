@@ -29,6 +29,7 @@ const LOOK_AGAIN: Duration = Duration::from_millis(50);
 const RESTS: Duration = Duration::from_millis(700);
 const KEPT_PRINTS: Duration = Duration::from_secs(24 * 3600);
 const ALWAYS_OWN_WINDOW: &str = "com.anycubic.AnycubicSlicer";
+const ONE_AT_A_TIME: &[u8] = b"/AnycubicSlicerNext";
 
 pub fn installed_program() -> io::Result<PathBuf> {
     let program = std::env::current_exe()?;
@@ -233,6 +234,16 @@ impl Reading {
     }
 }
 
+fn is_window_of_the_program(command_line: &[u8]) -> bool {
+    let mut words = command_line.split(|byte| *byte == 0);
+    words.next().is_some_and(|program| program.ends_with(ONE_AT_A_TIME)) && !words.any(|word| word == b"--slice")
+}
+
+fn has_window_open(processes: &Path) -> bool {
+    let Ok(entries) = std::fs::read_dir(processes) else { return false };
+    entries.flatten().any(|entry| std::fs::read(entry.path().join("cmdline")).is_ok_and(|line| is_window_of_the_program(&line)))
+}
+
 fn launch(identifier: &str, file: File, name: &str) -> Result<Launched, Handed> {
     let failed = |reason: String| Handed::Failed { reason };
     if !PROGRAMS.contains(&identifier) || !is_file_name(name) {
@@ -241,6 +252,9 @@ fn launch(identifier: &str, file: File, name: &str) -> Result<Launched, Handed> 
     let known = program("flatpak").args(["info", "--show-ref", identifier]).stdout(Stdio::null()).stderr(Stdio::null()).status();
     if !known.is_ok_and(|status| status.success()) {
         return Err(Handed::Missing);
+    }
+    if identifier == ALWAYS_OWN_WINDOW && has_window_open(Path::new("/proc")) {
+        return Err(Handed::AlreadyOpen);
     }
     let prints = helper::own_folder().map_err(|error| failed(error.to_string()))?.join("to-print");
     remove_old_prints(&prints);
@@ -317,6 +331,7 @@ pub fn open_program(identifier: &str, file: File, name: &str) -> Result<(), Stri
     match launch(identifier, file, name).map_or_else(|end| end, |launched| follow(launched, FAILS_WITHIN)) {
         Handed::Failed { reason } => Err(reason),
         Handed::Missing => Err("the program is not installed".into()),
+        Handed::AlreadyOpen => Err("the program is already open".into()),
         Handed::Opening | Handed::Opened | Handed::Unconfirmed => Ok(()),
     }
 }
@@ -444,6 +459,22 @@ mod tests {
         let mut steps = Vec::new();
         hand_to_program("org.other.Program", File::open("/dev/null").expect("opened"), "a.3mf", &mut |step| steps.push(step));
         assert!(matches!(&steps[..], [Handed::Failed { .. }]));
+    }
+
+    #[test]
+    fn a_slicing_run_or_a_leftover_is_not_an_open_window() {
+        assert!(is_window_of_the_program(b"/app/bin/AnycubicSlicerNext\0--no-single-instance\0/a.3mf\0"));
+        assert!(is_window_of_the_program(b"/app/bin/AnycubicSlicerNext\0"));
+        assert!(!is_window_of_the_program(b"/app/bin/AnycubicSlicerNext\0--slice\01\0/a.3mf\0"));
+        assert!(!is_window_of_the_program(b"/usr/bin/bwrap\0/app/bin/AnycubicSlicerNext\0"));
+        assert!(!is_window_of_the_program(b"/usr/libexec/webkit2gtk-4.1/WebKitWebProcess\07\0") && !is_window_of_the_program(b""));
+        let folder = std::env::temp_dir().join(format!("guard-processes-{}", std::process::id()));
+        std::fs::create_dir_all(folder.join("12")).expect("made");
+        std::fs::write(folder.join("12/cmdline"), "/usr/bin/cat\0").expect("written");
+        assert!(!has_window_open(&folder));
+        std::fs::write(folder.join("12/cmdline"), "/app/bin/AnycubicSlicerNext\0").expect("written");
+        assert!(has_window_open(&folder));
+        std::fs::remove_dir_all(folder).expect("removed");
     }
 
     #[test]

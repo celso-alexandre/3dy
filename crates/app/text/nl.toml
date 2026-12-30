@@ -483,6 +483,7 @@ not_handed = "Ik kon {app} niet openen"
 handing = "Openen in {app}..."
 handed_unsure = "{app} heeft de plaat nog niet geopend. Kijk in het venster: misschien wacht er een vraag op antwoord."
 no_program = "{app} is niet geïnstalleerd op deze computer"
+program_open = "{app} is al open, en twee tegelijk verliezen de verbinding. Sla op en sluit het, en print daarna opnieuw."
 
 [change]
 see = "Bekijken"

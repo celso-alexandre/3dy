@@ -743,6 +743,7 @@ impl App {
             Handed::Opened => "check.handed",
             Handed::Unconfirmed => "check.handed_unsure",
             Handed::Missing => "check.no_program",
+            Handed::AlreadyOpen => "check.program_open",
             Handed::Failed { reason } => {
                 eprintln!("not handed over: {reason}");
                 "check.not_handed"

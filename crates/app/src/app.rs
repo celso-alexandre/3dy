@@ -1826,6 +1826,9 @@ impl App {
             ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
             if !self.quitting {
                 self.ask_to_quit();
+                ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
+                ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+                ctx.send_viewport_cmd(egui::ViewportCommand::RequestUserAttention(egui::UserAttentionType::Critical));
             }
             return;
         }
@@ -1895,6 +1898,7 @@ impl eframe::App for App {
             self.follow_remote(ctx);
         }
         self.receive(ctx);
+        self.follow_quit(ctx);
     }
 
     fn on_exit(&mut self) {
@@ -1919,7 +1923,6 @@ impl eframe::App for App {
         self.follow_start(&ctx);
         self.keys(ui);
         self.share_selection();
-        self.follow_quit(&ctx);
     }
 }
 

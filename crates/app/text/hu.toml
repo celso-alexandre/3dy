@@ -483,6 +483,7 @@ not_handed = "Nem sikerült megnyitni: {app}"
 handing = "Megnyitás: {app}..."
 handed_unsure = "{app}: még nem nyitotta meg a tálcát. Nézd meg az ablakát: lehet, hogy egy kérdés vár válaszra."
 no_program = "Nincs telepítve ezen a gépen: {app}"
+program_open = "Már nyitva van: {app}. Kettő egyszerre elveszíti a kapcsolatot. Mentsen és zárja be, majd nyomtasson újra."
 
 [change]
 see = "Megnézem"

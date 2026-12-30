@@ -503,6 +503,7 @@ not_handed = "{app} se nepodařilo otevřít"
 handing = "Otevírání v {app}..."
 handed_unsure = "{app} podložku ještě neotevřel. Podívejte se do jeho okna: možná tam čeká otázka."
 no_program = "{app} není v tomto počítači nainstalovaný"
+program_open = "{app} už je otevřený a dva najednou ztratí připojení. Uložte a zavřete ho, pak znovu klikněte na Tisk."
 
 [change]
 see = "Zobrazit"

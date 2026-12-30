@@ -17,7 +17,7 @@ use crate::protocol::{Action, ToolCall, handle, progress, tool_list, tool_result
 use crate::server::random_identifier;
 use crate::text::fail;
 
-const AFTER_CLOSING: &str = "the person closed the window and is done looking. Do not open it again to finish or check earlier work. Only when the person asks for something new: open_document";
+const AFTER_CLOSING: &str = "the person closed the window. Do not open it again only to finish or check earlier work. When the person asks for anything more, about this file or another, open_document opens it again: go on here, not in an older slicer tool";
 const RETURN_TIME: Duration = Duration::from_millis(700);
 const LAST_WAIT: Duration = Duration::from_secs(5);
 const TICK: Duration = Duration::from_millis(250);
@@ -281,7 +281,7 @@ impl<Output: Write> Running<Output> {
             let call = &pending.call;
             call.tool == "open_document" || call.tool == "tabs" && call.arguments["do"] == "show"
         };
-        let may_start = !self.has_seen_window || self.knows_it_closed && self.pending.values().any(may_open);
+        let may_start = !self.has_seen_window || self.pending.values().any(may_open);
         self.dial(if may_start { Dial::Start } else { Dial::Once });
     }
 

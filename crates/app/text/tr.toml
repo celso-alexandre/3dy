@@ -483,6 +483,7 @@ not_handed = "Açamadım: {app}"
 handing = "Açılıyor: {app}..."
 handed_unsure = "{app} tablayı henüz açmadı. Penceresine bakın: yanıt bekleyen bir soru olabilir."
 no_program = "{app} bu bilgisayarda kurulu değil"
+program_open = "{app} zaten açık ve ikisi birden bağlantıyı kaybeder. Kaydedip kapatın, sonra yeniden yazdırın."
 
 [change]
 see = "Göster"

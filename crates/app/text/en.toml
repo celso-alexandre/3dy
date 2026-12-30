@@ -483,6 +483,7 @@ not_handed = "I couldn't open {app}"
 handing = "Opening in {app}..."
 handed_unsure = "{app} hasn't opened the plate yet. Look at its window: a question may be waiting for an answer."
 no_program = "{app} is not installed on this computer"
+program_open = "{app} is already open, and two at once lose the connection. Save and close it, then print again."
 
 [change]
 see = "See"

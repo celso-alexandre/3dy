@@ -483,6 +483,7 @@ not_handed = "No he pogut obrir {app}"
 handing = "S'està obrint a {app}..."
 handed_unsure = "{app} encara no ha obert la placa. Mira'n la finestra: potser hi ha una pregunta esperant resposta."
 no_program = "{app} no està instal·lat en aquest ordinador"
+program_open = "{app} ja és obert, i dos alhora perden la connexió. Desa i tanca'l, i torna a prémer Imprimir."
 
 [change]
 see = "Mostra"

@@ -503,6 +503,7 @@ not_handed = "Nu am putut deschide {app}"
 handing = "Se deschide în {app}..."
 handed_unsure = "{app} nu a deschis încă placa. Uită-te la fereastra lui: poate o întrebare așteaptă răspuns."
 no_program = "{app} nu e instalat pe acest calculator"
+program_open = "{app} e deja deschis, iar două deodată pierd conexiunea. Salvează și închide-l, apoi tipărește din nou."
 
 [change]
 see = "Vezi"

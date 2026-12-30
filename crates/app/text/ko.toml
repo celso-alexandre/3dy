@@ -463,6 +463,7 @@ not_handed = "열지 못했어요: {app}"
 handing = "{app}에서 여는 중..."
 handed_unsure = "{app}에서 아직 플레이트가 열리지 않았어요. 그 창을 확인해 보세요. 답을 기다리는 질문이 있을 수 있어요."
 no_program = "이 컴퓨터에 설치되어 있지 않아요: {app}"
+program_open = "이미 열려 있어요: {app}. 두 개를 함께 열면 연결이 끊겨요. 저장하고 닫은 뒤 다시 인쇄하세요."
 
 [change]
 see = "보기"

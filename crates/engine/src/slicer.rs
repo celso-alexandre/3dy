@@ -11,7 +11,7 @@ use crate::causes::causes;
 use crate::checks::{self, Finding};
 use crate::engine::{Cancel, Engine, Limits, Output, Progress, Run};
 use crate::fingerprint;
-use crate::finish::{Finish, GCODE, INPUT, PACKAGE, write_labelled};
+use crate::finish::{Finish, GCODE, INPUT, PACKAGE, write_for_printing};
 use crate::journal::Journal;
 use crate::gcode::{self, Sliced};
 use crate::layers;
@@ -147,7 +147,7 @@ impl Slice {
 
     pub fn export_package(&self, path: &Path) -> Result<(), Problem> {
         self.check_before_printing()?;
-        write_labelled(&self.package, &self.label, path)
+        write_for_printing(&self.package, path)
     }
 }
 

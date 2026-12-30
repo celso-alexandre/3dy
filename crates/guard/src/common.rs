@@ -35,6 +35,7 @@ pub enum Handed {
     Opened,
     Unconfirmed,
     Missing,
+    AlreadyOpen,
     Failed { reason: String },
 }
 

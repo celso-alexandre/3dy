@@ -483,6 +483,7 @@ not_handed = "Jag kunde inte öppna {app}"
 handing = "Öppnar i {app}..."
 handed_unsure = "{app} har inte öppnat plattan än. Titta i det fönstret: en fråga kan vänta på svar."
 no_program = "{app} är inte installerat på den här datorn"
+program_open = "{app} är redan öppet, och två samtidigt tappar anslutningen. Spara och stäng det, och skriv sedan ut igen."
 
 [change]
 see = "Visa"

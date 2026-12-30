@@ -483,6 +483,7 @@ not_handed = "Não consegui abrir o {app}"
 handing = "Abrindo no {app}..."
 handed_unsure = "O {app} ainda não abriu a mesa. Veja a janela dele: pode haver uma pergunta esperando resposta."
 no_program = "O {app} não está instalado neste computador"
+program_open = "O {app} já está aberto, e dois ao mesmo tempo ficam sem conexão. Salve e feche ele, depois clique em Imprimir de novo."
 
 [change]
 see = "Ver"

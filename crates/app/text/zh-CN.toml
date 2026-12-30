@@ -463,6 +463,7 @@ not_handed = "无法打开 {app}"
 handing = "正在 {app} 中打开..."
 handed_unsure = "{app} 还没有打开这一盘。请看看它的窗口，可能有问题在等你回答。"
 no_program = "这台电脑没有安装 {app}"
+program_open = "{app} 已经打开，同时开两个会断开连接。请保存并关闭它，然后再次打印。"
 
 [change]
 see = "查看"
