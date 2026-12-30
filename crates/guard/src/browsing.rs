@@ -14,6 +14,13 @@ fn is_page(address: &str) -> bool {
     address.starts_with("https://") && address.len() <= LONGEST_ADDRESS && address.bytes().all(|byte| byte.is_ascii_graphic())
 }
 
+fn is_command(words: &str) -> bool {
+    let mut parts = words.splitn(3, ' ');
+    let is_numbered = parts.next().is_some_and(|number| number.parse::<u32>().is_ok());
+    let is_new = parts.next() == Some("new");
+    is_numbered && !words.contains(['\n', '\r']) && (!is_new || parts.next().is_some_and(is_page))
+}
+
 fn private(folder: PathBuf) -> io::Result<PathBuf> {
     std::fs::DirBuilder::new().recursive(true).mode(0o700).create(&folder)?;
     Ok(folder)
@@ -34,7 +41,7 @@ fn downloads() -> io::Result<PathBuf> {
     Ok(folder)
 }
 
-fn command(address: &str, socket: &OwnedFd, profile: &Path, arriving: &Path) -> Command {
+fn command(socket: &OwnedFd, profile: &Path, arriving: &Path) -> Command {
     let mut command = crate::outside::program("bwrap");
     command.args(["--unshare-user", "--unshare-pid", "--unshare-ipc", "--unshare-uts", "--die-with-parent", "--new-session", "--clearenv"]);
     command.args(["--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin", "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64"]);
@@ -52,7 +59,7 @@ fn command(address: &str, socket: &OwnedFd, profile: &Path, arriving: &Path) -> 
     for (name, value) in [("PATH", "/usr/bin"), ("LANG", &language), ("HOME", &own), ("XDG_RUNTIME_DIR", "/run/own"), ("GDK_BACKEND", "wayland"), ("NO_AT_BRIDGE", "1"), ("PROFILE", &own), ("DOWNLOADS", &arriving.to_string_lossy()), ("WAYLAND_SOCKET", &socket.as_raw_fd().to_string())] {
         command.args(["--setenv", name, value]);
     }
-    command.args(["--", "/usr/bin/python3", "-I", "-c", PROGRAM, address]);
+    command.args(["--", "/usr/bin/python3", "-I", "-c", PROGRAM]);
     command
 }
 
@@ -86,14 +93,11 @@ fn arrived(path: &str, arriving: &Path) -> io::Result<PathBuf> {
     Ok(place)
 }
 
-pub(crate) fn serve(address: &str, socket: OwnedFd, link: &Link, remember: &(dyn Fn(&Path) + Sync)) -> io::Result<()> {
-    if !is_page(address) {
-        return Err(io::ErrorKind::InvalidInput.into());
-    }
+pub(crate) fn serve(socket: OwnedFd, link: &Link, remember: &(dyn Fn(&Path) + Sync)) -> io::Result<()> {
     let profile = home()?;
     let arriving = private(profile.join("arriving"))?;
     rustix::io::fcntl_setfd(&socket, rustix::io::FdFlags::empty())?;
-    let child = command(address, &socket, &profile, &arriving).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(if std::env::var_os("THREEDY_WEB_LOG").is_some() { Stdio::inherit() } else { Stdio::null() }).spawn()?;
+    let child = command(&socket, &profile, &arriving).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(if std::env::var_os("THREEDY_WEB_LOG").is_some() { Stdio::inherit() } else { Stdio::null() }).spawn()?;
     drop(socket);
     let mut browser = Browser(child);
     let (Some(mut input), Some(output)) = (browser.0.stdin.take(), browser.0.stdout.take()) else { return Err(io::ErrorKind::BrokenPipe.into()) };
@@ -122,7 +126,10 @@ pub(crate) fn serve(address: &str, socket: OwnedFd, link: &Link, remember: &(dyn
             let _ = link.send(&"ended", &[]);
         });
         while let Ok(Some((words, _))) = link.receive::<String>() {
-            if words.contains('\n') && words.trim_end().contains('\n') || writeln!(input, "{}", words.trim_end_matches('\n')).is_err() {
+            if !is_command(&words) {
+                continue;
+            }
+            if writeln!(input, "{words}").is_err() {
                 break;
             }
         }
@@ -140,7 +147,10 @@ mod tests {
         assert!(is_page("https://makerworld.com/pt"));
         for address in ["http://makerworld.com", "file:///etc/passwd", "--help", "https://a b", "https://a\nb", ""] {
             assert!(!is_page(address), "{address}");
+            assert!(!is_command(&format!("1 new {address}")), "{address}");
         }
+        assert!(is_command("1 new https://makerworld.com/pt") && is_command("2 text new file:///a") && is_command("0 sleep"));
+        assert!(!is_command("1 text a\n2 new file:///etc/passwd") && !is_command("new https://a"));
     }
 
     #[test]

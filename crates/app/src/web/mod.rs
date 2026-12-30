@@ -41,6 +41,8 @@ pub enum Front {
 
 #[derive(Default)]
 struct Page {
+    id: u32,
+    start: String,
     can_back: bool,
     can_forward: bool,
     windows: usize,
@@ -55,8 +57,9 @@ pub struct Web {
     link: Option<Arc<Link>>,
     news: Option<Receiver<String>>,
     brought: Vec<String>,
-    page: Page,
-    address: String,
+    pages: Vec<Page>,
+    active: u32,
+    next: u32,
     acknowledge: SyncSender<()>,
     shown: Option<TextureId>,
     in_use: VecDeque<WlBuffer>,
@@ -146,20 +149,45 @@ fn code_of(key: egui::Key) -> Option<u32> {
     Some(special)
 }
 
+impl Page {
+    fn host(&self) -> String {
+        host_of(if self.address.is_empty() { &self.start } else { &self.address })
+    }
+
+    fn name(&self) -> String {
+        let host = self.host();
+        let store = STORES.iter().find(|(_, address)| host == host_of(address)).map(|(name, _)| *name);
+        match (store, self.title.is_empty()) {
+            (Some(store), _) if self.address.is_empty() || self.title.is_empty() || self.address.trim_end_matches('/') == self.start.trim_end_matches('/') => store.to_owned(),
+            (_, true) => host,
+            (_, false) => self.title.clone(),
+        }
+    }
+}
+
 impl Web {
-    fn new(render: RenderState, ctx: &egui::Context, address: &str) -> Result<Self, String> {
+    pub fn tabs(&self) -> Vec<(u32, String)> {
+        self.pages.iter().map(|page| (page.id, page.name())).collect()
+    }
+
+    pub fn active(&self) -> u32 {
+        self.active
+    }
+
+    fn new(render: RenderState, ctx: &egui::Context) -> Result<Self, String> {
         let (node, formats) = card::able(&render).filter(|(_, formats)| !formats.is_empty()).ok_or("the card cannot share pictures")?;
         let mut private = display::Private::new(node, formats).map_err(|error| error.to_string())?;
         let acknowledge = watch(private.wakes().map_err(|error| error.to_string())?, ctx.clone());
-        let mut web = Self {
+        Ok(Self {
             private,
             pictures: Default::default(),
             render,
             link: None,
             news: None,
             brought: Vec::new(),
-            page: Page::default(),
-            address: address.into(),
+            pages: Vec::new(),
+            active: 0,
+            next: 1,
             acknowledge,
             shown: None,
             in_use: VecDeque::new(),
@@ -173,17 +201,15 @@ impl Web {
             note: None,
             started: Instant::now(),
             ctx: ctx.clone(),
-        };
-        web.start();
-        Ok(web)
+        })
     }
 
     fn start(&mut self) {
-        (self.shown, self.page, self.zoom, self.is_awake, self.unsaid) = (None, Page::default(), 0.0, true, 0);
+        (self.shown, self.zoom, self.is_awake, self.unsaid) = (None, 0.0, true, 0);
         self.in_use.clear();
         self.keys.clear();
         let socket: Option<OwnedFd> = self.private.connect().ok().map(Into::into);
-        let link = socket.and_then(|socket| slicer_guard::helper()?.browse(&self.address, socket).ok()).map(Arc::new);
+        let link = socket.and_then(|socket| slicer_guard::helper()?.browse(socket).ok()).map(Arc::new);
         self.has_ended = link.is_none();
         self.news = link.clone().map(|link| {
             let (sender, news) = channel();
@@ -201,30 +227,70 @@ impl Web {
             news
         });
         self.link = link;
+        for page in &mut self.pages {
+            if page.address.starts_with("https://") {
+                page.start = page.address.clone();
+            }
+            (page.can_back, page.can_forward, page.windows) = (false, false, 1);
+        }
+        self.pages.iter().filter(|page| page.id != self.active).chain(self.page()).for_each(|page| self.send(page.id, &format!("new {}", page.start)));
+        self.private.show(Some(self.active));
+    }
+
+    fn page(&self) -> Option<&Page> {
+        self.pages.iter().find(|page| page.id == self.active)
+    }
+
+    fn add(&mut self, address: &str) {
+        let id = self.next;
+        self.next += 1;
+        self.pages.push(Page { id, start: address.into(), windows: 1, ..Default::default() });
+        self.active = id;
+        self.shown = None;
+        if self.link.is_none() || self.has_ended {
+            self.start();
+        } else {
+            self.send(id, &format!("new {address}"));
+            (self.zoom, self.is_awake) = (0.0, true);
+            self.private.show(Some(id));
+        }
+    }
+
+    fn show(&mut self, id: u32) {
+        if self.active != id {
+            (self.active, self.shown, self.zoom, self.pending) = (id, None, 0.0, 0.0);
+            self.is_awake = false;
+            self.private.show(Some(id));
+        }
+    }
+
+    fn close(&mut self, id: u32) {
+        self.send(id, "close");
+        let at = self.pages.iter().position(|page| page.id == id).unwrap_or(0);
+        self.pages.retain(|page| page.id != id);
+        if self.active == id
+            && let Some(next) = self.pages.get(at.min(self.pages.len().saturating_sub(1))).map(|page| page.id)
+        {
+            self.show(next);
+        }
+    }
+
+    fn send(&self, id: u32, words: &str) {
+        if let Some(link) = &self.link {
+            let _ = link.send(&format!("{id} {words}"), &[]);
+        }
     }
 
     fn stop(&mut self) {
-        self.tell("quit");
         (self.link, self.news, self.shown) = (None, None, None);
     }
 
     fn tell(&self, words: &str) {
-        if let Some(link) = &self.link {
-            let _ = link.send(&words, &[]);
-        }
+        self.send(self.active, words);
     }
 
     fn time(&self) -> u32 {
         self.started.elapsed().as_millis() as u32
-    }
-
-    pub fn title(&self) -> String {
-        let known = STORES.iter().find(|(_, address)| self.host() == host_of(address)).map(|(name, _)| (*name).to_owned());
-        known.unwrap_or_else(|| if self.page.title.is_empty() { self.host() } else { self.page.title.clone() })
-    }
-
-    fn host(&self) -> String {
-        host_of(if self.page.address.is_empty() { &self.address } else { &self.page.address })
     }
 
     fn read_news(&mut self) -> Vec<News> {
@@ -233,9 +299,15 @@ impl Web {
         for line in lines {
             let parts: Vec<&str> = line.split('\t').collect();
             match parts[..] {
-                ["at", back, forward, windows, address, title, _] => {
-                    self.page = Page { can_back: back == "1", can_forward: forward == "1", windows: windows.parse().unwrap_or(1), address: address.into(), title: title.into() };
-                    self.zoom = 0.0;
+                ["at", id, back, forward, windows, address, title] => {
+                    let id = id.parse().unwrap_or(0);
+                    if let Some(page) = self.pages.iter_mut().find(|page| page.id == id) {
+                        (page.can_back, page.can_forward, page.windows) = (back == "1", forward == "1", windows.parse().unwrap_or(1));
+                        (page.address, page.title) = (address.into(), title.into());
+                    }
+                    if id == self.active {
+                        self.zoom = 0.0;
+                    }
                 }
                 ["link", link] => found.push(News::Link(link.to_owned())),
                 ["file", path] => found.push(News::File(PathBuf::from(path))),
@@ -371,19 +443,27 @@ impl App {
     pub fn open_store(&mut self, address: &str) {
         self.front = Front::Web;
         self.ui.close();
-        if let Some(web) = &mut self.web {
-            web.address = address.into();
-            if web.link.is_none() || web.has_ended { web.start() } else { web.tell(&format!("open {address}")) }
-            return;
-        }
-        let Some(render) = self.render.clone() else { return };
-        match Web::new(render, &self.ctx, address) {
-            Ok(web) => self.web = Some(web),
-            Err(problem) => {
-                eprintln!("no web tab: {problem}");
-                self.front = Front::New;
-                self.ui.notice = Some(text("web.not_here").to_owned());
+        if self.web.is_none() {
+            let Some(render) = self.render.clone() else { return };
+            match Web::new(render, &self.ctx) {
+                Ok(web) => self.web = Some(web),
+                Err(problem) => {
+                    eprintln!("no web tab: {problem}");
+                    self.front = Front::New;
+                    self.ui.notice = Some(text("web.not_here").to_owned());
+                }
             }
+        }
+        if let Some(web) = &mut self.web {
+            web.add(address);
+        }
+    }
+
+    pub fn show_web(&mut self, id: u32) {
+        if let Some(web) = &mut self.web {
+            web.show(id);
+            self.front = Front::Web;
+            self.ui.close();
         }
     }
 
@@ -393,10 +473,14 @@ impl App {
         }
     }
 
-    pub fn close_web(&mut self) {
-        if let Some(mut web) = self.web.take() {
-            web.stop();
+    pub fn close_web(&mut self, id: u32) {
+        let Some(web) = &mut self.web else { return };
+        web.close(id);
+        if !web.pages.is_empty() {
+            return;
         }
+        web.stop();
+        self.web = None;
         if self.front == Front::Web {
             self.front = if self.tabs.is_empty() { Front::New } else { Front::File };
         }
@@ -410,7 +494,7 @@ impl App {
         let news = web.read_news();
         if is_front != web.is_awake && web.link.is_some() {
             web.is_awake = is_front;
-            web.tell(if is_front { "show" } else { "hide" });
+            web.tell(if is_front { "show" } else { "sleep" });
         }
         if is_front {
             web.hidden_since = None;
@@ -420,9 +504,6 @@ impl App {
         } else if web.link.is_some() {
             let since = *web.hidden_since.get_or_insert_with(Instant::now);
             if since.elapsed() > SLEEPS_AFTER {
-                if web.page.address.starts_with("https://") {
-                    web.address = web.page.address.clone();
-                }
                 web.stop();
             } else {
                 self.ctx.request_repaint_after(SLEEPS_AFTER - since.elapsed() + Duration::from_millis(50));
@@ -442,8 +523,9 @@ impl App {
         ui.painter().rect_filled(bar, 0.0, theme.panel);
         ui.painter().line_segment([bar.left_bottom(), bar.right_bottom()], Stroke::new(1.0, theme.line));
         let Some(web) = &self.web else { return };
-        let (can_back, can_forward) = (web.page.can_back || web.page.windows > 1, web.page.can_forward);
-        let (host, title, is_safe) = (web.host(), web.page.title.clone(), web.page.address.starts_with("https://"));
+        let Some(page) = web.page() else { return };
+        let (can_back, can_forward) = (page.can_back || page.windows > 1, page.can_forward);
+        let (host, title, is_safe) = (page.host(), page.title.clone(), page.address.starts_with("https://"));
         let note = web.note.as_ref().filter(|(_, at)| at.elapsed() < TOLD_FOR).map(|(note, _)| note.clone());
         let at = |index: f32| pos2(bar.min.x + 24.0 + index * 34.0, bar.center().y);
         let mut told = None;
@@ -480,9 +562,6 @@ impl App {
             if self.button(ui, button, "web reopen", text("web.reopen"), true)
                 && let Some(web) = &mut self.web
             {
-                if web.page.address.starts_with("https://") {
-                    web.address = web.page.address.clone();
-                }
                 web.start();
             }
             return;
@@ -513,7 +592,10 @@ impl App {
     }
 
     pub fn describe_web(&self) -> String {
-        let page = self.web.as_ref().map(|web| format!("{}|{}|{}|{}", web.host(), web.page.title, web.shown.is_some(), if web.link.is_none() { "asleep" } else if web.has_ended { "ended" } else { "alive" }));
+        let page = self.web.as_ref().map(|web| {
+            let pages: Vec<String> = web.pages.iter().map(|page| format!("{}{}:{}", if page.id == web.active { "*" } else { "" }, page.host(), page.title)).collect();
+            format!("{pages:?} shown={} {}", web.shown.is_some(), if web.link.is_none() { "asleep" } else if web.has_ended { "ended" } else { "alive" })
+        });
         format!("front={:?} web={page:?}", self.front)
     }
 }

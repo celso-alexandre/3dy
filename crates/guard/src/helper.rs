@@ -64,7 +64,7 @@ pub(crate) enum Errand {
     Make(Value),
     Watch,
     #[cfg(target_os = "linux")]
-    Browse { address: String },
+    Browse,
 }
 
 pub struct Helper {
@@ -100,8 +100,8 @@ impl Helper {
     }
 
     #[cfg(target_os = "linux")]
-    pub fn browse(&self, address: &str, socket: std::os::fd::OwnedFd) -> io::Result<Link> {
-        self.ask(&Errand::Browse { address: address.into() }, Some(socket))
+    pub fn browse(&self, socket: std::os::fd::OwnedFd) -> io::Result<Link> {
+        self.ask(&Errand::Browse, Some(socket))
     }
 
     pub fn support(&self) -> Result<(), String> {
@@ -380,7 +380,7 @@ impl Server {
                 sent
             }
             #[cfg(target_os = "linux")]
-            Errand::Browse { address } => crate::browsing::serve(&address, file.ok_or(io::ErrorKind::InvalidInput)?, link, &|path| self.remember(path)),
+            Errand::Browse => crate::browsing::serve(file.ok_or(io::ErrorKind::InvalidInput)?, link, &|path| self.remember(path)),
             Errand::PageOf { program } => link.send(&outside::open_page_of(&program), &[]),
             Errand::Reopen { files, links } => link.send(&outside::reopen(&files, &links).is_ok(), &[]),
             Errand::Links(details) => {

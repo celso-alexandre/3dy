@@ -20,7 +20,7 @@ use smithay::wayland::cursor_shape::CursorShapeManagerState;
 use smithay::wayland::output::OutputHandler;
 use smithay::wayland::selection::SelectionHandler;
 use smithay::wayland::selection::data_device::{ClientDndGrabHandler, DataDeviceHandler, DataDeviceState, ServerDndGrabHandler};
-use smithay::wayland::shell::xdg::{PopupSurface, PositionerState, ToplevelSurface, XdgShellHandler, XdgShellState};
+use smithay::wayland::shell::xdg::{PopupSurface, PositionerState, ToplevelSurface, XdgShellHandler, XdgShellState, XdgToplevelSurfaceData};
 use smithay::wayland::shm::{ShmHandler, ShmState};
 use smithay::{delegate_compositor, delegate_data_device, delegate_dmabuf, delegate_output, delegate_seat, delegate_shm, delegate_xdg_shell};
 
@@ -43,6 +43,7 @@ pub struct State {
     pointer: Option<PointerHandle<Self>>,
     pub window: Option<ToplevelSurface>,
     windows: Vec<ToplevelSurface>,
+    tab: Option<u32>,
     pub kept: std::collections::HashMap<WlSurface, WlBuffer>,
     pub pictures: VecDeque<WlBuffer>,
     pub callbacks: Vec<WlCallback>,
@@ -80,6 +81,7 @@ impl Private {
             pointer: Some(pointer),
             window: None,
             windows: Vec::new(),
+            tab: None,
             kept: Default::default(),
             pictures: VecDeque::new(),
             callbacks: Vec::new(),
@@ -101,6 +103,11 @@ impl Private {
         self.state.windows.clear();
         self.state.kept.clear();
         Ok(theirs)
+    }
+
+    pub fn show(&mut self, tab: Option<u32>) {
+        self.state.tab = tab;
+        self.state.choose();
     }
 
     pub fn turn(&mut self) {
@@ -165,9 +172,18 @@ impl State {
         }
     }
 
-    fn front(&mut self, window: Option<ToplevelSurface>) {
+    fn choose(&mut self) {
+        let wanted = self.tab.map(|tab| format!("tab {tab}"));
+        let title = |window: &&ToplevelSurface| with_states(window.wl_surface(), |states| states.data_map.get::<XdgToplevelSurfaceData>().and_then(|data| data.lock().ok()?.title.clone()));
+        let window = self.windows.iter().rev().find(|window| wanted.is_some() && title(window) == wanted).cloned();
+        if window == self.window {
+            return;
+        }
         self.window = window.clone();
         self.pictures.drain(..).for_each(|old| old.release());
+        if let Some(kept) = window.as_ref().and_then(|window| self.kept.remove(window.wl_surface())) {
+            self.pictures.push_back(kept);
+        }
         if let Some(keyboard) = self.keyboard.clone() {
             keyboard.set_focus(self, window.map(|window| window.wl_surface().clone()), SERIAL_COUNTER.next_serial());
         }
@@ -209,19 +225,17 @@ impl XdgShellHandler for State {
     }
     fn new_toplevel(&mut self, surface: ToplevelSurface) {
         self.output.enter(surface.wl_surface());
-        self.windows.push(surface.clone());
+        self.windows.push(surface);
         self.configure();
-        self.front(Some(surface));
+        self.choose();
     }
     fn toplevel_destroyed(&mut self, surface: ToplevelSurface) {
         self.windows.retain(|window| *window != surface);
         self.kept.remove(surface.wl_surface());
-        if self.window.as_ref() == Some(&surface) {
-            self.front(self.windows.last().cloned());
-            if let Some(kept) = self.window.as_ref().and_then(|window| self.kept.remove(window.wl_surface())) {
-                self.pictures.push_back(kept);
-            }
-        }
+        self.choose();
+    }
+    fn title_changed(&mut self, _: ToplevelSurface) {
+        self.choose();
     }
     fn new_popup(&mut self, popup: PopupSurface, _: PositionerState) {
         let _ = popup.send_configure();

@@ -91,6 +91,8 @@ impl App {
                 self.open_check();
             }
             "store" => self.open_store(rest),
+            "web-show" => self.show_web(rest.parse().unwrap_or(0)),
+            "web-close" => self.close_web(rest.parse().unwrap_or(0)),
             "web-brings" => self.web_brings(if rest.starts_with('/') { format!("file\t{rest}") } else { format!("link\t{rest}") }),
             "slice" => self.slice_plates(),
             "measure" if self.painting.is_some() => println!("measure {}", self.measure_painting()),

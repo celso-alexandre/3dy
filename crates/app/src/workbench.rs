@@ -461,13 +461,15 @@ impl App {
 
     fn page_tabs(&mut self, ui: &mut Ui, rect: Rect, mut x: f32) -> f32 {
         let theme = self.theme;
-        let web = self.web.as_ref().map(|web| (Front::Web, "web tab", web.title()));
-        let new = (self.front == Front::New && (self.web.is_some() || !self.tabs.is_empty())).then(|| (Front::New, "new tab", text("web.new_tab").to_owned()));
-        for (front, name, title) in web.into_iter().chain(new) {
+        let active = self.web.as_ref().map_or(0, crate::web::Web::active);
+        let web = self.web.as_ref().map(crate::web::Web::tabs).unwrap_or_default();
+        let web = web.into_iter().map(|(id, title)| (Front::Web, format!("web tab {id}"), title, id));
+        let new = (self.front == Front::New && (self.web.is_some() || !self.tabs.is_empty())).then(|| (Front::New, "new tab".to_owned(), text("web.new_tab").to_owned(), 0));
+        for (front, name, title, id) in web.chain(new).collect::<Vec<_>>() {
             let tab = Rect::from_min_size(pos2(x, rect.min.y + 5.0), vec2(WEB_TAB - 2.0, TABS - 5.0));
             x = tab.max.x + 2.0;
-            let response = self.click(ui, tab, name.to_owned());
-            let is_front = self.front == front;
+            let response = self.click(ui, tab, name.clone());
+            let is_front = self.front == front && (front != Front::Web || id == active);
             if is_front || response.hovered() {
                 ui.painter().rect_filled(tab, egui::CornerRadius { nw: 5, ne: 5, sw: 0, se: 0 }, if is_front { theme.panel } else { theme.hover });
             }
@@ -483,9 +485,11 @@ impl App {
             let close = self.icon_button(ui, pos2(tab.max.x - 17.0, tab.center().y), 10.0, &format!("close {name}"), Icon::Close, true);
             if close.clicked() || response.middle_clicked() {
                 match front {
-                    Front::Web => self.close_web(),
+                    Front::Web => self.close_web(id),
                     _ => self.front = if self.tabs.is_empty() { Front::Web } else { Front::File },
                 }
+            } else if response.clicked() && front == Front::Web {
+                self.show_web(id);
             } else if response.clicked() {
                 self.front = front;
                 self.ui.close();
@@ -500,7 +504,8 @@ impl App {
         let tools = 288.0;
         const LEAST: f32 = 168.0;
         const SIDES: f32 = 30.0;
-        let total = rect.width() - tools - 56.0 - if self.web.is_some() { WEB_TAB } else { 0.0 } - if self.front == Front::New { WEB_TAB } else { 0.0 };
+        let webs = self.web.as_ref().map_or(0, |web| web.tabs().len());
+        let total = rect.width() - tools - 56.0 - webs as f32 * WEB_TAB - if self.front == Front::New { WEB_TAB } else { 0.0 };
         let fitting = ((total - 2.0 * SIDES) / LEAST).floor().max(1.0) as usize;
         let is_crowded = self.tabs.len() as f32 * LEAST > total;
         let visible = if is_crowded { fitting.min(self.tabs.len()) } else { self.tabs.len() };
