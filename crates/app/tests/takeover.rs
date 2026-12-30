@@ -366,6 +366,25 @@ fn a_minimized_window_asks_before_it_closes_with_unsaved_work() {
 }
 
 #[test]
+#[ignore = "opens the real window on a private virtual screen; needs Xvfb, xdotool and the printer programs"]
+fn the_camera_modes_stay_free_after_slicing() {
+    let mut desktop = Desktop::private_x11();
+    desktop.variables.push(("SLICER_FAKE_ENGINE", "1".into()));
+    let first = desktop.file("first.3mf");
+    write(&document(2, block([60.0, 40.0, 3.0])), &first);
+    let mut window = desktop.window(&[&first]);
+    let mut claude = desktop.claude();
+    let revision = claude.ok("inspect", json!({}))["rev"].clone();
+    claude.ok("edit", json!({"label": "Printer", "base_rev": revision, "ops": [{"op": "plate", "plate": "p1", "machine": "kobra_x"}]}));
+    claude.ok("slice", json!({"targets": ["p1"]}));
+    window.wait("the slice", |state| state.contains("slicing=None") && !state.contains("sliced=0"));
+    for (control, mode) in [("camera move", "mode=Move/"), ("camera turn", "mode=Turn/"), ("camera select", "mode=Select/")] {
+        window.click(&desktop, control);
+        window.wait(control, |state| state.contains(mode));
+    }
+}
+
+#[test]
 #[ignore = "opens the real window on a private virtual screen; needs Xvfb and the printer programs"]
 fn claude_works_while_the_window_slices() {
     let mut desktop = Desktop::private_x11();
