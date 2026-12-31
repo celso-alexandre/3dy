@@ -6,7 +6,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
-use slicer_editor::{Batch, Command};
+use slicer_editor::{Batch, Command, Origin};
 use slicer_guard::Watched;
 use slicer_model::{ObjectId, PlateId, UnitId};
 
@@ -27,7 +27,7 @@ use crate::text::{fail, say};
 use crate::tools::edit::write_prices;
 use crate::tools::files::{open_by_person, open_picture_by_person, paste_by_person, save_by_person};
 use crate::tools::outside::slice_by_person;
-use crate::workspace::{Finish, Launch, Step, WindowEvent, Workspace};
+use crate::workspace::{Finish, Launch, Step, Tab, WindowEvent, Workspace};
 
 #[derive(Clone, Copy, Debug)]
 pub struct Patience {
@@ -124,6 +124,10 @@ pub fn writes(tool: &str) -> bool {
     matches!(tool, "open_document" | "tabs" | "edit" | "fill_plate" | "paint" | "history" | "save_document" | "export" | "print")
 }
 
+fn may_leave_unsaved(tool: &str) -> bool {
+    matches!(tool, "open_document" | "inspect" | "edit" | "fill_plate" | "paint" | "history" | "slice" | "export")
+}
+
 fn internal_error() -> Answer {
     fail!("internal_error")
 }
@@ -218,7 +222,7 @@ impl Desk {
             if self.inbox.connections() > 0 || !self.tasks.is_empty() || !self.queue.is_empty() {
                 quiet_since = Instant::now();
             } else if idle.is_some_and(|idle| quiet_since.elapsed() > idle) {
-                match self.workspace.tabs().iter().any(crate::workspace::Tab::is_unsaved).then(|| self.workspace.protect_now()) {
+                match self.workspace.tabs().iter().any(Tab::is_unsaved).then(|| self.workspace.protect_now()) {
                     Some(Err(error)) => {
                         eprintln!("the session stays, its work has no copy: {error}");
                         quiet_since = Instant::now();
@@ -523,7 +527,7 @@ impl Desk {
 
     fn finish(&mut self, call: Call, job: Option<String>, answer: Answer) {
         let is_stopped = |own: &ClaudeCall| self.workspace.is_taken_over && answer.failed && !may_run_after_taking_over(&own.tool, &call.arguments);
-        let answer = if call.claude.as_ref().is_some_and(is_stopped) { took_over() } else { answer };
+        let answer = if call.claude.as_ref().is_some_and(is_stopped) { took_over() } else { self.reminded(&call, answer) };
         if let Some(own) = call.claude.as_ref().filter(|own| own.is_running) {
             if let Some(deed) = deed(own, call.file.clone(), &call.arguments, &answer) {
                 self.workspace.tell(WindowEvent::ClaudeDid(deed));
@@ -545,6 +549,16 @@ impl Desk {
             self.jobs.push_back((job, answer));
             self.jobs.drain(..self.jobs.len().saturating_sub(MOST_JOBS));
         }
+    }
+
+    fn reminded(&self, call: &Call, answer: Answer) -> Answer {
+        let Some(own) = call.claude.as_ref().filter(|own| !answer.failed && may_leave_unsaved(&own.tool)) else { return answer };
+        let id = answer.data.get("doc").and_then(Value::as_str).or(own.tab.as_deref());
+        let tab = self.workspace.tabs().iter().find(|tab| Some(tab.id.as_str()) == id);
+        let is_left_by_claude = |tab: &&Tab| tab.is_unsaved() && tab.editor.undo_steps().next().is_some_and(|step| step.origin == Origin::Claude);
+        let Some(tab) = tab.filter(is_left_by_claude) else { return answer };
+        let reminder = format!("your change is in no file yet. When the request is done, call save_document {{doc: {}}} yourself; do not leave it to the person", tab.id);
+        answer.with("not_saved", reminder)
     }
 
     fn send(&self, caller: Caller, answer: &Answer) {

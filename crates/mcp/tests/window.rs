@@ -114,6 +114,28 @@ fn the_window_and_claude_share_one_document_and_its_history() {
 }
 
 #[test]
+fn claude_is_reminded_to_save_its_own_changes_and_only_those() {
+    let folder = Folder::new();
+    write(&document(1, block([60.0, 40.0, 3.0])), &folder.files().join("cross.3mf"));
+    let app = App::new(&folder, Outside::default(), quick());
+    let mut claude = Client::new(&folder, true);
+    let is_reminded = |answer: &serde_json::Value| answer["not_saved"].as_str().is_some_and(|text| text.contains("save_document {doc: d1}"));
+    let opened = claude.ok("open_document", json!({"path": "cross", "machine": "kobra_x"}));
+    assert!(is_reminded(&opened), "a printer set while opening is a change: {opened}");
+    claude.ok("save_document", json!({}));
+    let seen = claude.ok("inspect", json!({}));
+    assert_eq!(seen["not_saved"], json!(null));
+    let edited = claude.edit(&seen["rev"], json!([{"op": "plate", "plate": "p1", "label": "By Claude"}]));
+    assert!(is_reminded(&edited), "{edited}");
+    assert!(is_reminded(&claude.ok("inspect", json!({}))));
+    let undone = claude.ok("history", json!({"do": "undo"}));
+    assert_eq!(undone["not_saved"], json!(null));
+    label(&app, "By the person");
+    assert!(is_unsaved(&app));
+    assert_eq!(claude.ok("inspect", json!({}))["not_saved"], json!(null));
+}
+
+#[test]
 fn saving_asks_before_it_touches_a_file_of_someone_else() {
     let folder = Folder::new();
     let (path, other) = (folder.files().join("one.3mf"), folder.files().join("other.3mf"));
